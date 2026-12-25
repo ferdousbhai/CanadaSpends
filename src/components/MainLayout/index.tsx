@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Footer } from "@/components/MainLayout/Footer";
-import { RecruitmentBanner } from "@/components/RecruitmentBanner";
 import DesktopNav from "./_components/DesktopNav";
 import { MobileMenu, MobileMenuButton } from "./_components/MobileMenu";
 import logoFull from "./logo-full.svg";
@@ -26,7 +25,6 @@ export const MainLayout = ({
 
   return (
     <>
-      <RecruitmentBanner />
       <header className="relative z-100 border-b border-border bg-background">
         <div className="shell flex h-16 items-stretch justify-between gap-8">
           <Link href={`/${i18n.locale}`} className="flex shrink-0 items-center">
