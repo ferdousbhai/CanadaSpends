@@ -150,7 +150,7 @@ export function analyzeGranularRecords(
       );
 
       const amendmentCaveat = hasNegativeAmendmentFlag
-        ? " Note: the disclosure text flags an omitted negative amendment — verify the Open Canada proactive disclosure record for a potential sign or data-entry anomaly before quoting the headline dollar amount."
+        ? " Note: the disclosure text flags an omitted negative amendment. Verify the Open Canada proactive disclosure record for a potential sign or data-entry anomaly before quoting the headline dollar amount."
         : hasOmittedDisclosureFlag
           ? " Note: this entry was reported as omitted from a prior public disclosure cycle; confirm the original contract date and amendment history in Open Canada."
           : "";
@@ -247,7 +247,7 @@ export function analyzeGranularRecords(
       const citations: AnomalyCitation[] = entry.records
         .slice(0, 3)
         .map((r) => ({
-          label: `Record #${r.id} — ${formatDollarsCompact(r.amount)} (${r.payer}, FY ${r.fiscal_year})`,
+          label: `Record #${r.id}: ${formatDollarsCompact(r.amount)} (${r.payer}, FY ${r.fiscal_year})`,
           url: `${BASE_URL}${getRecordWebPath(r)}`,
           recordId: r.id,
         }));
@@ -276,7 +276,7 @@ export function analyzeGranularRecords(
         baselineValue: Math.round(totalPoolAmount),
         baselineFormatted: `${formatDollarsCompact(totalPoolAmount)} top-${contracts.length} pool`,
         deltaPct: shareOfTopPct,
-        contentAngle: `Review why ${entry.displayName} won ${entry.records.length} major awards (${formatDollarsCompact(entry.totalAmount)}) across ${payersList.join(", ")} — checking sole-source vs competitive bidding flags and amendment histories.`,
+        contentAngle: `Review why ${entry.displayName} won ${entry.records.length} major awards (${formatDollarsCompact(entry.totalAmount)}) across ${payersList.join(", ")}, checking sole-source vs competitive bidding flags and amendment histories.`,
         caveat:
           "Concentration in top federal contracts is common in specialized sectors (defence platforms, shipbuilding, national telecom infrastructure, and major construction). Disclosed figures represent contract and amendment ceilings rather than annual cash outlays.",
         citations,

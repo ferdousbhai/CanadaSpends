@@ -103,7 +103,7 @@ export async function generateContentBriefs(
 export function formatLeadsMarkdown(brief: ContentLeadBrief): string {
   const lines: string[] = [];
 
-  lines.push("# Canada Spends — Spending Anomaly & Content Lead Brief");
+  lines.push("# Canada Spends: Spending Anomaly & Content Lead Brief");
   lines.push("");
   lines.push(
     `Generated: ${brief.generatedAt} | Jurisdictions analyzed: ${brief.jurisdictionsAnalyzed} | Leads: ${brief.totalLeads} (${brief.macroLeadsCount} macro, ${brief.granularLeadsCount} granular)`,

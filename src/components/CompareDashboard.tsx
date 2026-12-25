@@ -901,7 +901,7 @@ export function CompareDashboard({
               >
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-display font-semibold text-foreground">
-                    {j.name} — Top Spending Areas
+                    {j.name}: Top Spending Areas
                   </span>
                   <Link
                     href={localizedPath(j.webPath, lang)}

@@ -1,5 +1,10 @@
 {
-  "include": ["articles/**", "src/app/**", "src/components/**"],
+  "include": [
+    "articles/**",
+    "src/app/**",
+    "src/components/**",
+    "src/lib/anomalies/**"
+  ],
   "ignore": [
     "src/locales/**",
     "articles/en/understanding-federal-budget-2025/index.mdx",

@@ -455,7 +455,7 @@ export function JurisdictionPageContent({
                   <li key={idx}>
                     <ExternalLink href={src.url}>{src.label}</ExternalLink>
                     {src.scope && (
-                      <span className="text-gray-500"> — {src.scope}</span>
+                      <span className="text-gray-500"> ({src.scope})</span>
                     )}
                   </li>
                 ))}
@@ -527,8 +527,8 @@ export function JurisdictionPageContent({
               notice any issues, please let us know{" "}
               <InternalLink href="/contact" lang={lang}>
                 here
-              </InternalLink>{" "}
-              — we appreciate it and will work to address them promptly.
+              </InternalLink>
+              . We appreciate it and will work to address them promptly.
             </Trans>
           </P>
         </Section>

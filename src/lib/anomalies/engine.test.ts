@@ -600,7 +600,7 @@ describe("generateContentBriefs & formatLeadsMarkdown", () => {
 
     const md = formatLeadsMarkdown(brief);
     expect(md).toContain(
-      "# Canada Spends — Spending Anomaly & Content Lead Brief",
+      "# Canada Spends: Spending Anomaly & Content Lead Brief",
     );
     expect(md).toContain("## Summary Table");
     expect(md).toContain("## Detailed Content Leads");

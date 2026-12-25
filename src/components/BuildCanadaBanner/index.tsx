@@ -16,8 +16,8 @@ export default function BuildCanadaBanner() {
     <div className="w-full bg-primary text-background py-3 px-4 sm:px-12">
       <div className="max-w-480 m-auto text-center">
         <p className="text-sm sm:text-base">
-          <span className="font-semibold">New!</span> — We processed the
-          financial statements for all First Nations in Canada —{" "}
+          <span className="font-semibold">New!</span> We processed the financial
+          statements for all First Nations in Canada.{" "}
           <Link
             href="/first-nations"
             className="font-semibold underline hover:no-underline"

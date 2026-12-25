@@ -74,7 +74,7 @@ function escapeCsvCell(value: unknown): string {
 
 function buildClientMarkdown(brief: ContentLeadBrief): string {
   const lines: string[] = [
-    "# Canada Spends — Spending Anomaly & Content Lead Brief",
+    "# Canada Spends: Spending Anomaly & Content Lead Brief",
     "",
     `Generated: ${brief.generatedAt} | Jurisdictions analyzed: ${brief.jurisdictionsAnalyzed} | Leads: ${brief.totalLeads} (${brief.macroLeadsCount} macro, ${brief.granularLeadsCount} granular)`,
     "",

@@ -284,8 +284,8 @@ export function SpendingPageContent({
               notice any issues, please let us know{" "}
               <InternalLink href={contactPath} lang={locale}>
                 here
-              </InternalLink>{" "}
-              — we appreciate it and will work to address them promptly.
+              </InternalLink>
+              . We appreciate it and will work to address them promptly.
             </Trans>
           </P>
         </Section>

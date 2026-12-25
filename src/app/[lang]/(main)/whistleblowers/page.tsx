@@ -173,7 +173,7 @@ export default async function Whistleblowers(
             </li>
             <li>
               <Trans>
-                Save your receipt code securely—you will need it to check for
+                Save your receipt code securely. You will need it to check for
                 responses and communicate with our team.
               </Trans>
             </li>

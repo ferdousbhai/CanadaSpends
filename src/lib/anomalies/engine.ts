@@ -398,7 +398,7 @@ function detectPerCapitaPeerOutliers(
         jurisdictionId: j.id,
         jurisdictionName: j.name,
         financialYear: j.financialYear,
-        headline: `${j.name} spends ${formatCad(value)} per capita — ${absDelta.toFixed(1)}% ${above ? "above" : "below"} tracked ${group.level} median`,
+        headline: `${j.name} spends ${formatCad(value)} per capita (${absDelta.toFixed(1)}% ${above ? "above" : "below"} tracked ${group.level} median)`,
         summary: `${j.name} spent ${formatCad(value)} per resident in FY ${j.financialYear} (${formatBillions(j.spendingBillions)} across ${j.population!.toLocaleString("en-CA")} residents), which is ${formatCad(diffCad)} (${formatSignedPct(deltaPct)}) relative to the ${formatCad(peerMedian)} median across ${peers.length} tracked ${group.plural}.`,
         metricValue: value,
         metricFormatted: `${formatCad(value)}/capita`,
@@ -461,7 +461,7 @@ function detectDebtServiceBurden(
       : "";
     const perCapitaNote =
       perCapitaInterest !== null
-        ? ` — ${formatCad(perCapitaInterest)} per resident —`
+        ? ` (${formatCad(perCapitaInterest)} per resident)`
         : "";
 
     return {
@@ -585,7 +585,7 @@ function detectPropertyTaxOutliers(
       jurisdictionId: city.id,
       jurisdictionName: city.name,
       financialYear: city.financialYear,
-      headline: `${city.name} collects ${formatCad(value)}/capita in property tax — ${absDelta.toFixed(1)}% ${above ? "above" : "below"} tracked city median`,
+      headline: `${city.name} collects ${formatCad(value)}/capita in property tax (${absDelta.toFixed(1)}% ${above ? "above" : "below"} tracked city median)`,
       summary: `${city.name} recorded ${formatCad(value)} per resident in property taxation in FY ${city.financialYear}${propTaxRevStr}, compared with a ${formatCad(medianPropTax)} median across ${cities.length} tracked municipalities with property tax breakdowns.`,
       metricValue: value,
       metricFormatted: `${formatCad(value)}/capita`,
