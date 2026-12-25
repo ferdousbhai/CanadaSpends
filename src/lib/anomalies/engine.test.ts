@@ -183,7 +183,7 @@ describe("detectMacroAnomalies (live repo datasets)", () => {
     expect(Math.abs(propTax[0].deltaPct ?? 0)).toBeGreaterThanOrEqual(20);
   });
 
-  it("surfaces repo reconciliation drifts only when includeDataAudit is true", () => {
+  it("reports zero repo reconciliation drifts once all budgets are reconciled", () => {
     const withoutAudit = detectMacroAnomalies({
       category: "data_reconciliation_drift",
     });
@@ -193,11 +193,7 @@ describe("detectMacroAnomalies (live repo datasets)", () => {
       includeDataAudit: true,
       category: "data_reconciliation_drift",
     });
-    expect(withAudit.length).toBeGreaterThanOrEqual(3);
-    const ids = withAudit.map((a) => a.jurisdictionId);
-    expect(ids).toContain("municipal/british-columbia/vancouver/2024");
-    expect(ids).toContain("municipal/alberta/edmonton/2024");
-    expect(ids).toContain("provincial/ontario/2024");
+    expect(withAudit).toHaveLength(0);
   });
 
   it("supports level, severity, and limit filters", () => {
@@ -447,6 +443,17 @@ describe("detectMacroAnomaliesFromData (exact threshold boundaries)", () => {
     expect(
       anomalies.filter((a) => a.category === "data_reconciliation_drift"),
     ).toHaveLength(1);
+
+    const withoutAuditAnomalies = detectMacroAnomaliesFromData(
+      [cityA, cityB, cityC, provDebt],
+      reports,
+      { includeDataAudit: false },
+    );
+    expect(
+      withoutAuditAnomalies.filter(
+        (a) => a.category === "data_reconciliation_drift",
+      ),
+    ).toHaveLength(0);
   });
 });
 

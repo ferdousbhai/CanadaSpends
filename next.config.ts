@@ -27,7 +27,6 @@ const nextConfig: NextConfig = {
       "react-icons",
       "recharts",
       "d3-array",
-      "d3-format",
       "d3-hierarchy",
       "d3-scale",
       "d3-selection",
