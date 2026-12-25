@@ -1,0 +1,237 @@
+{
+  "name": "Quebec",
+  "financialYear": "2023-24",
+  "source": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Comptes-publics/EN/CPTEN_vol1-2023-2024.pdf",
+  "sources": [
+    {
+      "label": "Public Accounts 2023-2024 — Volume 1: Consolidated Financial Statements of the Gouvernement du Québec",
+      "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Comptes-publics/EN/CPTEN_vol1-2023-2024.pdf",
+      "scope": "Audited Consolidated Statement of Operations (p. 81), Financial Position (p. 82), Note 4 Revenue (p. 97), and Appendix 2 Expenditure by Portfolio (p. 187)"
+    },
+    {
+      "label": "Gouvernement du Québec — Public Accounts Portal",
+      "url": "https://www.quebec.ca/en/government/public-finances/budget-public-accounts/public-accounts",
+      "scope": "Official publication portal for Public Accounts volumes"
+    }
+  ],
+  "totalProvincialSpending": 151.535,
+  "totalProvincialSpendingFormatted": "$151.53B",
+  "budgetBalance": -5.994,
+  "budgetBalanceFormatted": "-$5.99B",
+  "population": 8948540,
+  "perCapitaSpending": 16934,
+  "netDebt": 220.016,
+  "totalDebt": 287.594,
+  "debtInterest": 9.982,
+  "ministries": [
+    {
+      "name": "Health and Social Services",
+      "slug": "health-and-social-services",
+      "totalSpending": 61,
+      "totalSpendingFormatted": "$61B",
+      "percentage": 40.2547,
+      "percentageFormatted": "40.3%"
+    },
+    {
+      "name": "Education",
+      "slug": "education",
+      "totalSpending": 20.058,
+      "totalSpendingFormatted": "$20.06B",
+      "percentage": 13.2365,
+      "percentageFormatted": "13.2%"
+    },
+    {
+      "name": "Higher Education",
+      "slug": "higher-education",
+      "totalSpending": 10.476,
+      "totalSpendingFormatted": "$10.48B",
+      "percentage": 6.9133,
+      "percentageFormatted": "6.9%"
+    },
+    {
+      "name": "Debt Service",
+      "slug": "debt-service",
+      "totalSpending": 9.982,
+      "totalSpendingFormatted": "$9.98B",
+      "percentage": 6.5873,
+      "percentageFormatted": "6.6%"
+    },
+    {
+      "name": "Family",
+      "slug": "family",
+      "totalSpending": 8.917,
+      "totalSpendingFormatted": "$8.92B",
+      "percentage": 5.8844,
+      "percentageFormatted": "5.9%"
+    },
+    {
+      "name": "Transport and Sustainable Mobility",
+      "slug": "transport-and-sustainable-mobility",
+      "totalSpending": 6.7,
+      "totalSpendingFormatted": "$6.70B",
+      "percentage": 4.4214,
+      "percentageFormatted": "4.4%"
+    },
+    {
+      "name": "Employment and Social Solidarity",
+      "slug": "employment-and-social-solidarity",
+      "totalSpending": 5.728,
+      "totalSpendingFormatted": "$5.73B",
+      "percentage": 3.78,
+      "percentageFormatted": "3.8%"
+    },
+    {
+      "name": "Municipal Affairs and Housing",
+      "slug": "municipal-affairs-and-housing",
+      "totalSpending": 4.914,
+      "totalSpendingFormatted": "$4.91B",
+      "percentage": 3.2428,
+      "percentageFormatted": "3.2%"
+    },
+    {
+      "name": "Economy, Innovation and Energy",
+      "slug": "economy-innovation-and-energy",
+      "totalSpending": 3.83,
+      "totalSpendingFormatted": "$3.83B",
+      "percentage": 2.5275,
+      "percentageFormatted": "2.5%"
+    },
+    {
+      "name": "Finance",
+      "slug": "finance",
+      "totalSpending": 3.75,
+      "totalSpendingFormatted": "$3.75B",
+      "percentage": 2.4747,
+      "percentageFormatted": "2.5%"
+    },
+    {
+      "name": "Public Security",
+      "slug": "public-security",
+      "totalSpending": 2.75,
+      "totalSpendingFormatted": "$2.75B",
+      "percentage": 1.8148,
+      "percentageFormatted": "1.8%"
+    },
+    {
+      "name": "Environment, Climate Change, Wildlife and Parks",
+      "slug": "environment-climate-change-wildlife-and-parks",
+      "totalSpending": 2.431,
+      "totalSpendingFormatted": "$2.43B",
+      "percentage": 1.6042,
+      "percentageFormatted": "1.6%"
+    },
+    {
+      "name": "Culture and Communications",
+      "slug": "culture-and-communications",
+      "totalSpending": 2.121,
+      "totalSpendingFormatted": "$2.12B",
+      "percentage": 1.3997,
+      "percentageFormatted": "1.4%"
+    },
+    {
+      "name": "Justice",
+      "slug": "justice",
+      "totalSpending": 1.903,
+      "totalSpendingFormatted": "$1.90B",
+      "percentage": 1.2558,
+      "percentageFormatted": "1.3%"
+    },
+    {
+      "name": "Agriculture, Fisheries and Food",
+      "slug": "agriculture-fisheries-and-food",
+      "totalSpending": 1.502,
+      "totalSpendingFormatted": "$1.50B",
+      "percentage": 0.9912,
+      "percentageFormatted": "1.0%"
+    },
+    {
+      "name": "Natural Resources and Forests",
+      "slug": "natural-resources-and-forests",
+      "totalSpending": 1.486,
+      "totalSpendingFormatted": "$1.49B",
+      "percentage": 0.9806,
+      "percentageFormatted": "1.0%"
+    },
+    {
+      "name": "Treasury Board and Government Administration",
+      "slug": "treasury-board-and-government-administration",
+      "totalSpending": 1.04,
+      "totalSpendingFormatted": "$1.04B",
+      "percentage": 0.6863,
+      "percentageFormatted": "0.7%"
+    },
+    {
+      "name": "Executive Council",
+      "slug": "executive-council",
+      "totalSpending": 0.916,
+      "totalSpendingFormatted": "$916M",
+      "percentage": 0.6045,
+      "percentageFormatted": "0.6%"
+    },
+    {
+      "name": "Immigration, Francization and Integration",
+      "slug": "immigration-francization-and-integration",
+      "totalSpending": 0.562,
+      "totalSpendingFormatted": "$562M",
+      "percentage": 0.3709,
+      "percentageFormatted": "0.4%"
+    },
+    {
+      "name": "Tourism",
+      "slug": "tourism",
+      "totalSpending": 0.497,
+      "totalSpendingFormatted": "$497M",
+      "percentage": 0.328,
+      "percentageFormatted": "0.3%"
+    },
+    {
+      "name": "Labour",
+      "slug": "labour",
+      "totalSpending": 0.209,
+      "totalSpendingFormatted": "$209M",
+      "percentage": 0.1379,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "Cybersecurity and Digital Affairs",
+      "slug": "cybersecurity-and-digital-affairs",
+      "totalSpending": 0.205,
+      "totalSpendingFormatted": "$205M",
+      "percentage": 0.1353,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "International Relations and La Francophonie",
+      "slug": "international-relations-and-la-francophonie",
+      "totalSpending": 0.182,
+      "totalSpendingFormatted": "$182M",
+      "percentage": 0.1201,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "National Assembly",
+      "slug": "national-assembly",
+      "totalSpending": 0.181,
+      "totalSpendingFormatted": "$181M",
+      "percentage": 0.1194,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "Persons Designated by the National Assembly",
+      "slug": "persons-designated-by-the-national-assembly",
+      "totalSpending": 0.135,
+      "totalSpendingFormatted": "$135M",
+      "percentage": 0.0891,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "French Language",
+      "slug": "french-language",
+      "totalSpending": 0.06,
+      "totalSpendingFormatted": "$60M",
+      "percentage": 0.0396,
+      "percentageFormatted": "0.0%"
+    }
+  ],
+  "methodology": "All revenue, expenditure, portfolio, object, and debt figures are taken directly from the audited Consolidated Financial Statements in the Public Accounts of the Gouvernement du Québec 2023-2024 (Volume 1), prepared under Canadian public sector accounting standards and audited by the Auditor General of Québec. Portfolio spending and object breakdowns (Remuneration, Transfers, Operating, Doubtful Accounts and Other Allowances) come from Appendix 2 (p. 187), Debt Service ($9.982B) comes from Statement of Operations (p. 81), and Net Debt ($220.016B) and Debts ($287.594B) come from Statement of Financial Position (p. 82). Population uses Statistics Canada Table 17-10-0009-01 (2023 Q4 estimate: 8,948,540). All figures reconcile with 0.000% drift."
+}

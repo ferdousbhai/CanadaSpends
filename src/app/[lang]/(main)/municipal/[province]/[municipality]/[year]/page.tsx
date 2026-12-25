@@ -108,6 +108,7 @@ export async function MunicipalYearPageContent({
       year,
     );
     const departments = getExpandedDepartments(jurisdictionSlug, year);
+    const availableYears = getAvailableYearsForJurisdiction(jurisdictionSlug);
 
     return (
       <JurisdictionPageContent
@@ -117,6 +118,8 @@ export async function MunicipalYearPageContent({
         lang={lang}
         basePath={`/${lang}/municipal/${province}/${municipality}/${year}`}
         fullScreenPath={`/municipal/${province}/${municipality}/${year}/spending-full-screen`}
+        availableYears={availableYears}
+        currentYear={year}
       />
     );
   } catch {

@@ -9,7 +9,7 @@ import {
   formatBillions,
   slugify,
 } from "@/lib/budgets/schema";
-import { translateDataLabel } from "@/lib/dataLabels";
+import { translateDataLabel } from "@/lib/dataLabelsFr";
 import {
   formatBudgetAmount,
   formatCount,

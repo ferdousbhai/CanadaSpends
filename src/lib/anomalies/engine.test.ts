@@ -138,12 +138,32 @@ describe("detectMacroAnomalies (live repo datasets)", () => {
           a.headline.includes("Mental Health"),
       ),
     ).toBe(true);
+    expect(
+      deptSurges.some(
+        (a) =>
+          a.jurisdictionId === "provincial/quebec/2025" &&
+          a.headline.includes("Education"),
+      ),
+    ).toBe(true);
+    expect(
+      deptSurges.some(
+        (a) =>
+          a.jurisdictionId === "provincial/british-columbia/2025" &&
+          a.headline.includes("Management of Public Funds and Debt"),
+      ),
+    ).toBe(true);
+    expect(
+      deptSurges.some(
+        (a) => a.jurisdictionId === "provincial/newfoundland-and-labrador/2026",
+      ),
+    ).toBe(true);
   });
 
   it("ranks debt-service burden highest share of revenue first", () => {
     const debtLeads = detectMacroAnomalies({ category: "debt_service_burden" });
-    expect(debtLeads.length).toBeGreaterThanOrEqual(3);
-    expect(debtLeads[0].jurisdictionName).toBe("Government of Canada");
+    expect(debtLeads.length).toBeGreaterThanOrEqual(4);
+    expect(debtLeads[0].jurisdictionName).toBe("Newfoundland and Labrador");
+    expect(debtLeads[1].jurisdictionName).toBe("Government of Canada");
     expect(debtLeads[0].metricValue).toBeGreaterThan(debtLeads[1].metricValue);
     for (const lead of debtLeads) {
       expect(lead.metricValue).toBeGreaterThanOrEqual(5);

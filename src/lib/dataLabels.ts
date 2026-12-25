@@ -1,16 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { FR_DATA_LABELS } from "./dataLabelsFr";
+import { translateDataLabel } from "./dataLabelsFr";
 
-/**
- * Translates jurisdiction, ministry, and revenue names that come from English
- * budget data. Safe to call in both Server and Client Components.
- */
-export function translateDataLabel(name: string, lang: string): string {
-  if (lang === "fr") {
-    return FR_DATA_LABELS[name] ?? name;
-  }
-  return name;
-}
+export { translateDataLabel } from "./dataLabelsFr";
 
 /**
  * Translates names that come from budget data. Names without an entry stay as

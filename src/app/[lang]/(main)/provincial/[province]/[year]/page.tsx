@@ -89,6 +89,7 @@ export async function ProvincialYearPageContent({
   try {
     const { jurisdiction, sankey } = getJurisdictionData(province, year);
     const departments = getExpandedDepartments(province, year);
+    const availableYears = getAvailableYearsForJurisdiction(province);
 
     return (
       <JurisdictionPageContent
@@ -98,6 +99,8 @@ export async function ProvincialYearPageContent({
         lang={lang}
         basePath={`/${lang}/provincial/${province}/${year}`}
         fullScreenPath={`/provincial/${province}/${year}/spending-full-screen`}
+        availableYears={availableYears}
+        currentYear={year}
       />
     );
   } catch {

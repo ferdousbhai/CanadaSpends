@@ -56,6 +56,8 @@ interface JurisdictionPageContentProps {
   lang: string;
   basePath: string;
   fullScreenPath: string;
+  availableYears?: string[];
+  currentYear?: string;
 }
 
 export function JurisdictionPageContent({
@@ -65,6 +67,8 @@ export function JurisdictionPageContent({
   lang,
   basePath,
   fullScreenPath,
+  availableYears,
+  currentYear,
 }: JurisdictionPageContentProps) {
   const ministriesArray = (jurisdiction as { ministries?: unknown[] })
     .ministries;
@@ -380,13 +384,47 @@ export function JurisdictionPageContent({
     lang,
   );
 
+  const yearBasePath = currentYear
+    ? basePath.replace(new RegExp(`/${currentYear}$`), "")
+    : null;
+
   return (
     <Page>
       <PageContent>
         <Section>
-          <H1>
-            <Trans>{displayName} Government Spending</Trans>
-          </H1>
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <H1>
+              <Trans>{displayName} Government Spending</Trans>
+            </H1>
+            {availableYears && availableYears.length > 1 && yearBasePath && (
+              <nav
+                aria-label="Fiscal year"
+                className="flex items-center gap-1.5"
+              >
+                {availableYears.map((yr) => {
+                  const isActive = yr === currentYear;
+                  const fyLabel =
+                    yr.length === 4 && !isMunicipal
+                      ? `${Number(yr) - 1}-${yr.slice(2)}`
+                      : yr;
+                  return (
+                    <a
+                      key={yr}
+                      href={`${yearBasePath}/${yr}`}
+                      aria-current={isActive ? "page" : undefined}
+                      className={
+                        isActive
+                          ? "border border-foreground bg-foreground px-3 py-1 font-mono text-sm text-linen-50"
+                          : "border border-border px-3 py-1 font-mono text-sm text-charcoal-800 hover:border-foreground hover:bg-linen-50"
+                      }
+                    >
+                      {fyLabel}
+                    </a>
+                  );
+                })}
+              </nav>
+            )}
+          </div>
           <ShareToolkit
             className="mt-4"
             compact

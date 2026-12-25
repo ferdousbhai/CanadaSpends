@@ -1,6 +1,6 @@
 import type { SpendingAnomaly } from "@/lib/anomalies/types";
 import type { NormalizedJurisdiction } from "@/lib/budgets/schema";
-import { translateDataLabel } from "@/lib/dataLabels";
+import { translateDataLabel } from "@/lib/dataLabelsFr";
 import { formatBudgetAmount, formatPerPerson, formatShare } from "@/lib/format";
 import { cleanSourceLabel } from "@/lib/home/budgetView";
 

@@ -42,20 +42,39 @@ export const FR_DATA_LABELS: Record<string, string> = {
   // Provincial & municipal inflows / outflows
   "Advanced Education": "Enseignement supérieur",
   "Advanced Education and Training": "Enseignement supérieur et Formation",
+  "Affordability and Utilities": "Abordabilité et Services publics",
+  Agriculture: "Agriculture",
+  "Agriculture and Food": "Agriculture et Alimentation",
   "Agriculture and Irrigation": "Agriculture et Irrigation",
+  "Agriculture, Fisheries and Food": "Agriculture, Pêcheries et Alimentation",
+  "Agriculture, Food and Rural Affairs":
+    "Agriculture, Alimentation et Affaires rurales",
+  "Arts, Culture and Status of Women": "Arts, Culture et Condition féminine",
+  "Attorney General": "Procureur général",
+  "Business, Mining, Trade and Job Creation":
+    "Entreprises, Mines, Commerce et Création d'emplois",
+  "Cabinet Office": "Bureau du Conseil des ministres",
   "Change in inventory and prepaids":
     "Variation des stocks et charges payées d'avance",
   "Children and Family Development":
     "Développement de l'enfance et de la famille",
+  "Children and Family Services": "Services à l'enfance et à la famille",
   "Children, Community and Social Services":
     "Services à l'enfance et Services sociaux et communautaires",
+  "Children's and Social Services": "Services à l'enfance et Services sociaux",
+  "Citizens Services": "Services aux citoyens",
+  "Citizens' Services": "Services aux citoyens",
+  "Citizenship and Multiculturalism": "Citoyenneté et Multiculturalisme",
   "Civic corporations": "Sociétés municipales",
   "Colleges and Universities": "Collèges et Universités",
+  "Communities, Culture, Tourism and Heritage":
+    "Communautés, Culture, Tourisme et Patrimoine",
   "Community Development": "Développement communautaire",
   "Community Planning & Development":
     "Aménagement et développement communautaire",
   "Community Services": "Services communautaires",
   "Community services": "Services communautaires",
+  "Consolidated Fund Services": "Services du Trésor",
   "Consumption Taxes": "Taxes à la consommation",
   "Contributed tangible capital assets":
     "Immobilisations corporelles reçues en apport",
@@ -63,6 +82,10 @@ export const FR_DATA_LABELS: Record<string, string> = {
     "Contributions du gouvernement fédéral",
   "Corporate Administration": "Administration générale",
   "Cost recoveries and donations": "Recouvrements de coûts et dons",
+  "Culture and Communications": "Culture et Communications",
+  "Cyber Security and Digital Solutions":
+    "Cybersécurité et Solutions numériques",
+  "Cybersecurity and Digital Affairs": "Cybersécurité et Numérique",
   "Debt Service": "Service de la dette",
   "Debt Servicing": "Service de la dette",
   "Debt Servicing Costs": "Frais de service de la dette",
@@ -74,6 +97,10 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Development charges": "Redevances d'aménagement",
   Dividends: "Dividendes",
   "Duties, Permits and Royalties": "Droits, permis et redevances",
+  "Economic Development": "Développement économique",
+  "Economic Development, Job Creation and Trade":
+    "Développement économique, Création d'emplois et Commerce",
+  "Economy, Innovation and Energy": "Économie, Innovation et Énergie",
   "Ed Tel Endowment Fund": "Fonds de dotation Ed Tel",
   Education: "Éducation",
   "Education and Child Care": "Éducation et Garde d'enfants",
@@ -82,30 +109,62 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Education and Early Childhood Learning":
     "Éducation et Apprentissage de la petite enfance",
   "Educational services": "Services éducatifs",
+  "Emergency Expenditures": "Dépenses d'urgence",
+  "Emergency Management": "Gestion des urgences",
+  "Emergency Management and Climate Readiness":
+    "Gestion des urgences et Préparation climatique",
   "Employment and Social Solidarity": "Emploi et Solidarité sociale",
-  "Engineering & Public Works": "Génie et Travaux publics",
+  "Enabling Appropriations": "Crédits d'autorisation",
+  Energy: "Énergie",
+  "Energy and Climate Solutions": "Énergie et Solutions climatiques",
   "Energy and Minerals": "Énergie et Minéraux",
+  "Energy and Mines": "Énergie et Mines",
+  "Energy, Mines and Low Carbon Innovation":
+    "Énergie, Mines et Innovation sobre en carbone",
+  "Engineering & Public Works": "Génie et Travaux publics",
+  "Environment and Climate Change": "Environnement et Changement climatique",
+  "Environment and Climate Change Strategy":
+    "Environnement et Stratégie climatique",
+  "Environment and Natural Resources": "Environnement et Ressources naturelles",
+  "Environment and Parks": "Environnement et Parcs",
+  "Environment and Protected Areas": "Environnement et Aires protégées",
+  "Environment, Climate Change, Wildlife and Parks":
+    "Environnement, Lutte contre les changements climatiques, Faune et Parcs",
+  "Environment, Conservation and Climate Change":
+    "Environnement, Conservation et Changement climatique",
+  "Environment, Conservation and Parks": "Environnement, Conservation et Parcs",
+  "Environmental health": "Hygiène du milieu",
   "Environmental hygiene": "Hygiène du milieu",
   "Environmental services": "Services environnementaux",
   "Equity in earnings of ENMAX Corporation":
     "Quote-part des bénéfices d'ENMAX Corporation",
+  "Executive Council": "Conseil exécutif",
   Families: "Familles",
   Family: "Famille",
   "Federal Government Transfers": "Transferts du gouvernement fédéral",
   "Federal Sources": "Sources fédérales",
   "Federal Transfers": "Transferts fédéraux",
   "Fee collection": "Perception des droits",
+  "Fees and Fines": "Droits et amendes",
   "Fees and Other Revenue": "Droits et autres revenus",
   "Fees and user charges": "Droits et frais d'utilisation",
   "Fees, Donations and Other Revenues from Broader Public Sector Organizations":
     "Droits, dons et autres revenus d'organismes du secteur parapublic",
   Finance: "Finances",
+  "Finance and Treasury Board": "Finances et Conseil du Trésor",
   "Finance and administration": "Finances et administration",
   "Financing Charges": "Frais de financement",
+  "Financing costs": "Frais de financement",
   "Financing expenses": "Frais de financement",
   "Fines and penalties": "Amendes et pénalités",
+  "Fisheries and Aquaculture": "Pêches et Aquaculture",
   "Fleet Services": "Services du parc de véhicules",
+  "Forestry and Parks": "Forêts et Parcs",
+  "Forestry, Agriculture and Lands": "Forêts, Agriculture et Terres",
+  Forests: "Forêts",
   "Franchise fees": "Droits de concession",
+  "Francophone Affairs": "Affaires francophones",
+  "French Language": "Langue française",
   "General Government": "Administration générale",
   "General Municipal": "Administration municipale générale",
   "General administration": "Administration générale",
@@ -113,6 +172,7 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "General government services": "Services d'administration générale",
   "Government Business Enterprises and Investment Earnings":
     "Entreprises publiques et revenus de placements",
+  "Government Services": "Services gouvernementaux",
   "Government Transfers": "Transferts gouvernementaux",
   "Government business enterprises earnings":
     "Revenus des entreprises publiques",
@@ -120,14 +180,23 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Government transfers": "Transferts gouvernementaux",
   "Government transfers - operating":
     "Transferts gouvernementaux (fonctionnement)",
+  "Growth and Development": "Croissance et Développement",
   Health: "Santé",
+  "Health and Community Services": "Santé et Services communautaires",
   "Health and Social Services": "Santé et Services sociaux",
   "Health and Wellness": "Santé et Mieux-être",
   "Health and welfare": "Santé et bien-être",
+  "Health and well-being": "Santé et bien-être",
   "Health services": "Services de santé",
   "Health, Seniors and Long-Term Care": "Santé, Aînés et Soins de longue durée",
   "Higher Education": "Enseignement supérieur",
+  Housing: "Logement",
+  "Housing and Municipal Affairs": "Logement et Affaires municipales",
   "Housing, Addictions and Homelessness": "Logement, Dépendances et Itinérance",
+  "Immigration and Multiculturalism": "Immigration et Multiculturalisme",
+  "Immigration, Francization and Integration":
+    "Immigration, Francisation et Intégration",
+  "Imposition of fees": "Imposition de droits",
   "Income Taxes": "Impôts sur le revenu",
   "Income and Other Taxes": "Impôts sur le revenu et autres taxes",
   "Income and Property Taxes": "Impôts sur le revenu et impôts fonciers",
@@ -135,47 +204,99 @@ export const FR_DATA_LABELS: Record<string, string> = {
     "Revenus de placements dans les entreprises publiques",
   "Increase in investment in Halifax Regional Water Commission":
     "Hausse de la participation dans Halifax Water",
+  "Indigenous Affairs": "Affaires autochtones",
+  "Indigenous Relations": "Relations avec les Autochtones",
+  "Indigenous Relations and Reconciliation":
+    "Relations avec les Autochtones et Réconciliation",
+  Infrastructure: "Infrastructure",
   "Infrastructure services": "Services d'infrastructure",
+  "Innovation and New Technology": "Innovation et Nouvelles technologies",
   "Interest and Investment Income": "Intérêts et revenus de placements",
   "Interest and Other Debt Servicing Charges":
     "Intérêts et autres frais de la dette",
+  "International Relations and La Francophonie":
+    "Relations internationales et Francophonie",
   "Investment Income": "Revenus de placements",
   "Investment earnings": "Revenus de placements",
   "Investment income": "Revenus de placements",
+  "Jobs, Economic Development and Innovation":
+    "Emploi, Développement économique et Innovation",
   "Jobs, Economy and Trade": "Emploi, Économie et Commerce",
+  "Jobs, Growth and Rural Development":
+    "Emploi, Croissance et Développement rural",
+  Justice: "Justice",
+  "Justice and Public Safety": "Justice et Sécurité publique",
+  Labour: "Travail",
+  "Labour and Immigration": "Travail et Immigration",
+  "Labour, Immigration, Training and Skills Development":
+    "Travail, Immigration, Formation et Développement des compétences",
+  "Labour, Skills and Immigration": "Travail, Compétences et Immigration",
+  "Labrador Affairs": "Affaires du Labrador",
   "Land sales and other revenue": "Ventes de terrains et autres revenus",
   "Land sales, contributions and other revenue":
     "Ventes de terrains, contributions et autres revenus",
+  "Legislative Assembly": "Assemblée législative",
+  Legislature: "Assemblée législative",
   "Licences and permits": "Licences et permis",
   "Licences, permits and fees": "Licences, permis et droits",
   "License and development fees": "Permis et frais d'aménagement",
   "Long-Term Care": "Soins de longue durée",
   "Management of Public Funds and Debt":
     "Gestion des fonds publics et de la dette",
+  "Mental Health and Addiction": "Santé mentale et Dépendances",
+  "Mental Health and Addictions": "Santé mentale et Dépendances",
+  Mines: "Mines",
+  "Mining and Critical Minerals": "Mines et Minéraux critiques",
   "Miscellaneous Revenue": "Revenus divers",
+  "Municipal Affairs": "Affaires municipales",
   "Municipal Affairs and Housing": "Affaires municipales et Logement",
   "Municipal Land Transfer Tax (City of Toronto Act, 2006)":
     "Droits de cession immobilière municipaux (Toronto)",
+  "Municipal and Community Affairs": "Affaires municipales et communautaires",
   "Municipal and Northern Relations": "Relations municipales et du Nord",
+  "National Assembly": "Assemblée nationale",
   "Natural Resource Revenue": "Revenus des ressources naturelles",
+  "Natural Resources": "Ressources naturelles",
+  "Natural Resources and Forestry": "Ressources naturelles et Forêts",
+  "Natural Resources and Forests": "Ressources naturelles et Forêts",
+  "Natural Resources and Indigenous Futures":
+    "Ressources naturelles et Avenir autochtone",
   "Net Income / (Loss) From Government Business Enterprises":
     "Bénéfice net (perte) des entreprises publiques",
   "Net Income from Government Business Enterprises":
     "Bénéfice net des entreprises publiques",
+  "Net Income of Government Business Enterprises":
+    "Bénéfice net des entreprises publiques",
+  "Net Loss on Disposal of Crown Assets":
+    "Perte nette sur cession d'actifs de la Couronne",
+  "Newfoundland and Labrador Housing Corporation":
+    "Société d'habitation de Terre-Neuve-et-Labrador",
   "Non-Renewable Resource Revenue": "Revenus des ressources non renouvelables",
   "Non-Renewable Resources": "Ressources non renouvelables",
+  "Northern Development": "Développement du Nord",
+  "Office of the Assembly": "Bureau de l'Assemblée",
+  "Office of the Auditor General": "Bureau du vérificateur général",
+  "Office of the Chief Electoral Officer":
+    "Bureau du directeur général des élections",
+  "Office of the Lieutenant Governor": "Bureau du lieutenant-gouverneur",
+  "Office of the Premier": "Cabinet du premier ministre",
+  "Officers of the Legislature": "Hauts fonctionnaires de la législature",
+  "Offshore Royalties": "Redevances extracôtières",
+  "Ombudsman Ontario": "Ombudsman de l'Ontario",
   "Operational services": "Services opérationnels",
   "Opportunities and Social Development":
     "Perspectives et Développement social",
   Other: "Autres",
   "Other Appropriations": "Autres crédits",
   "Other Own-Source Revenue": "Autres revenus autonomes",
+  "Other Programs": "Autres programmes",
   "Other Provincial Revenue": "Autres revenus provinciaux",
   "Other Revenue": "Autres revenus",
   "Other Revenue (Incl. Premiums, Fees and Licences)":
     "Autres revenus (primes, droits et permis)",
   "Other Taxes": "Autres taxes",
   "Other capital contributions": "Autres apports en immobilisations",
+  "Other interest income": "Autres revenus d'intérêts",
   "Other municipal taxation": "Autres taxes municipales",
   "Other revenue": "Autres revenus",
   "Other revenue sources": "Autres sources de revenus",
@@ -184,10 +305,19 @@ export const FR_DATA_LABELS: Record<string, string> = {
     "Parcs, loisirs et services culturels",
   "Payments in lieu of taxes": "Paiements tenant lieu d'impôts",
   "Penalties, fines and interest": "Pénalités, amendes et intérêts",
+  "Pension Valuation Adjustment":
+    "Rajustement actuariel des régimes de retraite",
+  "Persons Designated by the National Assembly":
+    "Personnes désignées par l'Assemblée nationale",
   "Planning & development": "Urbanisme et aménagement",
+  "Planning and development": "Urbanisme et aménagement",
   "Planning and development services": "Services d'urbanisme et d'aménagement",
+  "Planning, urbanism and development":
+    "Aménagement, urbanisme et développement",
+  "Portfolio investment income": "Revenus de placements de portefeuille",
   "Post-Secondary Education and Future Skills":
     "Éducation postsecondaire et Compétences futures",
+  "Postsecondary Education": "Enseignement postsecondaire",
   "Program Fees": "Frais de programmes",
   "Property and development": "Propriété et aménagement",
   "Property taxes": "Impôts fonciers",
@@ -207,13 +337,26 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Protective services": "Services de protection",
   "Provincial and Regional Taxing Authorities":
     "Autorités fiscales provinciales et régionales",
+  "Public Procurement Agency": "Agence d'approvisionnement public",
+  "Public Safety and Emergency Services":
+    "Sécurité publique et Services d'urgence",
+  "Public Safety and Solicitor General":
+    "Sécurité publique et Solliciteur général",
+  "Public Security": "Sécurité publique",
+  "Public Service": "Fonction publique",
+  "Public Service Commission": "Commission de la fonction publique",
+  "Public Service Delivery": "Prestation des services publics",
   "Public Works": "Travaux publics",
+  "Public and Business Service Delivery":
+    "Services au public et aux entreprises",
+  "Public safety": "Sécurité publique",
   "Public security": "Sécurité publique",
   "Public works": "Travaux publics",
   "Quota shares (agglomeration)": "Quotes-parts (agglomération)",
   "Recreation & cultural services": "Loisirs et services culturels",
   "Recreation and cultural services": "Loisirs et services culturels",
   "Recreation and culture": "Loisirs et culture",
+  "Refundable Tax Credits": "Crédits d'impôt remboursables",
   "Rent & concessions": "Loyers et concessions",
   "Restructuring Costs": "Coûts de restructuration",
   "Revenue from Government Enterprises": "Revenus des entreprises publiques",
@@ -221,9 +364,14 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Sales of goods and services": "Ventes de biens et services",
   "Sales of services and regulatory fees":
     "Ventes de services et droits réglementaires",
+  Seniors: "Aînés",
+  "Seniors and Accessibility": "Services aux aînés et Accessibilité",
   "Seniors and Long-Term Care": "Aînés et Soins de longue durée",
   "Seniors, Community and Social Services":
     "Aînés et Services sociaux et communautaires",
+  "Service Alberta and Red Tape Reduction":
+    "Service Alberta et Réduction de la paperasserie",
+  "Service Nova Scotia": "Service Nouvelle-Écosse",
   "Services rendered": "Services rendus",
   "Share of earnings of government business enterprise (Hydro Ottawa)":
     "Quote-part des bénéfices d'entreprise publique (Hydro Ottawa)",
@@ -231,15 +379,28 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Social Development and Poverty Reduction":
     "Développement social et Réduction de la pauvreté",
   "Social Services and Assistance": "Services sociaux et aide sociale",
+  "Social Supports and Well-Being": "Soutien social et Mieux-être",
   "Social and family services": "Services sociaux et familiaux",
   "Social housing": "Logement social",
+  "Solicitor General": "Solliciteur général",
+  "Sport, Culture, Heritage and Tourism":
+    "Sport, Culture, Patrimoine et Tourisme",
   "Subsidiary operations - EPCOR": "Activités des filiales (EPCOR)",
   "Tangible Capital Assets": "Immobilisations corporelles",
+  "Tax Credits": "Crédits d'impôt",
   "Tax Revenue": "Revenus fiscaux",
   Taxation: "Fiscalité",
   "Taxation Revenue": "Revenus fiscaux",
+  Taxes: "Impôts et taxes",
   "Taxes Collected for Municipal & Provincial Purposes":
     "Taxes perçues à des fins municipales et provinciales",
+  "Technology and Innovation": "Technologie et Innovation",
+  "Tobacco Settlement": "Règlement sur le tabac",
+  Tourism: "Tourisme",
+  "Tourism and Sport": "Tourisme et Sport",
+  "Tourism, Arts, Culture and Sport": "Tourisme, Arts, Culture et Sport",
+  "Tourism, Culture, Arts and Recreation": "Tourisme, Culture, Arts et Loisirs",
+  "Tourism, Culture, and Sport": "Tourisme, Culture et Sport",
   Transfers: "Transferts",
   "Transfers From Government of Canada": "Transferts du gouvernement du Canada",
   "Transfers from Government of Canada": "Transferts du gouvernement du Canada",
@@ -251,8 +412,13 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Transportation Services": "Services de transport",
   "Transportation and Economic Corridors":
     "Transports et Corridors économiques",
+  "Transportation and Infrastructure": "Transports et Infrastructure",
+  "Transportation and Transit": "Transports et Transport en commun",
   "Transportation services": "Services de transport",
+  "Treasury Board Secretariat": "Secrétariat du Conseil du Trésor",
   "Treasury Board and Finance": "Conseil du Trésor et Finances",
+  "Treasury Board and Government Administration":
+    "Conseil du trésor et Administration gouvernementale",
   "Urban planning and development": "Urbanisme et mise en valeur",
   "User charges": "Frais d'utilisation",
   "User fees and charges": "Tarifs et frais d'utilisation",
@@ -261,4 +427,16 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Utility and Enterprise Services": "Services publics et entreprises",
   "Utility fees": "Tarifs des services publics",
   "Utility operations": "Exploitation des services publics",
+  "Water, Land and Resource Stewardship":
+    "Intendance de l'eau, des terres et des ressources",
 };
+
+/**
+ * Pure translation helper safe for Node CLI scripts, Route Handlers, and RSC.
+ */
+export function translateDataLabel(name: string, lang: string): string {
+  if (lang === "fr") {
+    return FR_DATA_LABELS[name] ?? name;
+  }
+  return name;
+}

@@ -159,6 +159,7 @@ export const STATCAN_POPULATION_FALLBACK: Record<string, number> = {
   "municipal:winnipeg": 834_678,
   "municipal:vancouver": 663_000,
   "municipal:halifax": 503_000,
+  "municipal:gatineau": 303_611,
 };
 
 export function parseNumeric(value: unknown): number | null {

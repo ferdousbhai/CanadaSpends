@@ -1,0 +1,205 @@
+{
+  "name": "Newfoundland and Labrador",
+  "financialYear": "2025-26",
+  "source": "https://www.gov.nl.ca/exec/tbs/files/Consolidated-Summary-Financial-Statements-March-31-2026-Web.pdf",
+  "sources": [
+    {
+      "label": "Province of Newfoundland and Labrador Consolidated Summary Financial Statements (FY ended March 31, 2026)",
+      "url": "https://www.gov.nl.ca/exec/tbs/files/Consolidated-Summary-Financial-Statements-March-31-2026-Web.pdf",
+      "scope": "Audited Consolidated Statement of Financial Position (p. 65), Statement of Operations (p. 67), Schedule 3/4 GBEs (p. 109), Schedule 11 Revenue by Source (p. 123), Schedule 12 Expenses by Department (p. 124), Schedule 13 Expenses by Object (p. 125)"
+    },
+    {
+      "label": "Government of Newfoundland and Labrador Treasury Board Secretariat — Public Accounts Portal",
+      "url": "https://www.gov.nl.ca/exec/tbs/public-accounts-and-other-financial-reports/",
+      "scope": "Official Public Accounts publication index"
+    }
+  ],
+  "totalProvincialSpending": 11.468574,
+  "totalProvincialSpendingFormatted": "$11.47B",
+  "budgetBalance": -0.377547,
+  "budgetBalanceFormatted": "-$377.5M",
+  "population": 545247,
+  "perCapitaSpending": 21034,
+  "netDebt": 19.015144,
+  "totalDebt": 24.966297,
+  "debtInterest": 1.185483,
+  "ministries": [
+    {
+      "name": "Health and Community Services",
+      "slug": "health-and-community-services",
+      "totalSpending": 5.004657,
+      "totalSpendingFormatted": "$5B",
+      "percentage": 43.638,
+      "percentageFormatted": "43.6%"
+    },
+    {
+      "name": "Education and Early Childhood Development",
+      "slug": "education-and-early-childhood-development",
+      "totalSpending": 1.844044,
+      "totalSpendingFormatted": "$1.84B",
+      "percentage": 16.0791,
+      "percentageFormatted": "16.1%"
+    },
+    {
+      "name": "Consolidated Fund Services",
+      "slug": "consolidated-fund-services",
+      "totalSpending": 1.110396,
+      "totalSpendingFormatted": "$1.11B",
+      "percentage": 9.6821,
+      "percentageFormatted": "9.7%"
+    },
+    {
+      "name": "Transportation and Infrastructure",
+      "slug": "transportation-and-infrastructure",
+      "totalSpending": 1.073832,
+      "totalSpendingFormatted": "$1.07B",
+      "percentage": 9.3633,
+      "percentageFormatted": "9.4%"
+    },
+    {
+      "name": "Social Supports and Well-Being",
+      "slug": "social-supports-and-well-being",
+      "totalSpending": 0.509466,
+      "totalSpendingFormatted": "$509.5M",
+      "percentage": 4.4423,
+      "percentageFormatted": "4.4%"
+    },
+    {
+      "name": "Justice and Public Safety",
+      "slug": "justice-and-public-safety",
+      "totalSpending": 0.489124,
+      "totalSpendingFormatted": "$489.1M",
+      "percentage": 4.2649,
+      "percentageFormatted": "4.3%"
+    },
+    {
+      "name": "Executive Council",
+      "slug": "executive-council",
+      "totalSpending": 0.284903,
+      "totalSpendingFormatted": "$284.9M",
+      "percentage": 2.4842,
+      "percentageFormatted": "2.5%"
+    },
+    {
+      "name": "Jobs, Growth and Rural Development",
+      "slug": "jobs-growth-and-rural-development",
+      "totalSpending": 0.223692,
+      "totalSpendingFormatted": "$223.7M",
+      "percentage": 1.9505,
+      "percentageFormatted": "2.0%"
+    },
+    {
+      "name": "Forestry, Agriculture and Lands",
+      "slug": "forestry-agriculture-and-lands",
+      "totalSpending": 0.182867,
+      "totalSpendingFormatted": "$182.9M",
+      "percentage": 1.5945,
+      "percentageFormatted": "1.6%"
+    },
+    {
+      "name": "Newfoundland and Labrador Housing Corporation",
+      "slug": "newfoundland-and-labrador-housing-corporation",
+      "totalSpending": 0.163494,
+      "totalSpendingFormatted": "$163.5M",
+      "percentage": 1.4256,
+      "percentageFormatted": "1.4%"
+    },
+    {
+      "name": "Energy and Mines",
+      "slug": "energy-and-mines",
+      "totalSpending": 0.104756,
+      "totalSpendingFormatted": "$104.8M",
+      "percentage": 0.9134,
+      "percentageFormatted": "0.9%"
+    },
+    {
+      "name": "Tourism, Culture, Arts and Recreation",
+      "slug": "tourism-culture-arts-and-recreation",
+      "totalSpending": 0.103816,
+      "totalSpendingFormatted": "$103.8M",
+      "percentage": 0.9052,
+      "percentageFormatted": "0.9%"
+    },
+    {
+      "name": "Environment, Conservation and Climate Change",
+      "slug": "environment-conservation-and-climate-change",
+      "totalSpending": 0.096455,
+      "totalSpendingFormatted": "$96.5M",
+      "percentage": 0.841,
+      "percentageFormatted": "0.8%"
+    },
+    {
+      "name": "Municipal and Community Affairs",
+      "slug": "municipal-and-community-affairs",
+      "totalSpending": 0.091543,
+      "totalSpendingFormatted": "$91.5M",
+      "percentage": 0.7982,
+      "percentageFormatted": "0.8%"
+    },
+    {
+      "name": "Finance",
+      "slug": "finance",
+      "totalSpending": 0.061379,
+      "totalSpendingFormatted": "$61.4M",
+      "percentage": 0.5352,
+      "percentageFormatted": "0.5%"
+    },
+    {
+      "name": "Government Services",
+      "slug": "government-services",
+      "totalSpending": 0.043831,
+      "totalSpendingFormatted": "$43.8M",
+      "percentage": 0.3822,
+      "percentageFormatted": "0.4%"
+    },
+    {
+      "name": "Legislature",
+      "slug": "legislature",
+      "totalSpending": 0.035133,
+      "totalSpendingFormatted": "$35.1M",
+      "percentage": 0.3063,
+      "percentageFormatted": "0.3%"
+    },
+    {
+      "name": "Labrador Affairs",
+      "slug": "labrador-affairs",
+      "totalSpending": 0.017301,
+      "totalSpendingFormatted": "$17.3M",
+      "percentage": 0.1509,
+      "percentageFormatted": "0.2%"
+    },
+    {
+      "name": "Public Service Commission",
+      "slug": "public-service-commission",
+      "totalSpending": 0.01265,
+      "totalSpendingFormatted": "$12.7M",
+      "percentage": 0.1103,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "Fisheries and Aquaculture",
+      "slug": "fisheries-and-aquaculture",
+      "totalSpending": 0.010097,
+      "totalSpendingFormatted": "$10.1M",
+      "percentage": 0.088,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "Seniors",
+      "slug": "seniors",
+      "totalSpending": 0.002852,
+      "totalSpendingFormatted": "$2.9M",
+      "percentage": 0.0249,
+      "percentageFormatted": "0.0%"
+    },
+    {
+      "name": "Public Procurement Agency",
+      "slug": "public-procurement-agency",
+      "totalSpending": 0.002286,
+      "totalSpendingFormatted": "$2.3M",
+      "percentage": 0.0199,
+      "percentageFormatted": "0.0%"
+    }
+  ],
+  "methodology": "All revenue, departmental expense, debt expense, and net debt figures are extracted from the audited Consolidated Summary Financial Statements of Newfoundland and Labrador for the fiscal year ended March 31, 2026 (unmodified opinion by the Auditor General of Newfoundland and Labrador dated October 2, 2026). Revenue comes from Schedule 11 (p. 123) and Schedule 3/4 GBEs (p. 109). Departmental expenses come from Schedule 12 (p. 124). Debt expenses ($1,185.5M) come from Schedule 13 (p. 125). Total Debt reflects gross Borrowings ($24.966B, carrying value $24.485B after unamortized discounts) and Net Debt is $19.015B from Statement of Financial Position (p. 65). Population is 545,247 (Statistics Canada Table 17-10-0009-01, 2024 estimate). All figures reconcile with 0.000% drift."
+}

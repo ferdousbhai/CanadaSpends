@@ -1,0 +1,269 @@
+{
+  "total": 71.53727,
+  "spending": 71.53727,
+  "revenue": 62.458382,
+  "population": 5581127,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Ministry of Health",
+        "amount": 30.467597
+      },
+      {
+        "name": "Ministry of Education and Child Care",
+        "amount": 9.161743
+      },
+      {
+        "name": "Other Appropriations",
+        "amount": 6.451024
+      },
+      {
+        "name": "Ministry of Social Development and Poverty Reduction",
+        "amount": 4.745096
+      },
+      {
+        "name": "Ministry of Post-Secondary Education and Future Skills",
+        "amount": 3.321869
+      },
+      {
+        "name": "Ministry of Finance",
+        "amount": 3.149425
+      },
+      {
+        "name": "Ministry of Children and Family Development",
+        "amount": 2.150133
+      },
+      {
+        "name": "Ministry of Forests",
+        "amount": 1.736355
+      },
+      {
+        "name": "Management of Public Funds and Debt",
+        "amount": 1.556251
+      },
+      {
+        "name": "Ministry of Public Safety and Solicitor General",
+        "amount": 1.082452
+      },
+      {
+        "name": "Ministry of Transportation and Infrastructure",
+        "amount": 1.072115
+      },
+      {
+        "name": "Ministry of Attorney General",
+        "amount": 1.068457
+      },
+      {
+        "name": "Ministry of Housing",
+        "amount": 0.914928
+      },
+      {
+        "name": "Ministry of Environment and Climate Change Strategy",
+        "amount": 0.78444
+      },
+      {
+        "name": "Ministry of Citizens' Services",
+        "amount": 0.732232
+      },
+      {
+        "name": "Ministry of Emergency Management and Climate Readiness",
+        "amount": 0.593444
+      },
+      {
+        "name": "Ministry of Water, Land and Resource Stewardship",
+        "amount": 0.437992
+      },
+      {
+        "name": "Ministry of Indigenous Relations and Reconciliation",
+        "amount": 0.371082
+      },
+      {
+        "name": "Ministry of Energy, Mines and Low Carbon Innovation",
+        "amount": 0.349831
+      },
+      {
+        "name": "Ministry of Municipal Affairs",
+        "amount": 0.309587
+      },
+      {
+        "name": "Ministry of Agriculture and Food",
+        "amount": 0.258879
+      },
+      {
+        "name": "Ministry of Tourism, Arts, Culture and Sport",
+        "amount": 0.251746
+      },
+      {
+        "name": "Ministry of Jobs, Economic Development and Innovation",
+        "amount": 0.20972
+      },
+      {
+        "name": "Officers of the Legislature",
+        "amount": 0.110734
+      },
+      {
+        "name": "Legislative Assembly",
+        "amount": 0.100301
+      },
+      {
+        "name": "Ministry of Mental Health and Addictions",
+        "amount": 0.088495
+      },
+      {
+        "name": "Ministry of Labour",
+        "amount": 0.04567
+      },
+      {
+        "name": "Office of the Premier",
+        "amount": 0.015672
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Taxation Revenue",
+        "children": [
+          {
+            "name": "Personal Income",
+            "amount": 16.443171
+          },
+          {
+            "name": "Provincial Sales",
+            "amount": 10.32105
+          },
+          {
+            "name": "Corporate Income",
+            "amount": 6.084788
+          },
+          {
+            "name": "Property",
+            "amount": 3.377314
+          },
+          {
+            "name": "Employer Health",
+            "amount": 2.886194
+          },
+          {
+            "name": "Carbon",
+            "amount": 2.642375
+          },
+          {
+            "name": "Property Transfer",
+            "amount": 1.992865
+          },
+          {
+            "name": "Other Taxation",
+            "amount": 0.852985
+          },
+          {
+            "name": "Fuel",
+            "amount": 0.513199
+          },
+          {
+            "name": "Tobacco",
+            "amount": 0.476986
+          },
+          {
+            "name": "Commissions on Collection of Public Funds",
+            "amount": -0.08087
+          },
+          {
+            "name": "Valuation Adjustments",
+            "amount": -0.101413
+          }
+        ]
+      },
+      {
+        "name": "Contributions from the Federal Government",
+        "children": [
+          {
+            "name": "Canada Health and Social Transfers",
+            "amount": 9.390441
+          },
+          {
+            "name": "Other Contributions",
+            "amount": 0.747413
+          }
+        ]
+      },
+      {
+        "name": "Natural Resource Revenue",
+        "children": [
+          {
+            "name": "Petroleum, Natural Gas and Minerals",
+            "amount": 1.159044
+          },
+          {
+            "name": "Water and Other",
+            "amount": 0.847491
+          },
+          {
+            "name": "Forests",
+            "amount": 0.481181
+          },
+          {
+            "name": "Commissions on Collection of Public Funds",
+            "amount": -0.000802
+          },
+          {
+            "name": "Valuation Adjustments",
+            "amount": -0.023476
+          }
+        ]
+      },
+      {
+        "name": "Dividends",
+        "children": [
+          {
+            "name": "British Columbia Lottery Corporation",
+            "amount": 1.181643
+          },
+          {
+            "name": "British Columbia Liquor Distribution Branch",
+            "amount": 1.148153
+          },
+          {
+            "name": "Columbia Power Corporation",
+            "amount": 0.044
+          }
+        ]
+      },
+      {
+        "name": "Other Revenue",
+        "children": [
+          {
+            "name": "Motor Vehicle Licences and Permits",
+            "amount": 0.630839
+          },
+          {
+            "name": "Other Fees and Licences",
+            "amount": 0.624086
+          },
+          {
+            "name": "Miscellaneous",
+            "amount": 0.497275
+          },
+          {
+            "name": "Investment Earnings",
+            "amount": 0.372935
+          },
+          {
+            "name": "Asset Dispositions",
+            "amount": 0.001058
+          },
+          {
+            "name": "Commissions on Collection of Public Funds",
+            "amount": -0.007346
+          },
+          {
+            "name": "Valuation Adjustments",
+            "amount": -0.044197
+          }
+        ]
+      }
+    ]
+  }
+}

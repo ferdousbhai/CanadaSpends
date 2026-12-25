@@ -1,0 +1,234 @@
+{
+  "total": 10.661939,
+  "spending": 10.661939,
+  "revenue": 10.365302,
+  "population": 545247,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Health and Community Services",
+        "amount": 4.523237
+      },
+      {
+        "name": "Education and Early Childhood Development",
+        "amount": 1.728543
+      },
+      {
+        "name": "Transportation and Infrastructure",
+        "amount": 1.047383
+      },
+      {
+        "name": "Consolidated Fund Services",
+        "amount": 0.738818
+      },
+      {
+        "name": "Social Supports and Well-Being",
+        "amount": 0.497336
+      },
+      {
+        "name": "Finance",
+        "amount": 0.426207
+      },
+      {
+        "name": "Justice and Public Safety",
+        "amount": 0.363082
+      },
+      {
+        "name": "Jobs, Growth and Rural Development",
+        "amount": 0.26685
+      },
+      {
+        "name": "Executive Council",
+        "amount": 0.261888
+      },
+      {
+        "name": "Newfoundland and Labrador Housing Corporation",
+        "amount": 0.210478
+      },
+      {
+        "name": "Forestry, Agriculture and Lands",
+        "amount": 0.147561
+      },
+      {
+        "name": "Environment, Conservation and Climate Change",
+        "amount": 0.113431
+      },
+      {
+        "name": "Tourism, Culture, Arts and Recreation",
+        "amount": 0.108576
+      },
+      {
+        "name": "Municipal and Community Affairs",
+        "amount": 0.069211
+      },
+      {
+        "name": "Energy and Mines",
+        "amount": 0.043499
+      },
+      {
+        "name": "Government Services",
+        "amount": 0.04178
+      },
+      {
+        "name": "Legislature",
+        "amount": 0.02882
+      },
+      {
+        "name": "Labrador Affairs",
+        "amount": 0.016575
+      },
+      {
+        "name": "Fisheries and Aquaculture",
+        "amount": 0.012124
+      },
+      {
+        "name": "Public Service Commission",
+        "amount": 0.011901
+      },
+      {
+        "name": "Public Procurement Agency",
+        "amount": 0.002685
+      },
+      {
+        "name": "Seniors",
+        "amount": 0.001954
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Taxation",
+        "children": [
+          {
+            "name": "Personal Income Tax",
+            "amount": 2.014483
+          },
+          {
+            "name": "Sales Tax",
+            "amount": 1.575704
+          },
+          {
+            "name": "Corporate Income Tax",
+            "amount": 0.638855
+          },
+          {
+            "name": "Mining and Mineral Rights Tax",
+            "amount": 0.08847
+          },
+          {
+            "name": "Gasoline Tax",
+            "amount": 0.08827
+          },
+          {
+            "name": "Cannabis Tax",
+            "amount": 0.015795
+          },
+          {
+            "name": "Other Taxation (net of Carbon Tax)",
+            "amount": 0.371682
+          }
+        ]
+      },
+      {
+        "name": "Federal Sources",
+        "children": [
+          {
+            "name": "Health and Social Transfers",
+            "amount": 0.91178
+          },
+          {
+            "name": "Cost-Shared Programs",
+            "amount": 0.711775
+          },
+          {
+            "name": "Equalization",
+            "amount": 0.218191
+          },
+          {
+            "name": "Other Federal Sources",
+            "amount": 0.055327
+          },
+          {
+            "name": "Atlantic Accord (2019)",
+            "amount": -0.01047
+          }
+        ]
+      },
+      {
+        "name": "Offshore Royalties",
+        "amount": 1.36041
+      },
+      {
+        "name": "Net Income of Government Business Enterprises",
+        "children": [
+          {
+            "name": "Newfoundland and Labrador Hydro",
+            "amount": 0.479
+          },
+          {
+            "name": "Newfoundland and Labrador Liquor Corporation",
+            "amount": 0.210723
+          },
+          {
+            "name": "Atlantic Lottery Corporation",
+            "amount": 0.152315
+          }
+        ]
+      },
+      {
+        "name": "Miscellaneous Revenue",
+        "children": [
+          {
+            "name": "Tobacco Settlement",
+            "amount": 0.138832
+          },
+          {
+            "name": "Sales and Rentals",
+            "amount": 0.047729
+          },
+          {
+            "name": "Cost Recoveries",
+            "amount": 0.030313
+          },
+          {
+            "name": "Other Miscellaneous Revenue",
+            "amount": 0.438922
+          }
+        ]
+      },
+      {
+        "name": "Fees and Fines",
+        "children": [
+          {
+            "name": "Fees",
+            "amount": 0.574499
+          },
+          {
+            "name": "Fines",
+            "amount": 0.015804
+          }
+        ]
+      },
+      {
+        "name": "Investment Income",
+        "children": [
+          {
+            "name": "Interest",
+            "amount": 0.152747
+          },
+          {
+            "name": "Sinking Fund Earnings",
+            "amount": 0.077433
+          },
+          {
+            "name": "Other Investment Income",
+            "amount": 0.006713
+          }
+        ]
+      }
+    ]
+  }
+}
