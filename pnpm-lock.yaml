@@ -178,8 +178,8 @@ importers:
         specifier: ^3.3.1
         version: 3.3.1
       '@ferdousbhai/slop-detector':
-        specifier: github:ferdousbhai/slop-detector#v1.4.1
-        version: https://codeload.github.com/ferdousbhai/slop-detector/tar.gz/667c0332a9fe1f59863cefffa903e9247c72f3f5
+        specifier: github:ferdousbhai/slop-detector#v1.5.0
+        version: https://codeload.github.com/ferdousbhai/slop-detector/tar.gz/7902e3886888c5ba84ce0dc55278244a7b8b36c2
       '@lingui/cli':
         specifier: ^5.4.1
         version: 5.4.1(babel-plugin-macros@3.1.0)(typescript@5.9.2)
@@ -643,9 +643,9 @@ packages:
     resolution: {integrity: sha512-Z5kJ+wU3oA7MMIqVR9tyZRtjYPr4OC004Q4Rw7pgOKUOKkJfZ3O24nz3WYfGRpMDNmcOi3TwQOmgm7B7Tpii0w==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  '@ferdousbhai/slop-detector@https://codeload.github.com/ferdousbhai/slop-detector/tar.gz/667c0332a9fe1f59863cefffa903e9247c72f3f5':
-    resolution: {tarball: https://codeload.github.com/ferdousbhai/slop-detector/tar.gz/667c0332a9fe1f59863cefffa903e9247c72f3f5}
-    version: 1.4.1
+  '@ferdousbhai/slop-detector@https://codeload.github.com/ferdousbhai/slop-detector/tar.gz/7902e3886888c5ba84ce0dc55278244a7b8b36c2':
+    resolution: {tarball: https://codeload.github.com/ferdousbhai/slop-detector/tar.gz/7902e3886888c5ba84ce0dc55278244a7b8b36c2}
+    version: 1.5.0
     engines: {node: '>=20'}
     hasBin: true
 
@@ -5654,7 +5654,7 @@ snapshots:
       '@eslint/core': 0.15.2
       levn: 0.4.1
 
-  '@ferdousbhai/slop-detector@https://codeload.github.com/ferdousbhai/slop-detector/tar.gz/667c0332a9fe1f59863cefffa903e9247c72f3f5': {}
+  '@ferdousbhai/slop-detector@https://codeload.github.com/ferdousbhai/slop-detector/tar.gz/7902e3886888c5ba84ce0dc55278244a7b8b36c2': {}
 
   '@floating-ui/core@1.7.3':
     dependencies:
