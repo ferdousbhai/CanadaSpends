@@ -3,6 +3,11 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "@/components/hover-card";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { formatSignedCurrency } from "@/components/search/insights";
+import { initLingui } from "@/initLingui";
+import { decodeHtmlEntities } from "@/lib/htmlEntities";
+import { findFederalRecordByKey } from "@/lib/typesense";
 import { Info } from "lucide-react";
 import { notFound } from "next/navigation";
 import { DetailsPage } from "./DetailsPage";
@@ -751,9 +756,12 @@ const fieldMapping = {
 const BASE = "https://api.canadasbuilding.com/canada-spends";
 
 function jsonFetcher(url: string) {
-  return fetch(url, { cache: "no-store" }).then((res) =>
-    res.ok ? res.json() : null,
-  );
+  return fetch(url, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(4000),
+  })
+    .then((res) => (res.ok ? res.json() : null))
+    .catch(() => null);
 }
 
 type ContractInfo = {
@@ -806,29 +814,80 @@ type ContractInfo = {
 export async function ContractsOver10k({
   id,
   database,
+  lang = "en",
 }: {
   id: string;
   database: string;
+  lang?: string;
 }) {
-  // Add database here
+  initLingui(lang);
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = useLingui();
   const url = `${BASE}/contracts-over-10k/${id}.json?_shape=array`;
   const data = await jsonFetcher(url);
-  if (!data || data.length === 0) return notFound();
+  if (!data || data.length === 0) {
+    const fallback = await findFederalRecordByKey(database, id);
+    if (!fallback) return notFound();
+    const location =
+      [fallback.city, fallback.province, fallback.country]
+        .filter(Boolean)
+        .join(", ") || "—";
+    return (
+      <DetailsPage
+        fiscal_year={fallback.fiscal_year || "—"}
+        title={fallback.program || "—"}
+        source_url={fallback.source_url || ""}
+        recipient={fallback.recipient || "—"}
+        award_amount={fallback.amount || 0}
+        program={fallback.program || "—"}
+        type={t`Contracts Over $10k`}
+        summary={(fallback.description || "").replace(/\\n/g, "\n\n")}
+        database={database}
+        lang={lang}
+      >
+        <Detail label={<Trans>Department</Trans>} value={fallback.payer} />
+        <Detail label={<Trans>Program</Trans>} value={fallback.program} />
+        <Detail
+          label={<Trans>Fiscal Year</Trans>}
+          value={fallback.fiscal_year}
+        />
+        <Detail label={<Trans>Type</Trans>} value={fallback.award_type} />
+        <Detail label={<Trans>Recipient</Trans>} value={fallback.recipient} />
+        <Detail label={<Trans>Location</Trans>} value={location} />
+        <Detail
+          label={<Trans>Amount</Trans>}
+          value={formatSignedCurrency(Number(fallback.amount), lang)}
+        />
+      </DetailsPage>
+    );
+  }
   const contract = data[0] as ContractInfo;
+  const isFr = lang === "fr";
+  const description = isFr
+    ? contract.description_fr || contract.description_en
+    : contract.description_en;
+  const comments = isFr
+    ? contract.comments_fr || contract.comments_en
+    : contract.comments_en;
 
   return (
     <DetailsPage
       fiscal_year={contract.reporting_period}
-      title={contract.description_en}
-      source_url="https://open.canada.ca/data/en/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b/resource/fac950c0-00d5-4ec1-a4d3-9cbebf98a305"
+      title={description}
+      source_url={
+        isFr
+          ? "https://ouvert.canada.ca/data/fr/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b/resource/fac950c0-00d5-4ec1-a4d3-9cbebf98a305"
+          : "https://open.canada.ca/data/en/dataset/d8f85d91-7dec-4fd1-8055-483b77225d8b/resource/fac950c0-00d5-4ec1-a4d3-9cbebf98a305"
+      }
       recipient={contract.vendor_name}
       award_amount={contract.contract_value}
-      program={contract.description_en}
-      type="Contracts Over $10k"
-      summary={contract.comments_en}
+      program={description}
+      type={t`Contracts Over $10k`}
+      summary={comments}
       reference_number={contract.reference_number}
       database={database}
       vendor_name={contract.vendor_name}
+      lang={lang}
     >
       <Detail label={"rowid"} value={contract.rowid} />
       {Object.entries(fieldMapping).map(
@@ -852,17 +911,21 @@ function Detail({
   value,
   info,
 }: {
-  label: string;
+  label: React.ReactNode;
   value: unknown;
   info?: string;
 }) {
+  const display =
+    typeof value === "string"
+      ? decodeHtmlEntities(value) || "—"
+      : String(value || "—");
   return (
     <div>
       <div className="flex justify-start items-center mb-2 gap-2">
         <div className="font-bold text-foreground">{label}</div>
         {info && <InfoHoverCard info={info} />}
       </div>
-      <div className="text-foreground/80">{String(value || "—")}</div>
+      <div className="text-foreground/80">{display}</div>
     </div>
   );
 }

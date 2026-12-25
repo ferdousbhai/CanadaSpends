@@ -1,4 +1,5 @@
 import type { SearchResult } from "../types/search"; // Import SearchResult if needed for types within utils
+import { decodeHtmlEntities } from "@/lib/htmlEntities";
 
 export const escapeCsvField = (field: any): string => {
   const stringField = String(field ?? "");
@@ -44,17 +45,17 @@ export const convertResultsToCsv = (results: SearchResult[]): string => {
   results.forEach((hit) => {
     const subType = (hit.type || "").replace("canada-spends.db/", "");
     const row = [
-      escapeCsvField(hit.recipient),
-      escapeCsvField(hit.payer),
-      escapeCsvField(hit.program),
+      escapeCsvField(decodeHtmlEntities(hit.recipient)),
+      escapeCsvField(decodeHtmlEntities(hit.payer)),
+      escapeCsvField(decodeHtmlEntities(hit.program)),
       escapeCsvField(hit.fiscal_year),
       // Use formatCurrency for the amount
       escapeCsvField(formatCurrency(hit.amount)),
-      escapeCsvField(hit.description),
-      escapeCsvField(hit.award_type),
+      escapeCsvField(decodeHtmlEntities(hit.description)),
+      escapeCsvField(decodeHtmlEntities(hit.award_type)),
       escapeCsvField(subType),
-      escapeCsvField(hit.province),
-      escapeCsvField(hit.country),
+      escapeCsvField(decodeHtmlEntities(hit.province)),
+      escapeCsvField(decodeHtmlEntities(hit.country)),
     ];
     csvRows.push(row.join(","));
   });

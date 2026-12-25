@@ -1,11 +1,14 @@
 import { ProvincialYearPageContent } from "@/app/[lang]/(main)/provincial/[province]/[year]/page";
-import { BASE_URL } from "@/lib/constants";
+import { initLingui } from "@/initLingui";
+import { BASE_URL, locales } from "@/lib/constants";
+import { translateDataLabel } from "@/lib/dataLabels";
 import {
   getProvincialSlugs,
   getAvailableYearsForJurisdiction,
 } from "@/lib/jurisdictions";
-import { locales } from "@/lib/constants";
+import { provinceNames } from "@/lib/provinceNames";
 import { generateHreflangAlternates } from "@/lib/utils";
+import { useLingui } from "@lingui/react/macro";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
@@ -35,10 +38,19 @@ export async function generateMetadata({
     return {};
   }
 
+  initLingui(lang);
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = useLingui();
+  const displayName = translateDataLabel(
+    provinceNames[province] ?? province,
+    lang,
+  );
+
   // Set canonical URL to the latest year's URL to avoid duplicate content SEO issues
   const canonical = `${BASE_URL}/${lang}/provincial/${province}/${latestYear}`;
 
   return {
+    title: t`${displayName} Government Spending | Canada Spends`,
     alternates: {
       ...generateHreflangAlternates(lang, `/provincial/[province]`, {
         province,

@@ -206,6 +206,21 @@ describe("detectMacroAnomalies (live repo datasets)", () => {
     expect(highProv.every((a) => a.level === "provincial")).toBe(true);
     expect(highProv.every((a) => a.severity === "high")).toBe(true);
   });
+
+  it("localizes headlines, summaries, and jurisdiction names when lang is fr", () => {
+    const frLeads = detectMacroAnomalies({ lang: "fr" });
+    expect(frLeads.length).toBeGreaterThan(0);
+    const bcDeficit = frLeads.find(
+      (a) =>
+        a.category === "deficit_pressure" &&
+        a.jurisdictionId.includes("british-columbia"),
+    );
+    expect(bcDeficit).toBeDefined();
+    expect(bcDeficit?.jurisdictionName).toBe("Colombie-Britannique");
+    expect(bcDeficit?.headline).toContain("déficit");
+    expect(bcDeficit?.headline).toContain("G$");
+    expect(bcDeficit?.headline).not.toContain("ran a");
+  });
 });
 
 describe("detectMacroAnomaliesFromData (exact threshold boundaries)", () => {

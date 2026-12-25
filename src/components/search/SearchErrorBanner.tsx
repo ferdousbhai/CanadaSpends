@@ -1,9 +1,13 @@
 "use client";
 
+import { useLingui } from "@lingui/react/macro";
 import { AlertCircle, RefreshCw } from "lucide-react";
 import { Button } from "@/components/button";
 import { cn } from "@/lib/utils";
-import { deriveSearchErrorBannerState } from "./searchError";
+import {
+  deriveSearchErrorBannerState,
+  type SearchErrorKind,
+} from "./searchError";
 
 interface SearchErrorBannerProps {
   status: string;
@@ -18,6 +22,7 @@ export function SearchErrorBanner({
   onRetry,
   className,
 }: SearchErrorBannerProps) {
+  const { t } = useLingui();
   const { isVisible, isRetrying, info } = deriveSearchErrorBannerState(
     status,
     error,
@@ -26,6 +31,14 @@ export function SearchErrorBanner({
   if (!isVisible || !info) {
     return null;
   }
+
+  const messages: Record<SearchErrorKind, string> = {
+    timeout: t`Search timed out.`,
+    rate_limit: t`Too many search requests. Wait a moment and retry.`,
+    server: t`The spending search service is temporarily unavailable.`,
+    network: t`Could not reach the spending search service.`,
+    unknown: t`Could not load search results.`,
+  };
 
   return (
     <div
@@ -41,7 +54,9 @@ export function SearchErrorBanner({
           className="h-4 w-4 shrink-0 text-auburn-800"
           aria-hidden="true"
         />
-        <p className="text-sm font-medium text-charcoal-1000">{info.message}</p>
+        <p className="text-sm font-medium text-charcoal-1000">
+          {messages[info.kind]}
+        </p>
       </div>
       <Button
         type="button"
@@ -55,7 +70,7 @@ export function SearchErrorBanner({
           className={cn("h-3.5 w-3.5", isRetrying && "animate-spin")}
           aria-hidden="true"
         />
-        <span>{isRetrying ? "Retrying…" : "Retry"}</span>
+        <span>{isRetrying ? t`Retrying…` : t`Retry`}</span>
       </Button>
     </div>
   );

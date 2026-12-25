@@ -41,8 +41,9 @@ export function HomeFindings({
           detail: money(j?.debtInterestBillions ?? 0),
         };
       case "yoy_department_surge": {
-        const department =
+        const rawDepartment =
           j?.departments.find((d) => f.id.endsWith(`:${d.slug}`))?.name ?? "";
+        const department = label(rawDepartment);
         return {
           figure: change,
           measure: t`${department}, one-year change`,

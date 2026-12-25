@@ -1,3 +1,5 @@
+import { decodeHtmlEntities } from "./htmlEntities";
+
 export interface FederalSpendingRecord {
   id: string;
   key?: string;
@@ -51,6 +53,22 @@ const TYPESENSE_API_KEY =
   process.env.TYPESENSE_SEARCH_KEY || "YpZamILESYThUVYZZ87dIBuJorHtRPfa";
 const COLLECTION = "records";
 
+function decodeRecord(record: FederalSpendingRecord): FederalSpendingRecord {
+  return {
+    ...record,
+    recipient: decodeHtmlEntities(record.recipient),
+    payer: decodeHtmlEntities(record.payer),
+    program: decodeHtmlEntities(record.program),
+    description: decodeHtmlEntities(record.description),
+    award_type: decodeHtmlEntities(record.award_type),
+    ...(record.province
+      ? { province: decodeHtmlEntities(record.province) }
+      : {}),
+    ...(record.city ? { city: decodeHtmlEntities(record.city) } : {}),
+    ...(record.country ? { country: decodeHtmlEntities(record.country) } : {}),
+  };
+}
+
 export function escapeTypesenseFilterValue(value: string): string {
   return `\`${value.replace(/`/g, "")}\``;
 }
@@ -62,11 +80,11 @@ export async function searchFederalRecords(
     `${TYPESENSE_HOST}/collections/${COLLECTION}/documents/search`,
   );
   url.searchParams.set("q", params.q?.trim() || "*");
-  url.searchParams.set(
-    "query_by",
-    params.queryBy || "recipient,program,description",
-  );
-  url.searchParams.set("query_by_weights", "4,2,1");
+  const queryBy = params.queryBy || "recipient,program,description";
+  url.searchParams.set("query_by", queryBy);
+  if (!params.queryBy) {
+    url.searchParams.set("query_by_weights", "4,2,1");
+  }
   url.searchParams.set(
     "per_page",
     String(Math.min(Math.max(params.perPage ?? 20, 0), 100)),
@@ -126,7 +144,7 @@ export async function searchFederalRecords(
     page: json.page ?? params.page ?? 1,
     perPage: params.perPage ?? 20,
     searchTimeMs: json.search_time_ms ?? 0,
-    hits: (json.hits ?? []).map((h) => h.document),
+    hits: (json.hits ?? []).map((h) => decodeRecord(h.document)),
     facets,
   };
 }
@@ -149,5 +167,42 @@ export async function getFederalRecordById(
   if (!response.ok) {
     throw new Error(`Typesense record lookup failed (${response.status})`);
   }
-  return (await response.json()) as FederalSpendingRecord;
+  return decodeRecord((await response.json()) as FederalSpendingRecord);
+}
+
+/**
+ * Looks up a record in Typesense by its Datasette `database` slug and row `key`
+ * (or document `id`), used as a resilient fallback when Datasette is unavailable.
+ */
+export async function findFederalRecordByKey(
+  database: string,
+  id: string,
+): Promise<FederalSpendingRecord | null> {
+  const trimmedId = id.trim();
+  if (!trimmedId) return null;
+
+  try {
+    const typeValue = escapeTypesenseFilterValue(
+      `canada-spends.db/${database}`,
+    );
+    const keyValue = escapeTypesenseFilterValue(trimmedId);
+    const byKey = await searchFederalRecords({
+      q: "*",
+      queryBy: "recipient",
+      filterBy: `key:=${keyValue} && type:=${typeValue}`,
+      perPage: 1,
+      timeoutMs: 4000,
+    });
+    if (byKey.hits.length > 0) {
+      return byKey.hits[0];
+    }
+  } catch {
+    // Fall through to direct ID lookup
+  }
+
+  try {
+    return await getFederalRecordById(trimmedId);
+  } catch {
+    return null;
+  }
 }

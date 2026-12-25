@@ -98,6 +98,7 @@ export default async function RootLayout({
       <body className="antialiased">
         <PostHogProvider>
           <LinguiClientProvider
+            key={lang}
             initialLocale={lang}
             initialMessages={allMessages[lang] ?? allMessages["en"]!}
           >

@@ -303,4 +303,12 @@ describe("currency formatting helpers", () => {
     expect(formatCompactCurrency(-1_250_000)).toBe("-$1.25M");
     expect(formatCompactCurrency(-0)).toBe("$0");
   });
+
+  it("formats signed and compact currency in French", () => {
+    expect(formatSignedCurrency(12345.6, "fr")).toMatch(/^12\s345,60\u00a0\$$/);
+    expect(formatSignedCurrency(-5000, "fr")).toMatch(/^-5\s000,00\u00a0\$$/);
+    expect(formatCompactCurrency(1_420_000_000, "fr")).toBe("1,42\u00a0G$");
+    expect(formatCompactCurrency(48_300_000, "fr")).toBe("48,3\u00a0M$");
+    expect(formatCompactCurrency(-1_250_000, "fr")).toBe("-1,25\u00a0M$");
+  });
 });

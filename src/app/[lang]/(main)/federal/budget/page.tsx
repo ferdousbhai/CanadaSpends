@@ -15,6 +15,7 @@ import {
 import NoSSR from "@/components/NoSSR";
 import { BudgetSankey } from "@/components/Sankey/BudgetSankey";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { formatBudgetAmount, formatShare } from "@/lib/format";
 import { localizedPath } from "@/lib/utils";
 import { useState, useCallback } from "react";
 import { NewsItem, budgetNewsData } from "@/lib/budgetNewsData";
@@ -26,22 +27,26 @@ const StatBox = ({
   value,
   description,
   growthPercentage,
+  lang,
 }: {
   title: React.ReactNode;
   value: string;
   description: React.ReactNode;
   growthPercentage?: number;
+  lang: string;
 }) => (
   <div className="flex flex-col mr-8 mb-8">
     <div className="text-sm text-gray-600 mb-1">{title}</div>
     <div className="text-3xl font-bold mb-1">{value}</div>
     <div className="text-sm text-gray-600">{description}</div>
-    {growthPercentage && (
+    {growthPercentage !== undefined && growthPercentage !== 0 && (
       <div
         className={`text-xs py-1 font-medium ${growthPercentage > 0 ? "text-green-600" : "text-red-600"}`}
       >
-        {growthPercentage > 0 ? "+" : ""}
-        {growthPercentage}% over the last year
+        <Trans>
+          {formatShare(growthPercentage, lang, { signed: true })} over the last
+          year
+        </Trans>
       </div>
     )}
   </div>
@@ -212,52 +217,57 @@ export function BudgetPageContent({
           >
             <StatBox
               title={<Trans>Total Budget</Trans>}
-              value={`$${budgetData.spending.toFixed(1)}B`}
+              value={formatBudgetAmount(budgetData.spending, i18n.locale)}
               description={<Trans>Est. projected government budget</Trans>}
               growthPercentage={calculateGrowthPercentage(
                 budgetData.spending,
                 513.9,
               )}
+              lang={i18n.locale}
             />
             <StatBox
               title={<Trans>Revenue</Trans>}
-              value={`$${budgetData.revenue.toFixed(1)}B`}
+              value={formatBudgetAmount(budgetData.revenue, i18n.locale)}
               description={<Trans>Est. projected government revenue</Trans>}
               growthPercentage={calculateGrowthPercentage(
                 budgetData.revenue,
                 459.5,
               )}
+              lang={i18n.locale}
             />
             {!IS_BUDGET_2025_LIVE && (
               <>
                 <StatBox
                   title={<Trans>Operational Spend</Trans>}
-                  value={`$${budgetData.opex2025.toFixed(1)}B`}
+                  value={formatBudgetAmount(budgetData.opex2025, i18n.locale)}
                   description={<Trans>Projected operational spending</Trans>}
                   growthPercentage={calculateGrowthPercentage(
                     budgetData.opex2025,
                     budgetData.opex2024,
                   )}
+                  lang={i18n.locale}
                 />
                 <StatBox
                   title={<Trans>Capital Investments</Trans>}
-                  value={`$${budgetData.capex2025.toFixed(1)}B`}
+                  value={formatBudgetAmount(budgetData.capex2025, i18n.locale)}
                   description={<Trans>Projected capital investments</Trans>}
                   growthPercentage={calculateGrowthPercentage(
                     budgetData.capex2025,
                     budgetData.capex2024,
                   )}
+                  lang={i18n.locale}
                 />
               </>
             )}
             <StatBox
               title={<Trans>Deficit</Trans>}
-              value={`$${budgetData.deficit.toFixed(1)}B`}
+              value={formatBudgetAmount(budgetData.deficit, i18n.locale)}
               description={<Trans>Est. projected budget deficit</Trans>}
               growthPercentage={calculateGrowthPercentage(
                 budgetData.deficit,
                 54.4,
               )}
+              lang={i18n.locale}
             />
           </div>
         </Section>

@@ -1,6 +1,8 @@
 import { Metadata } from "next";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { H1, Page, PageContent, Section } from "@/components/Layout";
 import { LeadsDashboard } from "@/components/LeadsDashboard";
+import { initLingui } from "@/initLingui";
 import { detectMacroAnomalies } from "@/lib/anomalies";
 import { loadAllJurisdictions } from "@/lib/budgets/loader";
 import { locales } from "@/lib/constants";
@@ -18,10 +20,12 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
+  initLingui(lang);
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = useLingui();
   return {
-    title: "Outliers | Canada Spends",
-    description:
-      "Deficits, debt interest, one-year swings and per-person gaps in Canadian budgets, each linked to its source document.",
+    title: t`Outliers | Canada Spends`,
+    description: t`Deficits, debt interest, one-year swings and per-person gaps in Canadian budgets, each linked to its source document.`,
     alternates: generateHreflangAlternates(lang, "/leads"),
   };
 }
@@ -32,10 +36,13 @@ export default async function LeadsPage({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  const initialLeads = detectMacroAnomalies();
+  initLingui(lang);
+
+  const initialLeads = detectMacroAnomalies({ lang });
   const auditLeads = detectMacroAnomalies({
     includeDataAudit: true,
     category: "data_reconciliation_drift",
+    lang,
   });
   const jurisdictionsAnalyzed = loadAllJurisdictions().length;
   const generatedAt = new Date().toISOString();
@@ -44,7 +51,9 @@ export default async function LeadsPage({
     <Page>
       <PageContent>
         <Section>
-          <H1>Outliers</H1>
+          <H1>
+            <Trans>Outliers</Trans>
+          </H1>
         </Section>
         <Section className="mt-8">
           <LeadsDashboard

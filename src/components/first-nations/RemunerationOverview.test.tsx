@@ -6,6 +6,15 @@ import type { BandRemunerationSummary } from "@/lib/supabase/remuneration";
 vi.mock("@lingui/react/macro", () => ({
   Trans: ({ children }: { children?: React.ReactNode }) =>
     React.createElement(React.Fragment, null, children),
+  useLingui: () => ({
+    i18n: { locale: "en" },
+    t: (strings: TemplateStringsArray, ...values: unknown[]) =>
+      strings.reduce(
+        (acc, str, idx) =>
+          acc + str + (idx < values.length ? String(values[idx]) : ""),
+        "",
+      ),
+  }),
 }));
 
 vi.mock("next/link", () => ({

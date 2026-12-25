@@ -1,12 +1,17 @@
 import { Metadata } from "next";
+import { decodeHtmlEntities } from "@/lib/htmlEntities";
+import { findFederalRecordByKey } from "@/lib/typesense";
 import { generateHreflangAlternates } from "@/lib/utils";
 
 const BASE = "https://api.canadasbuilding.com/canada-spends";
 
 function jsonFetcher(url: string) {
-  return fetch(url, { cache: "no-store" }).then((res) =>
-    res.ok ? res.json() : null,
-  );
+  return fetch(url, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(4000),
+  })
+    .then((res) => (res.ok ? res.json() : null))
+    .catch(() => null);
 }
 
 // Helper function to format currency
@@ -53,6 +58,33 @@ export async function generateMetadata({
   const data = await jsonFetcher(url);
 
   if (!data || data.length === 0) {
+    const fallback = await findFederalRecordByKey(database, id);
+    if (fallback) {
+      const recipient = fallback.recipient || "Federal Spending Record";
+      const amount = formatCurrency(fallback.amount || 0);
+      const baseTitle = `${recipient} - ${amount}${fallback.fiscal_year ? ` (${fallback.fiscal_year})` : ""}`;
+      const title = optimizeTitle(baseTitle);
+      const description =
+        fallback.description?.slice(0, 155) ||
+        `${recipient} - ${amount} (${fallback.payer})`;
+      return {
+        title,
+        description,
+        alternates: generateHreflangAlternates(
+          lang,
+          "/search/[database]/[id]",
+          {
+            database,
+            id,
+          },
+        ),
+        openGraph: {
+          title,
+          description,
+          type: "website",
+        },
+      };
+    }
     return {
       title: "Record Not Found | Canada Spends",
       alternates: generateHreflangAlternates(lang, "/search/[database]/[id]", {
@@ -70,13 +102,15 @@ export async function generateMetadata({
   // Generate metadata based on database type
   switch (database) {
     case "contracts-over-10k": {
-      const vendorName = record.vendor_name || "Unknown Vendor";
+      const vendorName =
+        decodeHtmlEntities(record.vendor_name) || "Unknown Vendor";
       const contractValue = record.contract_value || 0;
       const reportingPeriod = record.reporting_period || "";
       const contractDescription =
-        record.description_en || "Government Contract";
-      const comments =
-        record.comments_en || record.additional_comments_en || "";
+        decodeHtmlEntities(record.description_en) || "Government Contract";
+      const comments = decodeHtmlEntities(
+        record.comments_en || record.additional_comments_en || "",
+      );
 
       const formattedValue = formatCurrency(contractValue);
       // Build title with optional period, optimizeTitle will truncate if needed
@@ -110,11 +144,12 @@ export async function generateMetadata({
     }
 
     case "nserc_grants": {
-      const institution = record.institution || "Unknown Institution";
+      const institution =
+        decodeHtmlEntities(record.institution) || "Unknown Institution";
       const amount = record.award_amount || 0;
-      const projectTitle = record.title || "Research Grant";
+      const projectTitle = decodeHtmlEntities(record.title) || "Research Grant";
       const fiscalYear = record.fiscal_year || "";
-      const investigator = record.project_lead_name || "";
+      const investigator = decodeHtmlEntities(record.project_lead_name || "");
 
       const formattedAmount = formatCurrency(amount);
       const baseTitle = `${institution} - ${formattedAmount} NSERC Grant${fiscalYear ? ` (${fiscalYear})` : ""}`;
@@ -141,11 +176,12 @@ export async function generateMetadata({
     }
 
     case "cihr_grants": {
-      const institution = record.institution || "Unknown Institution";
+      const institution =
+        decodeHtmlEntities(record.institution) || "Unknown Institution";
       const amount = record.award_amount || 0;
-      const projectTitle = record.title || "Research Grant";
+      const projectTitle = decodeHtmlEntities(record.title) || "Research Grant";
       const competitionYear = record.competition_year || "";
-      const investigator = record.project_lead_name || "";
+      const investigator = decodeHtmlEntities(record.project_lead_name || "");
 
       const formattedAmount = formatCurrency(amount);
       const baseTitle = `${institution} - ${formattedAmount} CIHR Grant${competitionYear ? ` (${competitionYear})` : ""}`;
@@ -173,11 +209,12 @@ export async function generateMetadata({
 
     case "sshrc_grants": {
       const applicant =
-        record.applicant || record.organization || "Unknown Applicant";
+        decodeHtmlEntities(record.applicant || record.organization) ||
+        "Unknown Applicant";
       const amount = record.amount || 0;
-      const projectTitle = record.title || "Research Grant";
+      const projectTitle = decodeHtmlEntities(record.title) || "Research Grant";
       const fiscalYear = record.fiscal_year || "";
-      const organization = record.organization || "";
+      const organization = decodeHtmlEntities(record.organization || "");
 
       const formattedAmount = formatCurrency(amount);
       const baseTitle = `${applicant} - ${formattedAmount} SSHRC Grant${fiscalYear ? ` (${fiscalYear})` : ""}`;
@@ -204,10 +241,12 @@ export async function generateMetadata({
     }
 
     case "global_affairs_grants": {
-      const recipient = record.executingAgencyPartner || "Unknown Partner";
+      const recipient =
+        decodeHtmlEntities(record.executingAgencyPartner) || "Unknown Partner";
       const amount = parseFloat(record.maximumContribution) || 0;
-      const projectTitle = record.title || "International Grant";
-      const programName = record.programName || "";
+      const projectTitle =
+        decodeHtmlEntities(record.title) || "International Grant";
+      const programName = decodeHtmlEntities(record.programName || "");
       const year = record.start
         ? new Date(record.start).getFullYear().toString()
         : "";
@@ -237,11 +276,13 @@ export async function generateMetadata({
     }
 
     case "transfers": {
-      const recipient = record.RCPNT_NML_EN_DESC || "Unknown Recipient";
+      const recipient =
+        decodeHtmlEntities(record.RCPNT_NML_EN_DESC) || "Unknown Recipient";
       const amount = record.AGRG_PYMT_AMT || 0;
-      const recipientClass = record.RCPNT_CLS_EN_DESC || "Transfer Payment";
+      const recipientClass =
+        decodeHtmlEntities(record.RCPNT_CLS_EN_DESC) || "Transfer Payment";
       const fiscalYear = record.FSCL_YR || "";
-      const department = record.DEPT_EN_DESC || "";
+      const department = decodeHtmlEntities(record.DEPT_EN_DESC || "");
 
       const formattedAmount = formatCurrency(amount);
       const baseTitle = `${recipient} - ${formattedAmount} Federal Transfer${fiscalYear ? ` (${fiscalYear})` : ""}`;

@@ -2,8 +2,10 @@
 
 import { useState, useMemo, useCallback } from "react";
 import { useInstantSearch } from "react-instantsearch";
+import { useLingui } from "@lingui/react/macro";
 import { Button } from "@/components/button";
 import { Download } from "lucide-react";
+import { formatCount } from "@/lib/format";
 import { SearchResult } from "../types/search";
 import { convertResultsToCsv } from "../utils/csvUtils";
 import { toast } from "sonner";
@@ -37,6 +39,8 @@ interface BatchSearchClient {
 
 // --- DownloadResultsButton Component ---
 export function DownloadResultsButton() {
+  const { t, i18n } = useLingui();
+  const lang = i18n.locale;
   const { results, indexUiState } = useInstantSearch();
   const [isDownloading, setIsDownloading] = useState(false);
   const totalHits = results?.nbHits ?? 0;
@@ -48,12 +52,10 @@ export function DownloadResultsButton() {
 
   const handleDownload = useCallback(async () => {
     if (totalHits > MAX_DOWNLOAD_ROWS) {
-      toast.warning(
-        `Downloads are limited to ${MAX_DOWNLOAD_ROWS.toLocaleString("en-CA")} results.`,
-        {
-          description: "Apply filters to narrow the result set.",
-        },
-      );
+      const limitFormatted = formatCount(MAX_DOWNLOAD_ROWS, lang);
+      toast.warning(t`Downloads are limited to ${limitFormatted} results.`, {
+        description: t`Apply filters to narrow the result set.`,
+      });
       return;
     }
     if (hitsToFetchTotal === 0) return;
@@ -135,13 +137,13 @@ export function DownloadResultsButton() {
       URL.revokeObjectURL(url);
     } catch (error) {
       const classified = classifySearchError(error);
-      toast.error("Download failed", {
+      toast.error(t`Download failed`, {
         description: classified.message,
       });
     } finally {
       setIsDownloading(false);
     }
-  }, [indexUiState, totalHits, hitsToFetchTotal]);
+  }, [indexUiState, totalHits, hitsToFetchTotal, lang, i18n]);
 
   return (
     <Button
@@ -153,8 +155,8 @@ export function DownloadResultsButton() {
     >
       <Download className="mr-2 h-4 w-4" />
       {isDownloading
-        ? `Downloading ${downloadedCount}/${hitsToFetchTotal}...`
-        : "Download CSV"}
+        ? t`Downloading ${downloadedCount}/${hitsToFetchTotal}...`
+        : t`Download CSV`}
     </Button>
   );
 }

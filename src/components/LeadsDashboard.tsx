@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -21,6 +22,7 @@ import {
 } from "@/lib/anomalies/types";
 import { JurisdictionLevel } from "@/lib/budgets/schema";
 import { BASE_URL } from "@/lib/constants";
+import { formatShare } from "@/lib/format";
 import { cleanSourceLabel } from "@/lib/home/budgetView";
 import { isLikelyReorganization } from "@/lib/home/findings";
 import { cn, localizedPath } from "@/lib/utils";
@@ -34,17 +36,17 @@ interface LeadsDashboardProps {
   lang: string;
 }
 
-const CATEGORY_LABELS: Record<AnomalyCategory, string> = {
-  yoy_total_spending_jump: "Total spending, one-year change",
-  yoy_department_surge: "Department, one-year change",
-  per_capita_peer_outlier: "Spending per person",
-  debt_service_burden: "Debt interest",
-  deficit_pressure: "Deficit",
-  property_tax_outlier: "Property tax per person",
-  data_reconciliation_drift: "Data check",
-  granular_large_award: "Large federal award",
-  granular_vendor_concentration: "Federal vendor concentration",
-};
+const ALL_CATEGORIES: readonly AnomalyCategory[] = [
+  "yoy_total_spending_jump",
+  "yoy_department_surge",
+  "per_capita_peer_outlier",
+  "debt_service_burden",
+  "deficit_pressure",
+  "property_tax_outlier",
+  "data_reconciliation_drift",
+  "granular_large_award",
+  "granular_vendor_concentration",
+];
 
 const SEVERITY_ORDER: Record<AnomalySeverity, number> = {
   high: 3,
@@ -68,7 +70,10 @@ function escapeCsvCell(value: unknown): string {
   return str;
 }
 
-function buildClientMarkdown(brief: ContentLeadBrief): string {
+function buildClientMarkdown(
+  brief: ContentLeadBrief,
+  categoryLabels: Record<AnomalyCategory, string>,
+): string {
   const lines: string[] = [
     "# Canada Spends: Spending Anomaly & Content Lead Brief",
     "",
@@ -89,7 +94,7 @@ function buildClientMarkdown(brief: ContentLeadBrief): string {
     );
     lines.push("");
     lines.push(
-      `- **Jurisdiction:** ${lead.jurisdictionName} (${lead.level}, FY ${lead.financialYear}) | **Category:** ${CATEGORY_LABELS[lead.category] ?? lead.category} | **Score:** ${lead.score}`,
+      `- **Jurisdiction:** ${lead.jurisdictionName} (${lead.level}, FY ${lead.financialYear}) | **Category:** ${categoryLabels[lead.category] ?? lead.category} | **Score:** ${lead.score}`,
     );
     lines.push(
       `- **Metric:** ${lead.metricFormatted}${lead.baselineFormatted ? ` vs ${lead.baselineFormatted}` : ""}${deltaStr}`,
@@ -130,6 +135,27 @@ export function LeadsDashboard({
   generatedAt,
   lang,
 }: LeadsDashboardProps) {
+  const { t } = useLingui();
+
+  const categoryLabels: Record<AnomalyCategory, string> = {
+    yoy_total_spending_jump: t`Total spending, one-year change`,
+    yoy_department_surge: t`Department, one-year change`,
+    per_capita_peer_outlier: t`Spending per person`,
+    debt_service_burden: t`Debt interest`,
+    deficit_pressure: t`Deficit`,
+    property_tax_outlier: t`Property tax per person`,
+    data_reconciliation_drift: t`Data check`,
+    granular_large_award: t`Large federal award`,
+    granular_vendor_concentration: t`Federal vendor concentration`,
+  };
+
+  const levelLabels: Record<"all" | JurisdictionLevel, string> = {
+    all: t`All`,
+    federal: t`Federal`,
+    provincial: t`Provincial`,
+    municipal: t`Municipal`,
+  };
+
   const [levelFilter, setLevelFilter] = useState<"all" | JurisdictionLevel>(
     "all",
   );
@@ -168,9 +194,7 @@ export function LeadsDashboard({
 
   const availableCategories = useMemo(() => {
     const present = new Set<AnomalyCategory>(allLeads.map((l) => l.category));
-    return (Object.keys(CATEGORY_LABELS) as AnomalyCategory[]).filter((cat) =>
-      present.has(cat),
-    );
+    return ALL_CATEGORIES.filter((cat) => present.has(cat));
   }, [allLeads]);
 
   const filteredLeads = useMemo(() => {
@@ -203,7 +227,7 @@ export function LeadsDashboard({
     setGranularNote(null);
     try {
       const response = await fetch(
-        "/api/v1/anomalies?includeGranular=true&limit=60",
+        `/api/v1/anomalies?includeGranular=true&limit=60&lang=${encodeURIComponent(lang)}`,
       );
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
@@ -223,13 +247,13 @@ export function LeadsDashboard({
       setGranularStatus("loaded");
       setGranularNote(
         liveGranular.length > 0
-          ? `${liveGranular.length} federal contracts and grants added.`
-          : "No federal contracts or grants stand out right now.",
+          ? t`${liveGranular.length} federal contracts and grants added.`
+          : t`No federal contracts or grants stand out right now.`,
       );
     } catch {
       setGranularStatus("error");
       setGranularNote(
-        "Federal contracts and grants could not be loaded. Try again in a minute.",
+        t`Federal contracts and grants could not be loaded. Try again in a minute.`,
       );
     }
   };
@@ -251,7 +275,7 @@ export function LeadsDashboard({
   const handleDownloadMarkdown = () => {
     const brief = buildBriefForExport();
     triggerDownload(
-      buildClientMarkdown(brief),
+      buildClientMarkdown(brief, categoryLabels),
       "canada-spends-leads.md",
       "text/markdown;charset=utf-8;",
     );
@@ -331,17 +355,17 @@ export function LeadsDashboard({
   const apiSnippets = [
     {
       key: "anomalies",
-      title: "Outliers",
+      title: t`Outliers`,
       code: `curl -s "${BASE_URL}/api/v1/anomalies?includeGranular=true&limit=20"`,
     },
     {
       key: "compare",
-      title: "Budgets",
+      title: t`Budgets`,
       code: `curl -s "${BASE_URL}/api/v1/jurisdictions?level=provincial&latest=true"`,
     },
     {
       key: "cli",
-      title: "Command line",
+      title: t`Command line`,
       code: `npx tsx scripts/anomalies/report.ts --granular --format markdown --limit 15`,
     },
   ];
@@ -350,7 +374,7 @@ export function LeadsDashboard({
     "cursor-pointer border-border bg-transparent shadow-none hover:bg-linen-50";
   const filterButton = (active: boolean) =>
     cn(
-      "cursor-pointer border-b-2 py-1.5 text-[17px] capitalize transition-colors",
+      "cursor-pointer border-b-2 py-1.5 text-[17px] transition-colors",
       active
         ? "border-primary text-foreground"
         : "border-transparent text-charcoal-700 hover:text-foreground",
@@ -373,9 +397,11 @@ export function LeadsDashboard({
                 className={cn(granularStatus === "loading" && "animate-spin")}
               />
             )}
-            {granularLeads.length > 0
-              ? "Refresh federal contracts"
-              : "Add federal contracts"}
+            {granularLeads.length > 0 ? (
+              <Trans>Refresh federal contracts</Trans>
+            ) : (
+              <Trans>Add federal contracts</Trans>
+            )}
           </Button>
           <Button
             variant="outline"
@@ -399,7 +425,7 @@ export function LeadsDashboard({
               key={label}
               variant="outline"
               size="sm"
-              aria-label={`Download ${label}`}
+              aria-label={t`Download ${label}`}
               onClick={onClick}
               className={outlineButton}
             >
@@ -440,7 +466,11 @@ export function LeadsDashboard({
                   ) : (
                     <Copy className="size-3.5" />
                   )}
-                  {copiedKey === item.key ? "Copied" : "Copy"}
+                  {copiedKey === item.key ? (
+                    <Trans>Copied</Trans>
+                  ) : (
+                    <Trans>Copy</Trans>
+                  )}
                 </button>
               </div>
               <pre className="mt-1 bg-plate px-4 py-3 text-[13px] leading-5 break-all whitespace-pre-wrap text-linen-100">
@@ -452,7 +482,7 @@ export function LeadsDashboard({
       )}
 
       <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-2 border-b border-foreground pb-3">
-        <div className="flex gap-5" role="group" aria-label="Level">
+        <div className="flex gap-5" role="group" aria-label={t`Level`}>
           {(["all", "federal", "provincial", "municipal"] as const).map(
             (lvl) => (
               <button
@@ -462,36 +492,36 @@ export function LeadsDashboard({
                 onClick={() => setLevelFilter(lvl)}
                 className={filterButton(levelFilter === lvl)}
               >
-                {lvl}
+                {levelLabels[lvl]}
               </button>
             ),
           )}
         </div>
         <select
-          aria-label="Severity"
+          aria-label={t`Severity`}
           value={severityFilter}
           onChange={(e) =>
             setSeverityFilter(e.target.value as "all" | AnomalySeverity)
           }
           className="h-9 border-0 border-b border-border bg-transparent pr-8 pl-0 text-[15px]"
         >
-          <option value="all">Any severity</option>
-          <option value="high">High ({severityCounts.high})</option>
-          <option value="medium">Medium ({severityCounts.medium})</option>
-          <option value="low">Low ({severityCounts.low})</option>
+          <option value="all">{t`Any severity`}</option>
+          <option value="high">{t`High (${severityCounts.high})`}</option>
+          <option value="medium">{t`Medium (${severityCounts.medium})`}</option>
+          <option value="low">{t`Low (${severityCounts.low})`}</option>
         </select>
         <select
-          aria-label="Kind"
+          aria-label={t`Kind`}
           value={categoryFilter}
           onChange={(e) =>
             setCategoryFilter(e.target.value as "all" | AnomalyCategory)
           }
           className="h-9 max-w-full border-0 border-b border-border bg-transparent pr-8 pl-0 text-[15px]"
         >
-          <option value="all">Any kind</option>
+          <option value="all">{t`Any kind`}</option>
           {availableCategories.map((cat) => (
             <option key={cat} value={cat}>
-              {CATEGORY_LABELS[cat]}
+              {categoryLabels[cat]}
             </option>
           ))}
         </select>
@@ -512,30 +542,39 @@ export function LeadsDashboard({
               }}
               className="border-charcoal-700 bg-transparent text-primary focus:ring-primary"
             />
-            Data checks ({auditLeads.length})
+            <Trans>Data checks ({auditLeads.length})</Trans>
           </label>
         )}
         <span className="ml-auto font-mono text-sm text-charcoal-700">
-          {filteredLeads.length} of {allLeads.length}
+          <Trans>
+            {filteredLeads.length} of {allLeads.length}
+          </Trans>
         </span>
       </div>
 
       {filteredLeads.length === 0 ? (
         <div className="flex items-center gap-4 py-10">
-          <p className="text-lg">No outliers match these filters.</p>
+          <p className="text-lg">
+            <Trans>No outliers match these filters.</Trans>
+          </p>
           <Button
             variant="outline"
             size="sm"
             onClick={resetFilters}
             className={outlineButton}
           >
-            Reset filters
+            <Trans>Reset filters</Trans>
           </Button>
         </div>
       ) : (
         <ul>
           {filteredLeads.map((lead) => (
-            <LeadRow key={lead.id} lead={lead} lang={lang} />
+            <LeadRow
+              key={lead.id}
+              lead={lead}
+              lang={lang}
+              categoryLabel={categoryLabels[lead.category] ?? lead.category}
+            />
           ))}
         </ul>
       )}
@@ -543,7 +582,15 @@ export function LeadsDashboard({
   );
 }
 
-function LeadRow({ lead, lang }: { lead: SpendingAnomaly; lang: string }) {
+function LeadRow({
+  lead,
+  lang,
+  categoryLabel,
+}: {
+  lead: SpendingAnomaly;
+  lang: string;
+  categoryLabel: string;
+}) {
   const isShare =
     lead.category === "deficit_pressure" ||
     lead.category === "debt_service_burden";
@@ -551,8 +598,8 @@ function LeadRow({ lead, lang }: { lead: SpendingAnomaly; lang: string }) {
     lead.deltaPct === undefined
       ? lead.metricFormatted
       : isShare
-        ? `${lead.metricValue.toFixed(1)}%`
-        : `${lead.deltaPct > 0 ? "+" : ""}${lead.deltaPct.toFixed(1)}%`;
+        ? formatShare(lead.metricValue, lang)
+        : formatShare(lead.deltaPct, lang, { signed: true });
 
   return (
     <li className="border-b border-border">
@@ -564,9 +611,12 @@ function LeadRow({ lead, lang }: { lead: SpendingAnomaly; lang: string }) {
           <span>
             <span className="block text-lg leading-7">{lead.headline}</span>
             <span className="block text-[15px] leading-6 text-charcoal-700">
-              {CATEGORY_LABELS[lead.category] ?? lead.category}
-              {isLikelyReorganization(lead) &&
-                ". Programs may have moved between ministries."}
+              {categoryLabel}
+              {isLikelyReorganization(lead) && (
+                <>
+                  . <Trans>Programs may have moved between ministries.</Trans>
+                </>
+              )}
             </span>
           </span>
           <ChevronDown
@@ -597,9 +647,11 @@ function LeadRow({ lead, lang }: { lead: SpendingAnomaly; lang: string }) {
                 href={localizedPath(lead.webPath, lang)}
                 className="inline-flex items-center gap-1 text-primary hover:underline"
               >
-                {isGranularCategory(lead.category)
-                  ? "Full record"
-                  : "Full budget"}
+                {isGranularCategory(lead.category) ? (
+                  <Trans>Full record</Trans>
+                ) : (
+                  <Trans>Full budget</Trans>
+                )}
                 <ArrowRight className="size-3.5" />
               </Link>
             )}

@@ -1,21 +1,31 @@
 "use client";
 
 import Link from "next/link";
+import { useLingui } from "@lingui/react/macro";
 import { Card, CardHeader, CardContent, CardTitle } from "@/components/ui/card";
+import { decodeHtmlEntities } from "@/lib/htmlEntities";
+import { cn, localizedPath } from "@/lib/utils";
 import { SearchResult } from "../types/search";
-import { formatCurrency } from "../utils/csvUtils";
-import { cn } from "@/lib/utils";
+import { formatSignedCurrency } from "./search/insights";
 
-// Rename Hit to HitCard for clarity, or keep as Hit if preferred
 export function HitCard({ hit }: { hit: SearchResult }) {
+  const { i18n } = useLingui();
+  const lang = i18n.locale;
   const typeSlug = hit.type?.split("/")[1] ?? "unknown";
-  // Use objectID provided by InstantSearch for unique key in lists/maps
-  const href = `/search/${typeSlug}/${hit.key || hit.objectID}`;
-  const displayRecipient = hit.vendor_name || hit.recipient;
-  const formattedAmount = formatCurrency(hit.amount);
-  const isAggregated = hit.is_aggregated; // Check the flag
+  const href = localizedPath(
+    `/search/${typeSlug}/${hit.key || hit.objectID}`,
+    lang,
+  );
+  const displayRecipient = decodeHtmlEntities(hit.vendor_name || hit.recipient);
+  const displayPayer = decodeHtmlEntities(hit.payer);
+  const displayProgram = decodeHtmlEntities(hit.program);
+  const displayDescription = decodeHtmlEntities(hit.description).replace(
+    /\\n/g,
+    "\n\n",
+  );
+  const formattedAmount = formatSignedCurrency(hit.amount, lang);
+  const isAggregated = hit.is_aggregated;
 
-  // Define card content separately to avoid repetition
   const cardContent = (
     <Card
       className={cn(
@@ -26,23 +36,21 @@ export function HitCard({ hit }: { hit: SearchResult }) {
       <CardHeader>
         <CardTitle className="flex justify-between text-lg">
           <h2>{displayRecipient}</h2>
-          <b className="link tabular-nums">${formattedAmount}</b>{" "}
-          {/* Added tabular-nums */}
+          <b className="link tabular-nums">{formattedAmount}</b>
         </CardTitle>
-        <p className="text-sm text-foreground">{hit.payer}</p>
+        <p className="text-sm text-foreground">{displayPayer}</p>
         <p className="text-sm text-dmuted-foreground">
-          {hit.program} {hit.timestamp && <span>({hit.timestamp})</span>}
+          {displayProgram} {hit.timestamp && <span>({hit.timestamp})</span>}
         </p>
       </CardHeader>
       <CardContent>
         <p className="whitespace-pre-wrap line-clamp-6 text-foreground">
-          {(hit.description || "").replace(/\\n/g, "\n\n")}
+          {displayDescription}
         </p>
       </CardContent>
     </Card>
   );
 
-  // Conditionally wrap with Link or <a>
   if (isAggregated) {
     return hit.source_url ? (
       <a
@@ -51,15 +59,11 @@ export function HitCard({ hit }: { hit: SearchResult }) {
         rel="noopener noreferrer"
         className="block"
       >
-        {" "}
-        {/* Added block class */}
         {cardContent}
       </a>
     ) : (
-      cardContent // Render card without link if no source_url
+      cardContent
     );
-  } else {
-    // Link to internal detail page for non-aggregated
-    return <Link href={href}>{cardContent}</Link>;
   }
+  return <Link href={href}>{cardContent}</Link>;
 }

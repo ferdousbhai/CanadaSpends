@@ -1192,6 +1192,7 @@ export async function queryAnomalies(options: {
   category?: AnomalyCategory;
   includeGranular?: boolean;
   limit?: number;
+  lang?: string;
 }): Promise<{ brief: ContentLeadBrief; formatMarkdown: () => string }> {
   const limit = Math.min(Math.max(options.limit ?? 25, 1), 100);
   const includeGranular = Boolean(options.includeGranular);
@@ -1203,6 +1204,7 @@ export async function queryAnomalies(options: {
       severity: options.severity,
       category: options.category,
       limit,
+      lang: options.lang,
     });
 
     return {
@@ -1216,6 +1218,7 @@ export async function queryAnomalies(options: {
     severity: options.severity,
     category: options.category,
     limit,
+    lang: options.lang,
   });
 
   const brief: ContentLeadBrief = {

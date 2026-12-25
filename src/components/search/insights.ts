@@ -290,6 +290,7 @@ export function toggleRefinementInUiState<T extends RefinementUiState>(
 
 export function formatSignedCurrency(
   amount: number | null | undefined,
+  lang = "en",
 ): string {
   if (amount === null || amount === undefined || !Number.isFinite(amount)) {
     return "—";
@@ -297,25 +298,34 @@ export function formatSignedCurrency(
 
   const normalized = Object.is(amount, -0) ? 0 : amount;
   const sign = normalized < 0 ? "-" : "";
-  const formatted = Math.abs(normalized).toLocaleString("en-CA", {
+  const numberLocale = lang === "fr" ? "fr-CA" : "en-CA";
+  const formatted = Math.abs(normalized).toLocaleString(numberLocale, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
 
-  return `${sign}$${formatted}`;
+  return lang === "fr" ? `${sign}${formatted}\u00a0$` : `${sign}$${formatted}`;
 }
 
-function formatScaledUnit(absAmount: number, divisor: number, suffix: string) {
+function formatScaledUnit(
+  absAmount: number,
+  divisor: number,
+  suffix: string,
+  lang: string,
+) {
   const scaled = absAmount / divisor;
   const decimals = scaled >= 100 ? 0 : scaled >= 10 ? 1 : 2;
   const fixed = scaled
     .toFixed(decimals)
     .replace(/\.0+$/, "")
     .replace(/(\.\d*[1-9])0+$/, "$1");
+  if (lang === "fr") {
+    return `${fixed.replace(".", ",")}\u00a0${suffix}`;
+  }
   return `$${fixed}${suffix}`;
 }
 
-export function formatCompactCurrency(amount: number): string {
+export function formatCompactCurrency(amount: number, lang = "en"): string {
   if (!Number.isFinite(amount)) {
     return "—";
   }
@@ -325,20 +335,26 @@ export function formatCompactCurrency(amount: number): string {
   const abs = Math.abs(normalized);
 
   if (abs >= 1_000_000_000) {
-    return `${sign}${formatScaledUnit(abs, 1_000_000_000, "B")}`;
+    return `${sign}${formatScaledUnit(abs, 1_000_000_000, lang === "fr" ? "G$" : "B", lang)}`;
   }
 
   if (abs >= 1_000_000) {
-    return `${sign}${formatScaledUnit(abs, 1_000_000, "M")}`;
+    return `${sign}${formatScaledUnit(abs, 1_000_000, lang === "fr" ? "M$" : "M", lang)}`;
   }
 
+  const numberLocale = lang === "fr" ? "fr-CA" : "en-CA";
+
   if (abs >= 1_000) {
-    return `${sign}$${Math.round(abs).toLocaleString("en-CA")}`;
+    const formatted = Math.round(abs).toLocaleString(numberLocale);
+    return lang === "fr"
+      ? `${sign}${formatted}\u00a0$`
+      : `${sign}$${formatted}`;
   }
 
   const hasCents = Math.round(abs * 100) % 100 !== 0;
-  return `${sign}$${abs.toLocaleString("en-CA", {
+  const formatted = abs.toLocaleString(numberLocale, {
     minimumFractionDigits: hasCents ? 2 : 0,
     maximumFractionDigits: hasCents ? 2 : 0,
-  })}`;
+  });
+  return lang === "fr" ? `${sign}${formatted}\u00a0$` : `${sign}$${formatted}`;
 }

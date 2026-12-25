@@ -13,6 +13,8 @@ import { JurisdictionSankey } from "@/components/Sankey/JurisdictionSankey";
 import { Tooltip } from "@/components/Tooltip";
 import { Jurisdiction, Department } from "@/lib/jurisdictions";
 import { SankeyData } from "@/components/Sankey/SankeyChartD3";
+import { translateDataLabel } from "@/lib/dataLabels";
+import { formatBudgetAmount, formatCount, formatPerPerson } from "@/lib/format";
 import { localizedPath } from "@/lib/utils";
 import { Trans } from "@lingui/react/macro";
 
@@ -64,14 +66,9 @@ export function JurisdictionPageContent({
     ? ministriesArray.length
     : 0;
 
-  const formatBillions = (value: number) => {
-    const absolute = Math.abs(value);
-    const formatted =
-      absolute >= 1
-        ? `$${absolute.toFixed(2)}B`
-        : `$${(absolute * 1000).toFixed(0)}M`;
-    return `${value < 0 ? "-" : ""}${formatted.replace(".00B", "B")}`;
-  };
+  const displayName = translateDataLabel(jurisdiction.name, lang);
+  const formatBillions = (value: number) =>
+    formatBudgetAmount(value, lang).replace(".00B", "B");
 
   // Financial position figures (when available on audited statements)
   const hasDebtData =
@@ -126,9 +123,13 @@ export function JurisdictionPageContent({
       ? Math.round((propertyTaxTotal * 1_000_000_000) / population)
       : null;
 
-  const budgetValue = `${formatBillions(Math.abs(budgetBalance))} ${
-    budgetBalance >= 0 ? "surplus" : "deficit"
-  }`;
+  const balanceAmount = formatBillions(Math.abs(budgetBalance));
+  const budgetValue =
+    budgetBalance >= 0 ? (
+      <Trans>{balanceAmount} surplus</Trans>
+    ) : (
+      <Trans>{balanceAmount} deficit</Trans>
+    );
 
   const financialStats: {
     key: string;
@@ -305,18 +306,13 @@ export function JurisdictionPageContent({
       ),
       value: (
         <>
-          ${perCapitaSpending.toLocaleString("en-CA")}{" "}
-          <Trans>per resident</Trans>
+          {formatPerPerson(perCapitaSpending, lang)} <Trans>per resident</Trans>
         </>
       ),
       description: isMunicipal ? (
-        <Trans>
-          Annual municipal spending per {jurisdiction.name} resident
-        </Trans>
+        <Trans>Annual municipal spending per {displayName} resident</Trans>
       ) : (
-        <Trans>
-          Annual government spending per {jurisdiction.name} resident
-        </Trans>
+        <Trans>Annual government spending per {displayName} resident</Trans>
       ),
     });
   }
@@ -341,12 +337,12 @@ export function JurisdictionPageContent({
       ),
       value: (
         <>
-          ${propertyTaxPerCapita.toLocaleString("en-CA")}{" "}
+          {formatPerPerson(propertyTaxPerCapita, lang)}{" "}
           <Trans>per resident</Trans>
         </>
       ),
       description: (
-        <Trans>Property tax revenue per {jurisdiction.name} resident</Trans>
+        <Trans>Property tax revenue per {displayName} resident</Trans>
       ),
     });
   }
@@ -356,13 +352,13 @@ export function JurisdictionPageContent({
       <PageContent>
         <Section>
           <H1>
-            <Trans>{jurisdiction.name} Government Spending</Trans>
+            <Trans>{displayName} Government Spending</Trans>
           </H1>
         </Section>
         <Section>
           <H2>
             <Trans>
-              {jurisdiction.name}'s Revenue and Spending in Financial Year{" "}
+              {displayName}'s Revenue and Spending in Financial Year{" "}
               {jurisdiction.financialYear}
             </Trans>
           </H2>
@@ -415,22 +411,20 @@ export function JurisdictionPageContent({
         </Section>
         <Section>
           <H2>
-            <Trans>{jurisdiction.name} Government Workforce</Trans>
+            <Trans>{displayName} Government Workforce</Trans>
           </H2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {jurisdiction.totalEmployees != null && (
               <StatBox
                 title={<Trans>Public Service Employees</Trans>}
-                value={jurisdiction.totalEmployees.toLocaleString("en-CA")}
+                value={formatCount(jurisdiction.totalEmployees, lang)}
                 description={<Trans>Estimated public service workforce</Trans>}
               />
             )}
 
             <StatBox
               title={<Trans>Ministries + Agencies</Trans>}
-              value={(departments.length || ministriesCount).toLocaleString(
-                "en-CA",
-              )}
+              value={formatCount(departments.length || ministriesCount, lang)}
               description={<Trans>Government organizations</Trans>}
             />
           </div>
@@ -455,7 +449,7 @@ export function JurisdictionPageContent({
               <Trans>Sources:</Trans>{" "}
               <ExternalLink href={jurisdiction.source}>
                 <Trans>
-                  Public Accounts of {jurisdiction.name} FY{" "}
+                  Public Accounts of {displayName} FY{" "}
                   {jurisdiction.financialYear}
                 </Trans>
               </ExternalLink>
@@ -465,9 +459,7 @@ export function JurisdictionPageContent({
         {departments && departments.length > 0 && (
           <Section>
             <H2>
-              <Trans>
-                {jurisdiction.name} Government Departments explained
-              </Trans>
+              <Trans>{displayName} Government Departments explained</Trans>
             </H2>
             <JurisdictionDepartmentList
               jurisdiction={jurisdiction}

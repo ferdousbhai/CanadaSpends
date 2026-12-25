@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { FileText } from "lucide-react";
 
 interface SourceDocumentIconProps {
@@ -16,6 +17,7 @@ export function SourceDocumentIcon({
   isOpen,
   onToggle,
 }: SourceDocumentIconProps) {
+  const { t } = useLingui();
   const [showTooltip, setShowTooltip] = useState(false);
 
   if (!sourceUrl) {
@@ -29,14 +31,14 @@ export function SourceDocumentIcon({
         onMouseEnter={() => setShowTooltip(true)}
         onMouseLeave={() => setShowTooltip(false)}
         className="text-gray-400 hover:text-gray-600 inline-flex items-center"
-        aria-label={`View Source ${documentType}`}
+        aria-label={t`View Source ${documentType}`}
         aria-expanded={isOpen}
       >
         <FileText className="h-5 w-5" />
       </button>
       {showTooltip && (
         <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 px-2 py-1 text-xs text-white bg-gray-800 rounded whitespace-nowrap z-50">
-          View Source {documentType}
+          <Trans>View Source {documentType}</Trans>
         </span>
       )}
     </span>
@@ -86,7 +88,9 @@ export function FullReportLink({ sourceUrl }: FullReportLinkProps) {
       className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 hover:underline"
     >
       <FileText className="h-5 w-5" />
-      <span>Download Full Financial Report (PDF)</span>
+      <span>
+        <Trans>Download Full Financial Report (PDF)</Trans>
+      </span>
     </a>
   );
 }

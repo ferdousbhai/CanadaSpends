@@ -25,6 +25,7 @@ export interface GenerateContentBriefsOptions {
   severity?: AnomalySeverity;
   category?: AnomalyCategory;
   limit?: number;
+  lang?: string;
 }
 
 const CATEGORY_LABELS: Record<AnomalyCategory, string> = {
@@ -54,6 +55,7 @@ export async function generateContentBriefs(
     severity: options.severity,
     category: options.category,
     includeDataAudit: options.includeDataAudit,
+    lang: options.lang,
   });
 
   let granularLeads: SpendingAnomaly[] = [];
@@ -65,6 +67,7 @@ export async function generateContentBriefs(
   if (shouldFetchGranular) {
     const rawGranular = await detectGranularAnomalies({
       limit: options.limit ? Math.max(options.limit, 15) : 15,
+      lang: options.lang,
     });
     granularLeads = rawGranular.filter((lead) => {
       if (options.severity && lead.severity !== options.severity) return false;

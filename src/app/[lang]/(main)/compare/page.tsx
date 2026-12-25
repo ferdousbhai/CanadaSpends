@@ -1,6 +1,8 @@
 import { Metadata } from "next";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { H1, Page, PageContent, Section } from "@/components/Layout";
 import { CompareDashboard } from "@/components/CompareDashboard";
+import { initLingui } from "@/initLingui";
 import { loadAllJurisdictions } from "@/lib/budgets/loader";
 import { locales } from "@/lib/constants";
 import { generateHreflangAlternates } from "@/lib/utils";
@@ -17,10 +19,12 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
+  initLingui(lang);
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = useLingui();
   return {
-    title: "Compare budgets | Canada Spends",
-    description:
-      "Provincial and city spending, revenue, balance, debt interest and property tax per person, side by side.",
+    title: t`Compare budgets | Canada Spends`,
+    description: t`Provincial and city spending, revenue, balance, debt interest and property tax per person, side by side.`,
     alternates: generateHreflangAlternates(lang, "/compare"),
   };
 }
@@ -31,6 +35,8 @@ export default async function ComparePage({
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
+  initLingui(lang);
+
   const jurisdictions = loadAllJurisdictions({ latestOnly: true }).map((j) => ({
     ...j,
     methodology: undefined,
@@ -47,7 +53,9 @@ export default async function ComparePage({
     <Page>
       <PageContent>
         <Section>
-          <H1>Compare budgets</H1>
+          <H1>
+            <Trans>Compare budgets</Trans>
+          </H1>
         </Section>
         <Section className="mt-8">
           <CompareDashboard jurisdictions={jurisdictions} lang={lang} />

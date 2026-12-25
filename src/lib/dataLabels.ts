@@ -1,11 +1,23 @@
 import { useLingui } from "@lingui/react/macro";
+import { FR_DATA_LABELS } from "./dataLabelsFr";
 
 /**
- * Translates names that come from budget data. Names without an entry, such as
- * provincial ministries, stay as the source publishes them.
+ * Translates jurisdiction, ministry, and revenue names that come from English
+ * budget data. Safe to call in both Server and Client Components.
+ */
+export function translateDataLabel(name: string, lang: string): string {
+  if (lang === "fr") {
+    return FR_DATA_LABELS[name] ?? name;
+  }
+  return name;
+}
+
+/**
+ * Translates names that come from budget data. Names without an entry stay as
+ * the source publishes them.
  */
 export function useDataLabels(): (name: string) => string {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
 
   const labels: Record<string, string> = {
     "Government of Canada": t`Government of Canada`,
@@ -34,5 +46,5 @@ export function useDataLabels(): (name: string) => string {
     "Carbon Taxes": t`Carbon Taxes`,
   };
 
-  return (name) => labels[name] ?? name;
+  return (name) => labels[name] ?? translateDataLabel(name, i18n.locale);
 }

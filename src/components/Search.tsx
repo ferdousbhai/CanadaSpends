@@ -12,7 +12,9 @@ import {
 import "./search.css";
 import TypesenseInstantSearchAdapter from "typesense-instantsearch-adapter";
 import { useMemo, useState, useCallback } from "react";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Share, X, Linkedin, Facebook, Copy } from "lucide-react";
+import { formatCount } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/button";
 import {
@@ -38,6 +40,7 @@ import {
   MAIN_INDEX_NAME,
   SORT_BY_WIDGET_ITEMS,
   SORT_OPTIONS,
+  type SortOptionValue,
   applySortToIndexUiState,
   createSearchStateMapping,
   indexNameToSortOption,
@@ -78,6 +81,9 @@ export const mainIndexName = MAIN_INDEX_NAME;
 
 // --- SearchControls Component ---
 function SearchControls() {
+  const { t, i18n } = useLingui();
+  const lang = i18n.locale;
+
   const {
     results,
     uiState,
@@ -110,7 +116,15 @@ function SearchControls() {
   const isLoading = status === "loading" || status === "stalled";
 
   const [viewMode, setViewMode] = useState<"table" | "cards">("table");
-  const [copyStatus, setCopyStatus] = useState("Copy Link");
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">(
+    "idle",
+  );
+
+  const sortLabels: Record<SortOptionValue, string> = {
+    relevance: t`Relevance`,
+    amount_desc: t`Amount (High to Low)`,
+    amount_asc: t`Amount (Low to High)`,
+  };
 
   const getCurrentUrl = useCallback(() => {
     try {
@@ -129,7 +143,7 @@ function SearchControls() {
       const url = getCurrentUrl();
       let shareUrl = "";
       const text = encodeURIComponent(
-        "Check out these Canadian government spending results:",
+        t`Check out these Canadian government spending results:`,
       );
 
       switch (platform) {
@@ -147,7 +161,7 @@ function SearchControls() {
         window.open(shareUrl, "_blank", "noopener,noreferrer");
       }
     },
-    [getCurrentUrl],
+    [getCurrentUrl, i18n],
   );
 
   const handleCopyLink = useCallback(() => {
@@ -156,12 +170,12 @@ function SearchControls() {
       navigator.clipboard
         .writeText(url)
         .then(() => {
-          setCopyStatus("Copied!");
-          setTimeout(() => setCopyStatus("Copy Link"), 2000);
+          setCopyState("copied");
+          setTimeout(() => setCopyState("idle"), 2000);
         })
         .catch(() => {
-          setCopyStatus("Error");
-          setTimeout(() => setCopyStatus("Copy Link"), 2000);
+          setCopyState("error");
+          setTimeout(() => setCopyState("idle"), 2000);
         });
     } else {
       try {
@@ -172,11 +186,11 @@ function SearchControls() {
         textArea.select();
         document.execCommand("copy");
         document.body.removeChild(textArea);
-        setCopyStatus("Copied!");
-        setTimeout(() => setCopyStatus("Copy Link"), 2000);
+        setCopyState("copied");
+        setTimeout(() => setCopyState("idle"), 2000);
       } catch {
-        setCopyStatus("Error copying");
-        setTimeout(() => setCopyStatus("Copy Link"), 2000);
+        setCopyState("error");
+        setTimeout(() => setCopyState("idle"), 2000);
       }
     }
   }, [getCurrentUrl]);
@@ -195,11 +209,25 @@ function SearchControls() {
     [currentSortRefinement, indexUiState.sortBy],
   );
 
+  const copyLabel =
+    copyState === "copied"
+      ? t`Copied!`
+      : copyState === "error"
+        ? t`Error`
+        : t`Copy Link`;
+
+  const hitsPerPageItems = [
+    { label: t`10 per page`, value: 10 },
+    { label: t`25 per page`, value: 25, default: true },
+    { label: t`50 per page`, value: 50 },
+    { label: t`100 per page`, value: 100 },
+  ];
+
   return (
     <>
       <div>
         <SearchBox
-          placeholder="Search federal spending…"
+          placeholder={t`Search federal spending…`}
           classNames={{
             root: "mb-4 relative",
             form: "",
@@ -213,42 +241,42 @@ function SearchControls() {
         <div className="flex flex-wrap gap-2">
           <RefinementListCombobox
             attribute="payer"
-            placeholder="Department"
+            placeholder={t`Department`}
             width="w-[145px]"
             sortBy={["name:asc"]}
           />
           <RefinementListCombobox
             attribute="fiscal_year"
-            placeholder="Fiscal Year"
-            width="w-[130px]"
+            placeholder={t`Fiscal Year`}
+            width="w-[145px]"
             sortBy={["name:desc"]}
           />
           <RefinementListCombobox
             attribute="recipient"
-            placeholder="Recipient"
-            width="w-[125px]"
+            placeholder={t`Recipient`}
+            width="w-[140px]"
             sortBy={["name:asc"]}
           />
           <RefinementListCombobox
             attribute="province"
-            placeholder="Province"
+            placeholder={t`Province`}
             width="w-[120px]"
           />
           <RefinementListCombobox
             attribute="country"
-            placeholder="Country"
+            placeholder={t`Country`}
             width="w-[115px]"
             sortBy={["name:asc"]}
           />
           <RefinementListCombobox
             attribute="program"
-            placeholder="Program"
+            placeholder={t`Program`}
             width="w-[208px]"
             sortBy={["name:asc"]}
           />
           <RefinementListCombobox
             attribute="award_type"
-            placeholder="Type"
+            placeholder={t`Type`}
             width="w-[100px]"
             popoverWidth="w-[200px]"
             sortBy={["name:asc"]}
@@ -275,28 +303,28 @@ function SearchControls() {
                   {!errorState.isVisible && (
                     <span className="flex items-baseline gap-2">
                       <span className="figures text-2xl">
-                        {totalHits.toLocaleString("en-CA")}
+                        {formatCount(totalHits, lang)}
                       </span>
-                      {totalHits === 1 ? "record" : "records"}
+                      {totalHits === 1 ? t`record` : t`records`}
                     </span>
                   )}
                 </div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <div className="flex items-center mr-2">
                     <span className="text-sm text-foreground mr-2 shrink-0">
-                      Sort by
+                      <Trans>Sort by</Trans>
                     </span>
                     <Select
                       value={currentSortValueForSelect}
                       onValueChange={handleSortChange}
                     >
                       <SelectTrigger className="w-45 h-9 text-sm">
-                        <SelectValue placeholder="Relevance" />
+                        <SelectValue placeholder={t`Relevance`} />
                       </SelectTrigger>
                       <SelectContent>
                         {SORT_OPTIONS.map((option) => (
                           <SelectItem key={option.value} value={option.value}>
-                            {option.label}
+                            {sortLabels[option.value]}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -311,29 +339,37 @@ function SearchControls() {
                     <DropdownMenuTrigger asChild>
                       <Button variant="outline" size="sm" className="h-9">
                         <Share className="h-4 w-4 mr-2" />
-                        <span className="hidden sm:inline">Share</span>
+                        <span className="hidden sm:inline">
+                          <Trans>Share</Trans>
+                        </span>
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onClick={() => shareOnPlatform("x")}>
                         <X className="mr-2 h-4 w-4" />
-                        <span>Share on X</span>
+                        <span>
+                          <Trans>Share on X</Trans>
+                        </span>
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         onClick={() => shareOnPlatform("facebook")}
                       >
                         <Facebook className="mr-2 h-4 w-4" />
-                        <span>Share on Facebook</span>
+                        <span>
+                          <Trans>Share on Facebook</Trans>
+                        </span>
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         onClick={() => shareOnPlatform("linkedin")}
                       >
                         <Linkedin className="mr-2 h-4 w-4" />
-                        <span>Share on LinkedIn</span>
+                        <span>
+                          <Trans>Share on LinkedIn</Trans>
+                        </span>
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={handleCopyLink}>
                         <Copy className="mr-2 h-4 w-4" />
-                        <span>{copyStatus}</span>
+                        <span>{copyLabel}</span>
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -351,7 +387,7 @@ function SearchControls() {
                       size="sm"
                       onClick={() => setViewMode("table")}
                     >
-                      Table
+                      <Trans>Table</Trans>
                     </Button>
                     <Button
                       variant={viewMode === "cards" ? "secondary" : "ghost"}
@@ -363,7 +399,7 @@ function SearchControls() {
                       size="sm"
                       onClick={() => setViewMode("cards")}
                     >
-                      Cards
+                      <Trans>Cards</Trans>
                     </Button>
                   </div>
                 </div>
@@ -374,7 +410,9 @@ function SearchControls() {
 
               {!errorState.isVisible && !isLoading && totalHits === 0 && (
                 <div className="my-8">
-                  <p>No records match.</p>
+                  <p>
+                    <Trans>No records match.</Trans>
+                  </p>
                 </div>
               )}
 
@@ -400,12 +438,7 @@ function SearchControls() {
                     }}
                   />
                   <HitsPerPage
-                    items={[
-                      { label: "10 per page", value: 10 },
-                      { label: "25 per page", value: 25, default: true },
-                      { label: "50 per page", value: 50 },
-                      { label: "100 per page", value: 100 },
-                    ]}
+                    items={hitsPerPageItems}
                     classNames={{
                       root: "flex items-center",
                       select:
@@ -417,20 +450,22 @@ function SearchControls() {
             </>
           ) : (
             <p className="mt-8 text-lg">
-              Try{" "}
-              <a
-                className="text-primary underline underline-offset-4"
-                href="?records%5Bquery%5D=Management%20Consulting&records%5BrefinementList%5D%5Bfiscal_year%5D%5B0%5D=2024-2025&records%5BrefinementList%5D%5Bfiscal_year%5D%5B1%5D=2020-2021&records%5BrefinementList%5D%5Bfiscal_year%5D%5B2%5D=2023-2024&records%5BrefinementList%5D%5Bfiscal_year%5D%5B3%5D=2021-2022&records%5BrefinementList%5D%5Bfiscal_year%5D%5B4%5D=2022-2023"
-              >
-                management consulting since 2020
-              </a>{" "}
-              or{" "}
-              <a
-                href="?records%5Bquery%5D=Wine"
-                className="text-primary underline underline-offset-4"
-              >
-                wine
-              </a>
+              <Trans>
+                Try{" "}
+                <a
+                  className="text-primary underline underline-offset-4"
+                  href="?records%5Bquery%5D=Management%20Consulting&records%5BrefinementList%5D%5Bfiscal_year%5D%5B0%5D=2024-2025&records%5BrefinementList%5D%5Bfiscal_year%5D%5B1%5D=2020-2021&records%5BrefinementList%5D%5Bfiscal_year%5D%5B2%5D=2023-2024&records%5BrefinementList%5D%5Bfiscal_year%5D%5B3%5D=2021-2022&records%5BrefinementList%5D%5Bfiscal_year%5D%5B4%5D=2022-2023"
+                >
+                  management consulting since 2020
+                </a>{" "}
+                or{" "}
+                <a
+                  href="?records%5Bquery%5D=GC%20Strategies"
+                  className="text-primary underline underline-offset-4"
+                >
+                  GC Strategies
+                </a>
+              </Trans>
             </p>
           )}
         </div>

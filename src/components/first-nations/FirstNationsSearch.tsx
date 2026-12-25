@@ -2,8 +2,9 @@
 
 import { useState, useMemo, useEffect, useRef, memo } from "react";
 import Link from "next/link";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Search } from "lucide-react";
+import { translateDataLabel } from "@/lib/dataLabels";
 import type { FirstNationInfo } from "@/lib/supabase/types";
 import { PaginationControls, paginateItems, useIsMobile } from "./pagination";
 
@@ -136,6 +137,7 @@ export function FirstNationsSearch({
   firstNations,
   lang,
 }: FirstNationsSearchProps) {
+  const { t } = useLingui();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedYear, setSelectedYear] = useState<string>("");
   const [selectedProvince, setSelectedProvince] = useState<string>("");
@@ -267,8 +269,8 @@ export function FirstNationsSearch({
             type="text"
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder="Search First Nations..."
-            aria-label="Search First Nations"
+            placeholder={t`Search First Nations...`}
+            aria-label={t`Search First Nations`}
             className="block w-full pl-10 pr-3 py-3 border border-gray-300 shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-auburn-500 focus:border-auburn-500 text-base"
           />
         </div>
@@ -277,23 +279,23 @@ export function FirstNationsSearch({
           <select
             value={selectedProvince}
             onChange={(e) => handleProvinceChange(e.target.value)}
-            aria-label="Filter by province"
+            aria-label={t`Filter by province`}
             className="block w-full md:w-64 py-3 px-3 border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-auburn-500 focus:border-auburn-500 text-base bg-white"
           >
-            <option value="">All provinces</option>
+            <option value="">{t`All provinces`}</option>
             {availableProvinces.map((province) => (
               <option key={province} value={province}>
-                {PROVINCE_NAMES[province] || province}
+                {translateDataLabel(PROVINCE_NAMES[province] || province, lang)}
               </option>
             ))}
           </select>
           <select
             value={selectedYear}
             onChange={(e) => handleYearChange(e.target.value)}
-            aria-label="Filter by year"
+            aria-label={t`Filter by year`}
             className="block w-full md:w-48 py-3 px-3 border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-auburn-500 focus:border-auburn-500 text-base bg-white"
           >
-            <option value="">All years</option>
+            <option value="">{t`All years`}</option>
             {availableYears.map((year) => (
               <option key={year} value={year}>
                 {formatFiscalYear(year)}
@@ -303,11 +305,11 @@ export function FirstNationsSearch({
           <select
             value={sortBy}
             onChange={(e) => handleSortChange(e.target.value as SortOption)}
-            aria-label="Sort First Nations"
+            aria-label={t`Sort First Nations`}
             className="block w-full md:w-48 py-3 px-3 border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-auburn-500 focus:border-auburn-500 text-base bg-white"
           >
-            <option value="alphabetical">Sort: A-Z</option>
-            <option value="population">Sort: Population</option>
+            <option value="alphabetical">{t`Sort: A-Z`}</option>
+            <option value="population">{t`Sort: Population`}</option>
           </select>
         </div>
       </div>
@@ -336,13 +338,17 @@ export function FirstNationsSearch({
               <span className="inline-flex items-center justify-center w-5 h-5 bg-auburn-700 text-white text-xs font-medium">
                 FS
               </span>
-              <span>Financial Statements</span>
+              <span>
+                <Trans>Financial Statements</Trans>
+              </span>
             </span>
             <span className="inline-flex items-center gap-1">
               <span className="inline-flex items-center justify-center w-5 h-5 bg-auburn-700 text-white text-xs font-medium">
                 R
               </span>
-              <span>Remuneration</span>
+              <span>
+                <Trans>Remuneration</Trans>
+              </span>
             </span>
             <span className="inline-flex items-center gap-1">
               <span className="inline-flex items-center justify-center w-5 h-5 bg-gray-200 text-gray-400 text-xs font-medium">
@@ -351,7 +357,9 @@ export function FirstNationsSearch({
               <span className="inline-flex items-center justify-center w-5 h-5 bg-gray-200 text-gray-400 text-xs font-medium">
                 R
               </span>
-              <span>No data available</span>
+              <span>
+                <Trans>No data available</Trans>
+              </span>
             </span>
           </div>
 
@@ -501,7 +509,10 @@ export const FirstNationCard = memo(function FirstNationCard({
         </div>
         {firstNation.province && (
           <span className="text-sm text-gray-600 ml-2 flex-shrink-0">
-            {PROVINCE_NAMES[firstNation.province] || firstNation.province}
+            {translateDataLabel(
+              PROVINCE_NAMES[firstNation.province] || firstNation.province,
+              lang,
+            )}
           </span>
         )}
       </div>

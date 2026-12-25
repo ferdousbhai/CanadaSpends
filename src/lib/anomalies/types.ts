@@ -56,6 +56,7 @@ export interface MacroAnomalyOptions {
   category?: AnomalyCategory;
   limit?: number;
   includeDataAudit?: boolean;
+  lang?: string;
 }
 
 export interface GranularAnomalyOptions {
@@ -63,4 +64,5 @@ export interface GranularAnomalyOptions {
   awardType?: "grant" | "contract";
   minAmount?: number;
   limit?: number;
+  lang?: string;
 }

@@ -1,4 +1,6 @@
 import { BASE_URL } from "@/lib/constants";
+import { formatCompactCurrency } from "@/components/search/insights";
+import { decodeHtmlEntities } from "@/lib/htmlEntities";
 import {
   FederalSpendingRecord,
   escapeTypesenseFilterValue,
@@ -17,16 +19,10 @@ const DEFAULT_RECENT_FISCAL_YEARS = ["2024-2025", "2023-2024"];
 const STATUTORY_INTERGOV_RECIPIENT =
   /^(PROVINCE OF|GOVERNMENT OF|TERRITORY OF|NUNAVUT TERRITORY|NORTHWEST TERRITORIES|YUKON TERRITORY|NAMES WITHHELD|EMPLOYMENT INSURANCE OPERATING ACCOUNT)/i;
 
-function decodeHtmlEntities(input: string): string {
-  return input
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
-}
-
-function formatDollarsCompact(amount: number): string {
+function formatDollarsCompact(amount: number, lang = "en"): string {
+  if (lang === "fr") {
+    return formatCompactCurrency(amount, "fr");
+  }
   const abs = Math.abs(amount);
   const sign = amount < 0 ? "-" : "";
   if (abs >= 1_000_000_000) {
@@ -46,18 +42,24 @@ function getRecordWebPath(record: FederalSpendingRecord): string {
 
 function buildRecordCitations(
   record: FederalSpendingRecord,
+  lang = "en",
 ): AnomalyCitation[] {
+  const isFr = lang === "fr";
   const webPath = getRecordWebPath(record);
   const citations: AnomalyCitation[] = [
     {
-      label: `Canada Spends record #${record.id} (${record.payer})`,
-      url: `${BASE_URL}${webPath}`,
+      label: isFr
+        ? `Fiche Canada Spends n° ${record.id} (${record.payer})`
+        : `Canada Spends record #${record.id} (${record.payer})`,
+      url: `${BASE_URL}${isFr ? "/fr" : ""}${webPath}`,
       recordId: record.id,
     },
   ];
   if (record.source_url && /^https?:\/\/.+/.test(record.source_url.trim())) {
     citations.push({
-      label: `Open Canada primary disclosure (${record.fiscal_year})`,
+      label: isFr
+        ? `Divulgation Gouvernement ouvert (${record.fiscal_year})`
+        : `Open Canada primary disclosure (${record.fiscal_year})`,
       url: record.source_url.trim(),
       recordId: record.id,
     });
@@ -93,6 +95,8 @@ export function analyzeGranularRecords(
   },
   options: GranularAnomalyOptions = {},
 ): SpendingAnomaly[] {
+  const lang = options.lang ?? "en";
+  const isFr = lang === "fr";
   const anomalies: SpendingAnomaly[] = [];
   const minContractAmount = options.minAmount ?? 500_000_000;
   const minGrantAmount = options.minAmount ?? 15_000_000;
@@ -115,7 +119,10 @@ export function analyzeGranularRecords(
 
     for (const record of topContracts) {
       const recipient = formatVendorLabel(record.recipient);
-      const program = decodeHtmlEntities(record.program || "Federal contract");
+      const payer = decodeHtmlEntities(record.payer);
+      const program = decodeHtmlEntities(
+        record.program || (isFr ? "Contrat fédéral" : "Federal contract"),
+      );
       const descLower = (record.description || "").toLowerCase();
       const hasNegativeAmendmentFlag = descLower.includes("negative amendment");
       const hasOmittedDisclosureFlag = descLower.includes(
@@ -149,11 +156,20 @@ export function analyzeGranularRecords(
         ).toFixed(1),
       );
 
-      const amendmentCaveat = hasNegativeAmendmentFlag
-        ? " Note: the disclosure text flags an omitted negative amendment. Verify the Open Canada proactive disclosure record for a potential sign or data-entry anomaly before quoting the headline dollar amount."
-        : hasOmittedDisclosureFlag
-          ? " Note: this entry was reported as omitted from a prior public disclosure cycle; confirm the original contract date and amendment history in Open Canada."
-          : "";
+      const amountText = formatDollarsCompact(record.amount, lang);
+      const medianText = formatDollarsCompact(contractMedian, lang);
+
+      const amendmentCaveat = isFr
+        ? hasNegativeAmendmentFlag
+          ? " Remarque : la divulgation mentionne une modification négative omise. Vérifier la fiche sur Gouvernement ouvert avant de citer le montant."
+          : hasOmittedDisclosureFlag
+            ? " Remarque : cette entrée a été omise d'un cycle de divulgation antérieur ; confirmer la date initiale et l'historique des modifications sur Gouvernement ouvert."
+            : ""
+        : hasNegativeAmendmentFlag
+          ? " Note: the disclosure text flags an omitted negative amendment. Verify the Open Canada proactive disclosure record for a potential sign or data-entry anomaly before quoting the headline dollar amount."
+          : hasOmittedDisclosureFlag
+            ? " Note: this entry was reported as omitted from a prior public disclosure cycle; confirm the original contract date and amendment history in Open Canada."
+            : "";
 
       anomalies.push({
         id: `granular_large_award:contract:${record.id}`,
@@ -162,20 +178,34 @@ export function analyzeGranularRecords(
         score,
         level: "federal",
         jurisdictionId: "federal/canada/2024",
-        jurisdictionName: "Government of Canada",
-        financialYear: record.fiscal_year || "Recent",
-        headline: `${formatDollarsCompact(record.amount)} federal contract to ${recipient} (${record.payer})`,
-        summary: `Record #${record.id} discloses a ${formatDollarsCompact(record.amount)} contract from ${record.payer} to ${recipient} in FY ${record.fiscal_year} under "${program}".`,
+        jurisdictionName: isFr
+          ? "Gouvernement du Canada"
+          : "Government of Canada",
+        financialYear: record.fiscal_year || (isFr ? "Récent" : "Recent"),
+        headline: isFr
+          ? `Contrat fédéral de ${amountText} attribué à ${recipient} (${payer})`
+          : `${amountText} federal contract to ${recipient} (${payer})`,
+        summary: isFr
+          ? `La fiche n° ${record.id} divulgue un contrat de ${amountText} de ${payer} à ${recipient} en ${record.fiscal_year} dans le cadre de « ${program} ».`
+          : `Record #${record.id} discloses a ${amountText} contract from ${payer} to ${recipient} in FY ${record.fiscal_year} under "${program}".`,
         metricValue: record.amount,
-        metricFormatted: formatDollarsCompact(record.amount),
+        metricFormatted: amountText,
         baselineValue: Math.round(contractMedian),
-        baselineFormatted: `${formatDollarsCompact(contractMedian)} (top-${contracts.length} contract median)`,
+        baselineFormatted: isFr
+          ? `${medianText} (médiane des ${contracts.length} plus gros contrats)`
+          : `${medianText} (top-${contracts.length} contract median)`,
         deltaPct,
-        contentAngle: hasNegativeAmendmentFlag
-          ? `Audit Open Canada disclosure #${record.id}: confirm whether this ${formatDollarsCompact(record.amount)} entry to ${recipient} is a real contract total or a negative-amendment reporting error.`
-          : `Examine deliverables, procurement competitiveness, and multi-year payout schedule for ${record.payer}'s ${formatDollarsCompact(record.amount)} contract with ${recipient}.`,
-        caveat: `Proactive disclosure amounts often represent total multi-year contract ceilings (including amendments), not cash disbursed in a single fiscal year.${amendmentCaveat}`,
-        citations: buildRecordCitations(record),
+        contentAngle: isFr
+          ? hasNegativeAmendmentFlag
+            ? `Vérifier la divulgation n° ${record.id} sur Gouvernement ouvert pour confirmer si ce montant de ${amountText} attribué à ${recipient} est un total réel ou une erreur de saisie liée à une modification négative.`
+            : `Examiner les livrables, la concurrence lors de l'appel d'offres et le calendrier pluriannuel de ce contrat de ${amountText} (${payer}) avec ${recipient}.`
+          : hasNegativeAmendmentFlag
+            ? `Audit Open Canada disclosure #${record.id}: confirm whether this ${amountText} entry to ${recipient} is a real contract total or a negative-amendment reporting error.`
+            : `Examine deliverables, procurement competitiveness, and multi-year payout schedule for ${payer}'s ${amountText} contract with ${recipient}.`,
+        caveat: isFr
+          ? `Les montants divulgués représentent souvent les plafonds pluriannuels totaux des contrats (modifications incluses), et non les sommes déboursées au cours d'un seul exercice.${amendmentCaveat}`
+          : `Proactive disclosure amounts often represent total multi-year contract ceilings (including amendments), not cash disbursed in a single fiscal year.${amendmentCaveat}`,
+        citations: buildRecordCitations(record, lang),
         webPath: getRecordWebPath(record),
       });
     }
@@ -203,7 +233,7 @@ export function analyzeGranularRecords(
       };
       entry.records.push(record);
       entry.totalAmount += record.amount;
-      if (record.payer) entry.payers.add(record.payer);
+      if (record.payer) entry.payers.add(decodeHtmlEntities(record.payer));
       if (record.fiscal_year) entry.fiscalYears.add(record.fiscal_year);
       byVendor.set(key, entry);
     }
@@ -226,7 +256,9 @@ export function analyzeGranularRecords(
           ? Number(((entry.totalAmount / totalPoolAmount) * 100).toFixed(1))
           : 0;
       const payersList = [...entry.payers];
-      const fyLabel = [...entry.fiscalYears].sort().join(", ") || "Recent";
+      const fyLabel =
+        [...entry.fiscalYears].sort().join(", ") ||
+        (isFr ? "Récent" : "Recent");
 
       const severity: AnomalySeverity =
         entry.records.length >= 4 || entry.totalAmount >= 2_000_000_000
@@ -244,17 +276,24 @@ export function analyzeGranularRecords(
         ).toFixed(1),
       );
 
+      const totalText = formatDollarsCompact(entry.totalAmount, lang);
+      const poolText = formatDollarsCompact(totalPoolAmount, lang);
+
       const citations: AnomalyCitation[] = entry.records
         .slice(0, 3)
         .map((r) => ({
-          label: `Record #${r.id}: ${formatDollarsCompact(r.amount)} (${r.payer}, FY ${r.fiscal_year})`,
-          url: `${BASE_URL}${getRecordWebPath(r)}`,
+          label: isFr
+            ? `Fiche n° ${r.id} : ${formatDollarsCompact(r.amount, "fr")} (${decodeHtmlEntities(r.payer)}, ${r.fiscal_year})`
+            : `Record #${r.id}: ${formatDollarsCompact(r.amount)} (${decodeHtmlEntities(r.payer)}, FY ${r.fiscal_year})`,
+          url: `${BASE_URL}${isFr ? "/fr" : ""}${getRecordWebPath(r)}`,
           recordId: r.id,
         }));
       const sourceUrl = entry.records.find((r) => r.source_url)?.source_url;
       if (sourceUrl && /^https?:\/\/.+/.test(sourceUrl)) {
         citations.push({
-          label: "Open Canada proactive contract disclosures",
+          label: isFr
+            ? "Divulgation proactive des contrats (Gouvernement ouvert)"
+            : "Open Canada proactive contract disclosures",
           url: sourceUrl,
           recordId: entry.records[0].id,
         });
@@ -267,18 +306,31 @@ export function analyzeGranularRecords(
         score,
         level: "federal",
         jurisdictionId: "federal/canada/2024",
-        jurisdictionName: "Government of Canada",
+        jurisdictionName: isFr
+          ? "Gouvernement du Canada"
+          : "Government of Canada",
         financialYear: fyLabel,
-        headline: `${entry.displayName} holds ${entry.records.length} of the top ${contracts.length} recent federal contracts (${formatDollarsCompact(entry.totalAmount)} combined)`,
-        summary: `${entry.displayName} appears ${entry.records.length} times among the top ${contracts.length} disclosed federal contracts (${fyLabel}), totaling ${formatDollarsCompact(entry.totalAmount)} (${shareOfTopPct}% of this top-${contracts.length} pool) across ${payersList.join(", ")}.`,
+        headline: isFr
+          ? `${entry.displayName} détient ${entry.records.length} des ${contracts.length} plus gros contrats fédéraux récents (${totalText} au total)`
+          : `${entry.displayName} holds ${entry.records.length} of the top ${contracts.length} recent federal contracts (${totalText} combined)`,
+        summary: isFr
+          ? `${entry.displayName} figure ${entry.records.length} fois parmi les ${contracts.length} plus gros contrats fédéraux divulgués (${fyLabel}), pour un total de ${totalText} (${shareOfTopPct.toFixed(1).replace(".", ",")} % de cet ensemble) auprès de ${payersList.join(", ")}.`
+          : `${entry.displayName} appears ${entry.records.length} times among the top ${contracts.length} disclosed federal contracts (${fyLabel}), totaling ${totalText} (${shareOfTopPct}% of this top-${contracts.length} pool) across ${payersList.join(", ")}.`,
         metricValue: Number(entry.totalAmount.toFixed(2)),
-        metricFormatted: `${formatDollarsCompact(entry.totalAmount)} (${entry.records.length} awards)`,
+        metricFormatted: isFr
+          ? `${totalText} (${entry.records.length} contrats)`
+          : `${totalText} (${entry.records.length} awards)`,
         baselineValue: Math.round(totalPoolAmount),
-        baselineFormatted: `${formatDollarsCompact(totalPoolAmount)} top-${contracts.length} pool`,
+        baselineFormatted: isFr
+          ? `${poolText} (ensemble des ${contracts.length} premiers)`
+          : `${poolText} top-${contracts.length} pool`,
         deltaPct: shareOfTopPct,
-        contentAngle: `Review why ${entry.displayName} won ${entry.records.length} major awards (${formatDollarsCompact(entry.totalAmount)}) across ${payersList.join(", ")}, checking sole-source vs competitive bidding flags and amendment histories.`,
-        caveat:
-          "Concentration in top federal contracts is common in specialized sectors (defence platforms, shipbuilding, national telecom infrastructure, and major construction). Disclosed figures represent contract and amendment ceilings rather than annual cash outlays.",
+        contentAngle: isFr
+          ? `Vérifier pourquoi ${entry.displayName} a remporté ${entry.records.length} contrats majeurs (${totalText}) auprès de ${payersList.join(", ")}, en examinant les appels d'offres concurrentiels et l'historique des modifications.`
+          : `Review why ${entry.displayName} won ${entry.records.length} major awards (${totalText}) across ${payersList.join(", ")}, checking sole-source vs competitive bidding flags and amendment histories.`,
+        caveat: isFr
+          ? "Une forte concentration est courante dans des secteurs spécialisés (défense, construction navale, télécommunications et grands chantiers). Les montants représentent les plafonds des contrats et modifications plutôt que les décaissements annuels."
+          : "Concentration in top federal contracts is common in specialized sectors (defence platforms, shipbuilding, national telecom infrastructure, and major construction). Disclosed figures represent contract and amendment ceilings rather than annual cash outlays.",
         citations,
         webPath: `/search?records%5Bquery%5D=${encodeURIComponent(entry.displayName)}`,
       });
@@ -302,7 +354,10 @@ export function analyzeGranularRecords(
 
     for (const record of topGrants) {
       const recipient = formatVendorLabel(record.recipient);
-      const program = decodeHtmlEntities(record.program || "Federal grant");
+      const payer = decodeHtmlEntities(record.payer);
+      const program = decodeHtmlEntities(
+        record.program || (isFr ? "Subvention fédérale" : "Federal grant"),
+      );
       const deltaPct =
         grantMedian > 0
           ? Number(
@@ -327,6 +382,9 @@ export function analyzeGranularRecords(
         ).toFixed(1),
       );
 
+      const amountText = formatDollarsCompact(record.amount, lang);
+      const medianText = formatDollarsCompact(grantMedian, lang);
+
       anomalies.push({
         id: `granular_large_award:grant:${record.id}`,
         category: "granular_large_award",
@@ -334,19 +392,30 @@ export function analyzeGranularRecords(
         score,
         level: "federal",
         jurisdictionId: "federal/canada/2024",
-        jurisdictionName: "Government of Canada",
-        financialYear: record.fiscal_year || "Recent",
-        headline: `${formatDollarsCompact(record.amount)} federal grant/transfer to ${recipient} (${record.payer})`,
-        summary: `Record #${record.id} discloses a ${formatDollarsCompact(record.amount)} federal transfer/grant from ${record.payer} to ${recipient} in FY ${record.fiscal_year} for "${program}".`,
+        jurisdictionName: isFr
+          ? "Gouvernement du Canada"
+          : "Government of Canada",
+        financialYear: record.fiscal_year || (isFr ? "Récent" : "Recent"),
+        headline: isFr
+          ? `Subvention ou transfert fédéral de ${amountText} à ${recipient} (${payer})`
+          : `${amountText} federal grant/transfer to ${recipient} (${payer})`,
+        summary: isFr
+          ? `La fiche n° ${record.id} divulgue un transfert ou une subvention fédérale de ${amountText} de ${payer} à ${recipient} en ${record.fiscal_year} pour « ${program} ».`
+          : `Record #${record.id} discloses a ${amountText} federal transfer/grant from ${payer} to ${recipient} in FY ${record.fiscal_year} for "${program}".`,
         metricValue: record.amount,
-        metricFormatted: formatDollarsCompact(record.amount),
+        metricFormatted: amountText,
         baselineValue: Math.round(grantMedian),
-        baselineFormatted: `${formatDollarsCompact(grantMedian)} (top-${grants.length} grant median)`,
+        baselineFormatted: isFr
+          ? `${medianText} (médiane des ${grants.length} plus grosses subventions)`
+          : `${medianText} (top-${grants.length} grant median)`,
         deltaPct,
-        contentAngle: `Trace the outcomes and sub-recipients behind ${record.payer}'s ${formatDollarsCompact(record.amount)} award to ${recipient} under "${program}".`,
-        caveat:
-          "Large federal transfer payments to associations, health authorities, and research networks are frequently pass-through or multi-institution funding envelopes redistributed across local municipalities, hospitals, or universities.",
-        citations: buildRecordCitations(record),
+        contentAngle: isFr
+          ? `Suivre les résultats et les sous-bénéficiaires de cet octroi de ${amountText} (${payer}) à ${recipient} dans le programme « ${program} ».`
+          : `Trace the outcomes and sub-recipients behind ${payer}'s ${amountText} award to ${recipient} under "${program}".`,
+        caveat: isFr
+          ? "Les paiements de transfert importants aux associations, régies de la santé et réseaux de recherche sont souvent des enveloppes redistribuées à des municipalités, hôpitaux ou universités."
+          : "Large federal transfer payments to associations, health authorities, and research networks are frequently pass-through or multi-institution funding envelopes redistributed across local municipalities, hospitals, or universities.",
+        citations: buildRecordCitations(record, lang),
         webPath: getRecordWebPath(record),
       });
     }
@@ -399,7 +468,7 @@ export async function detectGranularAnomalies(
 
     let contracts = contractsRes?.hits ?? [];
     const seenGrantIds = new Set<string>();
-    let grants: FederalSpendingRecord[] = [];
+    const grants: FederalSpendingRecord[] = [];
     for (const hit of [
       ...(transfersRes?.hits ?? []),
       ...(researchGrantsRes?.hits ?? []),
@@ -426,7 +495,7 @@ export async function detectGranularAnomalies(
         sortBy: "amount:desc",
         perPage: 50,
       });
-      grants = fallback.hits;
+      grants.push(...fallback.hits);
     }
 
     return analyzeGranularRecords({ contracts, grants }, options);

@@ -2,7 +2,7 @@
 
 import { I18nProvider } from "@lingui/react";
 import { type Messages, setupI18n } from "@lingui/core";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Props = {
   children: React.ReactNode;
@@ -21,5 +21,15 @@ export function LinguiClientProvider({
       messages: { [initialLocale]: initialMessages },
     });
   });
+
+  useEffect(() => {
+    if (i18n.locale !== initialLocale) {
+      i18n.loadAndActivate({
+        locale: initialLocale,
+        messages: initialMessages,
+      });
+    }
+  }, [i18n, initialLocale, initialMessages]);
+
   return <I18nProvider i18n={i18n}>{children}</I18nProvider>;
 }

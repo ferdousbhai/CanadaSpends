@@ -51,40 +51,30 @@ msgstr "{0} <0>par rapport à {1}</0>"
 
 #. placeholder {0}: perPerson(to)
 #. placeholder {1}: perPerson(from)
-#: src/components/home/HomeFindings.tsx:62
-#: src/components/home/HomeFindings.tsx:68
+#: src/components/home/HomeFindings.tsx:63
+#: src/components/home/HomeFindings.tsx:69
 msgid "{0} against {1}"
 msgstr "{0} contre {1}"
 
 #. placeholder {0}: perPerson(flow.perPersonCad)
-#: src/components/home/SpendingInstrument.tsx:339
+#: src/components/home/SpendingInstrument.tsx:336
 msgid "{0} each"
 msgstr "{0}/pers."
 
+#. placeholder {0}: liveGranular.length
+#: src/components/LeadsDashboard.tsx:250
+msgid "{0} federal contracts and grants added."
+msgstr "{0} contrats et subventions fédéraux ajoutés."
+
 #. placeholder {0}: firstNations.length
-#: src/components/first-nations/FirstNationsSearch.tsx:322
+#: src/components/first-nations/FirstNationsSearch.tsx:324
 msgid "{0} First Nations with financial data"
 msgstr "{0} Premières Nations avec des données financières"
 
 #. placeholder {0}: filtered.length
-#: src/components/first-nations/RemunerationOverview.tsx:428
+#: src/components/first-nations/RemunerationOverview.tsx:430
 msgid "{0} First Nations with remuneration data"
 msgstr "{0} Premières Nations avec données de rémunération"
-
-#. placeholder {0}: jurisdiction.name
-#: src/components/JurisdictionPageContent.tsx:468
-msgid "{0} Government Departments explained"
-msgstr "Ministères du gouvernement de {0} expliqués"
-
-#. placeholder {0}: jurisdiction.name
-#: src/components/JurisdictionPageContent.tsx:359
-msgid "{0} Government Spending"
-msgstr "Dépenses du gouvernement de {0}"
-
-#. placeholder {0}: jurisdiction.name
-#: src/components/JurisdictionPageContent.tsx:418
-msgid "{0} Government Workforce"
-msgstr "Effectifs du gouvernement de {0}"
 
 #. placeholder {0}: formatWholeDollars(income)
 #. placeholder {1}: formatWholeDollars(deductionTotal)
@@ -98,28 +88,54 @@ msgstr "Revenu brut de {0}, moins la déduction de {1} pour les cotisations boni
 msgid "{0} is a First Nation{1}."
 msgstr "{0} est une Première Nation{1}."
 
+#. placeholder {0}: Math.ceil(article.readingTime.minutes)
+#: src/components/articles/ArticleCard.tsx:82
+msgid "{0} min read"
+msgstr "{0} min de lecture"
+
+#. placeholder {0}: filteredLeads.length
+#. placeholder {1}: allLeads.length
+#: src/components/LeadsDashboard.tsx:549
+msgid "{0} of {1}"
+msgstr "{0} sur {1}"
+
+#. placeholder {0}: formatCount(summary.visibleCount, lang)
+#. placeholder {1}: formatCount(summary.matchingRecords, lang)
+#: src/components/search/SearchInsightsBar.tsx:133
+msgid "{0} of {1} shown"
+msgstr "{0} sur {1} affichés"
+
 #. placeholder {0}: formatPercent(federalAbatementConfig.rate)
 #: src/app/[lang]/(main)/tax-visualizer/page.tsx:468
 msgid "{0} of federal income tax"
 msgstr "{0} de l'impôt fédéral sur le revenu"
 
 #. placeholder {0}: flow.foldedCount
-#: src/components/home/SpendingInstrument.tsx:66
+#: src/components/home/SpendingInstrument.tsx:63
 msgid "{0} others, net"
 msgstr "{0} autres, net"
 
+#. placeholder {0}: formatShare(growthPercentage, lang, { signed: true })
+#: src/app/[lang]/(main)/federal/spending/page.tsx:49
+msgid "{0} over the last 5 years"
+msgstr "{0} sur les 5 dernières années"
+
+#. placeholder {0}: formatShare(growthPercentage, lang, { signed: true })
+#: src/app/[lang]/(main)/federal/budget/page.tsx:46
+msgid "{0} over the last year"
+msgstr "{0} au cours de la dernière année"
+
 #. placeholder {0}: money(from)
 #. placeholder {1}: money(to)
-#: src/components/home/HomeFindings.tsx:49
-#: src/components/home/HomeFindings.tsx:56
+#: src/components/home/HomeFindings.tsx:50
+#: src/components/home/HomeFindings.tsx:57
 msgid "{0} to {1}"
 msgstr "de {0} à {1}"
 
-#. placeholder {0}: jurisdiction.name
-#. placeholder {1}: jurisdiction.financialYear
-#: src/components/JurisdictionPageContent.tsx:364
-msgid "{0}'s Revenue and Spending in Financial Year {1}"
-msgstr "Revenus et dépenses de {0} pour l'exercice financier {1}"
+#. placeholder {0}: startIndex + 1
+#: src/components/first-nations/pagination.tsx:162
+msgid "{0}–{endIndex} of {totalItems}"
+msgstr "{0}–{endIndex} sur {totalItems}"
 
 #. placeholder {0}: firstNation.name
 #: src/app/[lang]/(main)/first-nations/[bcid]/page.tsx:70
@@ -131,11 +147,41 @@ msgstr "{0}{provinceSuffix} - Aucune donnée financière n'est actuellement disp
 msgid "{0}% marginal"
 msgstr "taux marginal de {0} %"
 
-#: src/components/home/HomeFindings.tsx:48
+#: src/components/JurisdictionPageContent.tsx:135
+msgid "{balanceAmount} deficit"
+msgstr "déficit de {balanceAmount}"
+
+#: src/components/JurisdictionPageContent.tsx:133
+msgid "{balanceAmount} surplus"
+msgstr "excédent de {balanceAmount}"
+
+#: src/components/home/HomeFindings.tsx:49
 msgid "{department}, one-year change"
 msgstr "{department}, variation sur un an"
 
-#: src/components/home/SpendingInstrument.tsx:73
+#: src/components/JurisdictionPageContent.tsx:466
+msgid "{displayName} Government Departments explained"
+msgstr "Ministères et services ({displayName})"
+
+#: src/components/JurisdictionPageContent.tsx:359
+msgid "{displayName} Government Spending"
+msgstr "Dépenses publiques : {displayName}"
+
+#: src/app/[lang]/(main)/municipal/[province]/[municipality]/page.tsx:60
+#: src/app/[lang]/(main)/provincial/[province]/page.tsx:53
+msgid "{displayName} Government Spending | Canada Spends"
+msgstr "Dépenses publiques : {displayName} | Canada Spends"
+
+#: src/components/JurisdictionPageContent.tsx:418
+msgid "{displayName} Government Workforce"
+msgstr "Effectif public : {displayName}"
+
+#. placeholder {0}: jurisdiction.financialYear
+#: src/components/JurisdictionPageContent.tsx:364
+msgid "{displayName}'s Revenue and Spending in Financial Year {0}"
+msgstr "Revenus et dépenses ({displayName}) pour l'exercice {0}"
+
+#: src/components/home/SpendingInstrument.tsx:70
 msgid "{name} spending, {year}"
 msgstr "{name}, dépenses {year}"
 
@@ -155,8 +201,8 @@ msgstr "{name}, dépenses {year}"
 #: src/app/[lang]/(main)/provincial/[province]/[year]/departments/[department]/page.tsx:285
 #: src/app/[lang]/(main)/provincial/[province]/[year]/departments/[department]/page.tsx:324
 #: src/app/[lang]/(main)/provincial/[province]/[year]/departments/[department]/page.tsx:388
-#: src/components/JurisdictionPageContent.tsx:500
-#: src/components/JurisdictionPageContent.tsx:542
+#: src/components/JurisdictionPageContent.tsx:496
+#: src/components/JurisdictionPageContent.tsx:538
 msgid "{paragraph}"
 msgstr "{paragraph}"
 
@@ -204,9 +250,13 @@ msgstr "Montant personnel de base – {title}"
 msgid "{title}: see how it would change your taxes"
 msgstr "{title} : voyez l'effet sur vos impôts"
 
+#: src/components/RefinementListCombobox.tsx:71
+msgid "+{extraCount} more"
+msgstr "+{extraCount} autres"
+
 #. placeholder {0}: money(combined)
 #. placeholder {1}: budgets.length
-#: src/components/home/SpendingInstrument.tsx:195
+#: src/components/home/SpendingInstrument.tsx:192
 msgid "<0>{0}</0> across {1} budgets"
 msgstr "<0>{0}</0> dans {1} budgets"
 
@@ -218,11 +268,11 @@ msgstr "<0>Ministre des Affaires étrangères</0> : Responsable de la diplomatie
 msgid "<0>Minister of International Trade</0>: Oversees Canada's trade negotiations, export promotion, and economic policy engagement."
 msgstr "<0>Ministre du Commerce international</0> : Supervise les négociations commerciales du Canada, la promotion des exportations et l'engagement en matière de politique économique."
 
-#: src/components/home/SpendingInstrument.tsx:372
+#: src/components/home/SpendingInstrument.tsx:369
 msgid "<0>Search {records} <1>federal </1>contracts and grants</0>"
 msgstr "<0>Rechercher parmi {records} contrats et subventions<1> fédéraux</1></0>"
 
-#: src/components/home/SpendingInstrument.tsx:365
+#: src/components/home/SpendingInstrument.tsx:362
 msgid "<0>Search <1>federal </1>contracts and grants</0>"
 msgstr "<0>Rechercher des contrats et subventions<1> fédéraux</1></0>"
 
@@ -237,15 +287,31 @@ msgstr "10 ministères gouvernementaux représentaient 73,2 % des dépenses féd
 msgid "10 government departments accounted for 73.2% of federal spending in FY 2024."
 msgstr "10 ministères gouvernementaux représentaient 73,2 % des dépenses fédérales pour l'exercice 2024."
 
+#: src/components/Search.tsx:220
+msgid "10 per page"
+msgstr "10 par page"
+
+#: src/components/Search.tsx:223
+msgid "100 per page"
+msgstr "100 par page"
+
 #: src/app/[lang]/(main)/tax-visualizer/page.tsx:79
 msgid "100,000"
 msgstr "100 000"
+
+#: src/components/Search.tsx:221
+msgid "25 per page"
+msgstr "25 par page"
 
 #: src/components/tax-simulator/TaxSimulator.tsx:281
 msgid "40% federal rate over $500k"
 msgstr "Taux fédéral de 40 % au-delà de 500 000 $"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:182
+#: src/components/Search.tsx:222
+msgid "50 per page"
+msgstr "50 par page"
+
+#: src/app/[lang]/(main)/federal/spending/page.tsx:195
 #: src/app/[lang]/(main)/spending/page.tsx:172
 msgid "80% of employees are in permanent roles"
 msgstr "80 % des employés occupent des postes permanents"
@@ -253,6 +319,10 @@ msgstr "80 % des employés occupent des postes permanents"
 #: src/components/tax-simulator/TaxSimulator.tsx:565
 msgid "A change to {referenceName} law"
 msgstr "Un changement aux règles fiscales ({referenceName})"
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:142
+msgid "a commentary on how funds are spent"
+msgstr "un commentaire sur l'utilisation des fonds"
 
 #: src/app/[lang]/(main)/federal/spending/employment-and-social-development-canada/page.tsx:37
 msgid "A look at how Employment and Social Development Canada spends its budget"
@@ -309,6 +379,10 @@ msgstr "Un aperçu de la façon dont Transports Canada dépense son budget"
 #: src/app/[lang]/(main)/federal/spending/veterans-affairs/page.tsx:34
 msgid "A look at how Veterans Affairs Canada spends its budget"
 msgstr "Un aperçu de la façon dont Anciens Combattants Canada dépense son budget"
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:139
+msgid "a performance ranking"
+msgstr "un classement de performance"
 
 #: src/app/[lang]/(main)/federal/spending/global-affairs-canada/page.tsx:187
 msgid "A significant portion of GAC's budget supports Canada's international development assistance, with key programs focused on climate adaptation, gender equality, and health initiatives in developing nations. The department also facilitates economic diplomacy and trade agreements that benefit Canadian businesses and secure investment opportunities abroad."
@@ -381,13 +455,25 @@ msgstr "Acquisition de terrains, de bâtiments et de travaux"
 msgid "Acquisition of Machinery and Equipment"
 msgstr "Acquisition de machines et d'équipement"
 
+#: src/components/ResultsTable.tsx:48
+msgid "Action"
+msgstr "Action"
+
 #: src/components/tax-simulator/TaxSimulator.tsx:196
 msgid "Add bracket"
 msgstr "Ajouter une tranche"
 
+#: src/components/LeadsDashboard.tsx:403
+msgid "Add federal contracts"
+msgstr "Ajouter les contrats fédéraux"
+
 #: src/components/tax-simulator/TaxSimulator.tsx:560
 msgid "Add to the comparison"
 msgstr "Ajouter à la comparaison"
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:184
+msgid "Additionally, we have started normalizing government entities under a single ID system so that datasets are easier to join together from different publishers."
+msgstr "Nous avons également commencé à normaliser les entités publiques sous un identifiant unique afin de croiser plus facilement les jeux de données provenant de sources différentes."
 
 #: src/app/[lang]/(main)/federal/spending/SalaryDistributionChart.tsx:126
 msgid "Adjust for inflation (2025 dollars)"
@@ -397,7 +483,7 @@ msgstr "Ajuster pour l'inflation (dollars de 2025)"
 msgid "Adjust sliders to see how department spending reductions affect the overall Fall 2025 Budget. The Minister of Finance has asked departments to reduce spending by 7.5% in 2026-27, 10% in 2027-28, and 15% in 2028-29."
 msgstr "Ajustez les curseurs pour voir comment les réductions des dépenses ministérielles affectent le budget global de l'automne 2025. Le ministre des Finances a demandé aux ministères de réduire les dépenses de 7,5 % en 2026-27, de 10 % en 2027-28 et de 15 % en 2028-29."
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:193
+#: src/app/[lang]/(main)/federal/spending/page.tsx:206
 #: src/app/[lang]/(main)/spending/page.tsx:183
 msgid "Age"
 msgstr "Âge"
@@ -406,7 +492,7 @@ msgstr "Âge"
 msgid "Agriculture"
 msgstr "Agriculture"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:270
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:378
 msgid "Aid Type"
 msgstr "Type d'aide"
 
@@ -427,6 +513,7 @@ msgid "Alberta STP"
 msgstr "TCS Alberta"
 
 #: src/components/home/BudgetAtlas.tsx:38
+#: src/components/LeadsDashboard.tsx:153
 msgid "All"
 msgstr "Tous"
 
@@ -448,21 +535,26 @@ msgid "All expenses incurred during the fiscal year including program delivery, 
 msgstr "Toutes les dépenses engagées au cours de l'exercice financier, y compris la prestation de programmes, l'administration et les coûts d'immobilisations."
 
 #: src/app/[lang]/(main)/budget/page.tsx:270
-#: src/app/[lang]/(main)/federal/budget/page.tsx:309
+#: src/app/[lang]/(main)/federal/budget/page.tsx:319
 msgid "All government budget data is sourced from official databases, but due to the complexity of these systems, occasional errors may occur despite our best efforts. This page is also based on government memos and leaks, so it is not an official release of the Fall 2025 Budget. We aim to make this information more accessible and accurate, and we welcome feedback. If you notice any issues, please let us know <0>here</0>. We appreciate it and will work to address them promptly."
 msgstr "Les données budgétaires proviennent de bases de données officielles, mais leur complexité peut entraîner des erreurs occasionnelles malgré tous nos efforts. Cette page s'appuie aussi sur des notes de service et des fuites gouvernementales; elle ne constitue donc pas une publication officielle du budget de l'automne 2025. Nous cherchons à rendre cette information plus accessible et plus exacte, et vos commentaires sont les bienvenus. Si vous remarquez un problème, signalez-le <0>ici</0>. Nous vous en remercions et y donnerons suite rapidement."
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:266
+#: src/app/[lang]/(main)/federal/spending/page.tsx:280
 #: src/app/[lang]/(main)/spending/page.tsx:256
-#: src/components/JurisdictionPageContent.tsx:511
+#: src/components/JurisdictionPageContent.tsx:507
 msgid "All government spending data is sourced from official databases, but due to the complexity of these systems, occasional errors may occur despite our best efforts. We aim to make this information more accessible and accurate, and we welcome feedback. If you notice any issues, please let us know <0>here</0>. We appreciate it and will work to address them promptly."
 msgstr "Les données sur les dépenses publiques proviennent de bases de données officielles, mais leur complexité peut entraîner des erreurs occasionnelles malgré tous nos efforts. Nous cherchons à rendre cette information plus accessible et plus exacte, et vos commentaires sont les bienvenus. Si vous remarquez un problème, signalez-le <0>ici</0>. Nous vous en remercions et y donnerons suite rapidement."
 
-#: src/components/JurisdictionPageContent.tsx:186
+#: src/components/JurisdictionPageContent.tsx:191
 msgid "All program and operating spending recorded for the fiscal year."
 msgstr "Toutes les dépenses de programmes et d'exploitation enregistrées pour l'exercice financier."
 
-#: src/components/JurisdictionPageContent.tsx:166
+#: src/components/first-nations/FirstNationsSearch.tsx:285
+#: src/components/first-nations/RemunerationOverview.tsx:400
+msgid "All provinces"
+msgstr "Toutes les provinces"
+
+#: src/components/JurisdictionPageContent.tsx:171
 msgid "All revenue collected during the fiscal year, including taxes, transfers, and other sources."
 msgstr "Tous les revenus collectés pendant l'exercice financier, y compris les impôts, les transferts et d'autres sources."
 
@@ -474,15 +566,37 @@ msgstr "Tous les revenus perçus au cours de l'exercice financier, y compris les
 msgid "All the taxes that apply to your income"
 msgstr "Tous les impôts qui s'appliquent à votre revenu"
 
+#: src/components/first-nations/FirstNationsSearch.tsx:298
+#: src/components/first-nations/RemunerationOverview.tsx:413
+msgid "All years"
+msgstr "Toutes les années"
+
+#: src/app/[lang]/(main)/search/[database]/[id]/Contracts.tsx:858
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:66
+#: src/components/ResultsTable.tsx:45
+msgid "Amount"
+msgstr "Montant"
+
+#: src/components/Search.tsx:125
+msgid "Amount (High to Low)"
+msgstr "Montant (décroissant)"
+
+#: src/components/Search.tsx:126
+msgid "Amount (Low to High)"
+msgstr "Montant (croissant)"
+
 #: src/app/[lang]/(main)/budget/page.tsx:62
-#: src/app/[lang]/(main)/federal/budget/page.tsx:63
+#: src/app/[lang]/(main)/federal/budget/page.tsx:68
 msgid "Amount/Change"
 msgstr "Montant/Changement"
 
-#. placeholder {0}: jurisdiction.name
-#: src/components/JurisdictionPageContent.tsx:317
-msgid "Annual government spending per {0} resident"
-msgstr "Dépenses gouvernementales annuelles par résident de {0}"
+#: src/components/first-nations/FirstNationsFAQ.tsx:136
+msgid "an audit of Indigenous governments"
+msgstr "une vérification des gouvernements autochtones"
+
+#: src/components/JurisdictionPageContent.tsx:319
+msgid "Annual government spending per {displayName} resident"
+msgstr "Dépenses publiques annuelles par habitant ({displayName})"
 
 #: src/components/tax-simulator/TaxSimulator.tsx:797
 msgid "Annual income"
@@ -493,20 +607,19 @@ msgid "Annual Income (CAD)"
 msgstr "Revenu annuel (CAD)"
 
 #. placeholder {0}: jurisdiction.financialYear
-#: src/components/JurisdictionPageContent.tsx:273
+#: src/components/JurisdictionPageContent.tsx:278
 msgid "Annual interest expense for {0}"
 msgstr "Dépenses d'intérêts annuelles pour {0}"
 
-#: src/components/JurisdictionPageContent.tsx:261
+#: src/components/JurisdictionPageContent.tsx:266
 msgid "Annual interest payments on outstanding debt. This represents the cost of servicing the province's debt obligations."
 msgstr "Paiements d'intérêts annuels sur la dette en cours. Cela représente le coût du service de la dette de la province."
 
-#. placeholder {0}: jurisdiction.name
-#: src/components/JurisdictionPageContent.tsx:313
-msgid "Annual municipal spending per {0} resident"
-msgstr "Dépenses municipales annuelles par résident de {0}"
+#: src/components/JurisdictionPageContent.tsx:317
+msgid "Annual municipal spending per {displayName} resident"
+msgstr "Dépenses municipales annuelles par habitant ({displayName})"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:173
+#: src/app/[lang]/(main)/federal/spending/page.tsx:185
 #: src/app/[lang]/(main)/spending/page.tsx:163
 msgid "Annual payroll"
 msgstr "Masse salariale annuelle"
@@ -515,11 +628,19 @@ msgstr "Masse salariale annuelle"
 msgid "Another province's current law"
 msgstr "Règles actuelles d'une autre province"
 
+#: src/components/LeadsDashboard.tsx:521
+msgid "Any kind"
+msgstr "Tous les types"
+
+#: src/components/LeadsDashboard.tsx:508
+msgid "Any severity"
+msgstr "Toute gravité"
+
 #: src/app/[lang]/(main)/about/faq.tsx:45
 msgid "Anyone should be able to look up what a government spends and on what. We publish the figures and take no position on them."
 msgstr "Chacun devrait pouvoir vérifier ce qu'un gouvernement dépense et à quoi. Nous publions les chiffres sans prendre position."
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:94
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:159
 msgid "Application ID"
 msgstr "ID de la demande"
 
@@ -532,11 +653,15 @@ msgstr "Appliqué à l'impôt provincial de {0}"
 msgid "Applies"
 msgstr "S'applique"
 
+#: src/components/DownloadResultsButton.tsx:57
+msgid "Apply filters to narrow the result set."
+msgstr "Appliquez des filtres pour restreindre les résultats."
+
 #: src/app/[lang]/(main)/about/faq.tsx:109
 msgid "Are you DOGE?"
 msgstr "Êtes-vous DOGE?"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:180
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:275
 msgid "Area of Research"
 msgstr "Domaine de recherche"
 
@@ -553,8 +678,8 @@ msgid "Articles on Canadian government spending, budgets and public finance."
 msgstr "Articles sur les dépenses publiques, les budgets et les finances publiques au Canada."
 
 #. placeholder {0}: jurisdiction.financialYear
-#: src/components/JurisdictionPageContent.tsx:229
-#: src/components/JurisdictionPageContent.tsx:251
+#: src/components/JurisdictionPageContent.tsx:234
+#: src/components/JurisdictionPageContent.tsx:256
 msgid "As of fiscal year end {0}"
 msgstr "À la fin de l'exercice financier {0}"
 
@@ -569,12 +694,12 @@ msgstr "À la fin de l'exercice financier {fiscalYear}"
 msgid "Assets, liabilities, and net financial position as of the end of fiscal year {fiscalYear}."
 msgstr "Actifs, passifs et situation financière nette à la fin de l'exercice financier {fiscalYear}."
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:166
+#: src/app/[lang]/(main)/federal/spending/page.tsx:177
 #: src/app/[lang]/(main)/spending/page.tsx:156
 msgid "Average annual compensation"
 msgstr "Rémunération annuelle moyenne"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:71
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:136
 msgid "Awarded"
 msgstr "Attribué"
 
@@ -582,13 +707,21 @@ msgstr "Attribué"
 msgid "Back to All Articles"
 msgstr "Retour à tous les articles"
 
+#: src/app/[lang]/(main)/search/[database]/[id]/BackButton.tsx:16
+msgid "Back to Results"
+msgstr "Retour aux résultats"
+
+#: src/components/CompareDashboard.tsx:199
+#: src/components/CompareDashboard.tsx:208
+#: src/components/CompareDashboard.tsx:602
+#: src/components/CompareDashboard.tsx:833
 #: src/components/home/BudgetAtlas.tsx:46
-#: src/components/home/SpendingInstrument.tsx:88
+#: src/components/home/SpendingInstrument.tsx:85
 msgid "Balance"
 msgstr "Solde"
 
 #. placeholder {0}: jurisdiction.financialYear
-#: src/components/JurisdictionPageContent.tsx:157
+#: src/components/JurisdictionPageContent.tsx:162
 msgid "Balance for {0}"
 msgstr "Solde pour {0}"
 
@@ -622,6 +755,10 @@ msgstr "Montants personnels de base de 25 000 $"
 msgid "BC tax reduction credit"
 msgstr "Crédit de réduction d'impôt de la Colombie-Britannique"
 
+#: src/components/first-nations/FirstNationsFAQ.tsx:211
+msgid "Better reporting and visualizations"
+msgstr "Meilleurs rapports et visualisations"
+
 #: src/components/Sankey/index.tsx:291
 msgid "Border Security"
 msgstr "Sécurité frontalière"
@@ -636,7 +773,7 @@ msgstr "Taux de la tranche {0}"
 msgid "Bracket {0} starting income"
 msgstr "Revenu de départ de la tranche {0}"
 
-#: src/lib/dataLabels.ts:12
+#: src/lib/dataLabels.ts:24
 msgid "British Columbia"
 msgstr "Colombie-Britannique"
 
@@ -661,15 +798,16 @@ msgid "Budget 2025"
 msgstr "Budget 2025"
 
 #: src/app/[lang]/(main)/budget/page.tsx:59
-#: src/app/[lang]/(main)/federal/budget/page.tsx:60
+#: src/app/[lang]/(main)/federal/budget/page.tsx:65
 msgid "Budget Impact"
 msgstr "Impact budgétaire"
 
 #: src/app/[lang]/(main)/budget/page.tsx:169
-#: src/app/[lang]/(main)/federal/budget/page.tsx:208
+#: src/app/[lang]/(main)/federal/budget/page.tsx:213
 msgid "Budget Statistics (Projected FY 2025)"
 msgstr "Statistiques budgétaires (exercice 2025 projeté)"
 
+#: src/components/LeadsDashboard.tsx:363
 #: src/components/MainLayout/_components/DesktopNav.tsx:88
 msgid "Budgets"
 msgstr "Budgets"
@@ -769,7 +907,7 @@ msgid "Canada-wide early learning and child care"
 msgstr "Apprentissage et garde des jeunes enfants à l'échelle du Canada"
 
 #: src/app/[lang]/(main)/budget/page.tsx:204
-#: src/app/[lang]/(main)/federal/budget/page.tsx:243
+#: src/app/[lang]/(main)/federal/budget/page.tsx:251
 msgid "Capital Investments"
 msgstr "Investissements en capital"
 
@@ -778,9 +916,13 @@ msgid "Carbon Tax Rebate"
 msgstr "Remboursement de la taxe sur le carbone"
 
 #: src/components/Sankey/index.tsx:768
-#: src/lib/dataLabels.ts:34
+#: src/lib/dataLabels.ts:46
 msgid "Carbon Taxes"
 msgstr "Taxes sur le carbone"
+
+#: src/components/Search.tsx:402
+msgid "Cards"
+msgstr "Cartes"
 
 #: src/components/first-nations/FinancialPositionStats.tsx:171
 msgid "Cash, investments, accounts receivable, and other assets that can be converted to cash."
@@ -804,7 +946,11 @@ msgstr "Changements aux règles de {0} ({provinceName})"
 msgid "Changes to {provinceName} {year} law"
 msgstr "Changements aux règles de {year} ({provinceName})"
 
-#: src/components/first-nations/RemunerationOverview.tsx:531
+#: src/components/Search.tsx:146
+msgid "Check out these Canadian government spending results:"
+msgstr "Consultez ces résultats sur les dépenses du gouvernement canadien :"
+
+#: src/components/first-nations/RemunerationOverview.tsx:533
 msgid "Chief"
 msgstr "Chef"
 
@@ -821,6 +967,12 @@ msgstr "Prestations pour enfants"
 msgid "Choose a province…"
 msgstr "Choisir une province…"
 
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:178
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:194
+msgid "CIHR Research Grant"
+msgstr "Subvention de recherche des IRSC"
+
+#: src/components/CompareDashboard.tsx:392
 #: src/components/home/BudgetAtlas.tsx:41
 #: src/components/MainLayout/nav.ts:61
 msgid "Cities"
@@ -830,6 +982,14 @@ msgstr "Villes"
 msgid "Citizenship + Passports"
 msgstr "Citoyenneté + Passeports"
 
+#: src/components/CompareDashboard.tsx:568
+msgid "City"
+msgstr "Ville"
+
+#: src/components/CompareDashboard.tsx:973
+msgid "City duties differ: Toronto funds transit and social housing. Vancouver, Edmonton and Halifax include taxes they collect for other authorities. Population comes from each report, or Statistics Canada 2024 estimates where a report has none."
+msgstr "Les responsabilités municipales diffèrent : Toronto finance le transport en commun et le logement social. Vancouver, Edmonton et Halifax incluent des taxes perçues pour d'autres administrations. Les populations proviennent de chaque rapport ou des estimations 2024 de Statistique Canada."
+
 #: src/components/first-nations/ClaimsTable.tsx:130
 msgid "Claim"
 msgstr "Revendication"
@@ -838,11 +998,15 @@ msgstr "Revendication"
 msgid "Claims Settlements"
 msgstr "Règlements des revendications"
 
+#: src/components/IndividualRefinementChips.tsx:68
+msgid "Clear all"
+msgstr "Tout effacer"
+
 #: src/components/MainLayout/_components/MobileMenu.tsx:29
 msgid "Close menu"
 msgstr "Fermer le menu"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:170
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:265
 msgid "Co-Applicant(s)"
 msgstr "Co-demandeur(s)"
 
@@ -850,13 +1014,17 @@ msgstr "Co-demandeur(s)"
 msgid "Coastguard Operations"
 msgstr "Opérations de la Garde côtière"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:272
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:380
 msgid "Collaboration Type"
 msgstr "Type de collaboration"
 
 #: src/components/tax-simulator/TaxPaidChart.tsx:133
 msgid "Combined marginal tax rate by income"
 msgstr "Taux marginal d'imposition combiné selon le revenu"
+
+#: src/components/LeadsDashboard.tsx:368
+msgid "Command line"
+msgstr "Ligne de commande"
 
 #: src/components/Sankey/index.tsx:583
 msgid "Communications Security Establishment"
@@ -879,9 +1047,14 @@ msgstr "Sécurité communautaire"
 msgid "Compare"
 msgstr "Comparer"
 
+#: src/app/[lang]/(main)/compare/page.tsx:57
 #: src/app/[lang]/(main)/page.tsx:127
 msgid "Compare budgets"
 msgstr "Comparer les budgets"
+
+#: src/app/[lang]/(main)/compare/page.tsx:26
+msgid "Compare budgets | Canada Spends"
+msgstr "Comparer les budgets | Canada Spends"
 
 #: src/app/[lang]/(main)/first-nations/remuneration/page.tsx:37
 msgid "Compare remuneration data across First Nations from annual reports published under the FNFTA."
@@ -903,21 +1076,21 @@ msgstr "Comparez votre fardeau fiscal total dans toutes les provinces et territo
 msgid "Compared with its current law for {SCENARIO_YEAR}"
 msgstr "Comparé à ses règles actuelles de {SCENARIO_YEAR}"
 
-#: src/components/first-nations/RemunerationOverview.tsx:555
-#: src/components/first-nations/RemunerationOverview.tsx:715
-#: src/components/first-nations/RemunerationOverview.tsx:802
-#: src/components/first-nations/RemunerationOverview.tsx:959
+#: src/components/first-nations/RemunerationOverview.tsx:557
+#: src/components/first-nations/RemunerationOverview.tsx:717
+#: src/components/first-nations/RemunerationOverview.tsx:804
+#: src/components/first-nations/RemunerationOverview.tsx:961
 msgid "Compensation"
 msgstr "Rémunération"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:164
+#: src/app/[lang]/(main)/federal/spending/page.tsx:175
 #: src/app/[lang]/(main)/spending/page.tsx:154
 msgid "Compensation per Employee"
 msgstr "Rémunération par employé"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:81
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:128
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:174
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:146
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:208
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:269
 msgid "Competition Year"
 msgstr "Année de concours"
 
@@ -932,12 +1105,22 @@ msgstr "Connectez-vous depuis un réseau public comme un café ou une bibliothè
 msgid "Contact"
 msgstr "Contact"
 
+#: src/app/[lang]/(main)/search/page.tsx:34
 #: src/components/MainLayout/Footer.tsx:19
 #: src/components/MainLayout/nav.ts:81
 msgid "Contracts and grants"
 msgstr "Contrats et subventions"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:257
+#: src/app/[lang]/(main)/search/page.tsx:17
+msgid "Contracts and grants | Canada Spends"
+msgstr "Contrats et subventions | Canada Spends"
+
+#: src/app/[lang]/(main)/search/[database]/[id]/Contracts.tsx:843
+#: src/app/[lang]/(main)/search/[database]/[id]/Contracts.tsx:885
+msgid "Contracts Over $10k"
+msgstr "Contrats de plus de 10 000 $"
+
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:365
 msgid "Contributing Organization"
 msgstr "Organisation contributrice"
 
@@ -945,12 +1128,33 @@ msgstr "Organisation contributrice"
 msgid "Contributors / Supporters"
 msgstr "Contributeurs / Supporteurs"
 
+#: src/components/CompareDashboard.tsx:415
+#: src/components/LeadsDashboard.tsx:470
+msgid "Copied"
+msgstr "Copié"
+
+#: src/components/Search.tsx:214
+msgid "Copied!"
+msgstr "Copié !"
+
+#: src/components/LeadsDashboard.tsx:472
+msgid "Copy"
+msgstr "Copier"
+
 #: src/app/[lang]/(main)/whistleblowers/page.tsx:116
 msgid "Copy and paste the following .onion address into the Tor Browser:"
 msgstr "Copiez et collez l'adresse .onion suivante dans le navigateur Tor :"
 
+#: src/components/CompareDashboard.tsx:420
+msgid "Copy API URL"
+msgstr "Copier l'URL de l'API"
+
 #: src/components/tax-simulator/ComparisonResults.tsx:292
 msgid "Copy link"
+msgstr "Copier le lien"
+
+#: src/components/Search.tsx:217
+msgid "Copy Link"
 msgstr "Copier le lien"
 
 #: src/components/Sankey/BudgetSankey.tsx:487
@@ -958,7 +1162,7 @@ msgid "Corporate Income Tax"
 msgstr "Impôt sur le revenu des sociétés"
 
 #: src/components/Sankey/index.tsx:750
-#: src/lib/dataLabels.ts:28
+#: src/lib/dataLabels.ts:40
 msgid "Corporate Income Taxes"
 msgstr "Impôts sur le revenu des sociétés"
 
@@ -966,12 +1170,25 @@ msgstr "Impôts sur le revenu des sociétés"
 msgid "Corrections"
 msgstr "Services correctionnels"
 
+#: src/components/search/SearchErrorBanner.tsx:40
+msgid "Could not load search results."
+msgstr "Impossible de charger les résultats de recherche."
+
+#: src/components/search/SearchErrorBanner.tsx:39
+msgid "Could not reach the spending search service."
+msgstr "Impossible de joindre le service de recherche des dépenses."
+
 #: src/components/tax-simulator/ComparisonResults.tsx:269
 msgid "Couldn't copy the link"
 msgstr "Impossible de copier le lien"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:247
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:352
 msgid "Countries"
+msgstr "Pays"
+
+#: src/components/IndividualRefinementChips.tsx:22
+#: src/components/Search.tsx:267
+msgid "Country"
 msgstr "Pays"
 
 #: src/components/Sankey/BudgetSankey.tsx:368
@@ -1033,6 +1250,15 @@ msgstr "Droits de douane à l'importation"
 msgid "Cut the 2nd federal bracket by 3 pts"
 msgstr "Réduire de 3 points la 2e tranche fédérale"
 
+#: src/components/LeadsDashboard.tsx:147
+msgid "Data check"
+msgstr "Vérification des données"
+
+#. placeholder {0}: auditLeads.length
+#: src/components/LeadsDashboard.tsx:545
+msgid "Data checks ({0})"
+msgstr "Vérifications des données ({0})"
+
 #: src/app/[lang]/(main)/federal/spending/department-of-finance/page.tsx:68
 msgid "Data updated March 20, 2025"
 msgstr "Données mises à jour le 20 mars 2025"
@@ -1053,13 +1279,24 @@ msgstr "Données mises à jour le 20 mars 2025"
 msgid "Data updated March 21, 2025"
 msgstr "Données mises à jour le 21 mars 2025"
 
+#: src/components/CompareDashboard.tsx:626
 #: src/components/home/BudgetAtlas.tsx:47
+#: src/components/LeadsDashboard.tsx:144
 msgid "Debt interest"
 msgstr "Intérêts de la dette"
 
 #: src/components/home/HomeFindings.tsx:40
 msgid "Debt interest as a share of revenue"
 msgstr "Intérêts de la dette en part des revenus"
+
+#: src/components/CompareDashboard.tsx:968
+msgid "Debt interest is a share of revenue. Population comes from each report, or Statistics Canada 2024 estimates where a report has none."
+msgstr "Les intérêts de la dette sont exprimés en part des revenus. Les populations proviennent de chaque rapport ou des estimations 2024 de Statistique Canada."
+
+#: src/components/CompareDashboard.tsx:202
+#: src/components/CompareDashboard.tsx:888
+msgid "Debt interest, % of revenue"
+msgstr "Intérêts de la dette, % des revenus"
 
 #: src/app/[lang]/(main)/tax-visualizer/page.tsx:193
 msgid "Deduction for workers"
@@ -1082,8 +1319,9 @@ msgid "Defence Team"
 msgstr "Équipe de la défense"
 
 #: src/app/[lang]/(main)/budget/page.tsx:215
-#: src/app/[lang]/(main)/federal/budget/page.tsx:254
-#: src/components/home/SpendingInstrument.tsx:64
+#: src/app/[lang]/(main)/federal/budget/page.tsx:263
+#: src/components/home/SpendingInstrument.tsx:61
+#: src/components/LeadsDashboard.tsx:145
 msgid "Deficit"
 msgstr "Déficit"
 
@@ -1091,8 +1329,16 @@ msgstr "Déficit"
 msgid "Deficit as a share of revenue"
 msgstr "Déficit en part des revenus"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:78
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:326
+#: src/app/[lang]/(main)/leads/page.tsx:28
+msgid "Deficits, debt interest, one-year swings and per-person gaps in Canadian budgets, each linked to its source document."
+msgstr "Déficits, intérêts de la dette, variations annuelles et écarts par personne dans les budgets canadiens, chacun lié à son document source."
+
+#: src/app/[lang]/(main)/search/[database]/[id]/Contracts.tsx:848
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:59
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:143
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:466
+#: src/components/IndividualRefinementChips.tsx:19
+#: src/components/Search.tsx:244
 msgid "Department"
 msgstr "Ministère"
 
@@ -1121,7 +1367,15 @@ msgstr "Dépenses du ministère"
 msgid "Department Spending Reductions"
 msgstr "Réductions des dépenses ministérielles"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:218
+#: src/components/LeadsDashboard.tsx:142
+msgid "Department, one-year change"
+msgstr "Ministère, variation sur un an"
+
+#: src/components/search/SearchInsightsBar.tsx:147
+msgid "Departments"
+msgstr "Ministères"
+
+#: src/app/[lang]/(main)/federal/spending/page.tsx:231
 #: src/app/[lang]/(main)/spending/page.tsx:208
 msgid "Departments + Agencies"
 msgstr "Ministères + Organismes"
@@ -1138,6 +1392,10 @@ msgstr "Programmation du développement, de la paix + de la sécurité"
 msgid "Development, Peace and Security Programming: $5.37B"
 msgstr "Programmation du développement, de la paix et de la sécurité : 5,37 G$"
 
+#: src/components/CompareDashboard.tsx:792
+msgid "Difference"
+msgstr "Écart"
+
 #: src/components/Sankey/BudgetSankey.tsx:433
 msgid "Direct program expenses"
 msgstr "Dépenses directes des programmes"
@@ -1150,7 +1408,7 @@ msgstr "Les dépenses directes font référence à l'argent alloué aux programm
 msgid "Disaster Relief"
 msgstr "Secours aux sinistrés"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:178
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:273
 msgid "Discipline"
 msgstr "Discipline"
 
@@ -1162,19 +1420,48 @@ msgstr "Les dépenses du MDN ont augmenté moins que les dépenses globales, ce 
 msgid "Do not discuss your submission with anyone or search for related topics on work devices."
 msgstr "Ne discutez pas de votre soumission avec quiconque et ne recherchez pas de sujets connexes sur des appareils professionnels."
 
+#: src/components/first-nations/FirstNationsFAQ.tsx:113
+msgid "Does this tool interpret spending data?"
+msgstr "Cet outil interprète-t-il les données de dépenses ?"
+
+#: src/components/LeadsDashboard.tsx:428
+msgid "Download {label}"
+msgstr "Télécharger ({label})"
+
 #: src/app/[lang]/(main)/whistleblowers/page.tsx:104
 msgid "Download and install the <0>Tor Browser</0> from the official Tor Project website."
 msgstr "Téléchargez et installez le <0>navigateur Tor</0> depuis le site officiel du projet Tor."
+
+#: src/components/CompareDashboard.tsx:404
+#: src/components/DownloadResultsButton.tsx:159
+msgid "Download CSV"
+msgstr "Télécharger en CSV"
+
+#: src/components/DownloadResultsButton.tsx:140
+msgid "Download failed"
+msgstr "Échec du téléchargement"
+
+#: src/components/first-nations/SourceDocumentViewer.tsx:92
+msgid "Download Full Financial Report (PDF)"
+msgstr "Télécharger le rapport financier complet (PDF)"
 
 #: src/components/tax-simulator/ComparisonResults.tsx:331
 msgid "Download image"
 msgstr "Télécharger l'image"
 
+#: src/components/DownloadResultsButton.tsx:158
+msgid "Downloading {downloadedCount}/{hitsToFetchTotal}..."
+msgstr "Téléchargement {downloadedCount}/{hitsToFetchTotal}..."
+
+#: src/components/DownloadResultsButton.tsx:56
+msgid "Downloads are limited to {limitFormatted} results."
+msgstr "Les téléchargements sont limités à {limitFormatted} résultats."
+
 #: src/components/tax-simulator/TaxSimulator.tsx:524
 msgid "Duplicate"
 msgstr "Dupliquer"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:126
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:206
 msgid "Duration"
 msgstr "Durée"
 
@@ -1206,7 +1493,7 @@ msgstr "Économie + Infrastructure"
 msgid "Economy and Standard of Living"
 msgstr "Économie et niveau de vie"
 
-#: src/lib/dataLabels.ts:20
+#: src/lib/dataLabels.ts:32
 msgid "Economy, Innovation, Infrastructure & Transport"
 msgstr "Économie, innovation, infrastructure et transports"
 
@@ -1264,11 +1551,11 @@ msgstr "Assurance-emploi"
 
 #: src/components/Sankey/BudgetSankey.tsx:499
 #: src/components/Sankey/index.tsx:762
-#: src/lib/dataLabels.ts:31
+#: src/lib/dataLabels.ts:43
 msgid "Employment Insurance Premiums"
 msgstr "Cotisations d'assurance-emploi"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:244
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:349
 msgid "End Date"
 msgstr "Date de fin"
 
@@ -1292,6 +1579,10 @@ msgstr "Environnement et Changement climatique"
 #: src/components/Sankey/index.tsx:480
 msgid "Equalization Payments to Provinces"
 msgstr "Paiements de péréquation aux provinces"
+
+#: src/components/Search.tsx:216
+msgid "Error"
+msgstr "Erreur"
 
 #: src/app/[lang]/(main)/federal/spending/employment-and-social-development-canada/MiniSankey.tsx:16
 msgid "ESDC"
@@ -1318,17 +1609,17 @@ msgid "ESDC's share of federal spending in FY 2024 was lower than FY 1995"
 msgstr "La part des dépenses fédérales d'EDSC en 2024 était inférieure à celle de 1995"
 
 #: src/app/[lang]/(main)/budget/page.tsx:217
-#: src/app/[lang]/(main)/federal/budget/page.tsx:256
+#: src/app/[lang]/(main)/federal/budget/page.tsx:265
 msgid "Est. projected budget deficit"
 msgstr "Déficit budgétaire projeté estimé"
 
 #: src/app/[lang]/(main)/budget/page.tsx:177
-#: src/app/[lang]/(main)/federal/budget/page.tsx:216
+#: src/app/[lang]/(main)/federal/budget/page.tsx:221
 msgid "Est. projected government budget"
 msgstr "Budget gouvernemental projeté estimé"
 
 #: src/app/[lang]/(main)/budget/page.tsx:186
-#: src/app/[lang]/(main)/federal/budget/page.tsx:225
+#: src/app/[lang]/(main)/federal/budget/page.tsx:231
 msgid "Est. projected government revenue"
 msgstr "Revenus gouvernementaux projetés estimés"
 
@@ -1372,18 +1663,22 @@ msgstr "Taxe d'accise — Essence d'aviation et carburéacteur"
 msgid "Excise Tax — Gasoline"
 msgstr "Taxe d'accise — Essence"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:249
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:354
 msgid "Executing Agency/Partner"
 msgstr "Agence/Partenaire d'exécution"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:262
+#: src/components/first-nations/FirstNationsFAQ.tsx:200
+msgid "Expanding the scope to municipalities"
+msgstr "Extension aux municipalités"
+
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:370
 msgid "Expected Results"
 msgstr "Résultats attendus"
 
-#: src/components/first-nations/RemunerationOverview.tsx:567
-#: src/components/first-nations/RemunerationOverview.tsx:723
-#: src/components/first-nations/RemunerationOverview.tsx:806
-#: src/components/first-nations/RemunerationOverview.tsx:962
+#: src/components/first-nations/RemunerationOverview.tsx:569
+#: src/components/first-nations/RemunerationOverview.tsx:725
+#: src/components/first-nations/RemunerationOverview.tsx:808
+#: src/components/first-nations/RemunerationOverview.tsx:964
 #: src/components/first-nations/RemunerationTable.tsx:266
 msgid "Expenses"
 msgstr "Dépenses"
@@ -1392,7 +1687,7 @@ msgstr "Dépenses"
 msgid "Explore Canada's federal budget with interactive visualizations and detailed analysis of government revenue and expenditures."
 msgstr "Explorez le budget fédéral du Canada avec des visualisations interactives et une analyse détaillée des revenus et dépenses gouvernementales."
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:238
+#: src/app/[lang]/(main)/federal/spending/page.tsx:252
 #: src/app/[lang]/(main)/spending/page.tsx:228
 msgid "Explore federal employee salary distribution by year and demographic group"
 msgstr "Explorez la répartition des salaires des employés fédéraux par année et groupe démographique"
@@ -1426,7 +1721,7 @@ msgstr "Explorez les données financières des Premières Nations à travers le 
 msgid "Explore other Federal Departments"
 msgstr "Explorer d'autres ministères fédéraux"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:137
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:217
 msgid "External ID"
 msgstr "ID externe"
 
@@ -1447,9 +1742,11 @@ msgstr "Revenus externes"
 msgid "Featured Articles"
 msgstr "Articles en vedette"
 
+#: src/components/CompareDashboard.tsx:461
 #: src/components/home/BudgetAtlas.tsx:39
 #: src/components/JurisdictionComparisonChart.tsx:146
 #: src/components/JurisdictionComparisonChart.tsx:269
+#: src/components/LeadsDashboard.tsx:154
 #: src/components/MainLayout/nav.ts:48
 msgid "Federal"
 msgstr "Fédéral"
@@ -1461,6 +1758,14 @@ msgstr "Impôt fédéral et provincial sur le prochain dollar de revenu d'emploi
 #: src/app/[lang]/(main)/federal/budget/layout.tsx:16
 msgid "Federal Budget 2025 | Canada Spends"
 msgstr "Budget fédéral 2025 | Canada Spends"
+
+#: src/components/LeadsDashboard.tsx:256
+msgid "Federal contracts and grants could not be loaded. Try again in a minute."
+msgstr "Impossible de charger les contrats et subventions fédéraux. Réessayez dans une minute."
+
+#: src/app/[lang]/(main)/search/page.tsx:37
+msgid "Federal contracts, grants and contributions, Global Affairs projects and SSHRC, NSERC and CIHR research funding."
+msgstr "Contrats fédéraux, subventions et contributions, projets d'Affaires mondiales Canada et financement de la recherche du CRSH, du CRSNG et des IRSC."
 
 #: src/app/[lang]/(main)/federal/spending/department-of-finance/page.tsx:178
 msgid "Federal departments often contain other entities including offices, crown corporations and agencies. In FY 2024, Department of Finance entities with the highest expenditures were the Office of the Superintendent of Financial Institutions, Office of the Auditor General, and the Financial Transactions and Reports Analysis Centre of Canada."
@@ -1503,7 +1808,7 @@ msgid "Federal departments often include multiple agencies and service delivery 
 msgstr "Les ministères fédéraux comprennent souvent plusieurs agences et organes de prestation de services. Au cours de l'exercice 2024, les entités d'EDSC ayant les dépenses les plus élevées comprenaient :"
 
 #: src/app/[lang]/(main)/budget/page.tsx:156
-#: src/app/[lang]/(main)/federal/budget/page.tsx:185
+#: src/app/[lang]/(main)/federal/budget/page.tsx:190
 msgid "Federal Fall 2025 Government Budget"
 msgstr "Budget gouvernemental fédéral de l'automne 2025"
 
@@ -1530,7 +1835,7 @@ msgstr "Dépenses du gouvernement fédéral isolées pour l'exercice 2024"
 msgid "Federal income tax"
 msgstr "Impôt fédéral sur le revenu"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:220
+#: src/app/[lang]/(main)/federal/spending/page.tsx:233
 #: src/app/[lang]/(main)/spending/page.tsx:210
 msgid "Federal organizations"
 msgstr "Organisations fédérales"
@@ -1612,6 +1917,15 @@ msgstr "Impôts fédéraux"
 msgid "Federal Total"
 msgstr "Total fédéral"
 
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:413
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:461
+msgid "Federal Transfer"
+msgstr "Transfert fédéral"
+
+#: src/components/LeadsDashboard.tsx:149
+msgid "Federal vendor concentration"
+msgstr "Concentration des fournisseurs fédéraux"
+
 #: src/app/[lang]/(main)/spending/layout.tsx:16
 msgid "Federal workforce and spending"
 msgstr "Effectif et dépenses du gouvernement fédéral"
@@ -1620,11 +1934,21 @@ msgstr "Effectif et dépenses du gouvernement fédéral"
 msgid "Federal, provincial and city budgets by department and per person, and a search of federal contracts and grants."
 msgstr "Budgets fédéral, provinciaux et municipaux par ministère et par personne, et recherche dans les contrats et subventions fédéraux."
 
+#: src/components/first-nations/FirstNationsSearch.tsx:282
+#: src/components/first-nations/RemunerationOverview.tsx:397
+msgid "Filter by province"
+msgstr "Filtrer par province"
+
+#: src/components/first-nations/FirstNationsSearch.tsx:295
+#: src/components/first-nations/RemunerationOverview.tsx:410
+msgid "Filter by year"
+msgstr "Filtrer par année"
+
 #: src/hooks/useDepartments.ts:8
 msgid "Finance Canada"
 msgstr "Finance Canada"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:275
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:383
 msgid "Finance Type"
 msgstr "Type de financement"
 
@@ -1657,6 +1981,10 @@ msgstr "Passifs financiers moins actifs financiers. Une valeur négative indique
 msgid "Financial Position {0}"
 msgstr "Situation financière {0}"
 
+#: src/components/first-nations/FirstNationsSearch.tsx:342
+msgid "Financial Statements"
+msgstr "États financiers"
+
 #: src/app/[lang]/(main)/page.tsx:64
 msgid "Financial statements, chief and council pay"
 msgstr "États financiers, rémunération des chefs et conseils"
@@ -1670,8 +1998,12 @@ msgstr "Résumé financier EF {fiscalYear}"
 msgid "First"
 msgstr "Premier"
 
-#: src/components/first-nations/FirstNationsSearch.tsx:383
-#: src/components/first-nations/RemunerationOverview.tsx:471
+#: src/components/CompareDashboard.tsx:737
+msgid "First jurisdiction"
+msgstr "Première administration"
+
+#: src/components/first-nations/FirstNationsSearch.tsx:391
+#: src/components/first-nations/RemunerationOverview.tsx:473
 msgid "First Nation"
 msgstr "Première Nation"
 
@@ -1702,6 +2034,10 @@ msgstr "Données financières des Premières Nations"
 msgid "First Nations Financial Data | Canada Spends"
 msgstr "Données financières des Premières Nations | Canada Spends"
 
+#: src/components/first-nations/FirstNationsFAQ.tsx:74
+msgid "First Nations funding is spread across many federal and provincial departments and reporting systems. That fragmentation makes it hard to see what was promised, what was delivered, and where delays or gaps exist. This tool makes those funding flows easier to find, understand, and track."
+msgstr "Le financement des Premières Nations est réparti entre plusieurs ministères fédéraux et provinciaux et divers systèmes de reddition de comptes. Cette fragmentation rend difficile le suivi des sommes promises et versées. Cet outil facilite la recherche, la compréhension et le suivi de ces flux financiers."
+
 #: src/app/[lang]/(main)/first-nations/remuneration/page.tsx:66
 msgid "First Nations Remuneration Overview"
 msgstr "Aperçu de la rémunération des Premières Nations"
@@ -1715,11 +2051,20 @@ msgstr "Aperçu de la rémunération des Premières Nations | Canada Spends"
 msgid "Fiscal arrangements"
 msgstr "Arrangements fiscaux"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:84
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:177
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:330
+#: src/app/[lang]/(main)/search/[database]/[id]/Contracts.tsx:851
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:61
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:149
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:272
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:468
+#: src/components/IndividualRefinementChips.tsx:18
+#: src/components/ResultsTable.tsx:42
+#: src/components/Search.tsx:250
 msgid "Fiscal Year"
 msgstr "Exercice financier"
+
+#: src/components/search/SearchInsightsBar.tsx:159
+msgid "Fiscal years"
+msgstr "Exercices financiers"
 
 #: src/components/Sankey/index.tsx:136
 msgid "Fisheries"
@@ -1754,12 +2099,22 @@ msgid "For maximum security and anonymity, access our platform through the Tor n
 msgstr "Pour une sécurité et un anonymat maximaux, accédez à notre plateforme via le réseau Tor. Tor chiffre votre connexion et masque votre adresse IP."
 
 #: src/app/[lang]/(main)/about/page.tsx:54
+#: src/components/first-nations/FirstNationsFAQ.tsx:245
 msgid "Frequently Asked Questions"
 msgstr "Questions fréquemment posées"
 
 #: src/app/[lang]/(main)/about/faq.tsx:49
 msgid "From public accounts, annual financial reports and open databases published by the federal, provincial and city governments."
 msgstr "Des comptes publics, des rapports financiers annuels et des bases de données ouvertes publiés par les gouvernements fédéral et provinciaux et par les villes."
+
+#: src/components/CompareDashboard.tsx:938
+#: src/components/LeadsDashboard.tsx:653
+msgid "Full budget"
+msgstr "Budget complet"
+
+#: src/components/LeadsDashboard.tsx:651
+msgid "Full record"
+msgstr "Fiche complète"
 
 #: src/components/Sankey/index.tsx:335
 msgid "Functioning of Government"
@@ -1769,11 +2124,11 @@ msgstr "Fonctionnement du gouvernement"
 msgid "Future Force Design"
 msgstr "Conception des forces futures"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/DetailsPage.tsx:68
+#: src/app/[lang]/(main)/search/[database]/[id]/DetailsPage.tsx:78
 msgid "FY"
 msgstr "EF"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:125
+#: src/app/[lang]/(main)/federal/spending/page.tsx:135
 #: src/app/[lang]/(main)/spending/page.tsx:115
 msgid "FY 2024 Government Revenue and Spending"
 msgstr "Revenus et dépenses du gouvernement pour l'exercice 2024"
@@ -1790,7 +2145,7 @@ msgstr "Les dépenses d'AMC sont réparties en cinq catégories principales :"
 msgid "Gender Equality"
 msgstr "Égalité des genres"
 
-#: src/lib/dataLabels.ts:24
+#: src/lib/dataLabels.ts:36
 msgid "General Government, CRA & Other Programs"
 msgstr "Administration générale, ARC et autres programmes"
 
@@ -1819,6 +2174,11 @@ msgstr "Affaires mondiales Canada a dépensé 19,2 milliards de dollars au cours
 msgid "Global Affairs Canada, Spending by Entity, FY 2024"
 msgstr "Affaires mondiales Canada, Dépenses par entité, exercice 2024"
 
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:294
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:333
+msgid "Global Affairs Grant"
+msgstr "Subvention d'Affaires mondiales Canada"
+
 #: src/app/[lang]/(main)/whistleblowers/page.tsx:194
 msgid "GlobaLeaks is an open-source, secure whistleblowing platform used by organizations worldwide, including media outlets, anti-corruption agencies, and public institutions. All submissions are encrypted end-to-end, and the platform is designed to protect the anonymity of sources."
 msgstr "GlobaLeaks est une plateforme de dénonciation sécurisée et à code source ouvert utilisée par des organisations du monde entier, y compris des médias, des agences anti-corruption et des institutions publiques. Toutes les soumissions sont chiffrées de bout en bout et la plateforme est conçue pour protéger l'anonymat des sources."
@@ -1828,7 +2188,7 @@ msgstr "GlobaLeaks est une plateforme de dénonciation sécurisée et à code so
 msgid "Goods and Services Tax"
 msgstr "Taxe sur les produits et services"
 
-#: src/lib/dataLabels.ts:29
+#: src/lib/dataLabels.ts:41
 msgid "Goods and Services Tax (GST)"
 msgstr "Taxe sur les produits et services (TPS)"
 
@@ -1837,18 +2197,18 @@ msgid "Gottfriedson Band Class Settlement"
 msgstr "Règlement du recours collectif de la bande Gottfriedson"
 
 #: src/components/home/BudgetAtlas.tsx:136
-#: src/components/home/SpendingInstrument.tsx:127
-#: src/components/home/SpendingInstrument.tsx:168
+#: src/components/home/SpendingInstrument.tsx:124
+#: src/components/home/SpendingInstrument.tsx:165
 msgid "Government"
 msgstr "Gouvernement"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:257
+#: src/app/[lang]/(main)/federal/spending/page.tsx:271
 #: src/app/[lang]/(main)/spending/page.tsx:247
 msgid "Government Departments explained"
 msgstr "Explication des ministères gouvernementaux"
 
 #: src/app/[lang]/(main)/budget/page.tsx:261
-#: src/app/[lang]/(main)/federal/budget/page.tsx:300
+#: src/app/[lang]/(main)/federal/budget/page.tsx:310
 msgid "Government Departments Explained"
 msgstr "Ministères gouvernementaux expliqués"
 
@@ -1856,15 +2216,15 @@ msgstr "Ministères gouvernementaux expliqués"
 msgid "Government IT Operations"
 msgstr "Opérations informatiques gouvernementales"
 
-#: src/lib/dataLabels.ts:11
+#: src/lib/dataLabels.ts:23
 msgid "Government of Canada"
 msgstr "Gouvernement du Canada"
 
-#: src/components/JurisdictionPageContent.tsx:434
+#: src/components/JurisdictionPageContent.tsx:432
 msgid "Government organizations"
 msgstr "Organisations gouvernementales"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:120
+#: src/app/[lang]/(main)/federal/spending/page.tsx:130
 #: src/app/[lang]/(main)/spending/page.tsx:110
 msgid "Government Spending"
 msgstr "Dépenses gouvernementales"
@@ -1877,7 +2237,7 @@ msgstr "Les dépenses gouvernementales sont basées sur les dépenses fiscales d
 msgid "Government spending is published in separate reports and databases that are hard to read and harder to compare. We put it in one place."
 msgstr "Les dépenses publiques sont publiées dans des rapports et des bases de données distincts, difficiles à lire et encore plus difficiles à comparer. Nous les avons réunies au même endroit."
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:153
+#: src/app/[lang]/(main)/federal/spending/page.tsx:163
 #: src/app/[lang]/(main)/spending/page.tsx:143
 msgid "Government Workforce"
 msgstr "Effectif gouvernemental"
@@ -1898,7 +2258,11 @@ msgstr "Revenu d'emploi brut"
 msgid "Group"
 msgstr "Groupe"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:157
+#: src/components/CompareDashboard.tsx:733
+msgid "Head to head"
+msgstr "Face à face"
+
+#: src/app/[lang]/(main)/federal/spending/page.tsx:167
 #: src/app/[lang]/(main)/spending/page.tsx:147
 msgid "Headcount"
 msgstr "Effectif"
@@ -1953,7 +2317,7 @@ msgstr "Recherche en santé"
 msgid "Health Transfer to Provinces"
 msgstr "Transfert en matière de santé aux provinces"
 
-#: src/lib/dataLabels.ts:23
+#: src/lib/dataLabels.ts:35
 msgid "Health, Public Safety & Justice"
 msgstr "Santé, sécurité publique et justice"
 
@@ -1977,9 +2341,14 @@ msgstr "LICC administre la Stratégie nationale sur le logement, qui finance la 
 msgid "HICC spent $14.5 billion in fiscal year (FY) 2024. This was 2.8% of the $513.9 billion in overall federal spending. The department ranked eighth among federal departments in total spending."
 msgstr "LICC a dépensé 14,5 milliards de dollars au cours de l'exercice 2024. Cela représentait 2,8 % des 513,9 milliards de dollars de dépenses fédérales totales. Le ministère s'est classé huitième parmi les ministères fédéraux en termes de dépenses totales."
 
-#: src/components/first-nations/RemunerationOverview.tsx:764
+#: src/components/first-nations/RemunerationOverview.tsx:766
 msgid "Hide details"
 msgstr "Masquer les détails"
+
+#. placeholder {0}: severityCounts.high
+#: src/components/LeadsDashboard.tsx:509
+msgid "High ({0})"
+msgstr "Élevée ({0})"
 
 #. placeholder {0}: firstNation.name
 #: src/components/first-nations/FirstNationsPageContent.tsx:408
@@ -2073,6 +2442,10 @@ msgstr "Comment les dépenses de Sécurité publique Canada ont-elles évolué?"
 #: src/app/[lang]/(main)/whistleblowers/page.tsx:74
 msgid "How to Submit a Tip"
 msgstr "Comment soumettre une information"
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:164
+msgid "How was this data processed?"
+msgstr "Comment ces données ont-elles été traitées ?"
 
 #: src/components/Sankey/index.tsx:288
 msgid "Immigration + Border Security"
@@ -2203,7 +2576,7 @@ msgstr "Indéterminé"
 msgid "Indigenous Priorities"
 msgstr "Priorités autochtones"
 
-#: src/lib/dataLabels.ts:21
+#: src/lib/dataLabels.ts:33
 msgid "Indigenous Services & Reconciliation"
 msgstr "Services aux Autochtones et réconciliation"
 
@@ -2228,7 +2601,7 @@ msgid "Individual Income Tax"
 msgstr "Impôt sur le revenu des particuliers"
 
 #: src/components/Sankey/index.tsx:746
-#: src/lib/dataLabels.ts:27
+#: src/lib/dataLabels.ts:39
 msgid "Individual Income Taxes"
 msgstr "Impôts sur le revenu des particuliers"
 
@@ -2273,16 +2646,16 @@ msgstr "Innovation, Sciences et Industrie Canada | Canada Spends"
 msgid "Innovative and Sustainable Natural Resources Development"
 msgstr "Développement innovant et durable des ressources naturelles"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:72
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:137
 msgid "Installment"
 msgstr "Versement"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:77
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:124
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:142
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:204
 msgid "Institution"
 msgstr "Institution"
 
-#: src/components/JurisdictionPageContent.tsx:258
+#: src/components/JurisdictionPageContent.tsx:263
 msgid "Interest on Debt"
 msgstr "Intérêts sur la dette"
 
@@ -2309,7 +2682,7 @@ msgid "International Advocacy and Diplomacy: $1B"
 msgstr "Plaidoyer international et diplomatie : 1 G$"
 
 #: src/components/Sankey/index.tsx:669
-#: src/lib/dataLabels.ts:25
+#: src/lib/dataLabels.ts:37
 msgid "International Affairs"
 msgstr "Affaires internationales"
 
@@ -2361,6 +2734,18 @@ msgstr "SAC est responsable de fournir des services essentiels aux communautés 
 msgid "ISED spent $10.2 billion in fiscal year (FY) 2024. This was 2% of the $513.9 billion in overall federal spending. The department ranked eleventh among federal departments in total spending."
 msgstr "ISDE a dépensé 10,2 milliards de dollars au cours de l'exercice 2024. Cela représentait 2 % des 513,9 milliards de dollars de dépenses fédérales totales. Le ministère s'est classé onzième parmi les ministères fédéraux en termes de dépenses totales."
 
+#: src/components/first-nations/FirstNationsFAQ.tsx:146
+msgid "It is a transparency layer for existing federal disclosures."
+msgstr "Il s'agit d'une interface de transparence pour les divulgations fédérales existantes."
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:36
+msgid "It shows the financial position of individual First Nations as per publicly disclosed and audited financial statements."
+msgstr "Il présente la situation financière de chaque Première Nation d'après ses états financiers audités et publiés."
+
+#: src/components/CompareDashboard.tsx:364
+msgid "Jurisdiction level"
+msgstr "Palier de gouvernement"
+
 #: src/components/Sankey/index.tsx:282
 msgid "Justice System"
 msgstr "Système de justice"
@@ -2369,9 +2754,13 @@ msgstr "Système de justice"
 msgid "Key Dates"
 msgstr "Dates clés"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/DetailsPage.tsx:82
+#: src/app/[lang]/(main)/search/[database]/[id]/DetailsPage.tsx:92
 msgid "Keywords"
 msgstr "Mots-clés"
+
+#: src/components/LeadsDashboard.tsx:514
+msgid "Kind"
+msgstr "Catégorie"
 
 #: src/app/[lang]/(main)/federal/spending/employment-and-social-development-canada/page.tsx:217
 msgid "Labour Market Development Agreements (LMDAs): federal funding to provinces for job training and employment support."
@@ -2385,18 +2774,26 @@ msgstr "Revendications territoriales"
 msgid "Land, buildings, equipment, vehicles, and infrastructure owned by the First Nation."
 msgstr "Terrains, bâtiments, équipements, véhicules et infrastructures appartenant à la Première Nation."
 
+#: src/components/LeadsDashboard.tsx:148
+msgid "Large federal award"
+msgstr "Contrat ou subvention fédérale majeure"
+
 #: src/components/first-nations/ClaimsTable.tsx:142
 msgid "Last Update"
 msgstr "Dernière mise à jour"
 
 #: src/app/[lang]/(main)/budget/page.tsx:248
-#: src/app/[lang]/(main)/federal/budget/page.tsx:287
+#: src/app/[lang]/(main)/federal/budget/page.tsx:297
 msgid "Latest Budget News & Impact"
 msgstr "Dernières nouvelles budgétaires et impact"
 
 #: src/app/[lang]/(main)/whistleblowers/page.tsx:203
 msgid "Learn more about the technology at <0>globaleaks.org</0>."
 msgstr "En savoir plus sur la technologie sur <0>globaleaks.org</0>."
+
+#: src/components/LeadsDashboard.tsx:485
+msgid "Level"
+msgstr "Palier"
 
 #: src/components/home/BudgetAtlas.tsx:89
 msgid "Level of government"
@@ -2406,9 +2803,16 @@ msgstr "Ordre de gouvernement"
 msgid "Link copied"
 msgstr "Lien copié"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:336
+#: src/app/[lang]/(main)/search/[database]/[id]/Contracts.tsx:856
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:64
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:471
 msgid "Location"
 msgstr "Emplacement"
+
+#. placeholder {0}: severityCounts.low
+#: src/components/LeadsDashboard.tsx:511
+msgid "Low ({0})"
+msgstr "Faible ({0})"
 
 #: src/app/[lang]/(main)/tax-visualizer/page.tsx:183
 msgid "Low-income Individuals and Families Tax (LIFT) credit"
@@ -2471,19 +2875,36 @@ msgstr "TCS Manitoba"
 msgid "Manitoba STP"
 msgstr "TPS Manitoba"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:253
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:358
 msgid "Maximum Contribution"
 msgstr "Contribution maximale"
 
-#: src/components/JurisdictionPageContent.tsx:483
+#: src/components/CompareDashboard.tsx:451
+msgid "Median"
+msgstr "Médiane"
+
+#: src/components/CompareDashboard.tsx:530
+msgid "Median {medianLabel}"
+msgstr "Médiane : {medianLabel}"
+
+#. placeholder {0}: severityCounts.medium
+#: src/components/LeadsDashboard.tsx:510
+msgid "Medium ({0})"
+msgstr "Moyenne ({0})"
+
+#: src/components/JurisdictionPageContent.tsx:479
 msgid "Methodology"
 msgstr "Méthodologie"
+
+#: src/components/CompareDashboard.tsx:782
+msgid "Metric"
+msgstr "Indicateur"
 
 #: src/components/JurisdictionPageContent.tsx:430
 msgid "Ministries + Agencies"
 msgstr "Ministères + Organismes"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:329
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:467
 msgid "Ministry"
 msgstr "Ministère"
 
@@ -2495,13 +2916,13 @@ msgstr "Revenus divers"
 msgid "Modified"
 msgstr "Modifié"
 
-#: src/components/first-nations/RemunerationOverview.tsx:810
-#: src/components/first-nations/RemunerationOverview.tsx:968
+#: src/components/first-nations/RemunerationOverview.tsx:812
+#: src/components/first-nations/RemunerationOverview.tsx:970
 #: src/components/first-nations/RemunerationTable.tsx:129
 msgid "Months"
 msgstr "Mois"
 
-#: src/lib/dataLabels.ts:15
+#: src/lib/dataLabels.ts:27
 msgid "Montreal"
 msgstr "Montréal"
 
@@ -2524,7 +2945,16 @@ msgstr "La plupart des dépenses fédérales peuvent être classées comme direc
 msgid "Most federal spending can be categorized as direct or indirect. Direct spending refers to money the federal government spends on budget items such as federal programs, employee salaries, and debt interest. Indirect spending refers to federal transfers to other levels of government."
 msgstr "La plupart des dépenses fédérales peuvent être classées comme directes ou indirectes. Les dépenses directes font référence à l'argent que le gouvernement fédéral dépense pour des postes budgétaires tels que les programmes fédéraux, les salaires des employés et les intérêts sur la dette. Les dépenses indirectes font référence aux transferts fédéraux vers d'autres niveaux de gouvernement."
 
-#: src/components/first-nations/RemunerationOverview.tsx:953
+#: src/components/LeadsDashboard.tsx:156
+msgid "Municipal"
+msgstr "Municipal"
+
+#: src/components/CompareDashboard.tsx:241
+#: src/components/ResultsTable.tsx:115
+msgid "N/A"
+msgstr "S.O."
+
+#: src/components/first-nations/RemunerationOverview.tsx:955
 #: src/components/first-nations/RemunerationTable.tsx:121
 msgid "Name"
 msgstr "Nom"
@@ -2533,7 +2963,7 @@ msgstr "Nom"
 msgid "National Defence"
 msgstr "Défense nationale"
 
-#: src/lib/dataLabels.ts:22
+#: src/lib/dataLabels.ts:34
 msgid "National Defence & Veterans"
 msgstr "Défense nationale et anciens combattants"
 
@@ -2582,13 +3012,17 @@ msgid "Net Assets"
 msgstr "Actifs nets"
 
 #: src/components/first-nations/FinancialPositionStats.tsx:215
-#: src/components/JurisdictionPageContent.tsx:213
+#: src/components/JurisdictionPageContent.tsx:218
 msgid "Net Debt"
 msgstr "Dette nette"
 
-#: src/components/JurisdictionPageContent.tsx:216
+#: src/components/JurisdictionPageContent.tsx:221
 msgid "Net Debt is what remains after subtracting financial assets (like cash and investments) from the Total Debt. It represents the debt that isn't immediately covered by liquid assets."
 msgstr "La dette nette est ce qui reste après avoir soustrait les actifs financiers (comme la trésorerie et les investissements) de la dette totale. Elle représente la dette qui n'est pas immédiatement couverte par des actifs liquides."
+
+#: src/components/CompareDashboard.tsx:636
+msgid "Net debt per person"
+msgstr "Dette nette par personne"
 
 #: src/components/Sankey/index.tsx:779
 msgid "Net Foreign Exchange Revenue"
@@ -2627,13 +3061,17 @@ msgid "Newfoundland and Labrador STP"
 msgstr "TPS Terre-Neuve-et-Labrador"
 
 #: src/app/[lang]/(main)/budget/page.tsx:56
-#: src/app/[lang]/(main)/federal/budget/page.tsx:57
+#: src/app/[lang]/(main)/federal/budget/page.tsx:62
 msgid "News Source & Date"
 msgstr "Source d'actualité et date"
 
 #: src/components/MainLayout/Footer.tsx:33
 msgid "Newsletter"
 msgstr "Infolettre"
+
+#: src/components/first-nations/pagination.tsx:213
+msgid "Next"
+msgstr "Suivant"
 
 #: src/app/[lang]/(main)/articles/page.tsx:66
 msgid "No articles available yet on Canada Spends. Check back soon!"
@@ -2647,6 +3085,14 @@ msgstr "Aucun changement pour l'instant : ouvrir pour modifier"
 msgid "No content available."
 msgstr "Aucun contenu disponible."
 
+#: src/components/first-nations/FirstNationsSearch.tsx:361
+msgid "No data available"
+msgstr "Aucune donnée disponible"
+
+#: src/components/LeadsDashboard.tsx:251
+msgid "No federal contracts or grants stand out right now."
+msgstr "Aucun contrat ni aucune subvention fédérale ne ressort actuellement."
+
 #. placeholder {0}: firstNation.name
 #: src/app/[lang]/(main)/first-nations/[bcid]/page.tsx:125
 msgid "No financial data is currently available for {0}."
@@ -2656,8 +3102,8 @@ msgstr "Aucune donnée financière n'est actuellement disponible pour {0}."
 msgid "No financial position data available."
 msgstr "Aucune donnée de situation financière disponible."
 
-#: src/components/first-nations/FirstNationsSearch.tsx:329
-#: src/components/first-nations/RemunerationOverview.tsx:438
+#: src/components/first-nations/FirstNationsSearch.tsx:331
+#: src/components/first-nations/RemunerationOverview.tsx:440
 msgid "No First Nations found matching your search."
 msgstr "Aucune Première Nation trouvée correspondant à votre recherche."
 
@@ -2665,8 +3111,8 @@ msgstr "Aucune Première Nation trouvée correspondant à votre recherche."
 msgid "No form of electronic communication can be made 100% secure. While we take every precaution to protect your identity, you use this service at your own risk. We encourage you to take the security precautions outlined above."
 msgstr "Aucune forme de communication électronique ne peut être rendue 100% sécurisée. Bien que nous prenions toutes les précautions pour protéger votre identité, vous utilisez ce service à vos propres risques. Nous vous encourageons à prendre les précautions de sécurité décrites ci-dessus."
 
-#: src/components/first-nations/RemunerationOverview.tsx:819
-#: src/components/first-nations/RemunerationOverview.tsx:1001
+#: src/components/first-nations/RemunerationOverview.tsx:821
+#: src/components/first-nations/RemunerationOverview.tsx:1003
 msgid "No individual entries available."
 msgstr "Aucune entrée individuelle disponible."
 
@@ -2674,9 +3120,21 @@ msgstr "Aucune entrée individuelle disponible."
 msgid "No notes available."
 msgstr "Aucune note disponible."
 
+#: src/components/LeadsDashboard.tsx:558
+msgid "No outliers match these filters."
+msgstr "Aucun écart ne correspond à ces filtres."
+
+#: src/components/Search.tsx:414
+msgid "No records match."
+msgstr "Aucun dossier ne correspond."
+
 #: src/components/first-nations/RemunerationTable.tsx:62
 msgid "No remuneration data available."
 msgstr "Aucune donnée de rémunération disponible."
+
+#: src/components/RefinementListCombobox.tsx:109
+msgid "No results found."
+msgstr "Aucun résultat trouvé."
 
 #: src/app/[lang]/(main)/about/faq.tsx:53
 msgid "No, we are not a lobby group. We are not paid, nor do we represent any special interest groups."
@@ -2685,6 +3143,10 @@ msgstr "Non, nous ne sommes pas un groupe de pression. Nous ne sommes pas rémun
 #: src/app/[lang]/(main)/about/faq.tsx:113
 msgid "No, we're not copying the DOGE playbook from the US."
 msgstr "Non, nous ne copions pas le modèle DOGE des États-Unis."
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:116
+msgid "No. The tool tracks the financial position of First Nations, as publicly reported under the FNFTA. It doesn't analyze or assess community decisions on how funds are used. Canada Spends publishes raw data without commentary or judgment so everyone is working from the same factual baseline."
+msgstr "Non. L'outil suit la situation financière des Premières Nations telle que publiée en vertu de la LTFPN. Il n'analyse ni n'évalue les décisions des communautés sur l'utilisation des fonds. Canada Spends publie les données brutes sans commentaire afin que chacun dispose des mêmes faits."
 
 #: src/components/first-nations/FinancialPositionStats.tsx:241
 msgid "Non-Financial Assets"
@@ -2695,7 +3157,7 @@ msgid "Non-Resident Income Tax"
 msgstr "Impôt sur le revenu des non-résidents"
 
 #: src/components/Sankey/index.tsx:754
-#: src/lib/dataLabels.ts:33
+#: src/lib/dataLabels.ts:45
 msgid "Non-resident Income Taxes"
 msgstr "Impôts sur le revenu des non-résidents"
 
@@ -2711,6 +3173,10 @@ msgstr "TCS Territoires du Nord-Ouest"
 msgid "Northwest Territories STP"
 msgstr "TPS Territoires du Nord-Ouest"
 
+#: src/components/CompareDashboard.tsx:523
+msgid "Not reported"
+msgstr "Non déclaré"
+
 #: src/app/[lang]/(main)/federal/spending/SalaryDistributionChart.tsx:159
 msgid "Note the different salary ranges prior to 2023. Information for small numbers has been suppressed (values of 0 are actually counts of 1 to 5)."
 msgstr "Notez les différentes fourchettes salariales avant 2023. Les informations pour les petits nombres ont été supprimées (les valeurs de 0 représentent en fait des comptes de 1 à 5)."
@@ -2719,7 +3185,7 @@ msgstr "Notez les différentes fourchettes salariales avant 2023. Les informatio
 msgid "Notes to Financial Statements"
 msgstr "Notes aux états financiers"
 
-#: src/lib/dataLabels.ts:13
+#: src/lib/dataLabels.ts:25
 msgid "Nova Scotia"
 msgstr "Nouvelle-Écosse"
 
@@ -2734,6 +3200,11 @@ msgstr "TCS Nouvelle-Écosse"
 #: src/components/Sankey/index.tsx:434
 msgid "Nova Scotia STP"
 msgstr "TPS Nouvelle-Écosse"
+
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:115
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:131
+msgid "NSERC Research Grants"
+msgstr "Subvention de recherche du CRSNG"
 
 #: src/components/Sankey/index.tsx:197
 msgid "Nuclear Labs + Decommissioning"
@@ -2755,7 +3226,7 @@ msgstr "PÉ Nunavut"
 msgid "Nunavut HTP"
 msgstr "TCS Nunavut"
 
-#: src/components/first-nations/FirstNationsFAQ.tsx:49
+#: src/components/first-nations/FirstNationsFAQ.tsx:59
 msgid "Nunavut itself was created for the Inuit for their own self-governance and is therefore exempt from the FNFTA. Nunavut was separated officially from the Northwest Territories on April 1, 1999, via the Nunavut Act and the Nunavut Land Claims Agreement Act, which provided this territory to the Inuit for self-government."
 msgstr "Le Nunavut a été créé pour les Inuits pour leur propre autonomie gouvernementale et est donc exempté de la LTFPN. Le Nunavut a été officiellement séparé des Territoires du Nord-Ouest le 1er avril 1999, en vertu de la Loi sur le Nunavut et de la Loi concernant l'Accord sur les revendications territoriales du Nunavut, qui a accordé ce territoire aux Inuits pour leur autonomie gouvernementale."
 
@@ -2843,7 +3314,7 @@ msgstr "Bureau du directeur général des élections"
 msgid "Office of the Secretary to the Governor General"
 msgstr "Bureau du secrétaire du gouverneur général"
 
-#: src/app/[lang]/(main)/federal/budget/page.tsx:170
+#: src/app/[lang]/(main)/federal/budget/page.tsx:175
 msgid "Official Fall 2025 Federal Budget Released"
 msgstr "Publication du budget fédéral officiel de l'automne 2025"
 
@@ -2851,16 +3322,20 @@ msgstr "Publication du budget fédéral officiel de l'automne 2025"
 msgid "Official Languages + Culture"
 msgstr "Langues officielles + Culture"
 
-#: src/components/first-nations/RemunerationOverview.tsx:543
+#: src/components/first-nations/RemunerationOverview.tsx:545
 msgid "Officials"
 msgstr "Représentants"
+
+#: src/components/search/SearchInsightsBar.tsx:119
+msgid "On this page"
+msgstr "Sur cette page"
 
 #: src/components/Sankey/index.tsx:611
 msgid "On-reserve Income Support in Yukon Territory"
 msgstr "Soutien du revenu dans les réserves du Yukon"
 
-#: src/components/first-nations/RemunerationOverview.tsx:519
-#: src/components/first-nations/RemunerationOverview.tsx:707
+#: src/components/first-nations/RemunerationOverview.tsx:521
+#: src/components/first-nations/RemunerationOverview.tsx:709
 msgid "On-Reserve Pop."
 msgstr "Pop. dans réserve"
 
@@ -2893,7 +3368,7 @@ msgid "Open Tor Browser and wait for it to connect."
 msgstr "Ouvrez le navigateur Tor et attendez qu'il se connecte."
 
 #: src/app/[lang]/(main)/budget/page.tsx:195
-#: src/app/[lang]/(main)/federal/budget/page.tsx:234
+#: src/app/[lang]/(main)/federal/budget/page.tsx:241
 msgid "Operational Spend"
 msgstr "Dépenses opérationnelles"
 
@@ -2905,7 +3380,7 @@ msgstr "Ou modifiez une copie pour créer votre propre version."
 msgid "or subscribe to"
 msgstr "ou abonnez-vous à"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:168
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:263
 msgid "Organization"
 msgstr "Organisation"
 
@@ -2974,7 +3449,7 @@ msgid "Other Natural Resources Management Support"
 msgstr "Autre soutien à la gestion des ressources naturelles"
 
 #: src/components/Sankey/index.tsx:772
-#: src/lib/dataLabels.ts:30
+#: src/lib/dataLabels.ts:42
 msgid "Other Non-tax Revenue"
 msgstr "Autres revenus non fiscaux"
 
@@ -3026,7 +3501,7 @@ msgstr "Autre soutien au bien-être des Autochtones"
 msgid "Other Taxes and Duties"
 msgstr "Autres taxes et droits"
 
-#: src/lib/dataLabels.ts:32
+#: src/lib/dataLabels.ts:44
 msgid "Other Taxes, Excise & Customs Duties"
 msgstr "Autres taxes, accise et droits de douane"
 
@@ -3042,11 +3517,17 @@ msgstr "Notre gouvernement devra faire des choix difficiles en matière de dépe
 msgid "Out of Court Settlement"
 msgstr "Règlement hors cour"
 
+#: src/app/[lang]/(main)/leads/page.tsx:55
 #: src/app/[lang]/(main)/page.tsx:114
+#: src/components/LeadsDashboard.tsx:358
 #: src/components/MainLayout/Footer.tsx:18
 #: src/components/MainLayout/nav.ts:80
 msgid "Outliers"
 msgstr "Écarts"
+
+#: src/app/[lang]/(main)/leads/page.tsx:27
+msgid "Outliers | Canada Spends"
+msgstr "Écarts | Canada Spends"
 
 #. placeholder {0}: formatWholeDollars(from)
 #: src/components/tax-simulator/PlanChanges.tsx:58
@@ -3061,7 +3542,7 @@ msgstr "Aperçu"
 msgid "Parliament"
 msgstr "Parlement"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:338
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:473
 msgid "Payment Amount"
 msgstr "Montant du paiement"
 
@@ -3073,22 +3554,23 @@ msgstr "Cotisations salariales"
 msgid "Payroll Taxes"
 msgstr "Charges sociales"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:225
+#: src/app/[lang]/(main)/federal/spending/page.tsx:239
 #: src/app/[lang]/(main)/spending/page.tsx:215
 msgid "PBO"
 msgstr "DPB"
 
-#: src/components/JurisdictionPageContent.tsx:286
+#: src/components/JurisdictionPageContent.tsx:291
 msgid "Per Capita Spending"
 msgstr "Dépenses par habitant"
 
+#: src/components/CompareDashboard.tsx:612
 #: src/components/home/BudgetAtlas.tsx:45
-#: src/components/home/SpendingInstrument.tsx:83
-#: src/components/home/SpendingInstrument.tsx:93
+#: src/components/home/SpendingInstrument.tsx:80
+#: src/components/home/SpendingInstrument.tsx:90
 msgid "Per person"
 msgstr "Par personne"
 
-#: src/components/JurisdictionPageContent.tsx:309
+#: src/components/JurisdictionPageContent.tsx:313
 #: src/components/JurisdictionPageContent.tsx:345
 msgid "per resident"
 msgstr "par résident"
@@ -3145,7 +3627,7 @@ msgstr "Tarification de la pollution"
 msgid "Pollution pricing proceeds"
 msgstr "Produits de la tarification de la pollution"
 
-#: src/components/first-nations/RemunerationOverview.tsx:956
+#: src/components/first-nations/RemunerationOverview.tsx:958
 #: src/components/first-nations/RemunerationTable.tsx:114
 msgid "Position"
 msgstr "Poste"
@@ -3159,6 +3641,10 @@ msgstr "Préparé par : {0}"
 msgid "Prevention and Protection Services for Children, Youth, Families and Communities"
 msgstr "Services de prévention et de protection pour les enfants, les jeunes, les familles et les communautés"
 
+#: src/components/first-nations/pagination.tsx:176
+msgid "Previous"
+msgstr "Précédent"
+
 #: src/components/Sankey/index.tsx:487
 msgid "Prince Edward Island EQP"
 msgstr "PÉ Île-du-Prince-Édouard"
@@ -3171,12 +3657,12 @@ msgstr "TCS Île-du-Prince-Édouard"
 msgid "Prince Edward Island STP"
 msgstr "TPS Île-du-Prince-Édouard"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:165
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:260
 msgid "Principal Applicant"
 msgstr "Demandeur principal"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:74
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:121
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:139
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:201
 msgid "Principal Investigator"
 msgstr "Chercheur principal"
 
@@ -3203,25 +3689,37 @@ msgstr "Services professionnels + spéciaux"
 msgid "Professional and Special Services"
 msgstr "Services professionnels et spéciaux"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:280
+#: src/app/[lang]/(main)/search/[database]/[id]/Contracts.tsx:849
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:60
+#: src/components/IndividualRefinementChips.tsx:23
+#: src/components/ResultsTable.tsx:39
+#: src/components/Search.tsx:273
+msgid "Program"
+msgstr "Programme"
+
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:388
 msgid "Program Name"
 msgstr "Nom du programme"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:131
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:211
 msgid "Program Type"
 msgstr "Type de programme"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:235
+#: src/components/LeadsDashboard.tsx:617
+msgid "Programs may have moved between ministries."
+msgstr "Des programmes peuvent avoir été transférés entre ministères."
+
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:340
 msgid "Project Number"
 msgstr "Numéro de projet"
 
 #: src/app/[lang]/(main)/budget/page.tsx:206
-#: src/app/[lang]/(main)/federal/budget/page.tsx:245
+#: src/app/[lang]/(main)/federal/budget/page.tsx:253
 msgid "Projected capital investments"
 msgstr "Investissements en capital projetés"
 
 #: src/app/[lang]/(main)/budget/page.tsx:197
-#: src/app/[lang]/(main)/federal/budget/page.tsx:236
+#: src/app/[lang]/(main)/federal/budget/page.tsx:243
 msgid "Projected operational spending"
 msgstr "Dépenses opérationnelles projetées"
 
@@ -3229,22 +3727,31 @@ msgstr "Dépenses opérationnelles projetées"
 msgid "Property Tax Per Capita"
 msgstr "Impôt foncier par habitant"
 
-#: src/components/home/HomeFindings.tsx:61
+#: src/components/CompareDashboard.tsx:209
+#: src/components/CompareDashboard.tsx:649
+#: src/components/CompareDashboard.tsx:909
+#: src/components/LeadsDashboard.tsx:146
+msgid "Property tax per person"
+msgstr "Impôt foncier par personne"
+
+#: src/components/home/HomeFindings.tsx:62
 msgid "Property tax per person against the median"
 msgstr "Impôt foncier par personne par rapport à la médiane"
 
-#. placeholder {0}: jurisdiction.name
 #: src/components/JurisdictionPageContent.tsx:349
-msgid "Property tax revenue per {0} resident"
-msgstr "Revenus de l'impôt foncier par résident de {0}"
+msgid "Property tax revenue per {displayName} resident"
+msgstr "Revenus d'impôt foncier par habitant ({displayName})"
 
-#: src/components/first-nations/FirstNationsSearch.tsx:389
-#: src/components/first-nations/RemunerationOverview.tsx:483
+#: src/components/first-nations/FirstNationsSearch.tsx:397
+#: src/components/first-nations/RemunerationOverview.tsx:485
 msgid "Prov."
 msgstr "Prov."
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:79
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:125
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:144
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:205
+#: src/components/CompareDashboard.tsx:566
+#: src/components/IndividualRefinementChips.tsx:21
+#: src/components/Search.tsx:262
 msgid "Province"
 msgstr "Province"
 
@@ -3253,6 +3760,7 @@ msgstr "Province"
 msgid "Province/Territory"
 msgstr "Province/Territoire"
 
+#: src/components/CompareDashboard.tsx:378
 #: src/components/home/BudgetAtlas.tsx:40
 #: src/components/MainLayout/nav.ts:55
 msgid "Provinces"
@@ -3260,8 +3768,13 @@ msgstr "Provinces"
 
 #: src/components/JurisdictionComparisonChart.tsx:152
 #: src/components/JurisdictionComparisonChart.tsx:276
+#: src/components/LeadsDashboard.tsx:155
 msgid "Provincial"
 msgstr "Provincial"
+
+#: src/app/[lang]/(main)/compare/page.tsx:27
+msgid "Provincial and city spending, revenue, balance, debt interest and property tax per person, side by side."
+msgstr "Dépenses, revenus, solde, intérêts de la dette et impôt foncier par personne des provinces et des villes, côte à côte."
 
 #: src/components/tax-simulator/PlanChanges.tsx:201
 msgid "Provincial surtax"
@@ -3279,11 +3792,10 @@ msgstr "SPAC représentait 1,6 % de toutes les dépenses fédérales pour l'exer
 msgid "PSPC spent $8.3 billion in fiscal year (FY) 2024. This was 1.6% of the $513.9 billion in overall federal spending. The department ranked twelfth among federal departments in total spending."
 msgstr "SPAC a dépensé 8,3 milliards de dollars au cours de l'exercice 2024. Cela représentait 1,6 % des 513,9 milliards de dollars de dépenses fédérales totales. Le ministère s'est classé douzième parmi les ministères fédéraux en termes de dépenses totales."
 
-#. placeholder {0}: jurisdiction.name
-#. placeholder {1}: jurisdiction.financialYear
-#: src/components/JurisdictionPageContent.tsx:457
-msgid "Public Accounts of {0} FY {1}"
-msgstr "Comptes publics de {0} exercice {1}"
+#. placeholder {0}: jurisdiction.financialYear
+#: src/components/JurisdictionPageContent.tsx:455
+msgid "Public Accounts of {displayName} FY {0}"
+msgstr "Comptes publics ({displayName}), exercice {0}"
 
 #: src/app/[lang]/(main)/federal/spending/department-of-finance/MiniSankey.tsx:43
 #: src/app/[lang]/(main)/federal/spending/housing-infrastructure-communities/MiniSankey.tsx:59
@@ -3299,7 +3811,7 @@ msgstr "Frais de la dette publique"
 #: src/app/[lang]/(main)/federal/spending/transport-canada/MiniSankey.tsx:59
 #: src/app/[lang]/(main)/federal/spending/veterans-affairs/MiniSankey.tsx:59
 #: src/components/Sankey/BudgetSankey.tsx:427
-#: src/lib/dataLabels.ts:19
+#: src/lib/dataLabels.ts:31
 msgid "Public Debt Charges"
 msgstr "Frais de la dette publique"
 
@@ -3349,7 +3861,7 @@ msgstr "Services publics et Approvisionnement Canada | Canada Spends"
 msgid "Public Works + Government Services"
 msgstr "Travaux publics + Services gouvernementaux"
 
-#: src/lib/dataLabels.ts:14
+#: src/lib/dataLabels.ts:26
 msgid "Quebec"
 msgstr "Québec"
 
@@ -3373,6 +3885,10 @@ msgstr "TPS Québec"
 msgid "Quebec Tax Offset"
 msgstr "Compensation fiscale du Québec"
 
+#: src/components/first-nations/FirstNationsFAQ.tsx:151
+msgid "Questions or feedback? <0>Contact us</0>."
+msgstr "Des questions ou commentaires ? <0>Contactez-nous</0>."
+
 #. placeholder {0}: jurisdictionData.findIndex( (d) => d.province === selectedProvince, ) + 1
 #. placeholder {1}: jurisdictionData.length
 #: src/components/JurisdictionComparisonChart.tsx:333
@@ -3393,29 +3909,71 @@ msgid "Ready Forces"
 msgstr "Forces prêtes"
 
 #: src/app/[lang]/(main)/budget/page.tsx:251
-#: src/app/[lang]/(main)/federal/budget/page.tsx:290
+#: src/app/[lang]/(main)/federal/budget/page.tsx:300
 msgid "Recent developments and their projected impact on the Fall 2025 Budget"
 msgstr "Développements récents et leur impact projeté sur le budget de l'automne 2025"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:335
+#: src/app/[lang]/(main)/search/[database]/[id]/Contracts.tsx:855
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:63
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:470
+#: src/components/IndividualRefinementChips.tsx:24
+#: src/components/Search.tsx:256
 msgid "Recipient"
 msgstr "Bénéficiaire"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:332
+#: src/components/ResultsTable.tsx:36
+msgid "Recipient / Department"
+msgstr "Bénéficiaire / Ministère"
+
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:469
 msgid "Recipient Class"
 msgstr "Classe de bénéficiaire"
+
+#: src/components/search/SearchInsightsBar.tsx:153
+msgid "Recipients"
+msgstr "Bénéficiaires"
+
+#: src/components/Search.tsx:308
+msgid "record"
+msgstr "dossier"
+
+#: src/components/Search.tsx:308
+msgid "records"
+msgstr "dossiers"
+
+#: src/app/[lang]/(main)/search/page.tsx:48
+msgid "Records come from government disclosures, which can be incomplete or wrong."
+msgstr "Les dossiers proviennent des divulgations gouvernementales, qui peuvent être incomplètes ou contenir des erreurs."
 
 #: src/components/tax-simulator/TaxSimulator.tsx:372
 msgid "Reference"
 msgstr "Référence"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:286
+#: src/components/LeadsDashboard.tsx:401
+msgid "Refresh federal contracts"
+msgstr "Actualiser les contrats fédéraux"
+
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:394
 msgid "Regions"
 msgstr "Régions"
+
+#: src/components/articles/RelatedArticles.tsx:23
+msgid "Related Articles"
+msgstr "Articles connexes"
+
+#: src/components/Search.tsx:124
+#: src/components/Search.tsx:322
+msgid "Relevance"
+msgstr "Pertinence"
 
 #: src/components/tax-simulator/TaxSimulator.tsx:408
 msgid "Remove"
 msgstr "Retirer"
+
+#. placeholder {0}: refinement.displayLabel
+#: src/components/IndividualRefinementChips.tsx:57
+msgid "Remove {0}"
+msgstr "Retirer {0}"
 
 #. placeholder {0}: index + 1
 #: src/components/tax-simulator/TaxSimulator.tsx:181
@@ -3426,6 +3984,7 @@ msgstr "Retirer la tranche {0}"
 msgid "Remove from comparison"
 msgstr "Retirer de la comparaison"
 
+#: src/components/first-nations/FirstNationsSearch.tsx:350
 #: src/components/first-nations/RemunerationTable.tsx:240
 #: src/components/MainLayout/nav.ts:73
 msgid "Remuneration"
@@ -3470,7 +4029,7 @@ msgstr "Réparation + Entretien"
 msgid "Repair and Maintenance"
 msgstr "Réparation et entretien"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:277
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:385
 msgid "Reporting Organization"
 msgstr "Organisation déclarante"
 
@@ -3478,8 +4037,8 @@ msgstr "Organisation déclarante"
 msgid "Research"
 msgstr "Recherche"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:90
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:134
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:155
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:214
 msgid "Research Subject"
 msgstr "Sujet de recherche"
 
@@ -3488,11 +4047,15 @@ msgstr "Sujet de recherche"
 msgid "Reset"
 msgstr "Réinitialiser"
 
+#: src/components/LeadsDashboard.tsx:566
+msgid "Reset filters"
+msgstr "Réinitialiser les filtres"
+
 #: src/components/tax-simulator/TaxSimulator.tsx:515
 msgid "Reset to current law"
 msgstr "Revenir aux règles actuelles"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:267
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:375
 msgid "Results Achieved"
 msgstr "Résultats obtenus"
 
@@ -3501,13 +4064,22 @@ msgstr "Résultats obtenus"
 msgid "Retirement Benefits"
 msgstr "Prestations de retraite"
 
+#: src/components/search/SearchErrorBanner.tsx:73
+msgid "Retry"
+msgstr "Réessayer"
+
+#: src/components/search/SearchErrorBanner.tsx:73
+msgid "Retrying…"
+msgstr "Nouvelle tentative…"
+
 #: src/components/Sankey/index.tsx:783
 msgid "Return on Investments"
 msgstr "Rendement des investissements"
 
 #: src/app/[lang]/(main)/budget/page.tsx:184
-#: src/app/[lang]/(main)/federal/budget/page.tsx:223
-#: src/components/home/SpendingInstrument.tsx:86
+#: src/app/[lang]/(main)/federal/budget/page.tsx:229
+#: src/components/CompareDashboard.tsx:592
+#: src/components/home/SpendingInstrument.tsx:83
 #: src/components/Sankey/BudgetSankey.tsx:456
 #: src/components/Sankey/index.tsx:700
 msgid "Revenue"
@@ -3533,7 +4105,7 @@ msgstr "Sécurité"
 msgid "Salaries, honoraria, travel, and other expenses paid to elected officials and senior employees during fiscal year {fiscalYear}."
 msgstr "Salaires, honoraires, déplacements et autres dépenses versés aux élus et aux cadres supérieurs au cours de l'exercice financier {fiscalYear}."
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:235
+#: src/app/[lang]/(main)/federal/spending/page.tsx:249
 #: src/app/[lang]/(main)/spending/page.tsx:225
 msgid "Salary Distribution"
 msgstr "Répartition des salaires"
@@ -3575,9 +4147,49 @@ msgstr "Conservez votre code de réception en lieu sûr. Vous en aurez besoin po
 msgid "Scrap surtax & health premium"
 msgstr "Abolir la surtaxe et la contribution santé"
 
-#: src/components/home/SpendingInstrument.tsx:384
+#: src/components/home/SpendingInstrument.tsx:381
 msgid "Search"
 msgstr "Rechercher"
+
+#: src/app/[lang]/(main)/search/page.tsx:18
+msgid "Search federal contracts, grants, contributions and research funding by recipient, program or department."
+msgstr "Recherchez parmi les contrats fédéraux, subventions, contributions et fonds de recherche par bénéficiaire, programme ou ministère."
+
+#: src/components/Search.tsx:230
+msgid "Search federal spending…"
+msgstr "Rechercher dans les dépenses fédérales…"
+
+#: src/components/first-nations/FirstNationsSearch.tsx:273
+msgid "Search First Nations"
+msgstr "Rechercher des Premières Nations"
+
+#: src/components/first-nations/RemunerationOverview.tsx:389
+msgid "Search First Nations or chiefs"
+msgstr "Rechercher des Premières Nations ou des chefs"
+
+#: src/components/first-nations/RemunerationOverview.tsx:388
+msgid "Search First Nations or chiefs..."
+msgstr "Rechercher des Premières Nations ou des chefs..."
+
+#: src/components/first-nations/FirstNationsSearch.tsx:272
+msgid "Search First Nations..."
+msgstr "Rechercher des Premières Nations..."
+
+#: src/components/search/SearchInsightsBar.tsx:111
+msgid "Search summary"
+msgstr "Résumé de la recherche"
+
+#: src/components/search/SearchErrorBanner.tsx:36
+msgid "Search timed out."
+msgstr "La recherche a expiré."
+
+#: src/components/RefinementListCombobox.tsx:103
+msgid "Search..."
+msgstr "Rechercher..."
+
+#: src/components/CompareDashboard.tsx:757
+msgid "Second jurisdiction"
+msgstr "Deuxième administration"
 
 #: src/app/[lang]/(main)/whistleblowers/page.tsx:153
 msgid "Security Tips"
@@ -3591,11 +4203,11 @@ msgstr "Voyez comment d'autres règles fiscales changeraient l'impôt des Canadi
 msgid "See how your taxes are spent across federal and provincial programs. Interactive calculator for Canadian taxpayers."
 msgstr "Voyez comment vos impôts sont dépensés dans les programmes fédéraux et provinciaux. Calculateur interactif pour les contribuables canadiens."
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:86
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:151
 msgid "Selection Committee"
 msgstr "Comité de sélection"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:282
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:390
 msgid "Selection Mechanism"
 msgstr "Mécanisme de sélection"
 
@@ -3611,17 +4223,34 @@ msgstr "Montant du règlement"
 msgid "Settlement Assistance"
 msgstr "Aide à l'établissement"
 
+#: src/components/LeadsDashboard.tsx:501
+msgid "Severity"
+msgstr "Gravité"
+
+#: src/components/Search.tsx:343
 #: src/components/tax-simulator/TaxSimulator.tsx:623
 msgid "Share"
 msgstr "Partager"
 
-#: src/components/home/SpendingInstrument.tsx:80
+#: src/components/home/SpendingInstrument.tsx:77
 msgid "Share of revenue"
 msgstr "Part des revenus"
 
-#: src/components/home/SpendingInstrument.tsx:80
+#: src/components/home/SpendingInstrument.tsx:77
 msgid "Share of spending"
 msgstr "Part des dépenses"
+
+#: src/components/Search.tsx:359
+msgid "Share on Facebook"
+msgstr "Partager sur Facebook"
+
+#: src/components/Search.tsx:367
+msgid "Share on LinkedIn"
+msgstr "Partager sur LinkedIn"
+
+#: src/components/Search.tsx:351
+msgid "Share on X"
+msgstr "Partager sur X"
 
 #: src/components/tax-simulator/TaxPlanView.tsx:156
 msgid "Share this comparison"
@@ -3631,24 +4260,32 @@ msgstr "Partager cette comparaison"
 msgid "Share…"
 msgstr "Partager…"
 
-#: src/components/first-nations/RemunerationOverview.tsx:773
+#: src/components/first-nations/pagination.tsx:227
+msgid "Show {pageSize} per page"
+msgstr "Afficher {pageSize} par page"
+
+#: src/components/first-nations/pagination.tsx:229
+msgid "Show all ({totalItems})"
+msgstr "Tout afficher ({totalItems})"
+
+#: src/components/first-nations/RemunerationOverview.tsx:775
 msgid "Show individual entries"
 msgstr "Afficher les entrées individuelles"
 
 #. placeholder {0}: filtered.length - endIndex
-#: src/components/first-nations/RemunerationOverview.tsx:625
+#: src/components/first-nations/RemunerationOverview.tsx:627
 msgid "Show more ({0} remaining)"
 msgstr "Afficher plus ({0} restants)"
 
 #. placeholder {0}: filteredFirstNations.length
 #. placeholder {1}: firstNations.length
-#: src/components/first-nations/FirstNationsSearch.tsx:317
+#: src/components/first-nations/FirstNationsSearch.tsx:319
 msgid "Showing {0} of {1} First Nations"
 msgstr "Affichage de {0} sur {1} Premières Nations"
 
 #. placeholder {0}: filtered.length
 #. placeholder {1}: summaries.length
-#: src/components/first-nations/RemunerationOverview.tsx:424
+#: src/components/first-nations/RemunerationOverview.tsx:426
 msgid "Showing {0} of {1} results"
 msgstr "Affichage de {0} sur {1} résultats"
 
@@ -3708,37 +4345,50 @@ msgid "Social Transfer to Provinces"
 msgstr "Transfert social aux provinces"
 
 #: src/components/home/BudgetAtlas.tsx:113
+#: src/components/Search.tsx:315
 msgid "Sort by"
 msgstr "Trier par"
 
-#: src/components/first-nations/RemunerationOverview.tsx:590
-#: src/components/home/HomeFindings.tsx:109
+#: src/components/first-nations/FirstNationsSearch.tsx:308
+msgid "Sort First Nations"
+msgstr "Trier les Premières Nations"
+
+#: src/components/first-nations/FirstNationsSearch.tsx:311
+msgid "Sort: A-Z"
+msgstr "Tri : A-Z"
+
+#: src/components/first-nations/FirstNationsSearch.tsx:312
+msgid "Sort: Population"
+msgstr "Tri : Population"
+
+#: src/components/first-nations/RemunerationOverview.tsx:592
+#: src/components/home/HomeFindings.tsx:110
 #: src/components/JurisdictionPageContent.tsx:389
 msgid "Source"
 msgstr "Source"
 
-#: src/components/first-nations/RemunerationOverview.tsx:750
+#: src/components/first-nations/RemunerationOverview.tsx:752
 msgid "Source PDF"
 msgstr "PDF source"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:248
+#: src/app/[lang]/(main)/federal/spending/page.tsx:262
 #: src/app/[lang]/(main)/spending/page.tsx:238
 msgid "Source:"
 msgstr "Source :"
 
 #: src/app/[lang]/(main)/budget/page.tsx:267
-#: src/app/[lang]/(main)/federal/budget/page.tsx:306
-#: src/app/[lang]/(main)/federal/spending/page.tsx:263
+#: src/app/[lang]/(main)/federal/budget/page.tsx:316
+#: src/app/[lang]/(main)/federal/spending/page.tsx:277
 #: src/app/[lang]/(main)/spending/page.tsx:253
 #: src/components/first-nations/FirstNationsPageContent.tsx:473
-#: src/components/JurisdictionPageContent.tsx:508
+#: src/components/JurisdictionPageContent.tsx:504
 msgid "Sources"
 msgstr "Sources"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:223
+#: src/app/[lang]/(main)/federal/spending/page.tsx:237
 #: src/app/[lang]/(main)/spending/page.tsx:213
-#: src/components/JurisdictionPageContent.tsx:440
-#: src/components/JurisdictionPageContent.tsx:455
+#: src/components/JurisdictionPageContent.tsx:438
+#: src/components/JurisdictionPageContent.tsx:453
 msgid "Sources:"
 msgstr "Sources :"
 
@@ -3750,6 +4400,7 @@ msgstr "Espace"
 msgid "Speculation does not meet the level of a strong tip."
 msgstr "La spéculation n'atteint pas le niveau d'une information solide."
 
+#: src/components/CompareDashboard.tsx:582
 #: src/components/home/BudgetAtlas.tsx:44
 #: src/components/MainLayout/nav.ts:50
 #: src/components/Sankey/BudgetSankey.tsx:344
@@ -3765,7 +4416,14 @@ msgstr "Répartition des dépenses à venir"
 msgid "Spending data is not yet available for this province and year combination. The income tax calculation above is still accurate based on {year} tax rates."
 msgstr "Les données de dépenses ne sont pas encore disponibles pour cette combinaison de province et d'année. Le calcul de l'impôt sur le revenu ci-dessus reste exact selon les taux d'imposition de {year}."
 
-#: src/components/home/HomeFindings.tsx:67
+#: src/components/CompareDashboard.tsx:197
+#: src/components/CompareDashboard.tsx:206
+#: src/components/CompareDashboard.tsx:864
+#: src/components/LeadsDashboard.tsx:143
+msgid "Spending per person"
+msgstr "Dépenses par personne"
+
+#: src/components/home/HomeFindings.tsx:68
 msgid "Spending per person against the median"
 msgstr "Dépenses par personne par rapport à la médiane"
 
@@ -3773,6 +4431,15 @@ msgstr "Dépenses par personne par rapport à la médiane"
 #: src/app/[lang]/(main)/page.tsx:83
 msgid "Spent across {0} budgets"
 msgstr "Dépensés dans {0} budgets"
+
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:234
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:250
+msgid "SSHRC Research Grant"
+msgstr "Subvention de recherche du CRSH"
+
+#: src/components/CompareDashboard.tsx:659
+msgid "Staff"
+msgstr "Effectif"
 
 #: src/components/Sankey/index.tsx:48
 msgid "Standard of Living"
@@ -3782,7 +4449,7 @@ msgstr "Niveau de vie"
 msgid "Standard of Living and Assistance to Address Inequalities"
 msgstr "Niveau de vie et aide pour réduire les inégalités"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:240
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:345
 msgid "Start Date"
 msgstr "Date de début"
 
@@ -3798,7 +4465,7 @@ msgstr "État de la situation financière"
 msgid "Statistics Canada"
 msgstr "Statistique Canada"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:238
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:343
 #: src/components/first-nations/ClaimsTable.tsx:136
 msgid "Status"
 msgstr "Statut"
@@ -3827,7 +4494,7 @@ msgstr "Sous-total - Dépenses"
 msgid "Subtotal - Remuneration"
 msgstr "Sous-total - Rémunération"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/DetailsPage.tsx:71
+#: src/app/[lang]/(main)/search/[database]/[id]/DetailsPage.tsx:81
 msgid "Summary"
 msgstr "Résumé"
 
@@ -3839,6 +4506,10 @@ msgstr "Soutien à la présence du Canada à l'étranger : 1,23 G$"
 msgid "Support for Embassies + Canada's Presence Abroad"
 msgstr "Soutien aux ambassades + Présence du Canada à l'étranger"
 
+#: src/components/first-nations/FirstNationsFAQ.tsx:225
+msgid "Support for exploring the data using LLMs"
+msgstr "Exploration des données avec les modèles d'IA"
+
 #: src/components/Sankey/index.tsx:193
 msgid "Support for Global Competition"
 msgstr "Soutien à la compétition mondiale"
@@ -3847,18 +4518,22 @@ msgstr "Soutien à la compétition mondiale"
 msgid "Support for Veterans"
 msgstr "Soutien aux anciens combattants"
 
-#: src/components/home/SpendingInstrument.tsx:65
+#: src/components/home/SpendingInstrument.tsx:62
 msgid "Surplus"
 msgstr "Excédent"
 
 #: src/components/first-nations/FirstNationsPageContent.tsx:221
-#: src/components/JurisdictionPageContent.tsx:143
+#: src/components/JurisdictionPageContent.tsx:148
 msgid "Surplus/Deficit"
 msgstr "Excédent/Déficit"
 
 #: src/components/Sankey/index.tsx:567
 msgid "Sustainable Bases, IT Systems, Infrastructure"
 msgstr "Bases durables, systèmes TI, infrastructure"
+
+#: src/components/Search.tsx:390
+msgid "Table"
+msgstr "Tableau"
 
 #: src/components/first-nations/FinancialPositionStats.tsx:287
 msgid "Tangible Capital Assets"
@@ -3939,7 +4614,7 @@ msgstr "Durée déterminée"
 msgid "Territorial Formula Financing"
 msgstr "Financement des territoires par formule"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:196
+#: src/app/[lang]/(main)/federal/spending/page.tsx:209
 #: src/app/[lang]/(main)/spending/page.tsx:186
 msgid "The average employee is 43.3 years old"
 msgstr "L'âge moyen des employés est de 43,3 ans"
@@ -3967,6 +4642,10 @@ msgstr "L'ARC représentait 3,2 % de toutes les dépenses fédérales pour l'exe
 #: src/components/first-nations/FinancialPositionStats.tsx:313
 msgid "The cumulative surplus accumulated over time from operations."
 msgstr "L'excédent cumulé accumulé au fil du temps à partir des opérations."
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:42
+msgid "The dataset is not complete as there are some First Nations that have not yet submitted financial reports, as required under the Act. Additionally, First Nations who have self-governing status are exempt from publishing their annual reports to the FNFTA web portal; they may be available on their own website, but we have not verified or processed them."
+msgstr "Le jeu de données est incomplet, car certaines Premières Nations n'ont pas encore déposé leurs rapports financiers comme l'exige la Loi. De plus, les Premières Nations autonomes sont exemptées de publier leurs rapports annuels sur le portail de la LTFPN ; ils peuvent figurer sur leur propre site, mais nous ne les avons ni vérifiés ni traités."
 
 #: src/app/[lang]/(main)/federal/spending/employment-and-social-development-canada/page.tsx:230
 msgid "The Department is currently led by the <0>Minister of Jobs and Families</0> who is appointed by the Governor General on the advice of the Prime Minister and then formally sworn into office at Rideau Hall. They take the Oath of Office and the Oath of Allegiance and become a member of the King's Privy Council for Canada."
@@ -4048,7 +4727,7 @@ msgstr "Les dépenses du ministère ont augmenté plus que les dépenses globale
 msgid "The department's spending has increased less than overall spending has grown and the department's share of the federal budget has decreased over time. In FY 2024, PSPC accounted for 1.6% of all federal spending, 1 percentage point lower than in 1995."
 msgstr "Les dépenses du ministère ont augmenté moins que les dépenses globales et la part du ministère dans le budget fédéral a diminué au fil du temps. Au cours de l'exercice 2024, SPAC représentait 1,6 % de toutes les dépenses fédérales, soit 1 point de pourcentage de moins qu'en 1995."
 
-#: src/components/JurisdictionPageContent.tsx:146
+#: src/components/JurisdictionPageContent.tsx:151
 msgid "The difference between revenue and spending. A surplus indicates revenue exceeded spending."
 msgstr "La différence entre les revenus et les dépenses. Un excédent indique que les revenus ont dépassé les dépenses."
 
@@ -4109,11 +4788,15 @@ msgstr "Les ministres travaillent aux côtés du sous-ministre des Affaires étr
 msgid "The Public Services and Procurement Canada (PSPC) is the federal department responsible for providing centralized procurement, real estate management, pay and pension administration for federal employees, and translation services to the Government of Canada. It ensures that government departments have the goods, services, and infrastructure they need to operate efficiently while maintaining transparency, fairness, and value for taxpayers."
 msgstr "Services publics et Approvisionnement Canada (SPAC) est le ministère fédéral responsable de l'approvisionnement centralisé, de la gestion immobilière, de l'administration de la paye et des pensions pour les employés fédéraux, et des services de traduction pour le gouvernement du Canada. Il s'assure que les ministères gouvernementaux disposent des biens, des services et de l'infrastructure dont ils ont besoin pour fonctionner efficacement tout en maintenant la transparence, l'équité et la valeur pour les contribuables."
 
-#: src/app/[lang]/(main)/federal/budget/page.tsx:196
+#: src/components/search/SearchErrorBanner.tsx:38
+msgid "The spending search service is temporarily unavailable."
+msgstr "Le service de recherche des dépenses est temporairement indisponible."
+
+#: src/app/[lang]/(main)/federal/budget/page.tsx:201
 msgid "The values you see here are based on the FY 2024 Budget with preliminary updates based on government announcements, memos, and leaks, and are meant to provide a rough idea of the budget. Once the official Fall 2025 Budget is released on November 4th, we will update this page to reflect the official budget."
 msgstr "Les valeurs que vous voyez ici sont basées sur le budget de l'exercice 2024 avec des mises à jour préliminaires basées sur les annonces gouvernementales, les notes de service et les fuites, et sont destinées à donner une idée générale du budget. Une fois le budget officiel de l'automne 2025 publié le 4 novembre, nous mettrons à jour cette page pour refléter le budget officiel."
 
-#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:132
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:212
 msgid "Theme"
 msgstr "Thème"
 
@@ -4128,8 +4811,16 @@ msgstr "Thème"
 msgid "These Ministers are some of the <0>cabinet members</0> who serve at the Prime Minister's discretion. Their tenure typically ends when they resign, are replaced, or when a new Prime Minister takes office and appoints a new cabinet. Outgoing ministers remain in their roles until their successors are sworn in."
 msgstr "Ces ministres sont parmi les <0>membres du cabinet</0> qui servent à la discrétion du premier ministre. Leur mandat se termine généralement lorsqu'ils démissionnent, sont remplacés ou lorsqu'un nouveau premier ministre prend ses fonctions et nomme un nouveau cabinet. Les ministres sortants restent en fonction jusqu'à ce que leurs successeurs soient assermentés."
 
+#: src/components/first-nations/FirstNationsFAQ.tsx:22
+msgid "This dataset includes publicly available financial data reported under the <0>First Nations Financial Transparency Act</0> (FNFTA) and Land Claims data from the <1>Reporting Centre on Specific Claims</1>."
+msgstr "Ce jeu de données rassemble les données financières publiées en vertu de la <0>Loi sur la transparence financière des Premières Nations</0> (LTFPN) ainsi que les données sur les revendications particulières du <1>Centre de rapport sur les revendications particulières</1>."
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:102
+msgid "This makes financial data that is already publicly available more accessible to members of First Nations communities and the public at large."
+msgstr "Cela rend plus accessibles aux membres des Premières Nations et au grand public des données financières déjà publiques."
+
 #: src/app/[lang]/(main)/budget/page.tsx:159
-#: src/app/[lang]/(main)/federal/budget/page.tsx:189
+#: src/app/[lang]/(main)/federal/budget/page.tsx:194
 msgid "This page presents the official Fall 2025 Federal Budget as released by the Government of Canada on November 4th, 2025. All data is sourced directly from official government publications and public accounts from the Government of Canada."
 msgstr "Cette page présente le budget fédéral officiel de l'automne 2025 tel que publié par le gouvernement du Canada le 4 novembre 2025. Toutes les données proviennent directement des publications officielles du gouvernement et des comptes publics du gouvernement du Canada."
 
@@ -4140,6 +4831,10 @@ msgstr "Ce tableau a été vérifié."
 #: src/components/first-nations/RemunerationTable.tsx:307
 msgid "This schedule is unaudited."
 msgstr "Ce tableau n'a pas été vérifié."
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:132
+msgid "This tool is not:"
+msgstr "Cet outil n'est pas :"
 
 #: src/app/[lang]/(main)/tax-visualizer/page.tsx:1047
 msgid "This visualization shows how your income tax contributions are allocated across different government programs and services based on current government spending patterns. Amounts under $20 are grouped into \"Other\" for conciseness."
@@ -4153,6 +4848,10 @@ msgstr "Par l'intermédiaire de l'Agence de la santé publique du Canada (ASPC),
 msgid "to help us support our mission."
 msgstr "pour nous aider à soutenir notre mission."
 
+#: src/components/search/SearchErrorBanner.tsx:37
+msgid "Too many search requests. Wait a moment and retry."
+msgstr "Trop de requêtes de recherche. Patientez un instant et réessayez."
+
 #: src/app/[lang]/(main)/page.tsx:138
 msgid "Tools"
 msgstr "Outils"
@@ -4161,10 +4860,11 @@ msgstr "Outils"
 #: src/app/[lang]/(main)/tax-visualizer/page.tsx:538
 #: src/app/[lang]/(main)/tax-visualizer/page.tsx:670
 #: src/components/first-nations/ClaimsTable.tsx:300
-#: src/components/first-nations/RemunerationOverview.tsx:965
+#: src/components/first-nations/RemunerationOverview.tsx:967
 #: src/components/first-nations/RemunerationTable.tsx:146
 #: src/components/first-nations/RemunerationTable.tsx:215
 #: src/components/JurisdictionComparisonChart.tsx:282
+#: src/components/search/SearchInsightsBar.tsx:121
 msgid "Total"
 msgstr "Total"
 
@@ -4185,15 +4885,15 @@ msgid "Total assets minus total liabilities. This represents the First Nation's 
 msgstr "Total des actifs moins total des passifs. Ceci représente la situation financière globale de la Première Nation."
 
 #: src/app/[lang]/(main)/budget/page.tsx:175
-#: src/app/[lang]/(main)/federal/budget/page.tsx:214
+#: src/app/[lang]/(main)/federal/budget/page.tsx:219
 msgid "Total Budget"
 msgstr "Budget total"
 
-#: src/components/JurisdictionPageContent.tsx:236
+#: src/components/JurisdictionPageContent.tsx:241
 msgid "Total Debt"
 msgstr "Dette totale"
 
-#: src/components/JurisdictionPageContent.tsx:239
+#: src/components/JurisdictionPageContent.tsx:244
 msgid "Total Debt is the government's complete outstanding debt. This is the figure on which interest payments are calculated."
 msgstr "La dette totale est la dette complète en cours du gouvernement. C'est le chiffre sur lequel les paiements d'intérêts sont calculés."
 
@@ -4213,7 +4913,7 @@ msgstr "Total impôt fédéral"
 msgid "Total Financial Assets"
 msgstr "Total des actifs financiers"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:159
+#: src/app/[lang]/(main)/federal/spending/page.tsx:169
 #: src/app/[lang]/(main)/spending/page.tsx:149
 msgid "Total full-time equivalents"
 msgstr "Équivalents temps plein totaux"
@@ -4230,8 +4930,8 @@ msgstr "Total des actifs nets"
 msgid "Total Payments"
 msgstr "Total des paiements"
 
-#: src/components/first-nations/RemunerationOverview.tsx:507
-#: src/components/first-nations/RemunerationOverview.tsx:701
+#: src/components/first-nations/RemunerationOverview.tsx:509
+#: src/components/first-nations/RemunerationOverview.tsx:703
 msgid "Total Pop."
 msgstr "Pop. totale"
 
@@ -4239,18 +4939,22 @@ msgstr "Pop. totale"
 msgid "Total property tax revenue divided by population. Primary revenue source for municipalities."
 msgstr "Revenus totaux de l'impôt foncier divisés par la population. Source de revenus principale pour les municipalités."
 
-#: src/components/first-nations/RemunerationOverview.tsx:579
-#: src/components/first-nations/RemunerationOverview.tsx:729
+#: src/components/first-nations/RemunerationOverview.tsx:581
+#: src/components/first-nations/RemunerationOverview.tsx:731
 msgid "Total Remuneration"
 msgstr "Rémunération totale"
 
+#: src/components/CompareDashboard.tsx:816
+msgid "Total revenue"
+msgstr "Revenus totaux"
+
 #: src/components/first-nations/FirstNationsPageContent.tsx:241
-#: src/components/JurisdictionPageContent.tsx:163
+#: src/components/JurisdictionPageContent.tsx:168
 msgid "Total Revenue"
 msgstr "Revenus totaux"
 
 #. placeholder {0}: jurisdiction.financialYear
-#: src/components/JurisdictionPageContent.tsx:177
+#: src/components/JurisdictionPageContent.tsx:182
 msgid "Total revenue in {0}"
 msgstr "Revenus totaux en {0}"
 
@@ -4258,24 +4962,31 @@ msgstr "Revenus totaux en {0}"
 msgid "Total revenue in FY {fiscalYear}"
 msgstr "Revenus totaux pour l'exercice {fiscalYear}"
 
-#: src/components/JurisdictionPageContent.tsx:183
+#: src/components/CompareDashboard.tsx:198
+#: src/components/CompareDashboard.tsx:207
+#: src/components/CompareDashboard.tsx:799
+msgid "Total spending"
+msgstr "Dépenses totales"
+
+#: src/components/JurisdictionPageContent.tsx:188
 msgid "Total Spending"
 msgstr "Dépenses totales"
 
-#: src/components/JurisdictionPageContent.tsx:295
+#: src/components/JurisdictionPageContent.tsx:300
 msgid "Total spending divided by population. Useful for comparing government spending across jurisdictions."
 msgstr "Dépenses totales divisées par la population. Utile pour comparer les dépenses gouvernementales entre les administrations."
 
-#: src/components/JurisdictionPageContent.tsx:290
+#: src/components/JurisdictionPageContent.tsx:295
 msgid "Total spending divided by population. Useful for comparing municipal efficiency across cities."
 msgstr "Dépenses totales divisées par la population. Utile pour comparer l'efficacité municipale entre les villes."
 
 #. placeholder {0}: jurisdiction.financialYear
-#: src/components/JurisdictionPageContent.tsx:197
+#: src/components/JurisdictionPageContent.tsx:202
 msgid "Total spending in {0}"
 msgstr "Dépenses totales en {0}"
 
-#: src/components/home/HomeFindings.tsx:55
+#: src/components/home/HomeFindings.tsx:56
+#: src/components/LeadsDashboard.tsx:141
 msgid "Total spending, one-year change"
 msgstr "Dépenses totales, variation sur un an"
 
@@ -4288,7 +4999,7 @@ msgstr "Impôt total"
 msgid "Total Taxable Income"
 msgstr "Revenu imposable total"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:171
+#: src/app/[lang]/(main)/federal/spending/page.tsx:183
 #: src/app/[lang]/(main)/spending/page.tsx:161
 msgid "Total Wages"
 msgstr "Salaires totaux"
@@ -4321,7 +5032,7 @@ msgstr "Paiements de transfert"
 msgid "Transfers between governments count in both budgets. Federal figures exclude net actuarial losses. Vancouver, Edmonton and Halifax include taxes they collect for other authorities. Debt interest is a share of revenue."
 msgstr "Les transferts entre gouvernements comptent dans les deux budgets. Les chiffres fédéraux excluent les pertes actuarielles nettes. Vancouver, Edmonton et Halifax incluent les taxes perçues pour d'autres administrations. Les intérêts de la dette sont une part des revenus."
 
-#: src/lib/dataLabels.ts:17
+#: src/lib/dataLabels.ts:29
 msgid "Transfers to Persons (OAS, EI, CCB)"
 msgstr "Transferts aux particuliers (SV, AE, ACE)"
 
@@ -4330,9 +5041,13 @@ msgstr "Transferts aux particuliers (SV, AE, ACE)"
 msgid "Transfers to Provinces"
 msgstr "Transferts aux provinces"
 
-#: src/lib/dataLabels.ts:18
+#: src/lib/dataLabels.ts:30
 msgid "Transfers to Provinces & Territories (CHT, CST, Equalization)"
 msgstr "Transferts aux provinces et territoires (TCS, TCPS, péréquation)"
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:97
+msgid "Transparency should apply consistently across government spending."
+msgstr "La transparence doit s'appliquer uniformément à toutes les dépenses publiques."
 
 #: src/app/[lang]/(main)/federal/spending/transport-canada/MiniSankey.tsx:16
 #: src/hooks/useDepartments.ts:86
@@ -4378,8 +5093,8 @@ msgstr "Transport + Communication"
 msgid "Transportation and Communication"
 msgstr "Transport et Communication"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:229
-#: src/app/[lang]/(main)/federal/spending/page.tsx:250
+#: src/app/[lang]/(main)/federal/spending/page.tsx:243
+#: src/app/[lang]/(main)/federal/spending/page.tsx:264
 #: src/app/[lang]/(main)/spending/page.tsx:219
 #: src/app/[lang]/(main)/spending/page.tsx:240
 #: src/components/Sankey/index.tsx:346
@@ -4390,11 +5105,22 @@ msgstr "Conseil du Trésor"
 msgid "Tribunal Award"
 msgstr "Décision du tribunal"
 
+#: src/components/Search.tsx:453
+msgid "Try <0>management consulting since 2020</0> or <1>GC Strategies</1>"
+msgstr "Essayez <0>conseil en gestion depuis 2020</0> ou <1>GC Strategies</1>"
+
 #: src/app/[lang]/(main)/tax-visualizer/page.tsx:1029
 msgid "Try the Tax Simulator →"
 msgstr "Essayer le Simulateur d'impôt →"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:179
+#: src/app/[lang]/(main)/search/[database]/[id]/Contracts.tsx:854
+#: src/app/[lang]/(main)/search/[database]/[id]/page.tsx:62
+#: src/components/IndividualRefinementChips.tsx:20
+#: src/components/Search.tsx:279
+msgid "Type"
+msgstr "Type"
+
+#: src/app/[lang]/(main)/federal/spending/page.tsx:192
 #: src/app/[lang]/(main)/spending/page.tsx:169
 msgid "Type of Tenure"
 msgstr "Type d'emploi"
@@ -4448,6 +5174,11 @@ msgstr "Anciens Combattants Canada (ACC) est dirigé par le ministre des Anciens
 msgid "Veterans Affairs Canada | Canada Spends"
 msgstr "Anciens Combattants Canada | Canada Dépense"
 
+#: src/components/ResultsTable.tsx:100
+#: src/components/ResultsTable.tsx:110
+msgid "View"
+msgstr "Voir"
+
 #. placeholder {0}: firstNation.name
 #: src/app/[lang]/(main)/first-nations/[bcid]/[year]/page.tsx:67
 msgid "View {year} financial statements for {0}{provinceSuffix}. Includes statement of operations, financial position, and remuneration data from the First Nations Financial Transparency Act annual report."
@@ -4458,7 +5189,7 @@ msgstr "Consultez les états financiers {year} pour {0}{provinceSuffix}. Compren
 msgid "View detailed tax breakdown"
 msgstr "Voir le détail des impôts"
 
-#: src/app/[lang]/(main)/federal/budget/page.tsx:176
+#: src/app/[lang]/(main)/federal/budget/page.tsx:181
 msgid "View Federal 2025 Budget Details"
 msgstr "Voir les détails du budget fédéral 2025"
 
@@ -4471,13 +5202,18 @@ msgstr "Consultez les données financières pour {0}{provinceSuffix} à partir d
 msgid "View Other Fiscal Years"
 msgstr "Voir les autres exercices financiers"
 
-#: src/app/[lang]/(main)/search/[database]/[id]/DetailsPage.tsx:101
+#: src/components/first-nations/SourceDocumentViewer.tsx:34
+#: src/components/first-nations/SourceDocumentViewer.tsx:41
+msgid "View Source {documentType}"
+msgstr "Voir la source : {documentType}"
+
+#: src/app/[lang]/(main)/search/[database]/[id]/DetailsPage.tsx:111
 msgid "View source data"
 msgstr "Voir les données sources"
 
 #: src/app/[lang]/(main)/budget/page.tsx:242
-#: src/app/[lang]/(main)/federal/budget/page.tsx:281
-#: src/app/[lang]/(main)/federal/spending/page.tsx:146
+#: src/app/[lang]/(main)/federal/budget/page.tsx:291
+#: src/app/[lang]/(main)/federal/spending/page.tsx:156
 #: src/app/[lang]/(main)/spending/page.tsx:136
 #: src/components/JurisdictionPageContent.tsx:397
 msgid "View this chart in full screen"
@@ -4491,6 +5227,10 @@ msgstr "Visiteurs, étudiants internationaux + travailleurs temporaires"
 #: src/components/first-nations/FirstNationsPageContent.tsx:322
 msgid "Visual breakdown of {0}'s revenue sources and how funds were spent during fiscal year {fiscalYear}."
 msgstr "Répartition visuelle des sources de revenus de {0} et de la façon dont les fonds ont été dépensés au cours de l'exercice {fiscalYear}."
+
+#: src/components/CompareDashboard.tsx:754
+msgid "vs"
+msgstr "c."
 
 #: src/app/[lang]/(main)/whistleblowers/page.tsx:90
 msgid "Want even more anonymity?"
@@ -4562,9 +5302,29 @@ msgstr "a été dépensé par Sécurité publique Canada"
 msgid "We are a project of Build Canada. While some team members overlap, involvement in Build Canada doesn't imply involvement in Canada Spends and vice versa."
 msgstr "Nous sommes un projet de Build Canada. Bien que certains membres de l'équipe se chevauchent, l'implication dans Build Canada n'implique pas l'implication dans Canada Dépense et vice versa."
 
+#: src/components/first-nations/FirstNationsFAQ.tsx:204
+msgid "We are currently collecting annual financial reports for every municipality in Canada to do the same analysis for them."
+msgstr "Nous recueillons actuellement les rapports financiers annuels des municipalités canadiennes pour réaliser la même analyse."
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:215
+msgid "We are working on building aggregates to visualize more of the data over time, incorporating population data to show per capita amounts for easier comparison between jurisdictions and incorporating Stats Canada census data to enable Canadians to hold their governments accountable for the results that they deliver."
+msgstr "Nous travaillons sur des agrégats pluriannuels, l'intégration des données démographiques pour calculer les montants par habitant et l'ajout des données du recensement de Statistique Canada afin de faciliter les comparaisons entre administrations."
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:229
+msgid "We are working to make it easy to explore the dataset using popular AI tools like ChatGPT, Gemini, or Claude. By making high-quality, tested datasets available to AIs, they are much more likely to be accurate than pulling from the broader internet."
+msgstr "Nous facilitons l'exploration du jeu de données avec des outils d'IA comme ChatGPT, Gemini ou Claude, afin qu'ils s'appuient sur des données vérifiées et structurées."
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:90
+msgid "We believe that every Canadian should have access to tools to understand how their governments operate, this includes First Nations communities."
+msgstr "Nous estimons que chaque Canadien doit disposer d'outils pour comprendre le fonctionnement de ses gouvernements, y compris les communautés des Premières Nations."
+
 #: src/app/[lang]/(main)/about/faq.tsx:116
 msgid "We care about Canada winning. We care about Canada being a self-sustaining, independent and resilient country."
 msgstr "Nous voulons que le Canada gagne. Nous voulons que le Canada soit un pays autonome, indépendant et résilient."
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:177
+msgid "We scraped each posted document and built a data processing and validation system to normalize the data into a machine-readable format to extract the data from the PDFs."
+msgstr "Nous avons extrait chaque document publié et conçu un système de traitement et de validation pour normaliser les données issues des PDF en format lisible par machine."
 
 #: src/app/[lang]/(main)/about/faq.tsx:96
 msgid "We welcome passionate individuals who want to help make a difference. Whether it's by contributing your skills, helping with outreach, or amplifying our work, we'd love to hear from you"
@@ -4594,6 +5354,10 @@ msgstr "Ce que change chaque scénario"
 msgid "What if the tax rules were different?"
 msgstr "Et si les règles fiscales étaient différentes?"
 
+#: src/components/first-nations/FirstNationsFAQ.tsx:18
+msgid "What is included in this First Nations Financial dataset?"
+msgstr "Que contient ce jeu de données financières des Premières Nations ?"
+
 #: src/app/[lang]/(main)/about/faq.tsx:56
 msgid "What is your affiliation with Build Canada?"
 msgstr "Quelle est votre affiliation avec Build Canada?"
@@ -4605,6 +5369,14 @@ msgstr "Quelle est votre méthodologie?"
 #: src/app/[lang]/(main)/whistleblowers/page.tsx:129
 msgid "What Makes a Good Tip?"
 msgstr "Qu'est-ce qui fait une bonne information?"
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:128
+msgid "What this tool is not"
+msgstr "Ce que cet outil n'est pas"
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:195
+msgid "What's next?"
+msgstr "Prochaines étapes"
 
 #: src/app/[lang]/(main)/federal/spending/housing-infrastructure-communities/page.tsx:123
 msgid "When HICC was founded in FY 2005 as the Office of Infrastructure Canada, the department's spending has grown from $250,000 to over $14 billion, a significant increase in overall spending and mandate. In FY 2024, HICC accounted for 2.8% of all federal spending."
@@ -4693,22 +5465,39 @@ msgstr "Qui dirige Transports Canada?"
 msgid "Who Leads Veterans Affairs Canada (VAC)?"
 msgstr "Qui dirige Anciens Combattants Canada (ACC)?"
 
+#: src/components/first-nations/FirstNationsFAQ.tsx:56
+msgid "Why are there no Inuit nations from Nunavut?"
+msgstr "Pourquoi n'y a-t-il aucune nation inuite du Nunavut ?"
+
 #: src/app/[lang]/(main)/about/faq.tsx:40
 msgid "Why did you start this project?"
 msgstr "Pourquoi avez-vous commencé ce projet?"
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:71
+msgid "Why does this tool exist?"
+msgstr "Pourquoi cet outil existe-t-il ?"
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:86
+msgid "Why include First Nations funding in Canada Spends?"
+msgstr "Pourquoi inclure le financement des Premières Nations dans Canada Spends ?"
 
 #: src/app/[lang]/(main)/whistleblowers/page.tsx:57
 msgid "Why Submit a Tip?"
 msgstr "Pourquoi soumettre une information?"
 
 #: src/app/[lang]/(main)/federal/spending/SalaryDistributionChart.tsx:80
-#: src/components/first-nations/RemunerationOverview.tsx:495
+#: src/components/CompareDashboard.tsx:574
+#: src/components/first-nations/RemunerationOverview.tsx:497
 msgid "Year"
 msgstr "Année"
 
 #: src/app/[lang]/(main)/whistleblowers/page.tsx:78
 msgid "You can access our whistleblower platform directly through your web browser at:"
 msgstr "Vous pouvez accéder à notre plateforme de dénonciation directement via votre navigateur web à :"
+
+#: src/components/first-nations/FirstNationsFAQ.tsx:168
+msgid "You can see the code directly in the <0>Canada Spends GitHub Repository</0>."
+msgstr "Vous pouvez consulter le code directement dans le <0>dépôt GitHub de Canada Spends</0>."
 
 #: src/components/tax-simulator/TaxPlanView.tsx:103
 msgid "Your annual employment income"

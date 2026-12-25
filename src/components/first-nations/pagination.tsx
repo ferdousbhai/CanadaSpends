@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
+import { Trans } from "@lingui/react/macro";
 
 export const MOBILE_MEDIA_QUERY = "(max-width: 767px)";
 
@@ -158,7 +159,9 @@ export function PaginationControls({
       className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-gray-200 pt-4"
     >
       <p className="text-sm text-gray-600">
-        {startIndex + 1}–{endIndex} of {totalItems}
+        <Trans>
+          {startIndex + 1}–{endIndex} of {totalItems}
+        </Trans>
       </p>
 
       {!showAll && totalPages > 1 && (
@@ -170,7 +173,7 @@ export function PaginationControls({
             aria-label="Previous page"
             className="px-3 py-1.5 text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
-            Previous
+            <Trans>Previous</Trans>
           </button>
 
           {visiblePages.map((entry, idx) =>
@@ -207,7 +210,7 @@ export function PaginationControls({
             aria-label="Next page"
             className="px-3 py-1.5 text-sm font-medium border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
-            Next
+            <Trans>Next</Trans>
           </button>
         </div>
       )}
@@ -220,7 +223,11 @@ export function PaginationControls({
             onClick={onToggleShowAll}
             className="px-3 py-1.5 text-sm font-medium border border-gray-300 bg-gray-50 hover:bg-gray-100 text-gray-700 transition-colors"
           >
-            {showAll ? `Show ${pageSize} per page` : `Show all (${totalItems})`}
+            {showAll ? (
+              <Trans>Show {pageSize} per page</Trans>
+            ) : (
+              <Trans>Show all ({totalItems})</Trans>
+            )}
           </button>
         )}
       </div>

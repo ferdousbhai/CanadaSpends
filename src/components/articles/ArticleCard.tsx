@@ -1,3 +1,4 @@
+import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -77,7 +78,9 @@ export function ArticleCard({ article, lang }: ArticleCardProps) {
           {/* Reading Time */}
           <div className="flex items-center gap-1">
             <Clock className="w-4 h-4" />
-            <span>{article.readingTime.text}</span>
+            <span>
+              <Trans>{Math.ceil(article.readingTime.minutes)} min read</Trans>
+            </span>
           </div>
         </div>
 

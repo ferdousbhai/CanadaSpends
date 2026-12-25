@@ -57,6 +57,7 @@ export async function GET(request: NextRequest) {
   }
 
   const includeGranular = parseBooleanFlag(sp.get("includeGranular"), false);
+  const lang = sp.get("lang") === "fr" ? "fr" : "en";
 
   try {
     const { brief, formatMarkdown } = await queryAnomalies({
@@ -65,6 +66,7 @@ export async function GET(request: NextRequest) {
       category: categoryParsed.value,
       includeGranular,
       limit: limitParsed.value,
+      lang,
     });
 
     if (formatParsed.value === "csv") {

@@ -17,6 +17,12 @@ import {
 import NoSSR from "@/components/NoSSR";
 import { Sankey } from "@/components/Sankey";
 import { Trans, useLingui } from "@lingui/react/macro";
+import {
+  formatBudgetAmount,
+  formatCount,
+  formatPerPerson,
+  formatShare,
+} from "@/lib/format";
 import { localizedPath } from "@/lib/utils";
 
 const StatBox = ({
@@ -24,11 +30,13 @@ const StatBox = ({
   value,
   description,
   growthPercentage,
+  lang,
 }: {
   title: React.ReactNode;
   value: string;
   description: React.ReactNode;
   growthPercentage?: number;
+  lang: string;
 }) => (
   <div className="flex flex-col mr-8 mb-8">
     <div className="text-sm text-gray-600 mb-1">{title}</div>
@@ -38,8 +46,10 @@ const StatBox = ({
       <div
         className={`text-xs font-medium ${growthPercentage > 0 ? "text-green-600" : "text-red-600"}`}
       >
-        {growthPercentage > 0 ? "+" : ""}
-        {growthPercentage}% over the last 5 years
+        <Trans>
+          {formatShare(growthPercentage, lang, { signed: true })} over the last
+          5 years
+        </Trans>
       </div>
     )}
   </div>
@@ -155,23 +165,26 @@ export function SpendingPageContent({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <StatBox
               title={t`Headcount`}
-              value="441,000"
+              value={formatCount(441000, i18n.locale)}
               description={t`Total full-time equivalents`}
               growthPercentage={calculateGrowthPercentage("headcount")}
+              lang={i18n.locale}
             />
 
             <StatBox
               title={t`Compensation per Employee`}
-              value="$136,345"
+              value={formatPerPerson(136345, i18n.locale)}
               description={t`Average annual compensation`}
               growthPercentage={calculateGrowthPercentage("compensation")}
+              lang={i18n.locale}
             />
 
             <StatBox
               title={t`Total Wages`}
-              value="$65.3B"
+              value={formatBudgetAmount(65.3, i18n.locale)}
               description={t`Annual payroll`}
               growthPercentage={calculateGrowthPercentage("wages")}
+              lang={i18n.locale}
             />
 
             <div>
@@ -218,6 +231,7 @@ export function SpendingPageContent({
               title={t`Departments + Agencies`}
               value="94"
               description={t`Federal organizations`}
+              lang={i18n.locale}
             />
             <P className="text-sm">
               <Trans>Sources:</Trans>{" "}

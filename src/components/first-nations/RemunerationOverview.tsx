@@ -10,7 +10,8 @@ import {
   memo,
 } from "react";
 import Link from "next/link";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { translateDataLabel } from "@/lib/dataLabels";
 import {
   Search,
   ChevronDown,
@@ -238,6 +239,7 @@ export function RemunerationOverview({
   summaries,
   lang,
 }: RemunerationOverviewProps) {
+  const { t } = useLingui();
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [selectedProvince, setSelectedProvince] = useState("");
@@ -383,8 +385,8 @@ export function RemunerationOverview({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search First Nations or chiefs..."
-            aria-label="Search First Nations or chiefs"
+            placeholder={t`Search First Nations or chiefs...`}
+            aria-label={t`Search First Nations or chiefs`}
             className="block w-full pl-10 pr-3 py-3 border border-gray-300 shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-auburn-500 focus:border-auburn-500 text-base"
           />
         </div>
@@ -392,23 +394,23 @@ export function RemunerationOverview({
           <select
             value={selectedProvince}
             onChange={(e) => handleProvinceChange(e.target.value)}
-            aria-label="Filter by province"
+            aria-label={t`Filter by province`}
             className="block w-full md:w-64 py-3 px-3 border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-auburn-500 focus:border-auburn-500 text-base bg-white"
           >
-            <option value="">All provinces</option>
+            <option value="">{t`All provinces`}</option>
             {availableProvinces.map((p) => (
               <option key={p} value={p}>
-                {PROVINCE_NAMES[p] || p}
+                {translateDataLabel(PROVINCE_NAMES[p] || p, lang)}
               </option>
             ))}
           </select>
           <select
             value={selectedYear}
             onChange={(e) => handleYearChange(e.target.value)}
-            aria-label="Filter by year"
+            aria-label={t`Filter by year`}
             className="block w-full md:w-48 py-3 px-3 border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-auburn-500 focus:border-auburn-500 text-base bg-white"
           >
-            <option value="">All years</option>
+            <option value="">{t`All years`}</option>
             {availableYears.map((y) => (
               <option key={y} value={String(y)}>
                 FY {y}

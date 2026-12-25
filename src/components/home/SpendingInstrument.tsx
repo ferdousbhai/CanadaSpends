@@ -15,13 +15,10 @@ import type { BudgetView, Flow } from "@/lib/home/budgetView";
 import { cn, localizedPath } from "@/lib/utils";
 import { RiverBank, layoutBank } from "./River";
 
-const EXAMPLE_QUERIES = [
-  "McKinsey",
-  "ArriveCAN",
-  "Consultants",
-  "Indigenous",
-  "Defence",
-];
+const EXAMPLE_QUERIES: Record<string, readonly string[]> = {
+  en: ["McKinsey", "GC Strategies", "Consultants", "Indigenous", "Defence"],
+  fr: ["McKinsey", "GC Strategies", "Consultation", "Autochtones", "Défense"],
+};
 
 const WIDE = { stack: 250, minSlot: 34, height: 424 };
 const NARROW = { stack: 260, minSlot: 62, height: 0 };
@@ -388,7 +385,7 @@ export function SpendingInstrument({
             </button>
           </form>
           <ul className="flex flex-wrap gap-x-8 gap-y-1 pb-2 sm:gap-x-5">
-            {EXAMPLE_QUERIES.map((query) => (
+            {(EXAMPLE_QUERIES[lang] ?? EXAMPLE_QUERIES.en).map((query) => (
               <li key={query}>
                 <Link
                   href={`${href("/search")}?records[query]=${encodeURIComponent(query)}`}

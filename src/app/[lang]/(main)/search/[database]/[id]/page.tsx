@@ -1,5 +1,12 @@
 import { notFound } from "next/navigation";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { initLingui } from "@/initLingui";
+import { formatSignedCurrency } from "@/components/search/insights";
+import { decodeHtmlEntities } from "@/lib/htmlEntities";
+import {
+  findFederalRecordByKey,
+  type FederalSpendingRecord,
+} from "@/lib/typesense";
 import { DetailsPage } from "./DetailsPage";
 import { ContractsOver10k } from "./Contracts";
 import { generateMetadata } from "./metadata";
@@ -7,28 +14,71 @@ import { generateMetadata } from "./metadata";
 interface Props {
   id: string;
   database: string;
+  lang: string;
 }
 
-// Re-define BASE constant for other fetchers
 const BASE = "https://api.canadasbuilding.com/canada-spends";
 
 function jsonFetcher(url: string) {
-  return fetch(url, { cache: "no-store" }).then((res) =>
-    res.ok ? res.json() : null,
+  return fetch(url, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(4000),
+  })
+    .then((res) => (res.ok ? res.json() : null))
+    .catch(() => null);
+}
+
+function TypesenseFallbackDetails({
+  record,
+  typeLabel,
+  database,
+  lang,
+}: {
+  record: FederalSpendingRecord;
+  typeLabel: string;
+  database: string;
+  lang: string;
+}) {
+  const location =
+    [record.city, record.province, record.country].filter(Boolean).join(", ") ||
+    "—";
+
+  return (
+    <DetailsPage
+      fiscal_year={record.fiscal_year || "—"}
+      title={record.program || record.award_type || "—"}
+      source_url={record.source_url || ""}
+      recipient={record.recipient || "—"}
+      award_amount={record.amount || 0}
+      program={record.program || "—"}
+      type={typeLabel}
+      summary={(record.description || "").replace(/\\n/g, "\n\n")}
+      database={database}
+      lang={lang}
+    >
+      <Detail label={<Trans>Department</Trans>} value={record.payer} />
+      <Detail label={<Trans>Program</Trans>} value={record.program} />
+      <Detail label={<Trans>Fiscal Year</Trans>} value={record.fiscal_year} />
+      <Detail label={<Trans>Type</Trans>} value={record.award_type} />
+      <Detail label={<Trans>Recipient</Trans>} value={record.recipient} />
+      <Detail label={<Trans>Location</Trans>} value={location} />
+      <Detail
+        label={<Trans>Amount</Trans>}
+        value={formatSignedCurrency(Number(record.amount), lang)}
+      />
+    </DetailsPage>
   );
 }
 
-// Re-export generateMetadata from metadata.ts
 export { generateMetadata };
-
-// ... KeyValueTable, NSERCGrants, CIHRGrants, etc. ...
 
 export default async function Page({
   params,
 }: {
   params: Promise<{ id: string; database: string; lang: string }>;
 }) {
-  const { id, database } = await params;
+  const { id, database, lang } = await params;
+  initLingui(lang);
 
   const componentMap: Record<string, React.ComponentType<Props>> = {
     "contracts-over-10k": ContractsOver10k,
@@ -44,16 +94,30 @@ export default async function Page({
     console.warn(
       `No component found for database type: ${database}. Displaying 404.`,
     );
-    return notFound(); // Display 404 if no component matches (handles aggregated type)
+    return notFound();
   }
 
-  return <Component id={id} database={database} />;
+  return <Component id={id} database={database} lang={lang} />;
 }
 
-async function NSERCGrants({ id, database }: Props & { database: string }) {
+async function NSERCGrants({ id, database, lang }: Props) {
+  initLingui(lang);
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = useLingui();
   const url = `${BASE}/nserc_grants/${id}.json?_shape=array`;
   const data = await jsonFetcher(url);
-  if (!data || data.length === 0) return notFound();
+  if (!data || data.length === 0) {
+    const fallback = await findFederalRecordByKey(database, id);
+    if (!fallback) return notFound();
+    return (
+      <TypesenseFallbackDetails
+        record={fallback}
+        typeLabel={t`NSERC Research Grants`}
+        database={database}
+        lang={lang}
+      />
+    );
+  }
   const grant = data[0];
 
   return (
@@ -64,9 +128,10 @@ async function NSERCGrants({ id, database }: Props & { database: string }) {
       recipient={grant.institution}
       award_amount={grant.award_amount}
       program={grant.program}
-      type="NSERC Research Grants"
+      type={t`NSERC Research Grants`}
       summary={grant.award_summary}
       database={database}
+      lang={lang}
     >
       <Detail label={<Trans>Awarded</Trans>} value={grant.competition_year} />
       <Detail label={<Trans>Installment</Trans>} value={grant.installment} />
@@ -98,10 +163,24 @@ async function NSERCGrants({ id, database }: Props & { database: string }) {
   );
 }
 
-async function CIHRGrants({ id, database }: Props & { database: string }) {
+async function CIHRGrants({ id, database, lang }: Props) {
+  initLingui(lang);
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = useLingui();
   const url = `${BASE}/cihr_grants/${id}.json?_shape=array`;
   const data = await jsonFetcher(url);
-  if (!data || data.length === 0) return notFound();
+  if (!data || data.length === 0) {
+    const fallback = await findFederalRecordByKey(database, id);
+    if (!fallback) return notFound();
+    return (
+      <TypesenseFallbackDetails
+        record={fallback}
+        typeLabel={t`CIHR Research Grant`}
+        database={database}
+        lang={lang}
+      />
+    );
+  }
   const grant = data[0];
 
   return (
@@ -112,10 +191,11 @@ async function CIHRGrants({ id, database }: Props & { database: string }) {
       recipient={grant.institution}
       award_amount={grant.award_amount}
       program={grant.program}
-      type="CIHR Research Grant"
+      type={t`CIHR Research Grant`}
       summary={grant.abstract?.replaceAll("\n", "\n\n")}
-      keywords={grant.keywords.split(";")}
+      keywords={(grant.keywords ?? "").split(";")}
       database={database}
+      lang={lang}
     >
       <Detail
         label={<Trans>Principal Investigator</Trans>}
@@ -139,10 +219,24 @@ async function CIHRGrants({ id, database }: Props & { database: string }) {
   );
 }
 
-async function SSHRCGrants({ id, database }: Props & { database: string }) {
+async function SSHRCGrants({ id, database, lang }: Props) {
+  initLingui(lang);
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = useLingui();
   const url = `${BASE}/sshrc_grants/${id}.json?_shape=array`;
   const data = await jsonFetcher(url);
-  if (!data || data.length === 0) return notFound();
+  if (!data || data.length === 0) {
+    const fallback = await findFederalRecordByKey(database, id);
+    if (!fallback) return notFound();
+    return (
+      <TypesenseFallbackDetails
+        record={fallback}
+        typeLabel={t`SSHRC Research Grant`}
+        database={database}
+        lang={lang}
+      />
+    );
+  }
   const grant = data[0];
 
   return (
@@ -153,13 +247,14 @@ async function SSHRCGrants({ id, database }: Props & { database: string }) {
       recipient={grant.applicant}
       award_amount={grant.amount}
       program={grant.program}
-      type="SSHRC Research Grant"
+      type={t`SSHRC Research Grant`}
       summary=""
-      keywords={grant.keywords
+      keywords={(grant.keywords ?? "")
         .replaceAll('["', "")
         .replaceAll('"]', "")
         .split("\\n")}
       database={database}
+      lang={lang}
     >
       <Detail
         label={<Trans>Principal Applicant</Trans>}
@@ -184,16 +279,26 @@ async function SSHRCGrants({ id, database }: Props & { database: string }) {
   );
 }
 
-async function GlobalAffairsGrants({
-  id,
-  database,
-}: Props & { database: string }) {
+async function GlobalAffairsGrants({ id, database, lang }: Props) {
+  initLingui(lang);
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = useLingui();
   const url = `${BASE}/global_affairs_grants/${id}.json?_shape=array`;
   const data = await jsonFetcher(url);
-  if (!data || data.length === 0) return notFound();
+  if (!data || data.length === 0) {
+    const fallback = await findFederalRecordByKey(database, id);
+    if (!fallback) return notFound();
+    return (
+      <TypesenseFallbackDetails
+        record={fallback}
+        typeLabel={t`Global Affairs Grant`}
+        database={database}
+        lang={lang}
+      />
+    );
+  }
   const grant = data[0];
 
-  // Parse DAC sectors if they're in JSON string format
   let dacSectors: string[] = [];
   try {
     if (grant.DACSectors) {
@@ -204,7 +309,6 @@ async function GlobalAffairsGrants({
     dacSectors = grant.DACSectors ? [grant.DACSectors] : [];
   }
 
-  // Parse policy markers if they're in JSON string format
   let policyMarkers: string[] = [];
   try {
     if (grant.policyMarkers) {
@@ -215,8 +319,8 @@ async function GlobalAffairsGrants({
     policyMarkers = grant.policyMarkers ? [grant.policyMarkers] : [];
   }
 
-  // Combine all keywords for display
   const keywords = [...dacSectors, ...policyMarkers];
+  const dateLocale = lang === "fr" ? "fr-CA" : "en-CA";
 
   return (
     <DetailsPage
@@ -226,10 +330,11 @@ async function GlobalAffairsGrants({
       recipient={grant.executingAgencyPartner || ""}
       award_amount={parseFloat(grant.maximumContribution)}
       program={grant.programName || ""}
-      type="Global Affairs Grant"
+      type={t`Global Affairs Grant`}
       summary={grant.description}
       keywords={keywords}
       database={database}
+      lang={lang}
     >
       <Detail
         label={<Trans>Project Number</Trans>}
@@ -238,11 +343,11 @@ async function GlobalAffairsGrants({
       <Detail label={<Trans>Status</Trans>} value={grant.status} />
       <Detail
         label={<Trans>Start Date</Trans>}
-        value={new Date(grant.start).toLocaleDateString()}
+        value={new Date(grant.start).toLocaleDateString(dateLocale)}
       />
       <Detail
         label={<Trans>End Date</Trans>}
-        value={new Date(grant.end).toLocaleDateString()}
+        value={new Date(grant.end).toLocaleDateString(dateLocale)}
       />
       <Detail label={<Trans>Countries</Trans>} value={grant.countries} />
       <Detail
@@ -251,7 +356,10 @@ async function GlobalAffairsGrants({
       />
       <Detail
         label={<Trans>Maximum Contribution</Trans>}
-        value={`$${parseFloat(grant.maximumContribution).toLocaleString()}`}
+        value={formatSignedCurrency(
+          parseFloat(grant.maximumContribution),
+          lang,
+        )}
       />
       <Detail
         label={<Trans>Contributing Organization</Trans>}
@@ -290,56 +398,80 @@ async function GlobalAffairsGrants({
   );
 }
 
-async function Transfers({ id, database }: Props & { database: string }) {
+async function Transfers({ id, database, lang }: Props) {
+  initLingui(lang);
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = useLingui();
   const url = `${BASE}/transfers/${id}.json?_shape=array`;
   const data = await jsonFetcher(url);
-  if (!data || data.length === 0) return notFound();
+  if (!data || data.length === 0) {
+    const fallback = await findFederalRecordByKey(database, id);
+    if (!fallback) return notFound();
+    return (
+      <TypesenseFallbackDetails
+        record={fallback}
+        typeLabel={t`Federal Transfer`}
+        database={database}
+        lang={lang}
+      />
+    );
+  }
   const transfer = data[0];
 
+  const isFr = lang === "fr";
   const fiscalYear = transfer.FSCL_YR || "—";
-  const ministry = transfer.MINE || transfer.MINC || transfer.MINF || "—";
-  const recipient = transfer.RCPNT_NML_EN_DESC || "—";
+  const ministry = isFr
+    ? transfer.MINF || transfer.MINE || transfer.MINC || "—"
+    : transfer.MINE || transfer.MINC || transfer.MINF || "—";
+  const recipient = isFr
+    ? transfer.RCPNT_NML_FR_DESC || transfer.RCPNT_NML_EN_DESC || "—"
+    : transfer.RCPNT_NML_EN_DESC || "—";
+  const department = isFr
+    ? transfer.DEPT_FR_DESC || transfer.DEPT_EN_DESC || "—"
+    : transfer.DEPT_EN_DESC || "—";
+  const recipientClass = isFr
+    ? transfer.RCPNT_CLS_FR_DESC || transfer.RCPNT_CLS_EN_DESC || "—"
+    : transfer.RCPNT_CLS_EN_DESC || "—";
   const amount = transfer.AGRG_PYMT_AMT || 0;
   const location =
-    [transfer.CTY_EN_NM, transfer.PROVTER_EN, transfer.CNTRY_EN_NM]
+    [
+      isFr ? transfer.CTY_FR_NM || transfer.CTY_EN_NM : transfer.CTY_EN_NM,
+      isFr ? transfer.PROVTER_FR || transfer.PROVTER_EN : transfer.PROVTER_EN,
+      isFr
+        ? transfer.CNTRY_FR_NM || transfer.CNTRY_EN_NM
+        : transfer.CNTRY_EN_NM,
+    ]
       .filter(Boolean)
       .join(", ") || "—";
 
-  // Define the constant URL for the dataset page
-  const datasetPageUrl =
-    "https://open.canada.ca/data/en/dataset/69bdc3eb-e919-4854-bc52-a435a3e19092";
+  const datasetPageUrl = isFr
+    ? "https://ouvert.canada.ca/data/fr/dataset/69bdc3eb-e919-4854-bc52-a435a3e19092"
+    : "https://open.canada.ca/data/en/dataset/69bdc3eb-e919-4854-bc52-a435a3e19092";
 
   return (
-    <>
-      <DetailsPage
-        fiscal_year={fiscalYear}
-        title={transfer.RCPNT_CLS_EN_DESC || "—"}
-        source_url={datasetPageUrl}
-        recipient={recipient}
-        award_amount={amount}
-        program={transfer.DEPT_EN_DESC || "—"}
-        type="Federal Transfer"
-        summary=""
-        database={database}
-      >
-        <Detail
-          label={<Trans>Department</Trans>}
-          value={transfer.DEPT_EN_DESC}
-        />
-        <Detail label={<Trans>Ministry</Trans>} value={ministry} />
-        <Detail label={<Trans>Fiscal Year</Trans>} value={fiscalYear} />
-        <Detail
-          label={<Trans>Recipient Class</Trans>}
-          value={transfer.RCPNT_CLS_EN_DESC}
-        />
-        <Detail label={<Trans>Recipient</Trans>} value={recipient} />
-        <Detail label={<Trans>Location</Trans>} value={location} />
-        <Detail
-          label={<Trans>Payment Amount</Trans>}
-          value={`$${Number(amount).toLocaleString()}`}
-        />
-      </DetailsPage>
-    </>
+    <DetailsPage
+      fiscal_year={fiscalYear}
+      title={recipientClass}
+      source_url={datasetPageUrl}
+      recipient={recipient}
+      award_amount={amount}
+      program={department}
+      type={t`Federal Transfer`}
+      summary=""
+      database={database}
+      lang={lang}
+    >
+      <Detail label={<Trans>Department</Trans>} value={department} />
+      <Detail label={<Trans>Ministry</Trans>} value={ministry} />
+      <Detail label={<Trans>Fiscal Year</Trans>} value={fiscalYear} />
+      <Detail label={<Trans>Recipient Class</Trans>} value={recipientClass} />
+      <Detail label={<Trans>Recipient</Trans>} value={recipient} />
+      <Detail label={<Trans>Location</Trans>} value={location} />
+      <Detail
+        label={<Trans>Payment Amount</Trans>}
+        value={formatSignedCurrency(Number(amount), lang)}
+      />
+    </DetailsPage>
   );
 }
 
@@ -352,10 +484,14 @@ function Detail({
   value: unknown;
   className?: string;
 }) {
+  const display =
+    typeof value === "string"
+      ? decodeHtmlEntities(value) || "—"
+      : String(value || "—");
   return (
     <div className={className}>
       <div className="font-bold text-foreground">{label}</div>
-      <div className="text-foreground-muted">{String(value || "—")}</div>
+      <div className="text-foreground-muted">{display}</div>
     </div>
   );
 }
