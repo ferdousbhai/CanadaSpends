@@ -1030,7 +1030,7 @@ function TaxCalculatorContent() {
               </span>
             </a>
 
-            {breakdown ? (
+            {breakdown && (
               <>
                 <div className="mt-12">
                   <CombinedSpendingChart
@@ -1068,7 +1068,9 @@ function TaxCalculatorContent() {
                         and{" "}
                         <a
                           href={localizedPath(
-                            province === "alberta" ? "/alberta" : "/ontario",
+                            province === "alberta"
+                              ? "/provincial/alberta"
+                              : "/provincial/ontario",
                             i18n.locale,
                           )}
                           className="underline"
@@ -1081,41 +1083,6 @@ function TaxCalculatorContent() {
                   </div>
                 </div>
               </>
-            ) : (
-              <div className="mt-12 bg-card p-6 rounded-lg border border-border">
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-10 h-10 rounded-full bg-muted flex items-center justify-center">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-muted-foreground"
-                    >
-                      <circle cx="12" cy="12" r="10" />
-                      <line x1="12" y1="16" x2="12" y2="12" />
-                      <line x1="12" y1="8" x2="12.01" y2="8" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg mb-2">
-                      <Trans>Spending Breakdown Coming Soon</Trans>
-                    </h3>
-                    <p className="text-foreground/60">
-                      <Trans>
-                        Spending data is not yet available for this province and
-                        year combination. The income tax calculation above is
-                        still accurate based on {year} tax rates.
-                      </Trans>
-                    </p>
-                  </div>
-                </div>
-              </div>
             )}
           </>
         )}

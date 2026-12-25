@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import nextConfig from "../next.config";
 import { pickLocaleFromHeader } from "./middleware";
 
 describe("pickLocaleFromHeader", () => {
@@ -22,5 +23,16 @@ describe("pickLocaleFromHeader", () => {
 
   it("falls back to first supported locale when no tag matches", () => {
     expect(pickLocaleFromHeader("es-MX,ja;q=0.8")).toBe("en");
+  });
+});
+
+describe("nextConfig.redirects", () => {
+  it("scopes all locale redirects strictly to /en and /fr so unlocalized paths never double-prefix", async () => {
+    const redirects = await nextConfig.redirects();
+    expect(redirects.length).toBeGreaterThan(0);
+    for (const rule of redirects) {
+      expect(rule.source).toMatch(/^\/(?:en|fr)\//);
+      expect(rule.destination).toMatch(/^\/(?:en|fr)\//);
+    }
   });
 });

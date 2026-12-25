@@ -283,7 +283,7 @@ export function SpendingPageContent({
               occur despite our best efforts. We aim to make this information
               more accessible and accurate, and we welcome feedback. If you
               notice any issues, please let us know{" "}
-              <InternalLink href={contactPath} lang={locale}>
+              <InternalLink href={contactPath} lang={locale ?? i18n.locale}>
                 here
               </InternalLink>
               . We appreciate it and will work to address them promptly.

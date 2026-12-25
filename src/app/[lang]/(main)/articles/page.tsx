@@ -63,9 +63,7 @@ export default async function ArticlesPage(
           {allArticles.length === 0 ? (
             <div className="text-center py-12">
               <p className="text-muted-foreground text-lg">
-                <Trans>
-                  No articles available yet on Canada Spends. Check back soon!
-                </Trans>
+                <Trans>No articles published yet.</Trans>
               </p>
             </div>
           ) : (

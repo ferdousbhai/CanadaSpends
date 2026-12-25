@@ -256,7 +256,7 @@ export function calculatePersonalTaxBreakdown(
   const spendingConfig = getSpendingConfig(year, province);
 
   if (!spendingConfig) {
-    // Return null to allow the UI to show a "coming soon" message
+    // Return null when spending breakdown data is unavailable for this province/year
     return null;
   }
 

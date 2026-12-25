@@ -41,9 +41,6 @@ export const DepartmentList = (props: { current?: string }) => {
       }).map((department) => (
         <DepartmentItem key={department.slug} {...department} />
       ))}
-      <div className="py-3 border-b border-gray-200">
-        <Trans>More coming soon...</Trans>
-      </div>
     </div>
   );
 };

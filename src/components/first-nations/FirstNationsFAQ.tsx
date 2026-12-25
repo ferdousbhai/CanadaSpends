@@ -190,52 +190,6 @@ export function FirstNationsFAQ() {
         </>
       ),
     },
-    {
-      id: "next",
-      question: t`What's next?`,
-      answer: (
-        <>
-          <P>
-            <strong>
-              <Trans>Expanding the scope to municipalities</Trans>
-            </strong>
-          </P>
-          <P>
-            <Trans>
-              We are currently collecting annual financial reports for every
-              municipality in Canada to do the same analysis for them.
-            </Trans>
-          </P>
-          <P>
-            <strong>
-              <Trans>Better reporting and visualizations</Trans>
-            </strong>
-          </P>
-          <P>
-            <Trans>
-              We are working on building aggregates to visualize more of the
-              data over time, incorporating population data to show per capita
-              amounts for easier comparison between jurisdictions and
-              incorporating Stats Canada census data to enable Canadians to hold
-              their governments accountable for the results that they deliver.
-            </Trans>
-          </P>
-          <P>
-            <strong>
-              <Trans>Support for exploring the data using LLMs</Trans>
-            </strong>
-          </P>
-          <P>
-            <Trans>
-              We are working to make it easy to explore the dataset using
-              popular AI tools like ChatGPT, Gemini, or Claude. By making
-              high-quality, tested datasets available to AIs, they are much more
-              likely to be accurate than pulling from the broader internet.
-            </Trans>
-          </P>
-        </>
-      ),
-    },
   ];
 
   return (

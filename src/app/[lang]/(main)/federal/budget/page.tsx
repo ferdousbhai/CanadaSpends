@@ -20,7 +20,6 @@ import { localizedPath } from "@/lib/utils";
 import { useState, useCallback } from "react";
 import { NewsItem, budgetNewsData } from "@/lib/budgetNewsData";
 import { IS_BUDGET_2025_LIVE } from "@/lib/featureFlags";
-import Link from "next/link";
 
 const StatBox = ({
   title,
@@ -115,14 +114,12 @@ const calculateGrowthPercentage = (
 };
 
 type BudgetPageContentProps = {
-  budgetPath: string;
   fullScreenPath: string;
   contactPath: string;
   locale?: string;
 };
 
 export function BudgetPageContent({
-  budgetPath,
   fullScreenPath,
   contactPath,
   locale,
@@ -167,23 +164,6 @@ export function BudgetPageContent({
 
   return (
     <Page>
-      {/* Official Budget Banner - Only Show When Budget is Live */}
-      {IS_BUDGET_2025_LIVE && (
-        <div className="bg-foreground text-white py-12 px-4 text-center">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">
-              <Trans>Official Fall 2025 Federal Budget Released</Trans>
-            </h2>
-            <Link
-              href={budgetPath}
-              className="inline-block bg-white text-foreground hover:bg-gray-100 font-medium py-3 px-6 transition-colors"
-            >
-              <Trans>View Federal 2025 Budget Details</Trans>
-            </Link>
-          </div>
-        </div>
-      )}
-
       <PageContent>
         <Section>
           <H1>
@@ -324,7 +304,7 @@ export function BudgetPageContent({
               the Fall 2025 Budget. We aim to make this information more
               accessible and accurate, and we welcome feedback. If you notice
               any issues, please let us know{" "}
-              <InternalLink href={contactPath} lang={locale}>
+              <InternalLink href={contactPath} lang={locale ?? i18n.locale}>
                 here
               </InternalLink>
               . We appreciate it and will work to address them promptly.
@@ -339,7 +319,6 @@ export function BudgetPageContent({
 export default function Budget() {
   return (
     <BudgetPageContent
-      budgetPath="/federal/budget"
       fullScreenPath="/federal/budget-full-screen"
       contactPath="/contact"
     />
