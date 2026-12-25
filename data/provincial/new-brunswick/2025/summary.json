@@ -1,0 +1,111 @@
+{
+  "name": "New Brunswick",
+  "financialYear": "2024-25",
+  "source": "https://www.legnb.ca/content/house_business/61/1/tabled_documents/2025-10-01%20Public%20Accounts%20for%20fiscal%20year%20ended%20March%2031,%202025,%20Vol.%201.pdf",
+  "sources": [
+    {
+      "label": "Province of New Brunswick Public Accounts, Volume 1: Consolidated Financial Statements (FY ended March 31, 2025)",
+      "url": "https://www.legnb.ca/content/house_business/61/1/tabled_documents/2025-10-01%20Public%20Accounts%20for%20fiscal%20year%20ended%20March%2031,%202025,%20Vol.%201.pdf",
+      "scope": "Audited Consolidated Statement of Operations (p. 34), Statement of Financial Position (p. 33), and Schedules 11-24 (pp. 89-93)"
+    },
+    {
+      "label": "New Brunswick Finance and Treasury Board Publications",
+      "url": "https://www.gnb.ca/en/org/finance-treasury-board/ftb-publications.html",
+      "scope": "Provincial Public Accounts and financial reports portal"
+    },
+    {
+      "label": "Government of New Brunswick: Public Accounts for 2024-25 News Release",
+      "url": "https://www.gnb.ca/en/news/n-b.2025.09.public-accounts-for-2024-25.html",
+      "scope": "Official September 29, 2025 release summarizing consolidated results"
+    }
+  ],
+  "totalProvincialSpending": 13.7509,
+  "totalProvincialSpendingFormatted": "$13.75B",
+  "totalEmployees": null,
+  "netDebt": 12.2704,
+  "totalDebt": 18.4318,
+  "debtInterest": 0.6901,
+  "ministries": [
+    {
+      "name": "Health",
+      "slug": "health",
+      "totalSpending": 4.6831,
+      "totalSpendingFormatted": "$4.683B",
+      "percentage": 34.06,
+      "percentageFormatted": "34.1%"
+    },
+    {
+      "name": "Education and Training",
+      "slug": "education-and-training",
+      "totalSpending": 2.875,
+      "totalSpendingFormatted": "$2.875B",
+      "percentage": 20.91,
+      "percentageFormatted": "20.9%"
+    },
+    {
+      "name": "Social Development",
+      "slug": "social-development",
+      "totalSpending": 2.1429,
+      "totalSpendingFormatted": "$2.143B",
+      "percentage": 15.58,
+      "percentageFormatted": "15.6%"
+    },
+    {
+      "name": "Central Government",
+      "slug": "central-government",
+      "totalSpending": 1.0099,
+      "totalSpendingFormatted": "$1.010B",
+      "percentage": 7.34,
+      "percentageFormatted": "7.3%"
+    },
+    {
+      "name": "Transportation and Infrastructure",
+      "slug": "transportation-and-infrastructure",
+      "totalSpending": 0.9342,
+      "totalSpendingFormatted": "$934.2M",
+      "percentage": 6.79,
+      "percentageFormatted": "6.8%"
+    },
+    {
+      "name": "Service of the Public Debt",
+      "slug": "service-of-the-public-debt",
+      "totalSpending": 0.6901,
+      "totalSpendingFormatted": "$690.1M",
+      "percentage": 5.02,
+      "percentageFormatted": "5.0%"
+    },
+    {
+      "name": "Resources",
+      "slug": "resources",
+      "totalSpending": 0.4243,
+      "totalSpendingFormatted": "$424.3M",
+      "percentage": 3.09,
+      "percentageFormatted": "3.1%"
+    },
+    {
+      "name": "Protection Services",
+      "slug": "protection-services",
+      "totalSpending": 0.4171,
+      "totalSpendingFormatted": "$417.1M",
+      "percentage": 3.03,
+      "percentageFormatted": "3.0%"
+    },
+    {
+      "name": "Economic Development",
+      "slug": "economic-development",
+      "totalSpending": 0.3908,
+      "totalSpendingFormatted": "$390.8M",
+      "percentage": 2.84,
+      "percentageFormatted": "2.8%"
+    },
+    {
+      "name": "Labour and Employment",
+      "slug": "labour-and-employment",
+      "totalSpending": 0.1835,
+      "totalSpendingFormatted": "$183.5M",
+      "percentage": 1.33,
+      "percentageFormatted": "1.3%"
+    }
+  ],
+  "methodology": "Audited consolidated accrual revenues ($13.646B) and expenses ($13.751B) from the Province of New Brunswick Public Accounts FY 2024-25 Volume 1 (unmodified Auditor General opinion dated September 25, 2025; tabled in the Legislative Assembly of New Brunswick October 1, 2025). Net debt is $12.270B and funded debt for provincial purposes is $18.432B."
+}

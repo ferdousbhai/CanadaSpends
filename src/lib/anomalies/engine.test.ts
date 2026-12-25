@@ -157,6 +157,13 @@ describe("detectMacroAnomalies (live repo datasets)", () => {
         (a) => a.jurisdictionId === "provincial/newfoundland-and-labrador/2026",
       ),
     ).toBe(true);
+    expect(
+      deptSurges.some(
+        (a) =>
+          a.jurisdictionId === "provincial/new-brunswick/2025" &&
+          a.headline.includes("Social Development"),
+      ),
+    ).toBe(true);
 
     const federalSurges = detectMacroAnomalies({
       category: "yoy_department_surge",

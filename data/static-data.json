@@ -8,6 +8,8 @@
     "data/provincial/british-columbia/2025/summary.json": "2026-12-25T12:54:05.949Z",
     "data/provincial/british-columbia/2024/summary.json": "2026-12-25T15:21:29.441Z",
     "data/provincial/manitoba/2025/summary.json": "2026-12-25T12:54:05.533Z",
+    "data/provincial/new-brunswick/2025/summary.json": "2026-12-25T15:49:26.804Z",
+    "data/provincial/new-brunswick/2024/summary.json": "2026-12-25T15:49:26.805Z",
     "data/provincial/newfoundland-and-labrador/2026/summary.json": "2026-12-25T15:21:28.967Z",
     "data/provincial/newfoundland-and-labrador/2025/summary.json": "2026-12-25T15:21:28.729Z",
     "data/provincial/nova-scotia/2025/summary.json": "2026-12-25T12:54:05.533Z",
@@ -50,6 +52,13 @@
       "manitoba": {
         "years": ["2025"],
         "departmentsByYear": {
+          "2025": []
+        }
+      },
+      "new-brunswick": {
+        "years": ["2025", "2024"],
+        "departmentsByYear": {
+          "2024": [],
           "2025": []
         }
       },

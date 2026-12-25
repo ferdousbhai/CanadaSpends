@@ -462,6 +462,85 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Utility operations": "Exploitation des services publics",
   "Water, Land and Resource Stewardship":
     "Intendance de l'eau, des terres et des ressources",
+
+  // New Brunswick departments, schedules, and revenue lines
+  "Agriculture, Aquaculture and Fisheries":
+    "Agriculture, Aquaculture et Pêches",
+  "Amortization Expense": "Frais d'amortissement",
+  "Amortization, Provisions & Pension":
+    "Amortissement, provisions et régimes de retraite",
+  "Atlantic Lottery Corporation": "Société des loteries de l'Atlantique",
+  "Canada Health Transfer": "Transfert canadien en matière de santé",
+  "Canada Pension Plan Employer Contributions":
+    "Cotisations de l'employeur au Régime de pensions du Canada",
+  "Canada Social Transfer":
+    "Transfert canadien en matière de programmes sociaux",
+  "Cannabis NB": "Cannabis NB",
+  "Carbon Emitting Products Tax": "Taxe sur les produits émettant du carbone",
+  "Central Government": "Gouvernement central",
+  "Corporate Income Tax": "Impôt sur le revenu des sociétés",
+  "Early Learning and Child Care Agreement":
+    "Accord sur l'apprentissage et la garde des jeunes enfants",
+  "Economic Development Programs": "Programmes de développement économique",
+  "Education and Training": "Éducation et Formation",
+  "Enterprise Resource Planning":
+    "Planification des ressources de l'entreprise",
+  Environment: "Environnement",
+  "Financial Corporation Capital Tax":
+    "Taxe sur le capital des sociétés financières",
+  "Fiscal Equalization Payments": "Paiements de péréquation",
+  "Gasoline and Motive Fuels Tax": "Taxe sur l'essence et les carburants",
+  "Harmonized Sales Tax": "Taxe de vente harmonisée (TVH)",
+  "Health Care & Infrastructure Bilateral Agreements":
+    "Ententes bilatérales en santé et en infrastructure",
+  "Health Services": "Services de santé",
+  "Income from Government Business Enterprises":
+    "Revenus des entreprises publiques",
+  "Injured Workers Liability Accrual": "Provision pour accidents du travail",
+  "Insurance Premium Tax": "Taxe sur les primes d'assurance",
+  "Labour and Employment": "Travail et Emploi",
+  "Labour Market Development Agreement":
+    "Entente sur le développement du marché du travail",
+  "Licenses and Permits": "Licences et permis",
+  "Licenses, Permits and Royalties": "Licences, permis et redevances",
+  "Local Government": "Gouvernements locaux",
+  "Natural Resources and Energy Development":
+    "Ressources naturelles et Développement de l'énergie",
+  "New Brunswick Liquor Corporation":
+    "Société des alcools du Nouveau-Brunswick",
+  "New Brunswick Power Corporation": "Énergie NB",
+  "Other Central Agencies & Adjustments":
+    "Autres organismes centraux et rajustements",
+  "Other Duties, Penalties & Interest": "Autres droits, pénalités et intérêts",
+  "Other Federal Transfers": "Autres transferts fédéraux",
+  "Other Revenue & Recoveries": "Autres revenus et recouvrements",
+  "Pension Expense": "Frais liés aux régimes de retraite",
+  "Pension, Amortization & Provisions":
+    "Régimes de retraite, amortissement et provisions",
+  "Personal Income Tax": "Impôt sur le revenu des particuliers",
+  "Post-Secondary Education Services": "Services d'éducation postsecondaire",
+  "Protection Services": "Services de protection",
+  "Provincial Real Property Tax": "Impôt foncier provincial",
+  "Provision Expense": "Frais de provision",
+  "Real Property Transfer Tax": "Taxe de transfert de biens réels",
+  "Residential Electricity Rebate": "Remise sur l'électricité résidentielle",
+  Resources: "Ressources",
+  "Resources & Other": "Ressources et autres",
+  "Retirement Allowance": "Allocations de retraite",
+  "Revenue Sharing Agreements with First Nations":
+    "Ententes de partage des recettes avec les Premières Nations",
+  Royalties: "Redevances",
+  "Sales of Goods and Services": "Ventes de biens et services",
+  "Service New Brunswick": "Service Nouveau-Brunswick",
+  "Service of the Public Debt": "Service de la dette publique",
+  "Sinking Fund Earnings": "Revenus du fonds d'amortissement",
+  "Social Development": "Développement social",
+  "Social Development Programs": "Programmes de développement social",
+  "Tobacco Agreement": "Entente sur le tabac",
+  "Tobacco Tax": "Taxe sur le tabac",
+  "Tourism, Heritage and Culture": "Tourisme, Patrimoine et Culture",
+  "Transportation and Infrastructure Operations":
+    "Exploitation des transports et de l'infrastructure",
 };
 
 /**

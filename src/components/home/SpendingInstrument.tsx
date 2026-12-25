@@ -146,7 +146,7 @@ export function SpendingInstrument({
           aria-label={t`Government`}
           className="hidden flex-col gap-y-2 border-b border-linen-100/12 pt-5 pb-2.5 xl:flex"
         >
-          <div className="flex flex-wrap items-baseline justify-start gap-x-5 gap-y-1.5">
+          <div className="flex flex-wrap items-baseline justify-start gap-x-4 gap-y-1.5">
             {federal.map((b) =>
               renderBudgetButton(b, "min-w-[3.75rem] text-linen-100/75"),
             )}
@@ -159,7 +159,7 @@ export function SpendingInstrument({
             {provinces.map((b) => renderBudgetButton(b))}
           </div>
           {cities.length > 0 && (
-            <div className="flex flex-wrap items-baseline justify-start gap-x-5 gap-y-1.5">
+            <div className="flex flex-wrap items-baseline justify-start gap-x-4 gap-y-1.5">
               <span className="min-w-[3.75rem] text-[11px] font-medium tracking-[0.12em] text-linen-100/45 uppercase">
                 <Trans>Cities</Trans>
               </span>

@@ -1,0 +1,352 @@
+{
+  "total": 13.7509,
+  "spending": 13.7509,
+  "revenue": 13.6465,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Health",
+        "children": [
+          {
+            "name": "Health Services",
+            "amount": 4.4832
+          },
+          {
+            "name": "Pension Expense",
+            "amount": 0.0932
+          },
+          {
+            "name": "Amortization Expense",
+            "amount": 0.0829
+          },
+          {
+            "name": "Provision Expense",
+            "amount": 0.0238
+          }
+        ]
+      },
+      {
+        "name": "Education and Training",
+        "children": [
+          {
+            "name": "Education and Early Childhood Development",
+            "amount": 2.0471
+          },
+          {
+            "name": "Post-Secondary Education Services",
+            "amount": 0.6514
+          },
+          {
+            "name": "Pension Expense",
+            "amount": 0.103
+          },
+          {
+            "name": "Amortization Expense",
+            "amount": 0.0721
+          },
+          {
+            "name": "Provision Expense",
+            "amount": 0.0014
+          }
+        ]
+      },
+      {
+        "name": "Social Development",
+        "children": [
+          {
+            "name": "Social Development Programs",
+            "amount": 2.0896
+          },
+          {
+            "name": "Pension Expense",
+            "amount": 0.0247
+          },
+          {
+            "name": "Amortization Expense",
+            "amount": 0.021
+          },
+          {
+            "name": "Provision Expense",
+            "amount": 0.0076
+          }
+        ]
+      },
+      {
+        "name": "Central Government",
+        "children": [
+          {
+            "name": "Service New Brunswick",
+            "amount": 0.2633
+          },
+          {
+            "name": "Pension Expense",
+            "amount": 0.1648
+          },
+          {
+            "name": "Local Government",
+            "amount": 0.1302
+          },
+          {
+            "name": "General Government",
+            "amount": 0.0737
+          },
+          {
+            "name": "Enterprise Resource Planning",
+            "amount": 0.0529
+          },
+          {
+            "name": "Finance and Treasury Board",
+            "amount": 0.0465
+          },
+          {
+            "name": "Retirement Allowance",
+            "amount": 0.0441
+          },
+          {
+            "name": "Injured Workers Liability Accrual",
+            "amount": 0.044
+          },
+          {
+            "name": "Canada Pension Plan Employer Contributions",
+            "amount": 0.044
+          },
+          {
+            "name": "Legislative Assembly",
+            "amount": 0.0438
+          },
+          {
+            "name": "Residential Electricity Rebate",
+            "amount": 0.0274
+          },
+          {
+            "name": "Revenue Sharing Agreements with First Nations",
+            "amount": 0.0262
+          },
+          {
+            "name": "Other Central Agencies & Adjustments",
+            "amount": 0.049
+          }
+        ]
+      },
+      {
+        "name": "Transportation and Infrastructure",
+        "children": [
+          {
+            "name": "Transportation and Infrastructure Operations",
+            "amount": 0.522
+          },
+          {
+            "name": "Amortization Expense",
+            "amount": 0.4161
+          },
+          {
+            "name": "Provision Expense",
+            "amount": -0.0039
+          }
+        ]
+      },
+      {
+        "name": "Service of the Public Debt",
+        "amount": 0.6901
+      },
+      {
+        "name": "Resources",
+        "children": [
+          {
+            "name": "Natural Resources and Energy Development",
+            "amount": 0.2344
+          },
+          {
+            "name": "Environment",
+            "amount": 0.0825
+          },
+          {
+            "name": "Agriculture, Aquaculture and Fisheries",
+            "amount": 0.0565
+          },
+          {
+            "name": "Resources & Other",
+            "amount": 0.0509
+          }
+        ]
+      },
+      {
+        "name": "Protection Services",
+        "children": [
+          {
+            "name": "Justice and Public Safety",
+            "amount": 0.4161
+          },
+          {
+            "name": "Pension, Amortization & Provisions",
+            "amount": 0.001
+          }
+        ]
+      },
+      {
+        "name": "Economic Development",
+        "children": [
+          {
+            "name": "Economic Development Programs",
+            "amount": 0.268
+          },
+          {
+            "name": "Tourism, Heritage and Culture",
+            "amount": 0.1115
+          },
+          {
+            "name": "Amortization, Provisions & Pension",
+            "amount": 0.0113
+          }
+        ]
+      },
+      {
+        "name": "Labour and Employment",
+        "amount": 0.1835
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Federal Government Transfers",
+        "children": [
+          {
+            "name": "Fiscal Equalization Payments",
+            "amount": 2.897
+          },
+          {
+            "name": "Canada Health Transfer",
+            "amount": 1.0745
+          },
+          {
+            "name": "Canada Social Transfer",
+            "amount": 0.349
+          },
+          {
+            "name": "Early Learning and Child Care Agreement",
+            "amount": 0.1116
+          },
+          {
+            "name": "Labour Market Development Agreement",
+            "amount": 0.0948
+          },
+          {
+            "name": "Health Care & Infrastructure Bilateral Agreements",
+            "amount": 0.1815
+          },
+          {
+            "name": "Other Federal Transfers",
+            "amount": 0.3503
+          }
+        ]
+      },
+      {
+        "name": "Personal Income Tax",
+        "amount": 2.4486
+      },
+      {
+        "name": "Harmonized Sales Tax",
+        "amount": 2.2469
+      },
+      {
+        "name": "Other Provincial Revenue",
+        "children": [
+          {
+            "name": "Sales of Goods and Services",
+            "amount": 0.6711
+          },
+          {
+            "name": "Other Revenue & Recoveries",
+            "amount": 0.2918
+          },
+          {
+            "name": "Investment Income",
+            "amount": 0.1594
+          },
+          {
+            "name": "Tobacco Agreement",
+            "amount": 0.156
+          }
+        ]
+      },
+      {
+        "name": "Corporate Income Tax",
+        "amount": 0.7304
+      },
+      {
+        "name": "Provincial Real Property Tax",
+        "amount": 0.5059
+      },
+      {
+        "name": "Other Taxes",
+        "children": [
+          {
+            "name": "Gasoline and Motive Fuels Tax",
+            "amount": 0.2076
+          },
+          {
+            "name": "Insurance Premium Tax",
+            "amount": 0.0909
+          },
+          {
+            "name": "Tobacco Tax",
+            "amount": 0.0647
+          },
+          {
+            "name": "Real Property Transfer Tax",
+            "amount": 0.0568
+          },
+          {
+            "name": "Financial Corporation Capital Tax",
+            "amount": 0.0337
+          },
+          {
+            "name": "Other Duties, Penalties & Interest",
+            "amount": 0.0353
+          }
+        ]
+      },
+      {
+        "name": "Income from Government Business Enterprises",
+        "children": [
+          {
+            "name": "New Brunswick Liquor Corporation",
+            "amount": 0.1914
+          },
+          {
+            "name": "Atlantic Lottery Corporation",
+            "amount": 0.1547
+          },
+          {
+            "name": "New Brunswick Power Corporation",
+            "amount": 0.0287
+          },
+          {
+            "name": "Cannabis NB",
+            "amount": 0.0231
+          }
+        ]
+      },
+      {
+        "name": "Licenses, Permits and Royalties",
+        "children": [
+          {
+            "name": "Licenses and Permits",
+            "amount": 0.1906
+          },
+          {
+            "name": "Royalties",
+            "amount": 0.0815
+          }
+        ]
+      },
+      {
+        "name": "Sinking Fund Earnings",
+        "amount": 0.2187
+      }
+    ]
+  }
+}
