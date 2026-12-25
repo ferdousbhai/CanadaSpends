@@ -12,6 +12,7 @@ import {
   Download,
 } from "lucide-react";
 import { NormalizedJurisdiction, formatBillions } from "@/lib/budgets/schema";
+import { cleanFlowName } from "@/lib/home/budgetView";
 import { cn, localizedPath } from "@/lib/utils";
 import { Button } from "@/components/button";
 
@@ -70,6 +71,10 @@ function formatDeltaPct(a: number | null, b: number | null): string {
   const pct = ((b - a) / Math.abs(a)) * 100;
   const sign = pct > 0 ? "+" : "";
   return `${sign}${pct.toFixed(1)}%`;
+}
+
+function formatPoints(value: number): string {
+  return `${value > 0 ? "+" : ""}${value.toFixed(1)} pts`;
 }
 
 function escapeCsvCell(value: unknown): string {
@@ -173,19 +178,19 @@ export function CompareDashboard({
   const metricTabs: Array<{ key: MetricKey; label: string }> =
     scope === "provincial"
       ? [
-          { key: "perCapitaSpendingCad", label: "Per-Capita Spending" },
-          { key: "spendingBillions", label: "Total Spending" },
-          { key: "surplusDeficitBillions", label: "Surplus / Deficit" },
+          { key: "perCapitaSpendingCad", label: "Spending per person" },
+          { key: "spendingBillions", label: "Total spending" },
+          { key: "surplusDeficitBillions", label: "Balance" },
           {
             key: "debtInterestShareOfRevenuePct",
-            label: "Debt Interest (% Rev)",
+            label: "Debt interest, % of revenue",
           },
         ]
       : [
-          { key: "perCapitaSpendingCad", label: "Per-Capita Spending" },
-          { key: "spendingBillions", label: "Total Spending" },
-          { key: "surplusDeficitBillions", label: "Surplus / Deficit" },
-          { key: "propertyTaxPerCapitaCad", label: "Property Tax / Capita" },
+          { key: "perCapitaSpendingCad", label: "Spending per person" },
+          { key: "spendingBillions", label: "Total spending" },
+          { key: "surplusDeficitBillions", label: "Balance" },
+          { key: "propertyTaxPerCapitaCad", label: "Property tax per person" },
         ];
 
   const barData = useMemo(() => {
@@ -219,7 +224,7 @@ export function CompareDashboard({
   const formatMetricValue = (key: MetricKey, value: number | null): string => {
     if (value === null) return "N/A";
     if (key === "perCapitaSpendingCad" || key === "propertyTaxPerCapitaCad") {
-      return `${formatCad(value)}/cap`;
+      return formatCad(value);
     }
     if (key === "spendingBillions") return formatBillions(value);
     if (key === "surplusDeficitBillions") return formatBalance(value);
@@ -248,7 +253,7 @@ export function CompareDashboard({
             "Per-Capita Spending ($)",
             "Debt Interest ($B)",
             "Debt Interest (% Revenue)",
-            "Net Debt / Capita ($)",
+            "Net debt per personita ($)",
             "Primary Source",
           ]
         : [
@@ -334,11 +339,11 @@ export function CompareDashboard({
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-14">
       {/* Scope toggle & export actions */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div
-          className="inline-flex rounded-lg border border-border bg-popover p-1"
+          className="flex gap-6"
           role="tablist"
           aria-label="Jurisdiction level"
         >
@@ -348,10 +353,10 @@ export function CompareDashboard({
             aria-selected={scope === "provincial"}
             onClick={() => handleScopeChange("provincial")}
             className={cn(
-              "rounded-md px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer",
+              "cursor-pointer border-b-2 py-1.5 text-xl transition-colors",
               scope === "provincial"
-                ? "bg-primary text-primary-foreground"
-                : "text-charcoal-800 hover:bg-linen-200/60",
+                ? "border-primary text-foreground"
+                : "border-transparent text-charcoal-700 hover:text-foreground",
             )}
           >
             Provinces ({provinces.length})
@@ -362,13 +367,13 @@ export function CompareDashboard({
             aria-selected={scope === "municipal"}
             onClick={() => handleScopeChange("municipal")}
             className={cn(
-              "rounded-md px-4 py-1.5 text-sm font-medium transition-colors cursor-pointer",
+              "cursor-pointer border-b-2 py-1.5 text-xl transition-colors",
               scope === "municipal"
-                ? "bg-primary text-primary-foreground"
-                : "text-charcoal-800 hover:bg-linen-200/60",
+                ? "border-primary text-foreground"
+                : "border-transparent text-charcoal-700 hover:text-foreground",
             )}
           >
-            Municipalities ({municipalities.length})
+            Cities ({municipalities.length})
           </button>
         </div>
 
@@ -377,7 +382,7 @@ export function CompareDashboard({
             variant="outline"
             size="sm"
             onClick={handleDownloadCsv}
-            className="bg-popover border-border hover:bg-linen-200/50"
+            className="cursor-pointer border-border bg-transparent shadow-none hover:bg-linen-50"
           >
             <Download className="h-4 w-4" />
             Download CSV
@@ -386,17 +391,17 @@ export function CompareDashboard({
             variant="outline"
             size="sm"
             onClick={handleCopyApiUrl}
-            className="bg-popover border-border hover:bg-linen-200/50"
+            className="cursor-pointer border-border bg-transparent shadow-none hover:bg-linen-50"
           >
             {copiedApi ? (
               <>
                 <Check className="h-4 w-4 text-pine-700" />
-                Copied API URL
+                Copied
               </>
             ) : (
               <>
                 <Copy className="h-4 w-4" />
-                Copy JSON API URL
+                Copy API URL
               </>
             )}
           </Button>
@@ -404,7 +409,7 @@ export function CompareDashboard({
       </div>
 
       {/* Horizontal comparison bars */}
-      <div className="rounded-xl border border-border bg-popover p-5 sm:p-6">
+      <div className="border-t border-foreground pt-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div className="flex flex-wrap gap-1.5">
             {metricTabs.map((tab) => (
@@ -413,10 +418,10 @@ export function CompareDashboard({
                 type="button"
                 onClick={() => setChartMetric(tab.key)}
                 className={cn(
-                  "rounded-md px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors border cursor-pointer",
+                  "cursor-pointer border px-3 py-1.5 text-[15px] transition-colors",
                   chartMetric === tab.key
-                    ? "bg-charcoal-1000 text-linen-50 border-charcoal-1000"
-                    : "bg-background text-charcoal-800 border-border hover:bg-linen-200/60",
+                    ? "border-foreground bg-foreground text-linen-50"
+                    : "border-border text-charcoal-800 hover:bg-linen-50",
                 )}
               >
                 {tab.label}
@@ -424,11 +429,11 @@ export function CompareDashboard({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-charcoal-700">
+          <div className="flex flex-wrap items-center gap-6 text-sm font-mono text-charcoal-700">
             {barData.peerMedian !== null && (
               <span>
-                Peer median:{" "}
-                <strong className="text-foreground">
+                Median{" "}
+                <strong className="font-normal text-foreground">
                   {formatMetricValue(chartMetric, barData.peerMedian)}
                 </strong>
               </span>
@@ -437,8 +442,8 @@ export function CompareDashboard({
               federal &&
               chartMetric !== "propertyTaxPerCapitaCad" && (
                 <span>
-                  Federal ({federal.financialYear}):{" "}
-                  <strong className="text-foreground">
+                  Federal {federal.financialYear}{" "}
+                  <strong className="font-normal text-foreground">
                     {formatMetricValue(chartMetric, federal[chartMetric])}
                   </strong>
                 </span>
@@ -446,7 +451,7 @@ export function CompareDashboard({
           </div>
         </div>
 
-        <div className="space-y-3">
+        <div>
           {barData.items.map(({ jurisdiction: j, value }) => {
             const isDiverging = chartMetric === "surplusDeficitBillions";
             const pctWidth =
@@ -464,51 +469,51 @@ export function CompareDashboard({
               ? value !== null && value < 0
                 ? "bg-primary"
                 : "bg-pine-600"
-              : "bg-primary/85";
+              : "bg-primary";
 
             return (
               <div
                 key={j.id}
-                className="grid grid-cols-1 sm:grid-cols-[180px_1fr_110px] items-center gap-2 sm:gap-4"
+                className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[260px_1fr_110px] sm:py-2"
               >
-                <div className="flex items-baseline justify-between sm:justify-start gap-2">
+                <div className="flex items-baseline gap-2">
                   <Link
                     href={localizedPath(j.webPath, lang)}
-                    className="font-display font-medium text-foreground hover:text-primary hover:underline truncate"
+                    className="display text-lg hover:text-primary hover:underline"
                   >
                     {j.name}
                   </Link>
-                  <span className="text-xs font-mono text-charcoal-600 shrink-0">
+                  <span className="shrink-0 font-mono text-[13px] text-charcoal-700">
                     {j.financialYear}
                   </span>
                 </div>
 
-                <div className="relative h-6 rounded bg-linen-200/70 overflow-hidden">
+                <div className="relative h-3.5 max-sm:order-last max-sm:col-span-2">
                   {value !== null ? (
                     <div
                       className={cn(
-                        "h-full rounded transition-all duration-300",
+                        "h-full transition-[width] duration-300",
                         barColor,
                       )}
                       style={{ width: `${pctWidth}%` }}
                     />
                   ) : (
-                    <div className="h-full flex items-center px-2 text-xs text-charcoal-500">
+                    <div className="h-full flex items-center text-sm text-charcoal-700">
                       Not reported
                     </div>
                   )}
                   {medianPosPct !== null && (
                     <div
-                      className="pointer-events-none absolute top-0 bottom-0 border-l-2 border-dashed border-charcoal-900/70"
+                      className="pointer-events-none absolute -inset-y-1 border-l-[1.5px] sm:-inset-y-[15px] border-dashed border-foreground"
                       style={{ left: `${medianPosPct}%` }}
-                      title={`Peer median: ${formatMetricValue(chartMetric, barData.peerMedian)}`}
+                      title={`Median ${formatMetricValue(chartMetric, barData.peerMedian)}`}
                     />
                   )}
                 </div>
 
                 <div
                   className={cn(
-                    "font-mono text-sm tabular-nums sm:text-right font-medium",
+                    "text-right font-mono text-sm tabular-nums",
                     isDiverging && value !== null && value < 0
                       ? "text-primary"
                       : isDiverging && value !== null && value > 0
@@ -525,23 +530,23 @@ export function CompareDashboard({
       </div>
 
       {/* Sortable comparison table */}
-      <div className="rounded-xl border border-border bg-popover overflow-hidden">
+      <div className="border-t border-foreground">
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse">
             <thead>
-              <tr className="border-b border-border bg-linen-200/50 text-left text-xs uppercase tracking-wide text-charcoal-700">
-                <th className="py-3 pl-4 pr-3 font-medium">
+              <tr className="border-b border-border text-left text-[15px] whitespace-nowrap text-charcoal-700">
+                <th className="py-3 pr-3 font-normal">
                   <button
                     type="button"
                     onClick={() => handleSort("name")}
                     className="inline-flex items-center gap-1.5 hover:text-foreground cursor-pointer"
                   >
-                    {scope === "provincial" ? "Province" : "Municipality"}
+                    {scope === "provincial" ? "Province" : "City"}
                     <SortIcon col="name" />
                   </button>
                 </th>
-                <th className="py-3 px-3 font-medium">FY</th>
-                <th className="py-3 px-3 font-medium text-right">
+                <th className="py-3 px-3 font-normal">Year</th>
+                <th className="py-3 px-3 font-normal text-right">
                   <button
                     type="button"
                     onClick={() => handleSort("spendingBillions")}
@@ -551,7 +556,7 @@ export function CompareDashboard({
                     <SortIcon col="spendingBillions" />
                   </button>
                 </th>
-                <th className="py-3 px-3 font-medium text-right">
+                <th className="py-3 px-3 font-normal text-right">
                   <button
                     type="button"
                     onClick={() => handleSort("revenueBillions")}
@@ -561,7 +566,7 @@ export function CompareDashboard({
                     <SortIcon col="revenueBillions" />
                   </button>
                 </th>
-                <th className="py-3 px-3 font-medium text-right">
+                <th className="py-3 px-3 font-normal text-right">
                   <button
                     type="button"
                     onClick={() => handleSort("surplusDeficitBillions")}
@@ -571,19 +576,19 @@ export function CompareDashboard({
                     <SortIcon col="surplusDeficitBillions" />
                   </button>
                 </th>
-                <th className="py-3 px-3 font-medium text-right">
+                <th className="py-3 px-3 font-normal text-right">
                   <button
                     type="button"
                     onClick={() => handleSort("perCapitaSpendingCad")}
                     className="inline-flex items-center justify-end gap-1.5 hover:text-foreground cursor-pointer ml-auto"
                   >
-                    Per Capita
+                    Per person
                     <SortIcon col="perCapitaSpendingCad" />
                   </button>
                 </th>
                 {scope === "provincial" ? (
                   <>
-                    <th className="py-3 px-3 font-medium text-right">
+                    <th className="py-3 px-3 font-normal text-right">
                       <button
                         type="button"
                         onClick={() =>
@@ -591,34 +596,34 @@ export function CompareDashboard({
                         }
                         className="inline-flex items-center justify-end gap-1.5 hover:text-foreground cursor-pointer ml-auto"
                       >
-                        Debt Int. (% Rev)
+                        Debt interest
                         <SortIcon col="debtInterestShareOfRevenuePct" />
                       </button>
                     </th>
-                    <th className="py-3 pl-3 pr-4 font-medium text-right">
+                    <th className="py-3 pl-3 font-normal text-right">
                       <button
                         type="button"
                         onClick={() => handleSort("netDebtPerCapitaCad")}
                         className="inline-flex items-center justify-end gap-1.5 hover:text-foreground cursor-pointer ml-auto"
                       >
-                        Net Debt / Cap
+                        Net debt per person
                         <SortIcon col="netDebtPerCapitaCad" />
                       </button>
                     </th>
                   </>
                 ) : (
                   <>
-                    <th className="py-3 px-3 font-medium text-right">
+                    <th className="py-3 px-3 font-normal text-right">
                       <button
                         type="button"
                         onClick={() => handleSort("propertyTaxPerCapitaCad")}
                         className="inline-flex items-center justify-end gap-1.5 hover:text-foreground cursor-pointer ml-auto"
                       >
-                        Prop. Tax / Cap
+                        Property tax per person
                         <SortIcon col="propertyTaxPerCapitaCad" />
                       </button>
                     </th>
-                    <th className="py-3 pl-3 pr-4 font-medium text-right">
+                    <th className="py-3 pl-3 font-normal text-right">
                       <button
                         type="button"
                         onClick={() => handleSort("totalEmployees")}
@@ -634,11 +639,8 @@ export function CompareDashboard({
             </thead>
             <tbody className="divide-y divide-border/70">
               {sortedRows.map((j) => (
-                <tr
-                  key={j.id}
-                  className="hover:bg-linen-100/70 transition-colors"
-                >
-                  <td className="py-3 pl-4 pr-3 font-display font-medium">
+                <tr key={j.id} className="hover:bg-linen-50">
+                  <td className="display py-3 pr-3 text-lg whitespace-nowrap">
                     <Link
                       href={localizedPath(j.webPath, lang)}
                       className="text-foreground hover:text-primary hover:underline inline-flex items-center gap-1"
@@ -646,10 +648,10 @@ export function CompareDashboard({
                       {j.name}
                     </Link>
                   </td>
-                  <td className="py-3 px-3 font-mono text-xs text-charcoal-600">
+                  <td className="py-3 px-3 font-mono text-[13px] whitespace-nowrap text-charcoal-700">
                     {j.financialYear}
                   </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums font-medium">
+                  <td className="py-3 px-3 text-right font-mono tabular-nums">
                     {formatBillions(j.spendingBillions)}
                   </td>
                   <td className="py-3 px-3 text-right font-mono tabular-nums text-charcoal-800">
@@ -657,7 +659,7 @@ export function CompareDashboard({
                   </td>
                   <td
                     className={cn(
-                      "py-3 px-3 text-right font-mono tabular-nums font-medium",
+                      "py-3 px-3 text-right font-mono tabular-nums",
                       j.surplusDeficitBillions < 0
                         ? "text-primary"
                         : "text-pine-700",
@@ -665,7 +667,7 @@ export function CompareDashboard({
                   >
                     {formatBalance(j.surplusDeficitBillions)}
                   </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums font-medium">
+                  <td className="py-3 px-3 text-right font-mono tabular-nums">
                     {formatCad(j.perCapitaSpendingCad)}
                   </td>
                   {scope === "provincial" ? (
@@ -673,7 +675,7 @@ export function CompareDashboard({
                       <td className="py-3 px-3 text-right font-mono tabular-nums">
                         {formatPct(j.debtInterestShareOfRevenuePct)}
                       </td>
-                      <td className="py-3 pl-3 pr-4 text-right font-mono tabular-nums text-charcoal-800">
+                      <td className="py-3 pl-3 text-right font-mono tabular-nums text-charcoal-800">
                         {formatCad(j.netDebtPerCapitaCad)}
                       </td>
                     </>
@@ -682,7 +684,7 @@ export function CompareDashboard({
                       <td className="py-3 px-3 text-right font-mono tabular-nums">
                         {formatCad(j.propertyTaxPerCapitaCad)}
                       </td>
-                      <td className="py-3 pl-3 pr-4 text-right font-mono tabular-nums text-charcoal-800">
+                      <td className="py-3 pl-3 text-right font-mono tabular-nums text-charcoal-800">
                         {j.totalEmployees !== null
                           ? Math.round(j.totalEmployees).toLocaleString("en-CA")
                           : "—"}
@@ -698,12 +700,12 @@ export function CompareDashboard({
 
       {/* Side-by-side two-jurisdiction diff card */}
       {jurisdictionA && jurisdictionB && activeList.length >= 2 && (
-        <div className="rounded-xl border border-border bg-popover p-5 sm:p-6">
+        <div className="border-t border-foreground pt-6">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
-            <h2 className="font-display text-xl font-bold text-foreground">
-              Head-to-Head Comparison
+            <h2 className="text-3xl font-medium tracking-[-0.025em]">
+              Head to head
             </h2>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 max-sm:w-full">
               <select
                 aria-label="First jurisdiction"
                 value={jurisdictionA.id}
@@ -713,7 +715,7 @@ export function CompareDashboard({
                     [scope]: [e.target.value, prev[scope][1]],
                   }))
                 }
-                className="h-9 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground"
+                className="h-10 border border-border bg-transparent pr-9 pl-3 text-[15px] max-sm:w-full"
               >
                 {activeList.map((j) => (
                   <option key={j.id} value={j.id}>
@@ -721,7 +723,7 @@ export function CompareDashboard({
                   </option>
                 ))}
               </select>
-              <span className="text-xs font-mono uppercase text-charcoal-600 px-1">
+              <span className="px-1 text-[15px] text-charcoal-700 max-sm:hidden">
                 vs
               </span>
               <select
@@ -733,7 +735,7 @@ export function CompareDashboard({
                     [scope]: [prev[scope][0], e.target.value],
                   }))
                 }
-                className="h-9 rounded-md border border-border bg-background px-3 text-sm font-medium text-foreground"
+                className="h-10 border border-border bg-transparent pr-9 pl-3 text-[15px] max-sm:w-full"
               >
                 {activeList.map((j) => (
                   <option key={j.id} value={j.id}>
@@ -747,23 +749,25 @@ export function CompareDashboard({
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse">
               <thead>
-                <tr className="border-b border-border text-xs uppercase tracking-wide text-charcoal-600">
-                  <th className="py-2 pr-3 text-left font-medium">Metric</th>
-                  <th className="py-2 px-3 text-right font-medium">
+                <tr className="border-b border-border text-[15px] text-charcoal-700">
+                  <th className="py-2 pr-3 text-left font-normal">
+                    <span className="sr-only">Metric</span>
+                  </th>
+                  <th className="display py-2 px-3 text-right text-lg text-foreground">
                     {jurisdictionA.name}
                   </th>
-                  <th className="py-2 px-3 text-right font-medium">
+                  <th className="display py-2 px-3 text-right text-lg text-foreground">
                     {jurisdictionB.name}
                   </th>
-                  <th className="py-2 pl-3 text-right font-medium">
-                    Diff (B vs A)
+                  <th className="py-2 pl-3 text-right font-normal">
+                    Difference
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/60 font-mono tabular-nums">
                 <tr>
-                  <td className="py-2.5 pr-3 font-sans text-charcoal-900">
-                    Total Spending
+                  <td className="py-2.5 pr-3 font-sans text-base">
+                    Total spending
                   </td>
                   <td className="py-2.5 px-3 text-right">
                     {formatBillions(jurisdictionA.spendingBillions)}
@@ -779,8 +783,8 @@ export function CompareDashboard({
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 pr-3 font-sans text-charcoal-900">
-                    Total Revenue
+                  <td className="py-2.5 pr-3 font-sans text-base">
+                    Total revenue
                   </td>
                   <td className="py-2.5 px-3 text-right">
                     {formatBillions(jurisdictionA.revenueBillions)}
@@ -796,9 +800,7 @@ export function CompareDashboard({
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 pr-3 font-sans text-charcoal-900">
-                    Surplus / Deficit
-                  </td>
+                  <td className="py-2.5 pr-3 font-sans text-base">Balance</td>
                   <td
                     className={cn(
                       "py-2.5 px-3 text-right",
@@ -827,13 +829,13 @@ export function CompareDashboard({
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2.5 pr-3 font-sans text-charcoal-900">
-                    Per-Capita Spending
+                  <td className="py-2.5 pr-3 font-sans text-base">
+                    Spending per person
                   </td>
-                  <td className="py-2.5 px-3 text-right font-semibold">
+                  <td className="py-2.5 px-3 text-right">
                     {formatCad(jurisdictionA.perCapitaSpendingCad)}
                   </td>
-                  <td className="py-2.5 px-3 text-right font-semibold">
+                  <td className="py-2.5 px-3 text-right">
                     {formatCad(jurisdictionB.perCapitaSpendingCad)}
                   </td>
                   <td className="py-2.5 pl-3 text-right text-charcoal-700">
@@ -851,8 +853,8 @@ export function CompareDashboard({
                 </tr>
                 {scope === "provincial" ? (
                   <tr>
-                    <td className="py-2.5 pr-3 font-sans text-charcoal-900">
-                      Debt Interest (% of Revenue)
+                    <td className="py-2.5 pr-3 font-sans text-base">
+                      Debt interest, % of revenue
                     </td>
                     <td className="py-2.5 px-3 text-right">
                       {formatPct(jurisdictionA.debtInterestShareOfRevenuePct)}
@@ -863,17 +865,17 @@ export function CompareDashboard({
                     <td className="py-2.5 pl-3 text-right text-charcoal-700">
                       {jurisdictionA.debtInterestShareOfRevenuePct !== null &&
                       jurisdictionB.debtInterestShareOfRevenuePct !== null
-                        ? `${(
+                        ? formatPoints(
                             jurisdictionB.debtInterestShareOfRevenuePct -
-                            jurisdictionA.debtInterestShareOfRevenuePct
-                          ).toFixed(1)} pp`
+                              jurisdictionA.debtInterestShareOfRevenuePct,
+                          )
                         : "—"}
                     </td>
                   </tr>
                 ) : (
                   <tr>
-                    <td className="py-2.5 pr-3 font-sans text-charcoal-900">
-                      Property Tax per Capita
+                    <td className="py-2.5 pr-3 font-sans text-base">
+                      Property tax per person
                     </td>
                     <td className="py-2.5 px-3 text-right">
                       {formatCad(jurisdictionA.propertyTaxPerCapitaCad)}
@@ -893,36 +895,31 @@ export function CompareDashboard({
             </table>
           </div>
 
-          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-border/60">
+          <div className="mt-8 grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
             {[jurisdictionA, jurisdictionB].map((j, idx) => (
-              <div
-                key={`${j.id}-${idx}`}
-                className="rounded-lg bg-background/70 border border-border/60 p-4"
-              >
+              <div key={`${j.id}-${idx}`}>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-display font-semibold text-foreground">
-                    {j.name}: Top Spending Areas
-                  </span>
+                  <span className="display text-lg">{j.name}</span>
                   <Link
                     href={localizedPath(j.webPath, lang)}
-                    className="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1"
+                    className="inline-flex items-center gap-1 text-[15px] text-primary hover:underline"
                   >
-                    Sankey <ArrowRight className="h-3 w-3" />
+                    Full budget <ArrowRight className="size-3.5" />
                   </Link>
                 </div>
-                <ul className="space-y-1.5 text-sm">
+                <ul className="divide-y divide-border border-t border-border text-base">
                   {j.departments
                     .filter((d) => d.amountBillions > 0)
                     .slice(0, 3)
                     .map((dept) => (
                       <li
                         key={dept.slug}
-                        className="flex items-baseline justify-between gap-2"
+                        className="flex items-baseline justify-between gap-4 py-2"
                       >
-                        <span className="truncate text-charcoal-800">
-                          {dept.name}
+                        <span className="text-charcoal-800">
+                          {cleanFlowName(dept.name)}
                         </span>
-                        <span className="font-mono text-xs tabular-nums text-charcoal-700 shrink-0">
+                        <span className="shrink-0 font-mono text-sm tabular-nums text-charcoal-700">
                           {formatBillions(dept.amountBillions)} (
                           {dept.shareOfTotalPct.toFixed(1)}%)
                         </span>
@@ -935,12 +932,10 @@ export function CompareDashboard({
         </div>
       )}
 
-      <p className="text-xs text-charcoal-600 leading-relaxed">
-        Figures reflect each jurisdiction&apos;s latest Public Accounts or
-        audited Consolidated Financial Statements (CAD billions). Population
-        denominators use report values where published or Statistics Canada 2024
-        estimates. Municipal comparisons reflect provincial mandate differences
-        (such as city-funded transit and social housing in Toronto).
+      <p className="max-w-[80ch] text-[15px] leading-6 text-charcoal-700">
+        {scope === "provincial"
+          ? "Debt interest is a share of revenue. Population comes from each report, or Statistics Canada 2024 estimates where a report has none."
+          : "City duties differ: Toronto funds transit and social housing. Vancouver, Edmonton and Halifax include taxes they collect for other authorities. Population comes from each report, or Statistics Canada 2024 estimates where a report has none."}
       </p>
     </div>
   );

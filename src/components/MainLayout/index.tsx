@@ -1,80 +1,50 @@
 "use client";
-import { Footer } from "@/components/MainLayout/Footer";
-import { RecruitmentBanner } from "@/components/RecruitmentBanner";
-import BuildCanadaBanner from "@/components/BuildCanadaBanner";
+import { useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import Image from "next/image";
 import Link from "next/link";
-import logoFull from "./logo-full.svg";
-import { useState } from "react";
 import { usePathname } from "next/navigation";
-
+import { Footer } from "@/components/MainLayout/Footer";
+import { RecruitmentBanner } from "@/components/RecruitmentBanner";
 import DesktopNav from "./_components/DesktopNav";
 import { MobileMenu, MobileMenuButton } from "./_components/MobileMenu";
+import logoFull from "./logo-full.svg";
+import type { NavProps } from "./nav";
 
 export const MainLayout = ({
   children,
   provinces,
   municipalitiesByProvince,
-}: {
-  children: React.ReactNode;
-  provinces: string[];
-  municipalitiesByProvince: Array<{
-    province: string;
-    municipalities: Array<{ slug: string; name: string }>;
-  }>;
-}) => {
+}: { children: React.ReactNode } & Omit<NavProps, "pathname">) => {
   const { i18n } = useLingui();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const pathname = usePathname();
+  const navProps = {
+    pathname: usePathname(),
+    provinces,
+    municipalitiesByProvince,
+  };
 
   return (
     <>
       <RecruitmentBanner />
-      <div className="sticky z-100 border-b-border border-b-2 w-full border-solid px-4 sm:px-12 py-0">
-        <div className="w-full max-w-6xl mx-auto">
-          <div className="items-stretch auto-cols-fr justify-between flex min-h-16 gap-2 sm:gap-8 m-auto">
-            <Link
-              className="items-center justify-start flex pl-0"
-              href={`/${i18n.locale}`}
-            >
-              <Image
-                className="cursor-pointer align-middle w-40 h-12 max-w-full"
-                alt="Canada Spends Logo"
-                src={logoFull}
-              />
-            </Link>
-            {/* Desktop Navigation */}
-            <DesktopNav
-              pathname={pathname}
-              provinces={provinces}
-              municipalitiesByProvince={municipalitiesByProvince}
-            />
-            {/* Mobile menu button */}
-            <MobileMenuButton
-              isMenuOpen={isMenuOpen}
-              setIsMenuOpen={setIsMenuOpen}
-            />
-          </div>
+      <header className="relative z-100 border-b border-border bg-background">
+        <div className="shell flex h-16 items-stretch justify-between gap-8">
+          <Link href={`/${i18n.locale}`} className="flex shrink-0 items-center">
+            <Image alt="Canada Spends" src={logoFull} className="h-10 w-auto" />
+          </Link>
+          <DesktopNav {...navProps} />
+          <MobileMenuButton
+            isMenuOpen={isMenuOpen}
+            setIsMenuOpen={setIsMenuOpen}
+          />
         </div>
-      </div>
-      <BuildCanadaBanner />
-      {/* Mobile menu */}
-      {isMenuOpen && (
-        <MobileMenu
-          pathname={pathname}
-          setIsMenuOpen={setIsMenuOpen}
-          provinces={provinces}
-          municipalitiesByProvince={municipalitiesByProvince}
-        />
-      )}
-      <div>
-        <div className="min-h-full items-center flex-col justify-between overflow-clip bg-background text-foreground">
-          <div className="w-full max-w-480 m-auto">
-            <main>{children}</main>
-          </div>
-        </div>
-      </div>
+        {isMenuOpen && (
+          <MobileMenu {...navProps} setIsMenuOpen={setIsMenuOpen} />
+        )}
+      </header>
+      <main className="overflow-clip bg-background text-foreground">
+        {children}
+      </main>
       <Footer />
     </>
   );

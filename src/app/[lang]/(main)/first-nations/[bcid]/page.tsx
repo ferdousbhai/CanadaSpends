@@ -136,7 +136,7 @@ export default async function FirstNationOverviewPage({
             <InternalLink
               href="/first-nations"
               lang={lang}
-              className="inline-block px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors"
+              className="inline-block px-4 py-2 bg-primary text-white rounded-md hover:bg-auburn-900 transition-colors"
             >
               <Trans>Browse all First Nations</Trans>
             </InternalLink>

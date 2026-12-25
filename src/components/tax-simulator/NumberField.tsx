@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export const inputClass =
-  "w-full bg-input/50 px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring";
+  "w-full bg-transparent px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring";
 
 /**
  * Numeric input that keeps the user's raw text while typing and only commits

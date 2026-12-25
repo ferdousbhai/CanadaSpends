@@ -4,7 +4,6 @@ import {
   H1,
   H2,
   InternalLink,
-  Intro,
   P,
   Page,
   PageContent,
@@ -359,13 +358,6 @@ export function JurisdictionPageContent({
           <H1>
             <Trans>{jurisdiction.name} Government Spending</Trans>
           </H1>
-          <Intro>
-            <Trans>
-              Get data-driven insights into how the {jurisdiction.name}{" "}
-              government&rsquo;s revenue and spending affect {jurisdiction.name}{" "}
-              residents and programs.
-            </Trans>
-          </Intro>
         </Section>
         <Section>
           <H2>
@@ -374,14 +366,11 @@ export function JurisdictionPageContent({
               {jurisdiction.financialYear}
             </Trans>
           </H2>
-          <P>
-            <Trans>
-              Look back at what {jurisdiction.name}'s government made and spent.{" "}
-              {["Toronto", "Vancouver"].includes(jurisdiction.name) && (
-                <Trans>Numbers are reported on an accrual basis.</Trans>
-              )}
-            </Trans>
-          </P>
+          {["Toronto", "Vancouver"].includes(jurisdiction.name) && (
+            <P>
+              <Trans>Numbers are reported on an accrual basis.</Trans>
+            </P>
+          )}
         </Section>
         <div className="sankey-chart-container relative overflow-hidden sm:(mr-0 ml-0) md:(min-h-[776px] min-w-[1280px] w-screen -ml-[50vw] -mr-[50vw] left-1/2 right-1/2)">
           <JurisdictionSankey
@@ -402,7 +391,7 @@ export function JurisdictionPageContent({
           </div>
           <div className="absolute top-0 left-0 w-[100vw] h-full  backdrop-blur-sm z-10 text-white md:hidden flex items-center justify-center">
             <ExternalLink
-              className="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              className="rounded-md bg-primary px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-auburn-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               href={localizedPath(fullScreenPath, lang)}
             >
               <Trans>View this chart in full screen</Trans>

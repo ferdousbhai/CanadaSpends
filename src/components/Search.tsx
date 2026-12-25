@@ -15,7 +15,6 @@ import { useMemo, useState, useCallback } from "react";
 import { Share, X, Linkedin, Facebook, Copy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/button";
-import { H3 } from "@/components/Layout";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -198,7 +197,7 @@ function SearchControls() {
 
   return (
     <>
-      <div className="px-4">
+      <div>
         <SearchBox
           placeholder="Search federal spending…"
           classNames={{
@@ -210,7 +209,7 @@ function SearchControls() {
           }}
         />
       </div>
-      <div className="w-full px-4 mt-2 pb-2 border-b border-charcoal-300">
+      <div className="mt-2 w-full border-b border-border pb-3">
         <div className="flex flex-wrap gap-2">
           <RefinementListCombobox
             attribute="payer"
@@ -259,7 +258,7 @@ function SearchControls() {
 
       <IndividualRefinementChips />
 
-      <div className="px-4">
+      <div>
         <div className="flex flex-col gap-2 mt-4">
           <SearchErrorBanner
             status={status}
@@ -271,18 +270,21 @@ function SearchControls() {
           {isSearchActive ? (
             <>
               {/* --- Results Header Area --- */}
-              <div className="flex flex-wrap justify-between items-center mb-4 gap-y-2 border-b border-charcoal-200 pb-4">
+              <div className="flex flex-wrap justify-between items-center mb-4 gap-y-2 border-b border-border pb-4">
                 <div className="flex items-center h-9">
-                  <span className="text-lg font-semibold">
-                    {errorState.isVisible
-                      ? "Results"
-                      : `Results (${totalHits.toLocaleString("en-CA")})`}
-                  </span>
+                  {!errorState.isVisible && (
+                    <span className="flex items-baseline gap-2">
+                      <span className="figures text-2xl">
+                        {totalHits.toLocaleString("en-CA")}
+                      </span>
+                      {totalHits === 1 ? "record" : "records"}
+                    </span>
+                  )}
                 </div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <div className="flex items-center mr-2">
                     <span className="text-sm text-foreground mr-2 shrink-0">
-                      Order By:
+                      Sort by
                     </span>
                     <Select
                       value={currentSortValueForSelect}
@@ -338,13 +340,13 @@ function SearchControls() {
 
                   <div className="border-l border-charcoal-200 pl-2 ml-2 h-6 hidden sm:block"></div>
 
-                  <div className="flex rounded-md overflow-hidden border border-foreground">
+                  <div className="flex border border-foreground">
                     <Button
                       variant={viewMode === "table" ? "secondary" : "ghost"}
                       className={cn(
                         "h-9 rounded-none",
                         viewMode === "table" &&
-                          "bg-charcoal-200 text-charcoal-1000",
+                          "bg-foreground text-background hover:bg-foreground hover:text-background",
                       )}
                       size="sm"
                       onClick={() => setViewMode("table")}
@@ -356,7 +358,7 @@ function SearchControls() {
                       className={cn(
                         "h-9 rounded-none",
                         viewMode === "cards" &&
-                          "bg-charcoal-200 text-charcoal-1000",
+                          "bg-foreground text-background hover:bg-foreground hover:text-background",
                       )}
                       size="sm"
                       onClick={() => setViewMode("cards")}
@@ -371,8 +373,8 @@ function SearchControls() {
               {!errorState.isVisible && <SearchInsightsBar />}
 
               {!errorState.isVisible && !isLoading && totalHits === 0 && (
-                <div className="text-center my-8 text-foreground">
-                  <p>No results found matching your search.</p>
+                <div className="my-8">
+                  <p>No records match.</p>
                 </div>
               )}
 
@@ -414,22 +416,22 @@ function SearchControls() {
               )}
             </>
           ) : (
-            <div className="flex justify-center text-center mt-8">
-              <H3>
-                Not sure where to start? Try searching for:
-                <br />{" "}
-                <a
-                  className="underline link"
-                  href="?records%5Bquery%5D=Management%20Consulting&records%5BrefinementList%5D%5Bfiscal_year%5D%5B0%5D=2024-2025&records%5BrefinementList%5D%5Bfiscal_year%5D%5B1%5D=2020-2021&records%5BrefinementList%5D%5Bfiscal_year%5D%5B2%5D=2023-2024&records%5BrefinementList%5D%5Bfiscal_year%5D%5B3%5D=2021-2022&records%5BrefinementList%5D%5Bfiscal_year%5D%5B4%5D=2022-2023"
-                >
-                  &lsquo;Management Consulting&rsquo; since 2020
-                </a>{" "}
-                or{" "}
-                <a href="?records%5Bquery%5D=Wine" className="underline link">
-                  &lsquo;Wine&rsquo;
-                </a>
-              </H3>
-            </div>
+            <p className="mt-8 text-lg">
+              Try{" "}
+              <a
+                className="text-primary underline underline-offset-4"
+                href="?records%5Bquery%5D=Management%20Consulting&records%5BrefinementList%5D%5Bfiscal_year%5D%5B0%5D=2024-2025&records%5BrefinementList%5D%5Bfiscal_year%5D%5B1%5D=2020-2021&records%5BrefinementList%5D%5Bfiscal_year%5D%5B2%5D=2023-2024&records%5BrefinementList%5D%5Bfiscal_year%5D%5B3%5D=2021-2022&records%5BrefinementList%5D%5Bfiscal_year%5D%5B4%5D=2022-2023"
+              >
+                management consulting since 2020
+              </a>{" "}
+              or{" "}
+              <a
+                href="?records%5Bquery%5D=Wine"
+                className="text-primary underline underline-offset-4"
+              >
+                wine
+              </a>
+            </p>
           )}
         </div>
       </div>

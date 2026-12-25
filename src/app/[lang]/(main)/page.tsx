@@ -1,22 +1,18 @@
-import { H2, H3, Intro, P, PageContent, Section } from "@/components/Layout";
-import { HeroButtons } from "@/components/HeroButtons";
-import NoSSR from "@/components/NoSSR";
-import { TwitterFeed } from "@/components/TwitterFeed";
-import { initLingui, PageLangParam } from "@/initLingui";
-import {
-  getMunicipalitiesByProvince,
-  getProvincialSlugs,
-} from "@/lib/jurisdictions";
-import { Trans } from "@lingui/react/macro";
-import {
-  CornerLeftDown,
-  CornerRightDown,
-  Landmark,
-  Receipt,
-  UsersRound,
-} from "lucide-react";
-import { generateHreflangAlternates } from "@/lib/utils";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { ArrowRight } from "lucide-react";
 import { Metadata } from "next";
+import Link from "next/link";
+import { BudgetAtlas } from "@/components/home/BudgetAtlas";
+import { HomeFindings } from "@/components/home/HomeFindings";
+import { SpendingInstrument } from "@/components/home/SpendingInstrument";
+import { initLingui, PageLangParam } from "@/initLingui";
+import { detectMacroAnomalies } from "@/lib/anomalies/engine";
+import { loadAllJurisdictions } from "@/lib/budgets/loader";
+import { formatBudgetAmount } from "@/lib/format";
+import { toBudgetViews } from "@/lib/home/budgetView";
+import { selectHomeFindings } from "@/lib/home/findings";
+import { searchFederalRecords } from "@/lib/typesense";
+import { generateHreflangAlternates, localizedPath } from "@/lib/utils";
 
 export async function generateMetadata(
   props: PageLangParam,
@@ -27,148 +23,139 @@ export async function generateMetadata(
   };
 }
 
+async function getRecordCount(): Promise<number | null> {
+  try {
+    const { found } = await searchFederalRecords({
+      perPage: 0,
+      timeoutMs: 1500,
+    });
+    return found > 0 ? found : null;
+  } catch {
+    return null;
+  }
+}
+
 export default async function Page(props: PageLangParam) {
   const lang = (await props.params).lang;
+  const recordCount = await getRecordCount();
   initLingui(lang);
-  const provinces = getProvincialSlugs();
-  const municipalitiesByProvince = getMunicipalitiesByProvince();
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = useLingui();
+
+  const jurisdictions = loadAllJurisdictions({ latestOnly: true });
+  const budgets = toBudgetViews(jurisdictions);
+  const anomalies = detectMacroAnomalies();
+  const total = budgets.reduce((sum, b) => sum + b.spendingBillions, 0);
+
+  const tools = [
+    {
+      path: "/tax-visualizer",
+      name: t`Tax visualizer`,
+      detail: t`Your income tax, split by what it pays for`,
+    },
+    {
+      path: "/tax/simulator",
+      name: t`Tax simulator`,
+      detail: t`Change a province's rates and see who pays`,
+    },
+    {
+      path: "/first-nations",
+      name: t`First Nations`,
+      detail: t`Financial statements, chief and council pay`,
+    },
+  ];
+
   return (
     <>
-      <section className="border-b-muted border-b-2 flex-col justify-center relative flex overflow-hidden border-solid">
-        <div className="px-4 py-0">
-          <div className="items-center flex-col auto-cols-fr grid-cols-[.5fr_1.5fr_.5fr] grid-rows-[50px_auto_auto] justify-center justify-items-stretch text-center grid min-h-[88vh] py-0">
-            <div
-              className="items-center self-end flex-col col-end-3 col-start-2 justify-center flex max-w-[90.00rem]"
-              style={{
-                gridRow: "2",
-              }}
+      <SpendingInstrument
+        budgets={budgets}
+        recordCount={recordCount}
+        lang={lang}
+      />
+
+      <section id="budgets" className="shell pt-16 pb-20">
+        <div className="flex flex-col gap-x-12 gap-y-4 pb-8 md:flex-row md:items-end md:justify-between">
+          <h2 className="font-medium">
+            <span className="block text-[clamp(3rem,13vw,5rem)] leading-none tracking-[-0.03em]">
+              {formatBudgetAmount(total, lang)}
+            </span>
+            <span className="mt-2 block font-sans text-xl font-normal sm:text-2xl">
+              <Trans>Spent across {budgets.length} budgets</Trans>
+            </span>
+          </h2>
+          <p className="max-w-[56ch] text-[15px] leading-6 text-charcoal-700">
+            <Trans>
+              Transfers between governments count in both budgets. Federal
+              figures exclude net actuarial losses. Vancouver, Edmonton and
+              Halifax include taxes they collect for other authorities. Debt
+              interest is a share of revenue.
+            </Trans>
+          </p>
+        </div>
+        <BudgetAtlas
+          lang={lang}
+          budgets={budgets.map((b) => ({
+            id: b.id,
+            level: b.level,
+            name: b.name,
+            financialYear: b.financialYear,
+            href: b.href,
+            spendingBillions: b.spendingBillions,
+            perPersonCad: b.perPersonCad,
+            balanceBillions: b.balanceBillions,
+            debtInterestPct: b.debtInterestPct,
+          }))}
+        />
+      </section>
+
+      <section className="shell pb-20">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pb-6">
+          <h2 className="text-[2.5rem] leading-none font-medium tracking-[-0.035em]">
+            <Trans>Outliers</Trans>
+          </h2>
+          <div className="flex gap-6 text-lg">
+            <Link
+              href={localizedPath("/leads", lang)}
+              className="text-primary underline underline-offset-4 hover:text-auburn-900"
             >
-              <div className="relative my-4">
-                <div className="text-aurora-600 bg-muted bottom-0 left-0 absolute right-[51.88rem] top-[-216.75rem] z-[1] w-0 h-[200vw]" />
-                <div className="text-muted bg-muted col-end-2 col-start-1 row-end-3 row-start-2 left-[-100vw] absolute z-[2] w-[300vw] h-0" />
-                <div className="overflow-hidden text-[3.00rem] md:text-[5.00rem] leading-none font-medium">
-                  <h1 className="pb-3 max-w-[18ch] m-0" id="h1-1">
-                    <Trans>Get The Facts About Government Spending</Trans>
-                  </h1>
-                </div>
-                <div className="text-muted bg-muted bottom-0 left-[-113.75rem] absolute right-0 top-[10.75rem] z-[2] w-[300vw] h-0" />
-                <div className="bg-muted self-start bottom-[-103.00rem] col-end-2 col-start-1 row-end-2 row-start-1 justify-self-start left-[51.88rem] absolute right-0 top-0 z-[1] w-0 h-[100vw]" />
-              </div>
-            </div>
-            <div className="self-start col-end-3 col-start-2 row-end-4 row-start-3 relative overflow-hidden">
-              <div className="items-center flex-col justify-center flex gap-8">
-                <div className="flex-col flex max-w-180 text-[1.63rem] leading-8 font-light">
-                  <p className="opacity-75">
-                    <Trans>
-                      We share clear insights to level up transparency
-                    </Trans>
-                    <br />
-                  </p>
-                </div>
-                <HeroButtons
-                  provinces={provinces}
-                  municipalitiesByProvince={municipalitiesByProvince}
-                />
-              </div>
-            </div>
-            <div className="items-center bottom-0 justify-center left-0 opacity-75 pb-3 absolute right-0 flex gap-[0.38rem] m-auto">
-              <div className="pt-1 flex">
-                <CornerLeftDown className="align-middle inline-block w-3 h-3 max-w-full" />
-              </div>
-              <Trans>Start reading</Trans>
-              <div className="pt-1 flex">
-                <CornerRightDown className="align-middle inline-block w-3 h-3 max-w-full" />
-              </div>
-            </div>
+              <Trans>All {anomalies.length}</Trans>
+            </Link>
+            <Link
+              href={localizedPath("/compare", lang)}
+              className="text-primary underline underline-offset-4 hover:text-auburn-900"
+            >
+              <Trans>Compare budgets</Trans>
+            </Link>
           </div>
         </div>
+        <HomeFindings
+          findings={selectHomeFindings(anomalies)}
+          jurisdictions={jurisdictions}
+          lang={lang}
+        />
       </section>
-      <div className="border-b-muted border-b-2 pb-20">
-        <PageContent>
-          <Section className="items-center flex-col justify-center flex ">
-            <H2 className="text-5xl font-medium">
-              <Trans>You deserve the facts</Trans>
-            </H2>
-            <Intro>
-              <Trans id="facts-1">
-                Government spending shouldn't be a black box. Every year, the
-                federal government spends hundreds of billions of dollars but
-                most Canadians have no clue where it all goes. The data is
-                available, but it's buried on obscure websites and impossible to
-                navigate.
-              </Trans>
-            </Intro>
-            <Intro>
-              <Trans id="facts-2">
-                Canada Spends changes this. We take raw federal spending data
-                and turn it into accurate, straightforward facts so you can
-                understand how your money is used.
-              </Trans>
-            </Intro>
-          </Section>
-        </PageContent>
-      </div>
-      <div className="border-b-muted border-b-2 pb-20">
-        <PageContent>
-          <Section>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="flex flex-col gap-2 items-center text-center">
-                <div className="text-4xl mb-4">
-                  <Landmark className="w-9 h-9" />
-                </div>
-                <H3>
-                  <Trans>Facts about Spending</Trans>
-                </H3>
-                <P>
-                  <Trans>
-                    We turn complex government data into clear insights. We
-                    explain federal spending so every Canadian can understand
-                    where their money goes.
-                  </Trans>
-                </P>
-              </div>
-              <div className="flex flex-col gap-2 items-center text-center">
-                <div className="text-4xl mb-4">
-                  <Receipt className="w-9 h-9" />
-                </div>
-                <H3>
-                  <Trans>Based on Data</Trans>
-                </H3>
-                <P>
-                  <Trans>
-                    All the information comes from public databases and reports
-                    by the Government of Canada. We show our sources, so you
-                    know exactly where it comes from.
-                  </Trans>
-                </P>
-              </div>
-              <div className="flex flex-col gap-2 items-center text-center">
-                <div className="text-4xl mb-4">
-                  <UsersRound className="w-9 h-9" />
-                </div>
-                <H3>
-                  <Trans>Non-Partisan</Trans>
-                </H3>
-                <P>
-                  <Trans>
-                    We're strictly non-partisan. We don't judge policies or
-                    debate spending decisions. Our only goal is to ensure that
-                    every Canadian understands how the federal government spends
-                    money.
-                  </Trans>
-                </P>
-              </div>
-            </div>
-          </Section>
-        </PageContent>
-      </div>
-      <PageContent>
-        <Section className="bg-card">
-          <NoSSR>
-            <TwitterFeed />
-          </NoSSR>
-        </Section>
-      </PageContent>
+
+      <nav aria-label={t`Tools`} className="shell pb-24">
+        <ul className="border-t border-foreground">
+          {tools.map(({ path, name, detail }) => (
+            <li key={path} className="border-b border-border">
+              <Link
+                href={localizedPath(path, lang)}
+                className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-8 py-6 hover:text-primary md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto]"
+              >
+                <span className="display text-3xl">{name}</span>
+                <span className="text-lg text-charcoal-900 max-md:order-last max-md:col-span-2">
+                  {detail}
+                </span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-6 transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </>
   );
 }

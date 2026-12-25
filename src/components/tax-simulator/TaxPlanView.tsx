@@ -65,7 +65,7 @@ export function TaxPlanView({
 
   return (
     <PageContent>
-      <Section className="max-w-6xl">
+      <Section>
         {/* Shared scenarios are user-made: say so before the title */}
         <p className="mb-6 border-l-4 border-border bg-card px-4 py-3 text-sm text-foreground/70">
           <Trans>
@@ -149,7 +149,7 @@ export function TaxPlanView({
         </div>
       </Section>
 
-      <Section className="max-w-6xl mt-6">
+      <Section className="mt-6">
         <div className="mt-6 bg-card rounded-lg border p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="font-bold text-lg">

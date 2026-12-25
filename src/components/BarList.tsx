@@ -88,9 +88,9 @@ function BarListInner<T>(
                 "flex items-center rounded transition-all",
                 rowHeight,
                 // background color
-                "bg-blue-200 ",
+                "bg-linen-300 ",
                 item.className,
-                onValueChange ? "group-hover:bg-blue-300 " : "",
+                onValueChange ? "group-hover:bg-linen-400 " : "",
                 // margin and duration
                 {
                   "mb-0": index === sortedData.length - 1,

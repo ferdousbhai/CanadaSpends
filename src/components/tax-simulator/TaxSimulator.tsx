@@ -739,7 +739,7 @@ export function TaxSimulator() {
 
   return (
     <PageContent>
-      <Section className="max-w-6xl">
+      <Section>
         <a
           href={localizedPath(
             `/tax-visualizer?income=${scenario.income}&province=${PROVINCE_TO_CODE[reference.province]}&year=${SCENARIO_YEAR}`,
@@ -851,7 +851,7 @@ export function TaxSimulator() {
         </div>
       </Section>
 
-      <Section className="max-w-6xl">
+      <Section>
         <ResultsFootnote />
       </Section>
     </PageContent>

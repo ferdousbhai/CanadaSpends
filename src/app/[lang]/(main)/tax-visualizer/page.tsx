@@ -77,7 +77,7 @@ function TaxCalculatorForm({
               }
             }}
             placeholder={t`100,000`}
-            className="w-full bg-input/50 px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
+            className="w-full bg-transparent px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
 
@@ -92,7 +92,7 @@ function TaxCalculatorForm({
             id="province"
             value={province}
             onChange={(e) => setProvince(e.target.value)}
-            className="w-full px-3 py-2 border border-border bg-input/50 rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
+            className="w-full px-3 py-2 border border-border bg-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
           >
             {PROVINCES_SORTED.map(([value, label]) => (
               <option key={value} value={value}>
@@ -113,7 +113,7 @@ function TaxCalculatorForm({
             id="year"
             value={year}
             onChange={(e) => setYear(e.target.value as SupportedYear)}
-            className="w-full px-3 py-2 border border-border bg-input/50 rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
+            className="w-full px-3 py-2 border border-border bg-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
           >
             {supportedYears.map((y) => (
               <option key={y} value={y}>
@@ -960,7 +960,7 @@ function TaxCalculatorContent() {
         <div className="text-center mb-8">
           <H1>{t`Where Your Tax Dollars Go`}</H1>
           <p className="text-lg text-foreground/60 mt-4 max-w-3xl mx-auto">
-            {t`Enter your income to see a personalized breakdown of how much you contribute to different government services and programs.`}
+            {t`Enter your income to see what your taxes pay for.`}
           </p>
         </div>
 

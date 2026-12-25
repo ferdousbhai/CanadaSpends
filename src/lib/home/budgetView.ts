@@ -1,0 +1,195 @@
+import type {
+  JurisdictionLevel,
+  NormalizedCategory,
+  NormalizedJurisdiction,
+} from "@/lib/budgets/schema";
+
+type FlowKind = "revenue" | "deficit" | "spending" | "surplus";
+
+export interface Flow {
+  id: string;
+  kind: FlowKind;
+  /** Source name, untranslated. Empty for the folded tail, deficit and surplus. */
+  name: string;
+  /** Number of smaller lines folded into this flow, when it is the tail. */
+  foldedCount?: number;
+  amountBillions: number;
+  /** Share of revenue for revenue and surplus, of spending for spending and deficit. */
+  sharePct: number;
+  perPersonCad: number | null;
+  href: string;
+}
+
+export interface BudgetView {
+  id: string;
+  level: JurisdictionLevel;
+  name: string;
+  financialYear: string;
+  href: string;
+  source: { label: string; url: string } | null;
+  spendingBillions: number;
+  revenueBillions: number;
+  balanceBillions: number;
+  perPersonCad: number | null;
+  debtInterestPct: number | null;
+  /** Both sides sum to the larger of revenue and spending. */
+  inflows: Flow[];
+  outflows: Flow[];
+}
+
+const FEDERAL_SPENDING = "/federal/spending";
+
+/** Federal lines that belong to one department; the rest span several. */
+const FEDERAL_DEPARTMENT_PATHS: Record<string, string> = {
+  "Transfers to Persons (OAS, EI, CCB)":
+    "employment-and-social-development-canada",
+  "Transfers to Provinces & Territories (CHT, CST, Equalization)":
+    "department-of-finance",
+  "Public Debt Charges": "department-of-finance",
+  "Indigenous Services & Reconciliation":
+    "indigenous-services-and-northern-affairs",
+  "National Defence & Veterans": "national-defence",
+  "International Affairs": "global-affairs-canada",
+};
+
+const MAX_NAMED_FLOWS = 8;
+const MIN_NAMED_SHARE = 0.005;
+
+export function cleanFlowName(name: string): string {
+  return name.replace(/^Revenue → /, "").replace(/^Ministry of /, "");
+}
+
+export function cleanSourceLabel(label: string): string {
+  return label.replace(/\s+—\s+/g, ", ");
+}
+
+/**
+ * Keeps the largest lines by name and folds the rest into one net remainder,
+ * so the flows always add up to the published total. Consolidation offsets
+ * (negative lines) land in the remainder.
+ */
+export function foldCategories(
+  categories: NormalizedCategory[],
+  totalBillions: number,
+): Array<{ name: string; amountBillions: number; foldedCount?: number }> {
+  const sorted = [...categories].sort(
+    (a, b) => b.amountBillions - a.amountBillions,
+  );
+  let count = sorted.filter(
+    (c) => c.amountBillions >= totalBillions * MIN_NAMED_SHARE,
+  ).length;
+  if (count > MAX_NAMED_FLOWS && sorted.length > MAX_NAMED_FLOWS + 1) {
+    count = MAX_NAMED_FLOWS;
+  }
+
+  const remainderAfter = (n: number) =>
+    totalBillions -
+    sorted.slice(0, n).reduce((s, c) => s + c.amountBillions, 0);
+  while (count > 1 && remainderAfter(count) < -1e-6) count--;
+
+  const named = sorted.slice(0, count).map((c) => ({
+    name: cleanFlowName(c.name),
+    amountBillions: c.amountBillions,
+  }));
+  const folded = sorted.slice(count);
+  const remainder = Number(remainderAfter(count).toFixed(6));
+  if (remainder <= 1e-6) return named;
+  if (folded.length === 1) {
+    return [
+      ...named,
+      { name: cleanFlowName(folded[0].name), amountBillions: remainder },
+    ];
+  }
+  return [
+    ...named,
+    { name: "", amountBillions: remainder, foldedCount: folded.length },
+  ];
+}
+
+function toBudgetView(j: NormalizedJurisdiction): BudgetView {
+  const perPerson = (billions: number) =>
+    j.population ? Math.round((billions * 1e9) / j.population) : null;
+  const share = (billions: number, total: number) =>
+    total > 0 ? (billions / total) * 100 : 0;
+
+  const toFlows = (
+    kind: "revenue" | "spending",
+    categories: NormalizedCategory[],
+    total: number,
+  ): Flow[] =>
+    foldCategories(categories, total).map((c, index) => ({
+      id: `${kind}-${index}`,
+      kind,
+      name: c.name,
+      ...(c.foldedCount ? { foldedCount: c.foldedCount } : {}),
+      amountBillions: c.amountBillions,
+      sharePct: share(c.amountBillions, total),
+      perPersonCad: perPerson(c.amountBillions),
+      href:
+        kind === "spending" &&
+        j.level === "federal" &&
+        FEDERAL_DEPARTMENT_PATHS[c.name]
+          ? `${FEDERAL_SPENDING}/${FEDERAL_DEPARTMENT_PATHS[c.name]}`
+          : j.webPath,
+    }));
+
+  const balanceFlow = (kind: "deficit" | "surplus", total: number): Flow => {
+    const amount = Math.abs(j.surplusDeficitBillions);
+    return {
+      id: kind,
+      kind,
+      name: "",
+      amountBillions: amount,
+      sharePct: share(amount, total),
+      perPersonCad: perPerson(amount),
+      href: j.webPath,
+    };
+  };
+
+  const inflows = toFlows("revenue", j.revenueStreams, j.revenueBillions);
+  const outflows = toFlows("spending", j.departments, j.spendingBillions);
+  if (j.surplusDeficitBillions < 0) {
+    inflows.push(balanceFlow("deficit", j.spendingBillions));
+  } else if (j.surplusDeficitBillions > 0) {
+    outflows.push(balanceFlow("surplus", j.revenueBillions));
+  }
+
+  const source = j.sources[0] ?? null;
+  return {
+    id: j.id,
+    level: j.level,
+    name: j.name,
+    financialYear: j.financialYear,
+    href: j.webPath,
+    source: source && {
+      label: cleanSourceLabel(source.label),
+      url: source.url,
+    },
+    spendingBillions: j.spendingBillions,
+    revenueBillions: j.revenueBillions,
+    balanceBillions: j.surplusDeficitBillions,
+    perPersonCad: j.perCapitaSpendingCad,
+    debtInterestPct: j.debtInterestShareOfRevenuePct,
+    inflows,
+    outflows,
+  };
+}
+
+const LEVEL_ORDER: Record<JurisdictionLevel, number> = {
+  federal: 0,
+  provincial: 1,
+  municipal: 2,
+};
+
+/** Federal, then provinces, then cities, each by spending. */
+export function toBudgetViews(
+  jurisdictions: NormalizedJurisdiction[],
+): BudgetView[] {
+  return jurisdictions
+    .map(toBudgetView)
+    .sort(
+      (a, b) =>
+        LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level] ||
+        b.spendingBillions - a.spendingBillions,
+    );
+}

@@ -38,19 +38,19 @@ export default function FAQ() {
     },
     {
       question: t`Why did you start this project?`,
-      answer: t`We were frustrated by the lack of clear, accessible, unbiased data on government spending. We wanted to create a platform that focused on giving Canadians data-driven facts about how their money is being spent without spin.`,
+      answer: t`Government spending is published in separate reports and databases that are hard to read and harder to compare. We put it in one place.`,
     },
     {
       question: t`What are the core ideas?`,
-      answer: t`We believe that Canadians need access to easy to understand information about government spending. We don't pass judgement on public spending decisions. We don't tell you what to think. Our only agenda is to ensure that all Canadians get the facts on spending in a clear and simple format.`,
+      answer: t`Anyone should be able to look up what a government spends and on what. We publish the figures and take no position on them.`,
     },
     {
       question: t`Where do you get the data on your website?`,
-      answer: t`All of the information we use comes from publicly available databases and reports issued by the Government of Canada. We reference sources for all of our content.`,
+      answer: t`From public accounts, annual financial reports and open databases published by the federal, provincial and city governments.`,
     },
     {
       question: t`Is this a lobby group?`,
-      answer: t`No, we are not a lobby group. We are not paid, nor do we represent any special interest groups. Our mission is purely to share data-driven insights on federal government spending.`,
+      answer: t`No, we are not a lobby group. We are not paid, nor do we represent any special interest groups.`,
     },
     {
       question: t`What is your affiliation with Build Canada?`,
@@ -68,7 +68,7 @@ export default function FAQ() {
             Canada Spends, as a project of Build Canada, is funded through
             donations from our builder network. Donate
           </Trans>{" "}
-          <ExternalLink href="https://buy.stripe.com/3cI5kCdi8a2K2xY2bgdZ600https://buy.stripe.com/3cI5kCdi8a2K2xY2bgdZ600">
+          <ExternalLink href="https://buy.stripe.com/3cI5kCdi8a2K2xY2bgdZ600">
             here
           </ExternalLink>{" "}
           <Trans>to help us support our mission.</Trans>

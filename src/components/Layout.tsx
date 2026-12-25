@@ -11,7 +11,7 @@ export const Section = ({
   id?: string;
 }) => {
   return (
-    <div id={id} className={cn(`mt-8 max-w-5xl mx-auto`, className)}>
+    <div id={id} className={cn("mt-10", className)}>
       {children}
     </div>
   );
@@ -42,7 +42,7 @@ export const H1 = ({
   className?: string;
 }) => (
   <h1
-    className={`text-4xl sm:text-5xl font-bold tracking-tight font-display ${className}`}
+    className={`text-[2.5rem] leading-[1.05] sm:text-6xl font-medium tracking-[-0.035em] ${className}`}
   >
     {children}
   </h1>
@@ -55,7 +55,7 @@ export const H2 = ({
   children: React.ReactNode;
   className?: string;
 }) => (
-  <h2 className={`text-2xl font-bold mb-6 font-display ${className}`}>
+  <h2 className={`text-3xl font-medium tracking-[-0.025em] mb-6 ${className}`}>
     {children}
   </h2>
 );
@@ -67,7 +67,7 @@ export const H3 = ({
   children: React.ReactNode;
   className?: string;
 }) => (
-  <h3 className={`text-xl font-bold mb-6 font-display ${className}`}>
+  <h3 className={`text-xl font-medium tracking-[-0.015em] mb-4 ${className}`}>
     {children}
   </h3>
 );
@@ -87,7 +87,7 @@ export const P = ({
   children: React.ReactNode;
   className?: string;
 }) => (
-  <p className={`text-charcoal leading-relaxed mb-4 ${className}`}>
+  <p className={cn("max-w-[68ch] leading-relaxed mb-4", className)}>
     {children}
   </p>
 );
@@ -99,7 +99,9 @@ export const UL = ({
   children: React.ReactNode;
   className?: string;
 }) => (
-  <ul className={`leading-relaxed mb-4 list-disc list-inside ${className}`}>
+  <ul
+    className={`max-w-[68ch] leading-relaxed mb-4 list-disc list-inside ${className}`}
+  >
     {children}
   </ul>
 );
@@ -110,7 +112,7 @@ export const Intro = ({
 }: {
   children: React.ReactNode;
   className?: string;
-}) => <P className={`mt-4 text-lg ${className}`}>{children}</P>;
+}) => <P className={cn("mt-5 text-xl leading-8", className)}>{children}</P>;
 
 export const Page = ({ children }: { children: React.ReactNode }) => (
   <div className="min-h-screen bg-background text-foreground">{children}</div>
@@ -122,13 +124,7 @@ export const PageContent = ({
 }: {
   children: React.ReactNode;
   className?: string;
-}) => (
-  <div
-    className={cn("w-full max-w-6xl mx-auto px-4 sm:px-6 pb-8 pt-2", className)}
-  >
-    {children}
-  </div>
-);
+}) => <div className={cn("shell pt-2 pb-12", className)}>{children}</div>;
 
 export const ExternalLink = ({
   children,

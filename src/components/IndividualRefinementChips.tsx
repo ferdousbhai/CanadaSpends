@@ -39,22 +39,22 @@ export function IndividualRefinementChips() {
   }
 
   return (
-    <div className="px-4 mt-3 mb-3 flex items-center gap-2 flex-wrap">
+    <div className="my-3 flex flex-wrap items-center gap-2">
       {allRefinements.map(
         (
           refinement: any, // Keep `any` for now or refine if possible
         ) => (
           <div
             key={`${refinement.attribute}-${refinement.value}`}
-            className="flex items-center bg-gray-100 rounded-lg px-2 py-0.5 text-xs font-medium"
+            className="flex items-center border border-border px-2.5 py-1 text-[13px]"
           >
-            <span className="mr-1 font-semibold">
+            <span className="mr-1 text-charcoal-700">
               {refinement.attributeLabel}:
             </span>
             <span className="mr-1.5">{refinement.label}</span>
             <button
               onClick={() => refine(refinement)} // Pass the whole refinement object back to refine
-              className="ml-1 text-gray-500 hover:text-gray-800 font-bold leading-none"
+              className="ml-1 cursor-pointer leading-none text-charcoal-700 hover:text-foreground"
               aria-label={`Remove ${refinement.label}`}
             >
               &times;
@@ -65,9 +65,9 @@ export function IndividualRefinementChips() {
       {canClear && (
         <button
           onClick={clearAllRefinements}
-          className="text-xs text-blue-600 hover:text-blue-800 underline"
+          className="cursor-pointer text-[13px] text-primary underline"
         >
-          Clear All
+          Clear all
         </button>
       )}
     </div>

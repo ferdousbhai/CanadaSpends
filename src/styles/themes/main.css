@@ -3,13 +3,13 @@
 @theme {
   --color-background: var(--color-linen-100);
   --color-foreground: var(--color-charcoal-1000);
-  --color-card: var(--color-steel-50);
+  --color-card: var(--color-linen-50);
   --color-card-foreground: var(--color-charcoal-1000);
   --color-popover: var(--color-linen-50);
   --color-popover-foreground: var(--color-charcoal-1000);
   --color-primary: var(--color-auburn-800);
   --color-primary-foreground: var(--color-linen-50);
-  --color-secondary: var(--color-nickel-100);
+  --color-secondary: var(--color-linen-200);
   --color-secondary-foreground: var(--color-charcoal-900);
 
   --color-muted: var(--color-linen-200);
@@ -19,11 +19,11 @@
   --color-dmuted-foreground: var(--color-charcoal-700);
   --color-smuted-foreground: var(--color-charcoal-600);
 
-  --color-accent: var(--color-nickel-100);
+  --color-accent: var(--color-linen-200);
   --color-accent-foreground: var(--color-charcoal-1000);
   --color-destructive: var(--color-auburn-500);
   --color-destructive-foreground: var(--color-linen-50);
-  --color-border: var(--color-charcoal-200);
+  --color-border: rgb(25 24 22 / 0.18);
   --color-input: var(--color-charcoal-200);
   --color-ring: var(--color-auburn-800);
 

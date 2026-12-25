@@ -27,6 +27,8 @@ export interface TypesenseSearchParams {
   maxFacetValues?: number;
   perPage?: number;
   page?: number;
+  /** Defaults to 8 seconds. */
+  timeoutMs?: number;
 }
 
 export interface TypesenseFacetBucket {
@@ -89,7 +91,7 @@ export async function searchFederalRecords(
     headers: {
       "X-TYPESENSE-API-KEY": TYPESENSE_API_KEY,
     },
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(params.timeoutMs ?? 8000),
     next: { revalidate: 300 },
   });
 

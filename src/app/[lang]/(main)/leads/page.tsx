@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { H1, Intro, Page, PageContent, Section } from "@/components/Layout";
+import { H1, Page, PageContent, Section } from "@/components/Layout";
 import { LeadsDashboard } from "@/components/LeadsDashboard";
 import { detectMacroAnomalies } from "@/lib/anomalies";
 import { loadAllJurisdictions } from "@/lib/budgets/loader";
@@ -19,9 +19,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   return {
-    title: "Spending Leads & Anomaly Radar | Canada Spends",
+    title: "Outliers | Canada Spends",
     description:
-      "Deterministic spending anomalies, year-over-year ministry surges, debt-service ratios, and live federal contract leads backed by primary government sources.",
+      "Deficits, debt interest, one-year swings and per-person gaps in Canadian budgets, each linked to its source document.",
     alternates: generateHreflangAlternates(lang, "/leads"),
   };
 }
@@ -43,14 +43,10 @@ export default async function LeadsPage({
   return (
     <Page>
       <PageContent>
-        <Section className="mt-4">
-          <H1>Spending Leads &amp; Anomaly Radar</H1>
-          <Intro>
-            Deterministic fiscal outliers, year-over-year surges, and live
-            federal contract leads backed by primary government sources.
-          </Intro>
+        <Section>
+          <H1>Outliers</H1>
         </Section>
-        <Section className="mt-6">
+        <Section className="mt-8">
           <LeadsDashboard
             initialLeads={initialLeads}
             auditLeads={auditLeads}

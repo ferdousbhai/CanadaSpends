@@ -1,4 +1,4 @@
-import { H1, Intro, Page, PageContent, Section } from "@/components/Layout";
+import { H1, Page, PageContent, Section } from "@/components/Layout";
 import { ArticleCard } from "@/components/articles/ArticleCard";
 import { getAllArticles, getFeaturedArticles } from "@/lib/articles";
 import { initLingui, PageLangParam } from "@/initLingui";
@@ -16,7 +16,7 @@ export async function generateMetadata(
   const { t } = useLingui();
   return {
     title: t`Articles | Canada Spends`,
-    description: t`Explore in-depth articles about Canadian government spending, budget analysis, and public finance. Stay informed about how your tax dollars are used through Canada Spends.`,
+    description: t`Articles on Canadian government spending, budgets and public finance.`,
     alternates: generateHreflangAlternates(lang),
   };
 }
@@ -38,14 +38,6 @@ export default async function ArticlesPage(
           <H1>
             <Trans>Articles</Trans>
           </H1>
-          <Intro>
-            <Trans>
-              In-depth analysis and insights about Canadian government spending,
-              budget policies, and public finance. Our team at Canada Spends
-              breaks down complex financial data to help you understand how
-              government spending impacts your life.
-            </Trans>
-          </Intro>
         </Section>
 
         {/* Featured Articles Section */}

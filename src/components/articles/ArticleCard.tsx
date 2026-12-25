@@ -40,7 +40,7 @@ export function ArticleCard({ article, lang }: ArticleCardProps) {
             {article.metadata.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800"
+                className="text-xs font-medium px-2.5 py-0.5 bg-linen-200 text-charcoal-900"
               >
                 {tag}
               </span>
@@ -49,7 +49,7 @@ export function ArticleCard({ article, lang }: ArticleCardProps) {
         )}
 
         {/* Title */}
-        <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors line-clamp-2">
+        <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors line-clamp-2">
           {article.metadata.title}
         </h3>
 

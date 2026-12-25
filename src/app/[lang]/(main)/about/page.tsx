@@ -15,8 +15,8 @@ export async function generateMetadata(
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = useLingui();
   return {
-    title: t`Making Government Spending Clear | About Us | Canada Spends`,
-    description: t`We don't tell you what to think. We give you the facts. Meet the team making government spending data accessible to all Canadians.`,
+    title: t`About Us | Canada Spends`,
+    description: t`Canada Spends turns public accounts, audited city statements and federal contract disclosures into budgets you can search and compare.`,
     alternates: generateHreflangAlternates(lang),
   };
 }
@@ -30,30 +30,14 @@ export default async function About(props: PropsWithChildren<PageLangParam>) {
       <PageContent>
         <Section>
           <H1>
-            <Trans>Canada, you need the facts.</Trans>
+            <Trans>About Canada Spends</Trans>
           </H1>
           <Intro>
             <Trans>
-              Every year, hundreds of billions of dollars move through the
-              Government of Canada's budget. This data is technically available
-              but the information is difficult to understand and spread across
-              PDFs and databases that most Canadians don't know about.
+              Canada Spends turns public accounts, audited city statements and
+              federal contract disclosures into budgets you can search and
+              compare. It takes no position on whether spending is good or bad.
             </Trans>
-          </Intro>
-          <Intro>
-            <Trans>It doesn't have to be this way.</Trans>
-          </Intro>
-          <Intro>
-            <Trans>
-              Canada Spends is a platform to make government spending more
-              transparent. We take raw data and transform it into easy to
-              understand facts for Canadians. We don't tell you what to think.
-              We don't weigh in on whether spending is good or bad. We give you
-              the facts so you can decide for yourself.
-            </Trans>
-          </Intro>
-          <Intro>
-            <Trans>— Canada Spends Team</Trans>
           </Intro>
         </Section>
 

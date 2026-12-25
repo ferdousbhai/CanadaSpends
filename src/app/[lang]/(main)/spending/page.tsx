@@ -9,7 +9,6 @@ import {
   H1,
   H2,
   InternalLink,
-  Intro,
   P,
   Page,
   PageContent,
@@ -110,23 +109,11 @@ export default function Spending() {
           <H1>
             <Trans>Government Spending</Trans>
           </H1>
-          <Intro>
-            <Trans>
-              Get data-driven insights into how governmental revenue and
-              spending affect Canadian lives and programs.
-            </Trans>
-          </Intro>
         </Section>
         <Section>
           <H2>
             <Trans>FY 2024 Government Revenue and Spending</Trans>
           </H2>
-          <P>
-            <Trans>
-              Explore revenue and spending categories or filter by agency for
-              deeper insights.
-            </Trans>
-          </P>
         </Section>
       </PageContent>
       <div className="sankey-chart-container relative overflow-clip sm:(mr-0 ml-0) md:(min-h-[776px] min-w-7xl w-screen -ml-[50vw] -mr-[50vw] left-1/2 right-1/2)">

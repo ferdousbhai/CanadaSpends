@@ -154,7 +154,7 @@ export function DownloadResultsButton() {
       <Download className="mr-2 h-4 w-4" />
       {isDownloading
         ? `Downloading ${downloadedCount}/${hitsToFetchTotal}...`
-        : "Download Results"}
+        : "Download CSV"}
     </Button>
   );
 }

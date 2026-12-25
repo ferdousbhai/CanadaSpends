@@ -34,7 +34,7 @@ export function FirstNationsYearSelector({
               href={`/${lang}/first-nations/${bcid}/${year}`}
               className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                 isCurrentYear
-                  ? "bg-indigo-600 text-white cursor-default"
+                  ? "bg-primary text-white cursor-default"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200"
               }`}
               aria-current={isCurrentYear ? "page" : undefined}

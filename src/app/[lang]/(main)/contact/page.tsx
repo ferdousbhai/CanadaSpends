@@ -20,8 +20,8 @@ export async function generateMetadata(
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = useLingui();
   return {
-    title: t`Connect with us`,
-    description: t`Have questions or feedback? Email us at hi@canadaspends.com or connect with us on X @canada_spends - we'd love to hear from you!`,
+    title: t`Contact`,
+    description: t`Email hi@buildcanada.com or message @canada_spends on X.`,
     alternates: generateHreflangAlternates(lang),
   };
 }
@@ -35,22 +35,19 @@ export default async function Contact(props: PropsWithChildren<PageLangParam>) {
       <PageContent>
         <Section>
           <H1>
-            <Trans>Connect with us</Trans>
+            <Trans>Contact</Trans>
           </H1>
           <Intro>
-            <Trans>We love to hear from the community.</Trans>
-          </Intro>
-          <Intro>
             <Trans>
-              Email us at{" "}
+              Email{" "}
               <ExternalLink href="mailto:hi@buildcanada.com">
                 hi@buildcanada.com
               </ExternalLink>{" "}
-              or connect with us on X{" "}
+              or message{" "}
               <ExternalLink href="https://x.com/canada_spends">
                 @canada_spends
               </ExternalLink>{" "}
-              and we'll get back to you as soon as we can.
+              on X.
             </Trans>
           </Intro>
         </Section>

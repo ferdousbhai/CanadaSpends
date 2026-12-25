@@ -14,7 +14,7 @@ export async function generateMetadata(
 
   return {
     title: t`Federal Government Spending | Canada Spends`,
-    description: t`Explore how the Canadian federal government spends your tax dollars across departments and programs.`,
+    description: t`Federal revenue and spending by department and program.`,
     alternates: generateHreflangAlternates(lang),
   };
 }

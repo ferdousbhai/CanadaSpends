@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { H1, Intro, Page, PageContent, Section } from "@/components/Layout";
+import { H1, Page, PageContent, Section } from "@/components/Layout";
 import { CompareDashboard } from "@/components/CompareDashboard";
 import { loadAllJurisdictions } from "@/lib/budgets/loader";
 import { locales } from "@/lib/constants";
@@ -18,9 +18,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   return {
-    title: "Compare Canadian Budgets | Canada Spends",
+    title: "Compare budgets | Canada Spends",
     description:
-      "Compare provincial and municipal government spending, revenue, surplus/deficit, per-capita outlays, debt interest, and property tax burdens side by side.",
+      "Provincial and city spending, revenue, balance, debt interest and property tax per person, side by side.",
     alternates: generateHreflangAlternates(lang, "/compare"),
   };
 }
@@ -46,14 +46,10 @@ export default async function ComparePage({
   return (
     <Page>
       <PageContent>
-        <Section className="mt-4">
-          <H1>Compare Canadian Budgets</H1>
-          <Intro>
-            Side-by-side spending, revenue, per-capita outlays, and fiscal
-            ratios across tracked provinces and municipalities.
-          </Intro>
+        <Section>
+          <H1>Compare budgets</H1>
         </Section>
-        <Section className="mt-6">
+        <Section className="mt-8">
           <CompareDashboard jurisdictions={jurisdictions} lang={lang} />
         </Section>
       </PageContent>

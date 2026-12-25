@@ -9,7 +9,6 @@ import {
   H1,
   H2,
   InternalLink,
-  Intro,
   P,
   Page,
   PageContent,
@@ -120,23 +119,11 @@ export function SpendingPageContent({
           <H1>
             <Trans>Government Spending</Trans>
           </H1>
-          <Intro>
-            <Trans>
-              Get data-driven insights into how governmental revenue and
-              spending affect Canadian lives and programs.
-            </Trans>
-          </Intro>
         </Section>
         <Section>
           <H2>
             <Trans>FY 2024 Government Revenue and Spending</Trans>
           </H2>
-          <P>
-            <Trans>
-              Explore revenue and spending categories or filter by agency for
-              deeper insights.
-            </Trans>
-          </P>
         </Section>
       </PageContent>
       <div className="sankey-chart-container relative overflow-hidden sm:(mr-0 ml-0) md:(min-h-[776px] min-w-[1280px] w-screen -ml-[50vw] -mr-[50vw] left-1/2 right-1/2)">
@@ -153,7 +140,7 @@ export function SpendingPageContent({
         </div>
         <div className="absolute top-0 left-0 w-[100vw] h-full  backdrop-blur-sm z-10 text-white md:hidden flex items-center justify-center">
           <ExternalLink
-            className="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="rounded-md bg-primary px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-auburn-900 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-primary"
             href={localizedPath(fullScreenPath, i18n.locale)}
           >
             <Trans>View this chart in full screen</Trans>

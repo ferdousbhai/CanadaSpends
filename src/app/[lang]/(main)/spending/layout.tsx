@@ -13,8 +13,8 @@ export async function generateMetadata(
 
   const { t } = useLingui();
   return {
-    title: t`Government Workforce & Spending Data | See the Breakdown`,
-    description: t`See how Canada's government spends tax dollars: track workforce data, spending trends, and federal debt with clear, non-partisan insights.`,
+    title: t`Federal workforce and spending`,
+    description: t`Federal public service headcount, spending by department, and debt.`,
     alternates: generateHreflangAlternates(lang),
   };
 }

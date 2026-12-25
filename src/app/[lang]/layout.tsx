@@ -23,8 +23,8 @@ export async function generateMetadata(
   const { t } = useLingui();
 
   return {
-    title: t`Get The Facts About Government Spending`,
-    description: t`Government spending shouldn't be a black box. We turn complex data into clear, non-partisan insights so every Canadian knows where their money goes.`,
+    title: t`Canada Spends: federal, provincial and city budgets`,
+    description: t`Federal, provincial and city budgets by department and per person, and a search of federal contracts and grants.`,
     alternates: generateHreflangAlternates(lang),
     openGraph: {
       images: [

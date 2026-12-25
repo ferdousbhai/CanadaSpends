@@ -83,7 +83,7 @@ export const SalaryDistributionChart = () => {
             id="year-select"
             value={selectedYear}
             onChange={(e) => setSelectedYear(e.target.value)}
-            className="block p-2 w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+            className="block p-2 w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
           >
             {years.map((year) => (
               <option key={year} value={year}>
@@ -104,7 +104,7 @@ export const SalaryDistributionChart = () => {
             id="group-select"
             value={selectedGroup}
             onChange={(e) => setSelectedGroup(e.target.value)}
-            className="block p-2 w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+            className="block p-2 w-full rounded-md border-gray-300 shadow-sm focus:border-primary focus:ring-primary sm:text-sm"
           >
             {groups.map((group) => (
               <option key={group} value={group}>
@@ -120,7 +120,7 @@ export const SalaryDistributionChart = () => {
               type="checkbox"
               checked={showInflationAdjusted}
               onChange={(e) => setShowInflationAdjusted(e.target.checked)}
-              className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+              className="rounded border-gray-300 text-primary focus:ring-primary"
             />
             <span className="text-sm text-gray-700">
               <Trans>Adjust for inflation (2025 dollars)</Trans>
