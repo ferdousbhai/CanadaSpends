@@ -9,6 +9,7 @@
     "generate-statics": "tsx scripts/generate-statics.ts",
     "start": "next start",
     "lint": "next lint",
+    "lint:prose": "slop-detector",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint:fix": "next lint --fix",
@@ -79,6 +80,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.1",
+    "@ferdousbhai/slop-detector": "github:ferdousbhai/slop-detector#v1.4.1",
     "@lingui/cli": "^5.4.1",
     "@lingui/loader": "^5.4.1",
     "@lingui/swc-plugin": "^5.6.0",

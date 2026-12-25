@@ -1,0 +1,11 @@
+{
+  "include": ["articles/**", "src/app/**", "src/components/**"],
+  "ignore": [
+    "src/locales/**",
+    "articles/en/understanding-federal-budget-2025/index.mdx",
+    "src/app/[lang]/(main)/federal/spending/global-affairs-canada/page.tsx",
+    "src/app/[lang]/(main)/federal/spending/veterans-affairs/page.tsx",
+    "src/app/[lang]/(main)/whistleblowers/page.tsx",
+    "src/components/first-nations/FirstNationsFAQ.tsx"
+  ]
+}
