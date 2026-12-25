@@ -526,7 +526,9 @@ async function executeToolCall(
         latestOnly: latestOnly.value ?? false,
       });
 
-      const jurisdictions = items.map(serializeJurisdictionSummary);
+      const jurisdictions = items.map((item) =>
+        serializeJurisdictionSummary(item),
+      );
       return {
         ok: true,
         result: makeToolResult({
@@ -1083,7 +1085,9 @@ function readMcpResource(uri: string):
     } {
   switch (uri) {
     case "canadaspends://jurisdictions": {
-      const items = loadAllJurisdictions().map(serializeJurisdictionSummary);
+      const items = loadAllJurisdictions().map((item) =>
+        serializeJurisdictionSummary(item),
+      );
       return {
         ok: true,
         contents: [

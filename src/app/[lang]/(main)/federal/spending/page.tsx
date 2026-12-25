@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { TenureChart } from "@/app/[lang]/(main)/federal/spending/TenureChart";
 import { SalaryDistributionChart } from "@/app/[lang]/(main)/federal/spending/SalaryDistributionChart";
 import { BarChart } from "@/components/BarChart";
@@ -16,8 +17,13 @@ import {
 } from "@/components/Layout";
 import NoSSR from "@/components/NoSSR";
 import { Sankey } from "@/components/Sankey";
+import { JurisdictionSankey } from "@/components/Sankey/JurisdictionSankey";
+import type { SankeyData, SankeyNode } from "@/components/Sankey/SankeyChartD3";
 import { ShareToolkit } from "@/components/ShareToolkit";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { getRawJurisdictionSankey } from "@/lib/budgets/loader";
+import type { BudgetSankeyNode } from "@/lib/budgets/schema";
+import { useDataLabels } from "@/lib/dataLabels";
 import {
   formatBudgetAmount,
   formatCount,
@@ -25,7 +31,7 @@ import {
   formatShare,
 } from "@/lib/format";
 import { budgetCardImagePath, budgetEmbedPath } from "@/lib/share";
-import { localizedPath } from "@/lib/utils";
+import { cn, localizedPath } from "@/lib/utils";
 
 const StatBox = ({
   title,
@@ -118,32 +124,115 @@ type SpendingPageContentProps = {
   locale?: string;
 };
 
+function toLocalizedSankeyNode(
+  node: BudgetSankeyNode,
+  label: (text: string) => string,
+  pathPrefix: string,
+): SankeyNode {
+  const rawName = (node.displayName || node.name || node.id || "").trim();
+  const displayName = label(rawName);
+  const id = node.id || pathPrefix;
+  const children = node.children?.map((child, i) =>
+    toLocalizedSankeyNode(child, label, `${id}-${i}`),
+  );
+  return {
+    id,
+    name: rawName,
+    displayName,
+    amount: node.amount ?? 0,
+    ...(children && children.length > 0 ? { children } : {}),
+  };
+}
+
 export function SpendingPageContent({
   fullScreenPath,
   contactPath,
   locale,
 }: SpendingPageContentProps) {
   const { t, i18n } = useLingui();
+  const label = useDataLabels();
   const activeLang = locale ?? i18n.locale;
+  const [selectedYear, setSelectedYear] = useState<"2025" | "2024">("2025");
+
+  const sankey2025 = useMemo<SankeyData | null>(() => {
+    const raw = getRawJurisdictionSankey("federal", "canada", "2025");
+    if (!raw) return null;
+    return {
+      total: raw.total,
+      spending: raw.spending,
+      revenue: raw.revenue,
+      spending_data: toLocalizedSankeyNode(
+        { ...raw.spending_data, name: t`Spending` },
+        label,
+        "spending",
+      ),
+      revenue_data: toLocalizedSankeyNode(
+        { ...raw.revenue_data, name: t`Revenue` },
+        label,
+        "revenue",
+      ),
+    };
+  }, [label, t]);
+
+  const budgetId =
+    selectedYear === "2025" ? "federal/canada/2025" : "federal/canada/2024";
+  const sourceUrl =
+    selectedYear === "2025"
+      ? "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2025/vol1/s1/aef-fsda-eng.html"
+      : "https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2024.html";
   const federalCitationBody =
-    activeLang === "fr"
-      ? `Gouvernement du Canada (2023-24) : 513,94 G$ de dépenses, déficit de 54,41 G$.\nSource: Comptes publics du Canada 2024: https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2024.html`
-      : `Government of Canada (FY 2023-24): $513.94B spent, $54.41B deficit.\nSource: Public Accounts of Canada 2024: https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2024.html`;
+    selectedYear === "2025"
+      ? activeLang === "fr"
+        ? `Gouvernement du Canada (2024-25) : 547,30 G$ de dépenses, 510,95 G$ de revenus, déficit de 36,35 G$.\nSource: Comptes publics du Canada 2025: ${sourceUrl}`
+        : `Government of Canada (FY 2024-25): $547.30B spent, $510.95B revenue, $36.35B deficit.\nSource: Public Accounts of Canada 2025: ${sourceUrl}`
+      : activeLang === "fr"
+        ? `Gouvernement du Canada (2023-24) : 521,43 G$ de dépenses, déficit de 61,88 G$.\nSource: Comptes publics du Canada 2024: ${sourceUrl}`
+        : `Government of Canada (FY 2023-24): $521.43B spent, $61.88B deficit.\nSource: Public Accounts of Canada 2024: ${sourceUrl}`;
+
   return (
     <Page>
       <PageContent>
         <Section>
-          <H1>
-            <Trans>Government Spending</Trans>
-          </H1>
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <H1>
+              <Trans>Government Spending</Trans>
+            </H1>
+            <div
+              role="group"
+              aria-label={t`Fiscal year`}
+              className="inline-flex items-center gap-1 rounded-md border border-border bg-card p-1 text-sm"
+            >
+              {(
+                [
+                  { year: "2025", label: "2024-25" },
+                  { year: "2024", label: "2023-24" },
+                ] as const
+              ).map((item) => (
+                <button
+                  key={item.year}
+                  type="button"
+                  aria-pressed={selectedYear === item.year}
+                  onClick={() => setSelectedYear(item.year)}
+                  className={cn(
+                    "cursor-pointer rounded px-2.5 py-1 font-medium transition-colors",
+                    selectedYear === item.year
+                      ? "bg-primary text-primary-foreground"
+                      : "text-charcoal-700 hover:bg-muted hover:text-foreground",
+                  )}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
           <ShareToolkit
             className="mt-4"
             compact
             sharePath={localizedPath("/federal/spending", activeLang)}
-            pngPath={budgetCardImagePath("federal/canada/2024", activeLang, {
+            pngPath={budgetCardImagePath(budgetId, activeLang, {
               download: true,
             })}
-            embedPath={budgetEmbedPath("federal/canada/2024", activeLang)}
+            embedPath={budgetEmbedPath(budgetId, activeLang)}
             embedTitle={t`Federal Government Spending | Canada Spends`}
             embedHeight={470}
             citationBody={federalCitationBody}
@@ -151,19 +240,24 @@ export function SpendingPageContent({
         </Section>
         <Section>
           <H2>
-            <Trans>FY 2024 Government Revenue and Spending</Trans>
+            {selectedYear === "2025" ? (
+              <Trans>FY 2024-25 Government Revenue and Spending</Trans>
+            ) : (
+              <Trans>FY 2023-24 Government Revenue and Spending</Trans>
+            )}
           </H2>
         </Section>
       </PageContent>
       <div className="sankey-chart-container relative overflow-hidden sm:(mr-0 ml-0) md:(min-h-[776px] min-w-[1280px] w-screen -ml-[50vw] -mr-[50vw] left-1/2 right-1/2)">
         <NoSSR>
-          <Sankey />
+          {selectedYear === "2025" && sankey2025 ? (
+            <JurisdictionSankey data={sankey2025} />
+          ) : (
+            <Sankey />
+          )}
         </NoSSR>
         <div className="absolute bottom-3 left-6">
-          <ExternalLink
-            className="text-xs text-gray-400"
-            href="https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2024.html"
-          >
+          <ExternalLink className="text-xs text-gray-400" href={sourceUrl}>
             Source
           </ExternalLink>
         </div>

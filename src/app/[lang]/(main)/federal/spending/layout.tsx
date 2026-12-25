@@ -17,7 +17,7 @@ export async function generateMetadata(
   const origin = resolveOriginFromHeaders(await headers());
   const title = t`Federal Government Spending | Canada Spends`;
   const description = t`Federal revenue and spending by department and program.`;
-  const ogImage = `${origin}${budgetCardImagePath("federal/canada/2024", lang)}`;
+  const ogImage = `${origin}${budgetCardImagePath("federal/canada/2025", lang)}`;
 
   return {
     title,

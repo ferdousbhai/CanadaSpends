@@ -29,6 +29,9 @@ function toRelativePath(absolutePath: string): string {
 interface StaticData {
   fileStats: Record<string, string | null>;
   structure: {
+    federal: {
+      years: string[];
+    };
     provincial: Record<
       string,
       {
@@ -52,7 +55,7 @@ interface StaticData {
 }
 
 interface BundledJurisdiction {
-  level: "provincial" | "municipal";
+  level: "federal" | "provincial" | "municipal";
   province: string;
   slug: string;
   year: string;
@@ -148,11 +151,39 @@ function scanArticleSlugs(lang: string): string[] {
 function generateAll(): ContentBundle {
   const fileStats: Record<string, string | null> = {};
   const structure: StaticData["structure"] = {
+    federal: { years: [] },
     provincial: {},
     municipal: {},
     articles: {},
   };
   const jurisdictions: Record<string, BundledJurisdiction> = {};
+
+  // Federal jurisdiction snapshots
+  const federalDir = path.join(dataDir, "federal");
+  const federalYears = getAvailableYears(federalDir);
+  structure.federal.years = federalYears;
+  for (const year of federalYears) {
+    const yearDataPath = path.join(federalDir, year);
+    const yearSummaryPath = path.join(yearDataPath, "summary.json");
+    const yearSankeyPath = path.join(yearDataPath, "sankey.json");
+    fileStats[toRelativePath(yearSummaryPath)] =
+      getFileLastModified(yearSummaryPath);
+
+    const summary = readJsonFile<Record<string, unknown>>(yearSummaryPath);
+    const sankey = readJsonFile<Record<string, unknown>>(yearSankeyPath);
+    if (summary && sankey) {
+      jurisdictions[`federal/canada/${year}`] = {
+        level: "federal",
+        province: "canada",
+        slug: "canada",
+        year,
+        dirPath: toRelativePath(yearDataPath),
+        summary,
+        sankey,
+        departments: {},
+      };
+    }
+  }
 
   // Provincial jurisdictions
   const provincialDir = path.join(dataDir, "provincial");

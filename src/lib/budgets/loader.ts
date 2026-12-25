@@ -35,79 +35,22 @@ export function clearBudgetCache(): void {
 }
 
 /**
- * Normalized Federal Government FY 2023-24 Public Accounts snapshot matching
- * the figures rendered in src/components/Sankey/index.tsx.
+ * Returns the normalized Government of Canada Public Accounts snapshot
+ * (latest available fiscal year by default, or a specific folder year).
  */
-export function getFederalBudgetSnapshot(): NormalizedJurisdiction {
-  const summary: BudgetSummaryInput = {
-    name: "Government of Canada",
-    financialYear: "2023-24",
-    source:
-      "https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2024.html",
-    sources: [
-      {
-        label: "Public Accounts of Canada 2024 — Volume I",
-        url: "https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2024.html",
-        scope: "Consolidated Statement of Operations and Accumulated Deficit",
-      },
-    ],
-    totalProvincialSpending: 513.94,
-    totalProvincialSpendingFormatted: "$513.94B",
-    debtInterest: 47.27,
-    netDebt: 1326.8,
-    totalDebt: 1411.5,
-    totalEmployees: 367_772,
-    methodology:
-      "Federal consolidated revenue and expense figures from Public Accounts of Canada FY 2023-24, matching the Canada Spends Federal Sankey breakdown.",
-  };
-
-  const sankey: BudgetSankeyInput = {
-    total: 513.94,
-    spending: 513.94,
-    revenue: 459.53,
-    spending_data: {
-      name: "Spending",
-      children: [
-        { name: "Transfers to Persons (OAS, EI, CCB)", amount: 150.42 },
-        {
-          name: "Transfers to Provinces & Territories (CHT, CST, Equalization)",
-          amount: 100.38,
-        },
-        { name: "Public Debt Charges", amount: 47.27 },
-        { name: "Indigenous Services & Reconciliation", amount: 44.62 },
-        { name: "National Defence & Veterans", amount: 40.92 },
-        {
-          name: "Economy, Innovation, Infrastructure & Transport",
-          amount: 47.18,
-        },
-        { name: "Health, Public Safety & Justice", amount: 34.41 },
-        { name: "International Affairs", amount: 19.2 },
-        { name: "General Government, CRA & Other Programs", amount: 29.54 },
-      ],
-    },
-    revenue_data: {
-      name: "Revenue",
-      children: [
-        { name: "Individual Income Taxes", amount: 217.7 },
-        { name: "Corporate Income Taxes", amount: 82.47 },
-        { name: "Goods and Services Tax (GST)", amount: 51.42 },
-        { name: "Other Taxes, Excise & Customs Duties", amount: 18.0 },
-        { name: "Non-resident Income Taxes", amount: 12.54 },
-        { name: "Employment Insurance Premiums", amount: 29.56 },
-        { name: "Carbon Taxes", amount: 10.5 },
-        { name: "Other Non-tax Revenue", amount: 37.34 },
-      ],
-    },
-  };
-
-  return normalizeJurisdiction({
-    level: "federal",
-    province: "canada",
-    slug: "canada",
-    year: "2024",
-    summary,
-    sankey,
-  });
+export function getFederalBudgetSnapshot(
+  year?: string,
+): NormalizedJurisdiction {
+  const federal = loadAllJurisdictions({ level: "federal" });
+  const match = year
+    ? federal.find((j) => j.year === year || j.financialYear === year)
+    : federal[0];
+  if (!match) {
+    throw new Error(
+      `Federal budget snapshot not found${year ? ` for year ${year}` : ""}`,
+    );
+  }
+  return match;
 }
 
 function discoverRawJurisdictions(): RawJurisdictionEntry[] {
@@ -140,19 +83,16 @@ export function loadAllJurisdictions(options?: {
 }): NormalizedJurisdiction[] {
   if (!cachedJurisdictions) {
     const raw = discoverRawJurisdictions();
-    const list = [
-      getFederalBudgetSnapshot(),
-      ...raw.map((entry) =>
-        normalizeJurisdiction({
-          level: entry.level,
-          province: entry.province,
-          slug: entry.slug,
-          year: entry.year,
-          summary: entry.summary,
-          sankey: entry.sankey,
-        }),
-      ),
-    ];
+    const list = raw.map((entry) =>
+      normalizeJurisdiction({
+        level: entry.level,
+        province: entry.province,
+        slug: entry.slug,
+        year: entry.year,
+        summary: entry.summary,
+        sankey: entry.sankey,
+      }),
+    );
     cachedJurisdictions = list.sort((a, b) => {
       const order: Record<JurisdictionLevel, number> = {
         federal: 0,
@@ -219,7 +159,6 @@ export function getRawJurisdictionSankey(
   slug: string,
   year?: string | null,
 ): BudgetSankeyInput | null {
-  if (level === "federal") return null;
   const raw = discoverRawJurisdictions();
   const slugLower = slug.toLowerCase();
   const matches = raw
@@ -243,7 +182,9 @@ export function validateAllJurisdictions(
     const id =
       entry.level === "municipal"
         ? `municipal/${entry.province}/${entry.slug}/${entry.year}`
-        : `provincial/${entry.slug}/${entry.year}`;
+        : entry.level === "federal"
+          ? `federal/${entry.slug}/${entry.year}`
+          : `provincial/${entry.slug}/${entry.year}`;
     return validateJurisdictionBudget(
       id,
       entry.dirPath,

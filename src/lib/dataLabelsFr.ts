@@ -15,6 +15,39 @@ export const FR_DATA_LABELS: Record<string, string> = {
   Montreal: "Montréal",
 
   // Federal inflows & outflows
+  "Agriculture and Agri-Food": "Agriculture et Agroalimentaire",
+  "Canadian Heritage": "Patrimoine canadien",
+  "Democratic Institutions": "Institutions démocratiques",
+  "Employment and Social Development": "Emploi et Développement social",
+  "Energy and Natural Resources": "Énergie et Ressources naturelles",
+  "Fisheries, Oceans and the Canadian Coast Guard":
+    "Pêches, Océans et Garde côtière canadienne",
+  "Global Affairs": "Affaires mondiales",
+  "Governor General": "Gouverneur général",
+  "Housing, Infrastructure and Communities":
+    "Logement, Infrastructures et Collectivités",
+  "Immigration, Refugees and Citizenship":
+    "Immigration, Réfugiés et Citoyenneté",
+  "Indigenous Services and Crown-Indigenous Relations":
+    "Services aux Autochtones et Relations Couronne-Autochtones",
+  "Innovation, Science and Industry": "Innovation, Sciences et Industrie",
+  "National Defence": "Défense nationale",
+  "National Revenue": "Revenu national",
+  "Net actuarial losses": "Pertes actuarielles nettes",
+  Parliament: "Parlement",
+  "Parks Canada": "Parcs Canada",
+  "Pollution Pricing Proceeds": "Produits de la tarification de la pollution",
+  "Privy Council": "Conseil privé",
+  "Provision for valuation and other items":
+    "Provision pour évaluation et autres postes",
+  "Public Safety": "Sécurité publique",
+  "Public Services and Procurement": "Services publics et Approvisionnement",
+  "Regional Economic Development Agencies":
+    "Agences de développement économique régional",
+  Transport: "Transports",
+  "Treasury Board": "Conseil du Trésor",
+  "Veterans Affairs": "Anciens Combattants",
+  "Women, Gender Equality and Youth": "Femmes, Égalité des genres et Jeunesse",
   "Transfers to Persons (OAS, EI, CCB)":
     "Transferts aux particuliers (SV, AE, ACE)",
   "Transfers to Provinces & Territories (CHT, CST, Equalization)":

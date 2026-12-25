@@ -41,15 +41,24 @@ const FEDERAL_SPENDING = "/federal/spending";
 
 /** Federal lines that belong to one department; the rest span several. */
 const FEDERAL_DEPARTMENT_PATHS: Record<string, string> = {
-  "Transfers to Persons (OAS, EI, CCB)":
+  Finance: "department-of-finance",
+  "Employment and Social Development":
     "employment-and-social-development-canada",
-  "Transfers to Provinces & Territories (CHT, CST, Equalization)":
-    "department-of-finance",
-  "Public Debt Charges": "department-of-finance",
-  "Indigenous Services & Reconciliation":
+  "National Revenue": "canada-revenue-agency",
+  "Indigenous Services and Crown-Indigenous Relations":
     "indigenous-services-and-northern-affairs",
-  "National Defence & Veterans": "national-defence",
-  "International Affairs": "global-affairs-canada",
+  "National Defence": "national-defence",
+  "Public Safety": "public-safety-canada",
+  "Housing, Infrastructure and Communities":
+    "housing-infrastructure-communities",
+  Health: "health-canada",
+  "Innovation, Science and Industry": "innovation-science-and-industry",
+  "Global Affairs": "global-affairs-canada",
+  "Immigration, Refugees and Citizenship":
+    "immigration-refugees-and-citizenship",
+  "Public Services and Procurement": "public-services-and-procurement-canada",
+  Transport: "transport-canada",
+  "Veterans Affairs": "veterans-affairs",
 };
 
 const MAX_NAMED_FLOWS = 8;

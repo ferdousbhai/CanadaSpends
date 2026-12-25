@@ -116,30 +116,60 @@ export function SpendingInstrument({
 
   const records = recordCount === null ? null : formatCount(recordCount, lang);
 
+  const federal = budgets.filter((b) => b.level === "federal");
+  const provinces = budgets.filter((b) => b.level === "provincial");
+  const cities = budgets.filter((b) => b.level === "municipal");
+
+  const renderBudgetButton = (b: BudgetView, extraClass?: string) => (
+    <button
+      key={b.id}
+      type="button"
+      aria-pressed={b.id === budget.id}
+      onClick={() => selectBudget(b.id)}
+      className={cn(
+        "cursor-pointer border-b-2 pb-1 text-left text-[14px] transition-colors",
+        b.id === budget.id
+          ? "border-auburn-600 text-white"
+          : "border-transparent text-linen-100/60 hover:text-white",
+        extraClass,
+      )}
+    >
+      {b.level === "federal" ? "Canada" : label(b.name)}
+    </button>
+  );
+
   return (
     <section className="bg-plate text-linen-100 [--color-ring:var(--color-linen-200)]">
       <div className="shell flex flex-col justify-between lg:min-h-[min(calc(100svh-4.0625rem),58rem)]">
         <div
           role="group"
           aria-label={t`Government`}
-          className="hidden flex-wrap justify-between gap-x-4 pt-5 xl:flex"
+          className="hidden flex-col gap-y-2 border-b border-linen-100/12 pt-5 pb-2.5 xl:flex"
         >
-          {budgets.map((b) => (
-            <button
-              key={b.id}
-              type="button"
-              aria-pressed={b.id === budget.id}
-              onClick={() => selectBudget(b.id)}
-              className={cn(
-                "cursor-pointer border-b-2 pb-1.5 text-[14px] transition-colors",
-                b.id === budget.id
-                  ? "border-auburn-600 text-white"
-                  : "border-transparent text-linen-100/60 hover:text-white",
-              )}
-            >
-              {b.level === "federal" ? "Canada" : label(b.name)}
-            </button>
-          ))}
+          <div className="flex flex-wrap items-baseline justify-start gap-x-5 gap-y-1.5">
+            {federal.map((b) =>
+              renderBudgetButton(b, "min-w-[3.75rem] text-linen-100/75"),
+            )}
+            {provinces.length > 0 && (
+              <span
+                aria-hidden="true"
+                className="h-3.5 w-px self-center bg-linen-100/20"
+              />
+            )}
+            {provinces.map((b) => renderBudgetButton(b))}
+          </div>
+          {cities.length > 0 && (
+            <div className="flex flex-wrap items-baseline justify-start gap-x-5 gap-y-1.5">
+              <span className="min-w-[3.75rem] text-[11px] font-medium tracking-[0.12em] text-linen-100/45 uppercase">
+                <Trans>Cities</Trans>
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-3.5 w-px self-center bg-linen-100/20"
+              />
+              {cities.map((b) => renderBudgetButton(b))}
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col gap-x-12 gap-y-6 pt-9 lg:flex-row lg:items-end lg:justify-between xl:pt-7">
@@ -167,15 +197,45 @@ export function SpendingInstrument({
                   onChange={(e) => selectBudget(e.target.value)}
                   className="h-10 w-full cursor-pointer appearance-none truncate border-0 border-b border-linen-100/40 bg-transparent bg-none py-0 pr-8 pl-0 text-[17px] text-linen-100 focus:border-white focus:ring-0 sm:text-2xl"
                 >
-                  {budgets.map((b) => (
-                    <option
-                      key={b.id}
-                      value={b.id}
-                      className="text-base text-foreground"
-                    >
-                      {budgetCaption(b)}
-                    </option>
-                  ))}
+                  {federal.length > 0 && (
+                    <optgroup label={t`Federal`} className="text-foreground">
+                      {federal.map((b) => (
+                        <option
+                          key={b.id}
+                          value={b.id}
+                          className="text-base text-foreground"
+                        >
+                          {budgetCaption(b)}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                  {provinces.length > 0 && (
+                    <optgroup label={t`Provinces`} className="text-foreground">
+                      {provinces.map((b) => (
+                        <option
+                          key={b.id}
+                          value={b.id}
+                          className="text-base text-foreground"
+                        >
+                          {budgetCaption(b)}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                  {cities.length > 0 && (
+                    <optgroup label={t`Cities`} className="text-foreground">
+                      {cities.map((b) => (
+                        <option
+                          key={b.id}
+                          value={b.id}
+                          className="text-base text-foreground"
+                        >
+                          {budgetCaption(b)}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
                 </select>
                 <ChevronDown
                   aria-hidden="true"

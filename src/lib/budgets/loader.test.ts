@@ -10,25 +10,25 @@ import {
 } from "./loader";
 
 describe("getFederalBudgetSnapshot", () => {
-  it("returns the normalized FY 2023-24 federal snapshot with reconciled totals", () => {
+  it("returns the normalized FY 2024-25 federal snapshot with reconciled totals", () => {
     const federal = getFederalBudgetSnapshot();
 
-    expect(federal.id).toBe("federal/canada/2024");
+    expect(federal.id).toBe("federal/canada/2025");
     expect(federal.level).toBe("federal");
     expect(federal.province).toBe("canada");
     expect(federal.slug).toBe("canada");
-    expect(federal.year).toBe("2024");
-    expect(federal.financialYear).toBe("2023-24");
+    expect(federal.year).toBe("2025");
+    expect(federal.financialYear).toBe("2024-25");
     expect(federal.webPath).toBe("/federal/spending");
     expect(federal.sourceUrl).toMatch(/^https:\/\//);
-    expect(federal.spendingBillions).toBeCloseTo(513.94, 4);
-    expect(federal.revenueBillions).toBeCloseTo(459.53, 4);
-    expect(federal.surplusDeficitBillions).toBeCloseTo(-54.41, 4);
+    expect(federal.spendingBillions).toBeCloseTo(547.299, 4);
+    expect(federal.revenueBillions).toBeCloseTo(510.951, 4);
+    expect(federal.surplusDeficitBillions).toBeCloseTo(-36.348, 4);
     expect(federal.populationSource).toBe("statcan_2024");
     expect(federal.population).toBeGreaterThan(40_000_000);
     expect(federal.perCapitaSpendingCad).toBeGreaterThan(10_000);
-    expect(federal.debtInterestBillions).toBeCloseTo(47.27, 4);
-    expect(federal.debtInterestShareOfRevenuePct).toBeCloseTo(10.29, 2);
+    expect(federal.debtInterestBillions).toBeCloseTo(53.41, 4);
+    expect(federal.debtInterestShareOfRevenuePct).toBeCloseTo(10.45, 2);
 
     const deptSum = federal.departments.reduce(
       (acc, d) => acc + d.amountBillions,
@@ -73,8 +73,9 @@ describe("loadAllJurisdictions", () => {
     expect(withoutFederal.every((j) => j.level !== "federal")).toBe(true);
 
     const federalOnly = loadAllJurisdictions({ level: "federal" });
-    expect(federalOnly).toHaveLength(1);
-    expect(federalOnly[0]?.slug).toBe("canada");
+    expect(federalOnly.length).toBeGreaterThanOrEqual(2);
+    expect(federalOnly[0]?.id).toBe("federal/canada/2025");
+    expect(federalOnly.every((j) => j.slug === "canada")).toBe(true);
 
     const ontarioAll = loadAllJurisdictions({ province: "ONTARIO" });
     expect(ontarioAll.length).toBeGreaterThanOrEqual(2);
@@ -127,7 +128,10 @@ describe("getJurisdictionByKey and getRawJurisdictionSankey", () => {
     expect(ontarioByFY?.year).toBe("2024");
 
     const federal = getJurisdictionByKey("federal", "canada");
-    expect(federal?.id).toBe("federal/canada/2024");
+    expect(federal?.id).toBe("federal/canada/2025");
+
+    const federal2024 = getJurisdictionByKey("federal", "canada", "2024");
+    expect(federal2024?.id).toBe("federal/canada/2024");
   });
 
   it("returns null for unknown jurisdiction or unmatched year", () => {
@@ -135,7 +139,7 @@ describe("getJurisdictionByKey and getRawJurisdictionSankey", () => {
     expect(getJurisdictionByKey("provincial", "ontario", "1999")).toBeNull();
   });
 
-  it("loads raw sankey data for non-federal jurisdictions and returns null for federal/unknown", () => {
+  it("loads raw sankey data for federal and non-federal jurisdictions and returns null for unknown", () => {
     const bcSankey = getRawJurisdictionSankey(
       "provincial",
       "british-columbia",
@@ -145,7 +149,9 @@ describe("getJurisdictionByKey and getRawJurisdictionSankey", () => {
     expect(bcSankey?.spending).toBeGreaterThan(70);
     expect(bcSankey?.spending_data.children?.length).toBeGreaterThan(0);
 
-    expect(getRawJurisdictionSankey("federal", "canada")).toBeNull();
+    const fedSankey = getRawJurisdictionSankey("federal", "canada", "2025");
+    expect(fedSankey).not.toBeNull();
+    expect(fedSankey?.spending).toBeCloseTo(547.299, 3);
     expect(
       getRawJurisdictionSankey("provincial", "unknown-province"),
     ).toBeNull();
@@ -157,15 +163,13 @@ describe("validateAllJurisdictions", () => {
     clearBudgetCache();
   });
 
-  it("validates every discovered provincial and municipal dataset in data/", () => {
-    const nonFederalCount = loadAllJurisdictions({
-      includeFederal: false,
-    }).length;
+  it("validates every discovered federal, provincial, and municipal dataset in data/", () => {
+    const allCount = loadAllJurisdictions().length;
     const reports = validateAllJurisdictions();
 
-    expect(reports).toHaveLength(nonFederalCount);
+    expect(reports).toHaveLength(allCount);
     for (const report of reports) {
-      expect(report.id).toMatch(/^(provincial|municipal)\//);
+      expect(report.id).toMatch(/^(federal|provincial|municipal)\//);
       expect(report.path).toContain("data");
       expect(report.checks.length).toBeGreaterThan(0);
       expect(report.errorCount).toBe(

@@ -1,0 +1,159 @@
+{
+  "total": 521.425,
+  "spending": 521.425,
+  "revenue": 459.549,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Finance",
+        "amount": 135.13
+      },
+      {
+        "name": "Employment and Social Development",
+        "amount": 124.372
+      },
+      {
+        "name": "National Revenue",
+        "amount": 59.914
+      },
+      {
+        "name": "Indigenous Services and Crown-Indigenous Relations",
+        "amount": 44.749
+      },
+      {
+        "name": "National Defence",
+        "amount": 33.063
+      },
+      {
+        "name": "Public Safety",
+        "amount": 18.776
+      },
+      {
+        "name": "Health",
+        "amount": 14.645
+      },
+      {
+        "name": "Housing, Infrastructure and Communities",
+        "amount": 13.654
+      },
+      {
+        "name": "Innovation, Science and Industry",
+        "amount": 10.384
+      },
+      {
+        "name": "Global Affairs",
+        "amount": 8.262
+      },
+      {
+        "name": "Public Services and Procurement",
+        "amount": 6.884
+      },
+      {
+        "name": "Immigration, Refugees and Citizenship",
+        "amount": 6.802
+      },
+      {
+        "name": "Agriculture and Agri-Food",
+        "amount": 5.424
+      },
+      {
+        "name": "Transport",
+        "amount": 5.356
+      },
+      {
+        "name": "Canadian Heritage",
+        "amount": 5.027
+      },
+      {
+        "name": "Treasury Board",
+        "amount": 4.956
+      },
+      {
+        "name": "Energy and Natural Resources",
+        "amount": 4.816
+      },
+      {
+        "name": "Environment and Climate Change",
+        "amount": 3.847
+      },
+      {
+        "name": "Fisheries, Oceans and the Canadian Coast Guard",
+        "amount": 3.654
+      },
+      {
+        "name": "Justice",
+        "amount": 2.443
+      },
+      {
+        "name": "Regional Economic Development Agencies",
+        "amount": 1.163
+      },
+      {
+        "name": "Parliament",
+        "amount": 0.935
+      },
+      {
+        "name": "Privy Council",
+        "amount": 0.539
+      },
+      {
+        "name": "Veterans Affairs",
+        "amount": 0.532
+      },
+      {
+        "name": "Women, Gender Equality and Youth",
+        "amount": 0.319
+      },
+      {
+        "name": "Governor General",
+        "amount": 0.026
+      },
+      {
+        "name": "Net actuarial losses",
+        "amount": 7.489
+      },
+      {
+        "name": "Provision for valuation and other items",
+        "amount": -1.736
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Individual Income Taxes",
+        "amount": 217.696
+      },
+      {
+        "name": "Corporate Income Taxes",
+        "amount": 82.468
+      },
+      {
+        "name": "Goods and Services Tax (GST)",
+        "amount": 51.416
+      },
+      {
+        "name": "Other Non-tax Revenue",
+        "amount": 37.366
+      },
+      {
+        "name": "Employment Insurance Premiums",
+        "amount": 29.56
+      },
+      {
+        "name": "Other Taxes, Excise & Customs Duties",
+        "amount": 17.999
+      },
+      {
+        "name": "Non-resident Income Taxes",
+        "amount": 12.541
+      },
+      {
+        "name": "Pollution Pricing Proceeds",
+        "amount": 10.503
+      }
+    ]
+  }
+}

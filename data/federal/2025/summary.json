@@ -1,0 +1,272 @@
+{
+  "name": "Government of Canada",
+  "financialYear": "2024-25",
+  "source": "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2025/vol1/s1/aef-fsda-eng.html",
+  "sources": [
+    {
+      "label": "Public Accounts of Canada 2025, Volume I",
+      "url": "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2025/vol1/s1/aef-fsda-eng.html",
+      "scope": "Consolidated Statement of Operations and Accumulated Deficit (FY ended March 31, 2025)"
+    },
+    {
+      "label": "Public Accounts of Canada Portal",
+      "url": "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/index-eng.html",
+      "scope": "Receiver General for Canada consolidated statements and ministry schedules"
+    },
+    {
+      "label": "Treasury Board Secretariat, Population of the Federal Public Service (2025)",
+      "url": "https://www.canada.ca/en/treasury-board-secretariat/services/innovation/human-resources-statistics/population-federal-public-service-department.html",
+      "scope": "Federal public service headcount as of March 31, 2025"
+    }
+  ],
+  "totalProvincialSpending": 547.299,
+  "totalProvincialSpendingFormatted": "$547.30B",
+  "totalEmployees": 357965,
+  "netDebt": 1352.754,
+  "totalDebt": null,
+  "debtInterest": 53.41,
+  "ministries": [
+    {
+      "name": "Finance",
+      "slug": "department-of-finance",
+      "totalSpending": 147.112,
+      "totalSpendingFormatted": "$147.112B",
+      "percentage": 26.88,
+      "percentageFormatted": "26.9%"
+    },
+    {
+      "name": "Employment and Social Development",
+      "slug": "employment-and-social-development-canada",
+      "totalSpending": 130.264,
+      "totalSpendingFormatted": "$130.264B",
+      "percentage": 23.8,
+      "percentageFormatted": "23.8%"
+    },
+    {
+      "name": "National Revenue",
+      "slug": "canada-revenue-agency",
+      "totalSpending": 69.371,
+      "totalSpendingFormatted": "$69.371B",
+      "percentage": 12.68,
+      "percentageFormatted": "12.7%"
+    },
+    {
+      "name": "Indigenous Services and Crown-Indigenous Relations",
+      "slug": "indigenous-services-and-northern-affairs",
+      "totalSpending": 39.349,
+      "totalSpendingFormatted": "$39.349B",
+      "percentage": 7.19,
+      "percentageFormatted": "7.2%"
+    },
+    {
+      "name": "National Defence",
+      "slug": "national-defence",
+      "totalSpending": 36.026,
+      "totalSpendingFormatted": "$36.026B",
+      "percentage": 6.58,
+      "percentageFormatted": "6.6%"
+    },
+    {
+      "name": "Public Safety",
+      "slug": "public-safety-canada",
+      "totalSpending": 18.452,
+      "totalSpendingFormatted": "$18.452B",
+      "percentage": 3.37,
+      "percentageFormatted": "3.4%"
+    },
+    {
+      "name": "Housing, Infrastructure and Communities",
+      "slug": "housing-infrastructure-communities",
+      "totalSpending": 14.088,
+      "totalSpendingFormatted": "$14.088B",
+      "percentage": 2.57,
+      "percentageFormatted": "2.6%"
+    },
+    {
+      "name": "Health",
+      "slug": "health-canada",
+      "totalSpending": 14.055,
+      "totalSpendingFormatted": "$14.055B",
+      "percentage": 2.57,
+      "percentageFormatted": "2.6%"
+    },
+    {
+      "name": "Treasury Board",
+      "slug": "treasury-board",
+      "totalSpending": 11.748,
+      "totalSpendingFormatted": "$11.748B",
+      "percentage": 2.15,
+      "percentageFormatted": "2.1%"
+    },
+    {
+      "name": "Innovation, Science and Industry",
+      "slug": "innovation-science-and-industry",
+      "totalSpending": 10.402676,
+      "totalSpendingFormatted": "$10.403B",
+      "percentage": 1.9,
+      "percentageFormatted": "1.9%"
+    },
+    {
+      "name": "Global Affairs",
+      "slug": "global-affairs-canada",
+      "totalSpending": 9.452,
+      "totalSpendingFormatted": "$9.452B",
+      "percentage": 1.73,
+      "percentageFormatted": "1.7%"
+    },
+    {
+      "name": "Immigration, Refugees and Citizenship",
+      "slug": "immigration-refugees-and-citizenship",
+      "totalSpending": 7.326,
+      "totalSpendingFormatted": "$7.326B",
+      "percentage": 1.34,
+      "percentageFormatted": "1.3%"
+    },
+    {
+      "name": "Public Services and Procurement",
+      "slug": "public-services-and-procurement-canada",
+      "totalSpending": 7.029,
+      "totalSpendingFormatted": "$7.029B",
+      "percentage": 1.28,
+      "percentageFormatted": "1.3%"
+    },
+    {
+      "name": "Canadian Heritage",
+      "slug": "canadian-heritage",
+      "totalSpending": 6.863434,
+      "totalSpendingFormatted": "$6.863B",
+      "percentage": 1.25,
+      "percentageFormatted": "1.2%"
+    },
+    {
+      "name": "Energy and Natural Resources",
+      "slug": "natural-resources",
+      "totalSpending": 6.694,
+      "totalSpendingFormatted": "$6.694B",
+      "percentage": 1.22,
+      "percentageFormatted": "1.2%"
+    },
+    {
+      "name": "Transport",
+      "slug": "transport-canada",
+      "totalSpending": 6.006,
+      "totalSpendingFormatted": "$6.006B",
+      "percentage": 1.1,
+      "percentageFormatted": "1.1%"
+    },
+    {
+      "name": "Agriculture and Agri-Food",
+      "slug": "agriculture-and-agri-food",
+      "totalSpending": 3.953,
+      "totalSpendingFormatted": "$3.953B",
+      "percentage": 0.72,
+      "percentageFormatted": "0.7%"
+    },
+    {
+      "name": "Fisheries, Oceans and the Canadian Coast Guard",
+      "slug": "fisheries-and-oceans",
+      "totalSpending": 3.699,
+      "totalSpendingFormatted": "$3.699B",
+      "percentage": 0.68,
+      "percentageFormatted": "0.7%"
+    },
+    {
+      "name": "Justice",
+      "slug": "justice",
+      "totalSpending": 2.782,
+      "totalSpendingFormatted": "$2.782B",
+      "percentage": 0.51,
+      "percentageFormatted": "0.5%"
+    },
+    {
+      "name": "Environment and Climate Change",
+      "slug": "environment-and-climate-change",
+      "totalSpending": 2.171027,
+      "totalSpendingFormatted": "$2.171B",
+      "percentage": 0.4,
+      "percentageFormatted": "0.4%"
+    },
+    {
+      "name": "Regional Economic Development Agencies",
+      "slug": "regional-economic-development",
+      "totalSpending": 1.473324,
+      "totalSpendingFormatted": "$1.473B",
+      "percentage": 0.27,
+      "percentageFormatted": "0.3%"
+    },
+    {
+      "name": "Parliament",
+      "slug": "parliament",
+      "totalSpending": 0.954,
+      "totalSpendingFormatted": "$954.0M",
+      "percentage": 0.17,
+      "percentageFormatted": "0.2%"
+    },
+    {
+      "name": "Parks Canada",
+      "slug": "parks-canada",
+      "totalSpending": 0.930973,
+      "totalSpendingFormatted": "$931.0M",
+      "percentage": 0.17,
+      "percentageFormatted": "0.2%"
+    },
+    {
+      "name": "Veterans Affairs",
+      "slug": "veterans-affairs",
+      "totalSpending": 0.546,
+      "totalSpendingFormatted": "$546.0M",
+      "percentage": 0.1,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "Women, Gender Equality and Youth",
+      "slug": "women-and-gender-equality",
+      "totalSpending": 0.522566,
+      "totalSpendingFormatted": "$522.6M",
+      "percentage": 0.1,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "Privy Council",
+      "slug": "privy-council",
+      "totalSpending": 0.414,
+      "totalSpendingFormatted": "$414.0M",
+      "percentage": 0.08,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "Democratic Institutions",
+      "slug": "democratic-institutions",
+      "totalSpending": 0.304,
+      "totalSpendingFormatted": "$304.0M",
+      "percentage": 0.06,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "Governor General",
+      "slug": "governor-general",
+      "totalSpending": 0.029,
+      "totalSpendingFormatted": "$29.0M",
+      "percentage": 0.01,
+      "percentageFormatted": "0.0%"
+    },
+    {
+      "name": "Net actuarial losses",
+      "slug": "net-actuarial-losses",
+      "totalSpending": 4.02,
+      "totalSpendingFormatted": "$4.020B",
+      "percentage": 0.73,
+      "percentageFormatted": "0.7%"
+    },
+    {
+      "name": "Provision for valuation and other items",
+      "slug": "provision-for-valuation-and-other-items",
+      "totalSpending": -8.738,
+      "totalSpendingFormatted": "$-8.738B",
+      "percentage": -1.6,
+      "percentageFormatted": "-1.6%"
+    }
+  ],
+  "methodology": "Audited Public Accounts of Canada FY 2024-25 Volume I consolidated accrual expenses by ministry ($547.30B total) and consolidated revenue streams ($510.95B total), normalized from BuildCanada/CanadaSpends PR #275. Net debt ($1,352.75B) is total liabilities ($2,057.78B) less financial assets ($705.03B) as of March 31, 2025.",
+  "credits": "Normalized from Public Accounts of Canada Volume I via BuildCanada/CanadaSpends PR #275."
+}

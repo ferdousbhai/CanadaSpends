@@ -38,6 +38,8 @@ const RESIDUAL_DEPARTMENT_PATTERNS = [
   /^consolidation/i,
   /^change in inventory/i,
   /^general adjustments?$/i,
+  /^net actuarial losses$/i,
+  /^provision for valuation/i,
 ];
 
 function clamp(value: number, min: number, max: number): number {

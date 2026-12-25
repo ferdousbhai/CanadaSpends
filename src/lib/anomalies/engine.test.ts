@@ -157,6 +157,18 @@ describe("detectMacroAnomalies (live repo datasets)", () => {
         (a) => a.jurisdictionId === "provincial/newfoundland-and-labrador/2026",
       ),
     ).toBe(true);
+
+    const federalSurges = detectMacroAnomalies({
+      category: "yoy_department_surge",
+      level: "federal",
+    });
+    expect(
+      federalSurges.some(
+        (a) =>
+          a.jurisdictionId === "federal/canada/2025" &&
+          a.headline.includes("Treasury Board"),
+      ),
+    ).toBe(true);
   });
 
   it("ranks debt-service burden highest share of revenue first", () => {

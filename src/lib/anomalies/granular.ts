@@ -177,7 +177,7 @@ export function analyzeGranularRecords(
         severity,
         score,
         level: "federal",
-        jurisdictionId: "federal/canada/2024",
+        jurisdictionId: "federal/canada/2025",
         jurisdictionName: isFr
           ? "Gouvernement du Canada"
           : "Government of Canada",
@@ -305,7 +305,7 @@ export function analyzeGranularRecords(
         severity,
         score,
         level: "federal",
-        jurisdictionId: "federal/canada/2024",
+        jurisdictionId: "federal/canada/2025",
         jurisdictionName: isFr
           ? "Gouvernement du Canada"
           : "Government of Canada",
@@ -391,7 +391,7 @@ export function analyzeGranularRecords(
         severity,
         score,
         level: "federal",
-        jurisdictionId: "federal/canada/2024",
+        jurisdictionId: "federal/canada/2025",
         jurisdictionName: isFr
           ? "Gouvernement du Canada"
           : "Government of Canada",
