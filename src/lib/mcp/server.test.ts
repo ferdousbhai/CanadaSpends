@@ -55,7 +55,7 @@ describe("MCP JSON-RPC 2.0 server lifecycle & protocol", () => {
     });
     expect(resLatest?.error).toBeUndefined();
     expect(resLatest?.id).toBe(1);
-    const resultLatest = resLatest?.result as Record<string, unknown>;
+    const resultLatest = resLatest!.result as Record<string, unknown>;
     expect(resultLatest.protocolVersion).toBe("2025-03-26");
     expect(resultLatest.serverInfo).toEqual(MCP_SERVER_INFO);
     expect(resultLatest.capabilities).toEqual({
@@ -69,7 +69,7 @@ describe("MCP JSON-RPC 2.0 server lifecycle & protocol", () => {
       method: "initialize",
       params: { protocolVersion: "2024-11-05" },
     });
-    expect((res2024?.result as Record<string, unknown>).protocolVersion).toBe(
+    expect((res2024!.result as Record<string, unknown>).protocolVersion).toBe(
       "2024-11-05",
     );
 
@@ -80,7 +80,7 @@ describe("MCP JSON-RPC 2.0 server lifecycle & protocol", () => {
       params: { protocolVersion: "2099-01-01" },
     });
     expect(
-      (resFallback?.result as Record<string, unknown>).protocolVersion,
+      (resFallback!.result as Record<string, unknown>).protocolVersion,
     ).toBe(DEFAULT_PROTOCOL_VERSION);
   });
 
@@ -170,7 +170,7 @@ describe("MCP tools/list & tools/call", () => {
       id: 10,
       method: "tools/list",
     });
-    const tools = (res?.result as { tools: typeof MCP_TOOLS }).tools;
+    const tools = (res!.result as { tools: typeof MCP_TOOLS }).tools;
     expect(tools).toHaveLength(6);
     expect(tools.map((t) => t.name)).toEqual([
       "list_jurisdictions",
@@ -196,7 +196,7 @@ describe("MCP tools/list & tools/call", () => {
         arguments: { level: "provincial", latestOnly: true },
       },
     });
-    const result = allRes?.result as {
+    const result = allRes!.result as {
       isError: boolean;
       content: Array<{ type: string; text: string }>;
       structuredContent: {
@@ -234,7 +234,7 @@ describe("MCP tools/list & tools/call", () => {
       },
     });
     const ontarioPayload = (
-      ontarioRes?.result as {
+      ontarioRes!.result as {
         isError: boolean;
         structuredContent: {
           jurisdiction: {
@@ -281,7 +281,7 @@ describe("MCP tools/list & tools/call", () => {
     });
 
     const p1 = (
-      torontoPlain?.result as {
+      torontoPlain!.result as {
         structuredContent: {
           jurisdiction: { id: string };
           departments?: unknown[];
@@ -289,7 +289,7 @@ describe("MCP tools/list & tools/call", () => {
       }
     ).structuredContent;
     const p2 = (
-      torontoQualified?.result as {
+      torontoQualified!.result as {
         structuredContent: {
           jurisdiction: { id: string };
           departments?: unknown[];
@@ -311,7 +311,7 @@ describe("MCP tools/list & tools/call", () => {
         arguments: { level: "municipal", slug: "atlantis" },
       },
     });
-    expect((missing?.result as { isError: boolean }).isError).toBe(true);
+    expect((missing!.result as { isError: boolean }).isError).toBe(true);
   });
 
   it("calls compare_jurisdictions by ids and by level with peer averages/medians", async () => {
@@ -327,7 +327,7 @@ describe("MCP tools/list & tools/call", () => {
       },
     });
     const byIdsData = (
-      byIds?.result as {
+      byIds!.result as {
         isError: boolean;
         structuredContent: {
           count: number;
@@ -373,7 +373,7 @@ describe("MCP tools/list & tools/call", () => {
       },
     });
     const byLevelData = (
-      byLevel?.result as {
+      byLevel!.result as {
         structuredContent: {
           count: number;
           peerStats: {
@@ -458,7 +458,7 @@ describe("MCP tools/list & tools/call", () => {
     );
 
     const data = (
-      res?.result as {
+      res!.result as {
         isError: boolean;
         structuredContent: {
           found: number;
@@ -491,7 +491,7 @@ describe("MCP tools/list & tools/call", () => {
     });
 
     const data = (
-      res?.result as {
+      res!.result as {
         isError: boolean;
         structuredContent: {
           count: number;
@@ -507,7 +507,7 @@ describe("MCP tools/list & tools/call", () => {
       }
     ).structuredContent;
 
-    expect((res?.result as { isError: boolean }).isError).toBe(false);
+    expect((res!.result as { isError: boolean }).isError).toBe(false);
     expect(data.jurisdictionsAnalyzed).toBeGreaterThanOrEqual(8);
     expect(data.count).toBeGreaterThan(0);
     expect(data.count).toBeLessThanOrEqual(10);
@@ -540,7 +540,7 @@ describe("MCP tools/list & tools/call", () => {
     });
 
     const standardData = (
-      standardRes?.result as {
+      standardRes!.result as {
         structuredContent: {
           strict: boolean;
           totalChecked: number;
@@ -555,7 +555,7 @@ describe("MCP tools/list & tools/call", () => {
       }
     ).structuredContent;
     const strictData = (
-      strictRes?.result as {
+      strictRes!.result as {
         structuredContent: {
           strict: boolean;
           totalChecked: number;
@@ -587,7 +587,7 @@ describe("MCP resources/list & resources/read", () => {
       id: 30,
       method: "resources/list",
     });
-    const resources = (listRes?.result as { resources: typeof MCP_RESOURCES })
+    const resources = (listRes!.result as { resources: typeof MCP_RESOURCES })
       .resources;
     expect(resources.map((r) => r.uri)).toEqual([
       "canadaspends://jurisdictions",
@@ -602,7 +602,7 @@ describe("MCP resources/list & resources/read", () => {
       params: { uri: "canadaspends://jurisdictions" },
     });
     const jContents = (
-      jurisdictionsRead?.result as {
+      jurisdictionsRead!.result as {
         contents: Array<{ uri: string; mimeType: string; text: string }>;
       }
     ).contents[0];
@@ -620,7 +620,7 @@ describe("MCP resources/list & resources/read", () => {
       params: { uri: "canadaspends://openapi" },
     });
     const oContents = (
-      openApiRead?.result as {
+      openApiRead!.result as {
         contents: Array<{ mimeType: string; text: string }>;
       }
     ).contents[0];
@@ -649,7 +649,7 @@ describe("MCP resources/list & resources/read", () => {
       params: { uri: "canadaspends://llms" },
     });
     const lContents = (
-      llmsRead?.result as {
+      llmsRead!.result as {
         contents: Array<{ mimeType: string; text: string }>;
       }
     ).contents[0];

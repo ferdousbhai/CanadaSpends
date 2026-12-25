@@ -87,9 +87,9 @@ export default async function Department(props: PageLangParam) {
               Public Safety Canada spent $13.9 billion in fiscal year (FY) 2024,
               accounting for 2.7% of the $513.9 billion in total federal
               spending. While not among the largest departments by expenditure,
-              Public Safety Canada plays a crucial role in national security and
+              Public Safety Canada plays a central role in national security and
               emergency management, working in tandem with multiple agencies to
-              mitigate threats and enhance public safety.
+              mitigate threats and strengthen public safety.
             </Trans>
           </P>
 

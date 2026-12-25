@@ -3,7 +3,7 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "@/components/hover-card";
-import { FaCircleInfo } from "react-icons/fa6";
+import { Info } from "lucide-react";
 import { notFound } from "next/navigation";
 import { DetailsPage } from "./DetailsPage";
 
@@ -11,7 +11,7 @@ function InfoHoverCard({ info }: { info: string }) {
   return (
     <HoverCard>
       <HoverCardTrigger asChild>
-        <FaCircleInfo className="text-muted-foreground/40" />
+        <Info className="h-4 w-4 text-muted-foreground/40" />
       </HoverCardTrigger>
       <HoverCardContent className="w-80">
         <div className="flex justify-between space-x-4 text-sm">{info}</div>
@@ -250,7 +250,7 @@ const fieldMapping = {
 
   commodity_code: {
     human_name: "Commodity Code",
-    info: 'i. It is recommended that the commodity code be populated with the generic product descriptions used by the federal government for procurement activities. ii. When using the Goods and Services Identification Number (GSIN), only those GSINs published by PSPC may be used. The commodity code for goods must use a minimum of four numeric characters. The commodity code for services must use either a minimum of one alphabetic character and three numeric characters or, two alphabetic characters and two numeric characters. The commodity code for construction must use a minimum of "51" and one or two numeric characters. iii. When a contract involves more than one commodity code, the commodity code associated with the largest dollar value should be used. A department may use a different approach if this is the standard practice in the department.',
+    info: 'i. It is recommended that the commodity code be populated with the generic product descriptions used by the federal government for procurement activities. ii. When using the Goods and Services Identification Number (GSIN), only those GSINs published by PSPC may be used. Goods codes must use a minimum of four numeric characters. Service codes must use either at least one alphabetic character and three numeric characters, or two alphabetic characters and two numeric characters. Construction codes must use a minimum of "51" and one or two numeric characters. iii. When a contract involves more than one commodity code, the code associated with the largest dollar value should be used. A department may use a different approach if this is the standard practice in the department.',
     mapping: null,
   },
   country_of_vendor: {

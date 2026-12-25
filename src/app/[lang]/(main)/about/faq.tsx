@@ -122,9 +122,9 @@ export default function FAQ() {
             <Trans>
               Our government is going to have to make hard choices about our
               nation's spending to ensure we can invest in creating a
-              competitive, resilient, and independent nation. We care about
-              giving Canadians the facts about spending so they can engage in
-              this conversation with elected officials.
+              competitive, independent nation. We care about giving Canadians
+              the facts about spending so they can engage in this conversation
+              with elected officials.
             </Trans>
           </P>
         </>

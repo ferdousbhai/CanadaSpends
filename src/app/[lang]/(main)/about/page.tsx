@@ -16,7 +16,7 @@ export async function generateMetadata(
   const { t } = useLingui();
   return {
     title: t`Making Government Spending Clear | About Us | Canada Spends`,
-    description: t`We don't tell you what to think—we give you the facts. Meet the team making government spending data accessible to all Canadians.`,
+    description: t`We don't tell you what to think. We give you the facts. Meet the team making government spending data accessible to all Canadians.`,
     alternates: generateHreflangAlternates(lang),
   };
 }

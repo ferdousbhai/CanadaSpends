@@ -15,7 +15,7 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
       title: "Canada Spends Public Data API",
       version: "1.0.0",
       summary:
-        "Machine-readable Canadian federal, provincial, and municipal public-accounts budgets, peer comparisons, 2.5M+ federal grant & contract search, spending anomaly leads, and MCP endpoint.",
+        "Machine-readable Canadian public-accounts budgets across all levels of government, peer comparisons, 2.5M+ federal grant & contract search, spending anomaly leads, and MCP endpoint.",
       description:
         "Public read-only REST API and Model Context Protocol (MCP) server for Canada Spends. Every endpoint supports CORS (`Access-Control-Allow-Origin: *`), HTTP caching, primary government source citations, and CSV downloads (`?format=csv`) for journalists, researchers, and AI agents.",
       contact: {
@@ -42,7 +42,7 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
       {
         name: "Jurisdictions",
         description:
-          "Normalized federal, provincial, and municipal Public Accounts budgets and Sankey breakdowns.",
+          "Normalized Public Accounts budgets and Sankey breakdowns across Canadian governments.",
       },
       {
         name: "Comparison",
@@ -75,7 +75,7 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
           operationId: "listJurisdictions",
           summary: "List normalized Canadian government budgets",
           description:
-            "Returns normalized federal, provincial, and municipal budget summaries with revenue, spending, surplus/deficit, per-capita figures, debt-interest share, population, primary source URLs, and Canada Spends web paths.",
+            "Returns normalized budget summaries across Canadian governments with revenue, spending, surplus/deficit, per-capita figures, debt-interest share, population, primary source URLs, and Canada Spends web paths.",
           tags: ["Jurisdictions"],
           parameters: [
             {
@@ -1003,7 +1003,7 @@ export function buildLlmsTxt(baseUrl = BASE_URL): string {
   const lines: string[] = [
     "# Canada Spends",
     "",
-    `> Public Canadian government spending data across federal, provincial, and municipal Public Accounts (${all.length} normalized budget snapshots covering ${federal.length} federal, ${uniqueProvinces.length} provincial, and ${uniqueMunicipalities.length} municipal jurisdictions) plus a searchable database of 2.5M+ federal grant and contract records. Built for journalists, researchers, and AI agents with primary government source citations and CSV/JSON exports.`,
+    `> Public Canadian government spending data across Public Accounts (${all.length} normalized budget snapshots: ${federal.length} federal, ${uniqueProvinces.length} provinces, ${uniqueMunicipalities.length} cities) plus a searchable database of 2.5M+ federal grant and contract records. Built for journalists, researchers, and AI agents with primary government source citations and CSV/JSON exports.`,
     "",
     "All macro budget figures are reported in billions of Canadian dollars (`*Billions`) unless explicitly suffixed `Cad` (whole CAD dollars per capita) or `Pct` (percentages). Granular federal contract/grant search records are reported in whole CAD dollars.",
     "",

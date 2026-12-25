@@ -1,10 +1,7 @@
 /*
- * For more info see
- * https://nextjs.org/docs/app/building-your-application/routing/internationalization
- * */
+ * Locale negotiation middleware for en / fr path prefixes.
+ */
 import { type NextRequest, NextResponse } from "next/server";
-
-import Negotiator from "negotiator";
 import { locales } from "./locales";
 
 export function middleware(request: NextRequest) {
@@ -33,20 +30,51 @@ export function middleware(request: NextRequest) {
   // Redirect if there is no locale
   const locale = getRequestLocale(request.headers);
   request.nextUrl.pathname = `/${locale}${pathname}`;
-  // e.g. incoming request is /products
-  // The new URL is now /en/products
   return NextResponse.redirect(request.nextUrl);
 }
 
+/**
+ * Parse RFC 9110 Accept-Language header and return the highest-priority supported locale.
+ */
+export function pickLocaleFromHeader(
+  acceptLanguage: string | null | undefined,
+  supported: readonly string[] = locales,
+): string {
+  const fallback = supported[0] ?? "en";
+  if (!acceptLanguage) return fallback;
+
+  const supportedLower = new Map(supported.map((l) => [l.toLowerCase(), l]));
+  const parsed = acceptLanguage
+    .split(",")
+    .map((part, index) => {
+      const [rawTag, ...params] = part.trim().split(";");
+      const tag = rawTag.trim().toLowerCase();
+      let q = 1;
+      for (const param of params) {
+        const [k, v] = param.trim().split("=");
+        if (k === "q" && v !== undefined) {
+          const n = Number.parseFloat(v);
+          if (Number.isFinite(n)) q = n;
+        }
+      }
+      return { tag, q, index };
+    })
+    .filter((item) => item.tag && item.q > 0)
+    .sort((a, b) => b.q - a.q || a.index - b.index);
+
+  for (const { tag } of parsed) {
+    const exact = supportedLower.get(tag);
+    if (exact) return exact;
+    const primary = tag.split("-")[0];
+    const baseMatch = supportedLower.get(primary);
+    if (baseMatch) return baseMatch;
+  }
+
+  return fallback;
+}
+
 function getRequestLocale(requestHeaders: Headers): string {
-  const langHeader = requestHeaders.get("accept-language") || undefined;
-  const languages = new Negotiator({
-    headers: { "accept-language": langHeader },
-  }).languages(locales.slice());
-
-  const activeLocale = languages[0] || locales[0] || "en";
-
-  return activeLocale;
+  return pickLocaleFromHeader(requestHeaders.get("accept-language"), locales);
 }
 
 export const config = {

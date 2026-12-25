@@ -1,8 +1,7 @@
 import { P } from "@/components/Layout";
 import { cn } from "@/lib/utils";
 import Image, { StaticImageData } from "next/image";
-import { FaLinkedin } from "react-icons/fa";
-import { FaSquareXTwitter } from "react-icons/fa6";
+import { LinkedInLogoIcon, XSquareLogoIcon } from "@/components/SocialIcons";
 import brendanSamek from "./brendan_samek.jpeg";
 import briceScheschuk from "./brice_scheschuk.jpeg";
 import joshHarris from "./josh_harris.jpeg";
@@ -115,7 +114,7 @@ const ContributorCard: React.FC<Contributor> = ({
             target="_blank"
             rel="noopener noreferrer"
           >
-            <FaLinkedin />
+            <LinkedInLogoIcon className="w-6 h-6" />
           </a>
         )}
 
@@ -126,7 +125,7 @@ const ContributorCard: React.FC<Contributor> = ({
             target="_blank"
             rel="noopener noreferrer"
           >
-            <FaSquareXTwitter />
+            <XSquareLogoIcon className="w-6 h-6" />
           </a>
         )}
       </div>

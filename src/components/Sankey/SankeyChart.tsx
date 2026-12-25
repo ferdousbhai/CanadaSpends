@@ -1,13 +1,15 @@
-// @ts-expect-error -- @types/d3-hierarchy is transitive under @types/d3 in pnpm
+// @ts-expect-error -- d3-hierarchy ships JS without bundled types
 import { hierarchy as d3Hierarchy } from "d3-hierarchy";
-import type { hierarchy as D3HierarchyFn } from "d3";
 import { useCallback, useEffect, useState, useRef } from "react";
-import dynamic from "next/dynamic";
 import { useLingui } from "@lingui/react/macro";
 /* @ts-ignore CSS exports no types */
 import "./SankeyChart.css";
-import { SankeyData } from "./SankeyChartD3";
+import { SankeyData, SankeyNode } from "./SankeyChartD3";
 import { SankeyChartSingle } from "./SankeyChartSingle";
+import {
+  SankeySearchInput,
+  type SankeySearchOption,
+} from "./SankeySearchInput";
 import { formatNumber, sortNodesByAmount, transformToIdBased } from "./utils";
 import {
   departmentNames,
@@ -15,13 +17,17 @@ import {
 } from "@/lib/sankeyDepartmentMappings";
 import { colours } from "@/styles/colours";
 
-const hierarchy = d3Hierarchy as typeof D3HierarchyFn;
+interface HierarchyNodeLike<T> {
+  data: T;
+  parent: HierarchyNodeLike<T> | null;
+  value?: number;
+  sum(accessor: (d: T) => number): HierarchyNodeLike<T>;
+  descendants(): Array<HierarchyNodeLike<T>>;
+}
 
-// Dynamically import React Select to avoid SSR hydration issues
-const Select = dynamic(() => import("react-select"), {
-  ssr: false,
-  loading: () => <div className="search-select-placeholder">Loading...</div>,
-}) as any;
+const hierarchy = d3Hierarchy as (
+  root: SankeyNode,
+) => HierarchyNodeLike<SankeyNode>;
 
 type FlatDataNodes = ReturnType<typeof getFlatData>["nodes"];
 type Node = FlatDataNodes[number] & {
@@ -35,10 +41,7 @@ interface HoverNodeType extends Node {
   departmentSlug?: string;
 }
 
-interface SearchOptionType {
-  value: string;
-  label: string;
-}
+type SearchOptionType = SankeySearchOption;
 
 const getFlatData = (data: SankeyData) => {
   const revenueRoot = hierarchy(data.revenue_data).sum((d) => {
@@ -206,50 +209,33 @@ export function SankeyChart(props: SankeyChartProps) {
     <div className="sankey-chart-wrapper">
       <div className="sankey-chart-header">
         <div className="search-container">
-          <Select
-            instanceId="sankey-search"
+          <SankeySearchInput
             inputId="sankey-search-input"
             value={searchedNode}
-            options={flatData
-              ?.flatMap((d) => {
-                const base = {
-                  value: d.id!,
-                  label: d.displayName || d.name || "Unknown",
-                };
+            options={
+              flatData
+                ?.flatMap((d) => {
+                  const base = {
+                    value: d.id!,
+                    label: d.displayName || d.name || "Unknown",
+                  };
 
-                const deptSlug = nodeToDepartment[d.displayName];
-                if (deptSlug && departmentNames[deptSlug] && d.children) {
-                  return [
-                    base,
-                    {
-                      value: d.id!,
-                      label: departmentNames[deptSlug],
-                    },
-                  ];
-                }
-                return [base];
-              })
-              .filter((d) => d.value && d.label)}
+                  const deptSlug = nodeToDepartment[d.displayName];
+                  if (deptSlug && departmentNames[deptSlug] && d.children) {
+                    return [
+                      base,
+                      {
+                        value: d.id!,
+                        label: departmentNames[deptSlug],
+                      },
+                    ];
+                  }
+                  return [base];
+                })
+                .filter((d) => d.value && d.label) ?? []
+            }
             onChange={handleSearch}
-            isClearable={true}
             placeholder="Search..."
-            className="search-select"
-            styles={{
-              input: (base: any) => ({
-                ...base,
-                color: "#f6ebe3",
-              }),
-              singleValue: (base: any) => ({
-                ...base,
-                color: "#f6ebe3",
-              }),
-              control: (base: any) => ({
-                ...base,
-                color: "#f6ebe3",
-                backgroundColor: "#272727",
-                borderColor: "#A8A19B",
-              }),
-            }}
           />
         </div>
       </div>

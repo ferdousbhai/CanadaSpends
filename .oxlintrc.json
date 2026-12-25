@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": [
+    ".cloudflare/**",
+    ".next/**",
+    ".venv/**",
+    ".vinext/**",
+    "dist/**",
+    "public/**",
+    "scrapers/**",
+    "src/lib/generated/**",
+    "src/locales/**",
+    "src/app/[lang]/(main)/spending/**",
+    "src/app/[lang]/(main)/federal/spending/**"
+  ]
+}

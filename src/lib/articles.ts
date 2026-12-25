@@ -1,5 +1,23 @@
-import readingTime from "reading-time";
 import contentBundle from "./generated/content-bundle.json";
+
+const WORDS_PER_MINUTE = 200;
+
+function estimateReadingTime(content: string): {
+  text: string;
+  minutes: number;
+  time: number;
+  words: number;
+} {
+  const words = content.trim().split(/\s+/).filter(Boolean).length;
+  const minutes = words / WORDS_PER_MINUTE;
+  const displayed = Math.max(1, Math.ceil(minutes));
+  return {
+    text: `${displayed} min read`,
+    minutes,
+    time: Math.round(minutes * 60 * 1000),
+    words,
+  };
+}
 
 // ============================================================================
 // Type Definitions
@@ -88,7 +106,7 @@ export function getArticle(slug: string, lang: string): Article | null {
   const entry = bundledArticles.byLang[lang]?.[slug];
   if (!entry) return null;
 
-  const stats = readingTime(entry.content);
+  const stats = estimateReadingTime(entry.content);
 
   return {
     slug: entry.slug,

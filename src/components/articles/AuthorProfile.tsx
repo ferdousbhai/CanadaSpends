@@ -1,8 +1,7 @@
 import Image from "next/image";
 import { Author } from "@/lib/articles";
-import { FaLinkedin } from "react-icons/fa";
-import { FaSquareXTwitter } from "react-icons/fa6";
-import { FiGlobe } from "react-icons/fi";
+import { Globe } from "lucide-react";
+import { LinkedInLogoIcon, XSquareLogoIcon } from "@/components/SocialIcons";
 
 interface AuthorProfileProps {
   author: Author;
@@ -41,7 +40,7 @@ export function AuthorProfile({ author }: AuthorProfileProps) {
                 className="text-gray-500 hover:text-gray-900 transition-colors"
                 aria-label={`${author.name} on X (Twitter)`}
               >
-                <FaSquareXTwitter className="w-5 h-5" />
+                <XSquareLogoIcon className="w-5 h-5" />
               </a>
             )}
 
@@ -53,7 +52,7 @@ export function AuthorProfile({ author }: AuthorProfileProps) {
                 className="text-gray-500 hover:text-gray-900 transition-colors"
                 aria-label={`${author.name} on LinkedIn`}
               >
-                <FaLinkedin className="w-5 h-5" />
+                <LinkedInLogoIcon className="w-5 h-5" />
               </a>
             )}
 
@@ -65,7 +64,7 @@ export function AuthorProfile({ author }: AuthorProfileProps) {
                 className="text-gray-500 hover:text-gray-900 transition-colors"
                 aria-label={`${author.name}'s website`}
               >
-                <FiGlobe className="w-5 h-5" />
+                <Globe className="w-5 h-5" />
               </a>
             )}
           </div>

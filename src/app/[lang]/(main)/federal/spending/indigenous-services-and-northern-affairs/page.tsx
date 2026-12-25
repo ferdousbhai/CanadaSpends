@@ -101,7 +101,7 @@ export default async function Department(props: PageLangParam) {
               <strong>$63 billion</strong>, accounting for{" "}
               <strong>12.3% of the total federal budget</strong>. The
               departments play a critical role in addressing socio-economic
-              disparities, facilitating self-governance agreements, and
+              disparities, helping advance self-governance agreements, and
               improving service delivery for Indigenous communities across
               Canada.
             </Trans>

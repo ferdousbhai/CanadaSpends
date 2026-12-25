@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import * as AccordionPrimitives from "@radix-ui/react-accordion";
 import React from "react";
-import { RiAddLine } from "react-icons/ri";
+import { Plus } from "lucide-react";
 
 const Accordion = AccordionPrimitives.Root;
 
@@ -28,7 +28,7 @@ const AccordionTrigger = React.forwardRef<
       ref={forwardedRef}
     >
       {children}
-      <RiAddLine
+      <Plus
         className={cn(
           // base
           "size-5 shrink-0 transition-transform duration-150 ease-[cubic-bezier(0.87,_0,_0.13,_1)] group-data-[state=open]:-rotate-45",

@@ -83,7 +83,7 @@ export function jsonEnvelope<T extends Record<string, unknown>>(
       headers: {
         ...CORS_HEADERS,
         "Cache-Control": options?.cacheControl ?? PUBLIC_CACHE_CONTROL,
-        ...(options?.extraHeaders ?? {}),
+        ...options?.extraHeaders,
       },
     },
   );

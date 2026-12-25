@@ -4,7 +4,7 @@ import { ExternalLink } from "@/components/Layout";
 import { Trans } from "@lingui/react/macro";
 import Image from "next/image";
 import Link from "next/link";
-import { FaXTwitter } from "react-icons/fa6";
+import { XLogoIcon } from "@/components/SocialIcons";
 import logoText from "./logo-text.svg";
 import React from "react";
 
@@ -107,7 +107,7 @@ export const Footer = () => {
                 className="hover:text-primary focus:text-primary"
               >
                 <span className="sr-only">X</span>
-                <FaXTwitter aria-hidden="true" className="size-6" />
+                <XLogoIcon aria-hidden="true" className="size-6" />
               </ExternalLink>
             </div>
             <p className="mt-8 text-sm/6 md:order-1 md:mt-0">

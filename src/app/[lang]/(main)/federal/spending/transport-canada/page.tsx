@@ -54,7 +54,7 @@ export default async function Department(props: PageLangParam) {
               policies, regulations, and infrastructure projects to ensure safe
               and efficient movement of people and goods across Canada. It
               oversees aviation, rail, marine, and road transportation systems,
-              working to enhance national connectivity and economic growth.
+              working to improve national connectivity and economic growth.
             </Trans>
           </Intro>
         </Section>

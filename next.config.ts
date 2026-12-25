@@ -1,30 +1,19 @@
-import type { NextConfig } from "next";
-import createMDX from "@next/mdx";
-import rehypeSlug from "rehype-slug";
 import {
   getProvincialSlugs,
   getMunicipalitiesByProvince,
 } from "./src/lib/jurisdictions";
 
-const nextConfig: NextConfig = {
-  /* config options here */
+const nextConfig = {
   compress: true,
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  // Transpile @buildcanada/charts which exports TypeScript source
   transpilePackages: ["@buildcanada/charts"],
-  // Enable MDX Support For .mdx Files
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   experimental: {
-    swcPlugins: [["@lingui/swc-plugin", {}]],
     optimizePackageImports: [
       "lucide-react",
-      "react-icons",
       "recharts",
       "d3-array",
       "d3-hierarchy",
@@ -39,33 +28,12 @@ const nextConfig: NextConfig = {
       "@radix-ui/react-select",
     ],
   },
-  turbopack: {
-    rules: {
-      "*.po": {
-        loaders: ["@lingui/loader"],
-        as: "*.js",
-      },
-    },
-  },
-  webpack: (config) => {
-    if (!process.env.VINEXT_USE_VITE_LINGUI) {
-      config.module.rules.push({
-        test: /\.po$/,
-        use: {
-          loader: "@lingui/loader",
-        },
-      });
-    }
-
-    return config;
-  },
   async redirects() {
     const redirects: Array<{
       source: string;
       destination: string;
       permanent: boolean;
     }> = [
-      // Permanent redirects (keep these)
       {
         source: "/:locale/tax-calculator",
         destination: "/:locale/tax-visualizer",
@@ -83,20 +51,9 @@ const nextConfig: NextConfig = {
       },
     ];
 
-    // ========================================================================
-    // TEMPORARY REDIRECTS FOR OLD URL STRUCTURE
-    // TODO: REMOVE AFTER 2026-03-01
-    // These redirects support backward compatibility for the old URL structure
-    // that existed before the provincial/municipal/federal restructuring.
-    // After March 1, 2026, these can be safely removed as users will have
-    // had sufficient time to update bookmarks and external links.
-    // ========================================================================
-
-    // Load jurisdiction data (uses cached static-data.json internally)
     const provinces = getProvincialSlugs();
     const municipalitiesByProvince = getMunicipalitiesByProvince();
 
-    // Redirect old federal spending/budget URLs to new structure
     redirects.push(
       {
         source: "/:locale/spending",
@@ -125,7 +82,6 @@ const nextConfig: NextConfig = {
       },
     );
 
-    // Add redirects for old provincial URLs
     for (const province of provinces) {
       redirects.push(
         {
@@ -141,7 +97,6 @@ const nextConfig: NextConfig = {
       );
     }
 
-    // Add redirects for old municipal URLs
     for (const { province, municipalities } of municipalitiesByProvince) {
       for (const municipality of municipalities) {
         redirects.push(
@@ -158,10 +113,6 @@ const nextConfig: NextConfig = {
         );
       }
     }
-
-    // ========================================================================
-    // END TEMPORARY REDIRECTS - REMOVE AFTER 2026-03-01
-    // ========================================================================
 
     return redirects;
   },
@@ -212,17 +163,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // This is required to support PostHog trailing slash API requests
   skipTrailingSlashRedirect: true,
 };
 
-// MDX Configuration With Rehype Plugins
-const withMDX = createMDX({
-  extension: /\.mdx?$/,
-  options: {
-    remarkPlugins: [],
-    rehypePlugins: [rehypeSlug],
-  },
-});
-
-export default withMDX(nextConfig);
+export default nextConfig;

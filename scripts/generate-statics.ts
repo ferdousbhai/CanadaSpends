@@ -10,8 +10,11 @@
 
 import fs from "fs";
 import path from "path";
-import matter from "gray-matter";
 import { locales } from "../src/locales";
+
+function stripFrontmatter(raw: string): string {
+  return raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
+}
 
 const projectRoot = process.cwd();
 const dataDir = path.join(projectRoot, "data");
@@ -343,7 +346,7 @@ function generateAll(): ContentBundle {
       const metadata = readJsonFile<Record<string, unknown>>(metadataPath);
       if (metadata && fs.existsSync(mdxPath)) {
         const rawMdx = fs.readFileSync(mdxPath, "utf8");
-        const { content } = matter(rawMdx);
+        const content = stripFrontmatter(rawMdx);
         byLang[lang][slug] = {
           slug,
           lang,

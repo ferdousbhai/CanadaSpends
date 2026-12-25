@@ -49,12 +49,12 @@ export default async function Department(props: PageLangParam) {
           <Intro>
             <Trans>
               The Department of Innovation, Science and Industry (ISED) is the
-              federal department responsible for fostering economic growth,
+              federal department responsible for supporting economic growth,
               technological advancement, and scientific research in Canada. It
               plays a key role in supporting businesses, funding research and
-              development, and shaping policies that aim to enhance innovation,
-              industrial competitiveness, and the prosperity of the Canadian
-              economy.
+              development, and shaping policies that aim to strengthen
+              innovation, industrial competitiveness, and the prosperity of the
+              Canadian economy.
             </Trans>
           </Intro>
         </Section>

@@ -5,7 +5,7 @@ import {
   formatDate,
   getArticleThumbnail,
 } from "@/lib/articles";
-import { FiClock } from "react-icons/fi";
+import { Clock } from "lucide-react";
 
 interface ArticleCardProps {
   article: ArticleWithAuthor;
@@ -76,7 +76,7 @@ export function ArticleCard({ article, lang }: ArticleCardProps) {
 
           {/* Reading Time */}
           <div className="flex items-center gap-1">
-            <FiClock className="w-4 h-4" />
+            <Clock className="w-4 h-4" />
             <span>{article.readingTime.text}</span>
           </div>
         </div>

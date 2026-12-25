@@ -14,7 +14,7 @@ import { generateHreflangAlternates } from "@/lib/utils";
 import { locales } from "@/lib/constants";
 import { Trans } from "@lingui/react/macro";
 import { notFound } from "next/navigation";
-import { FiClock, FiCalendar } from "react-icons/fi";
+import { Calendar, Clock } from "lucide-react";
 import { PropsWithChildren } from "react";
 
 interface ArticlePageProps {
@@ -123,13 +123,13 @@ export default async function ArticlePage(
             <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground/80 mb-8">
               {/* Publish Date */}
               <div className="flex items-center gap-2">
-                <FiCalendar className="w-4 h-4" />
+                <Calendar className="w-4 h-4" />
                 <span>{formatDate(article.metadata.publishDate, lang)}</span>
               </div>
 
               {/* Reading Time */}
               <div className="flex items-center gap-2">
-                <FiClock className="w-4 h-4" />
+                <Clock className="w-4 h-4" />
                 <span>{article.readingTime.text}</span>
               </div>
             </div>

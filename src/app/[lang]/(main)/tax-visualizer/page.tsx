@@ -290,7 +290,7 @@ interface TaxableIncomeBreakdown {
   deductionItems: DeductionItem[];
 }
 
-// The line 22215 CPP/QPP enhanced-contribution deduction, from the
+// The line 22215 CPP/QPP first additional contribution deduction, from the
 // calculator. It reduces taxable income for both federal and provincial
 // brackets, so it's shown on both cards.
 function getTaxableIncomeBreakdown(
@@ -307,7 +307,7 @@ function getTaxableIncomeBreakdown(
   const deductionItems: DeductionItem[] = [];
   if (enhancedPortion > 0 && pensionConfig.baseRate !== undefined) {
     deductionItems.push({
-      label: `${pensionConfig.shortName} enhanced portion (line 22215)`,
+      label: `${pensionConfig.shortName} first additional portion (line 22215)`,
       sublabel: `${formatPercent(pensionConfig.rate - pensionConfig.baseRate)} of pensionable earnings`,
       amount: enhancedPortion,
     });
@@ -328,7 +328,7 @@ function getTaxableIncomeBreakdown(
 }
 
 // Taxable income section: shows gross income reduced by the line 22215
-// CPP/QPP enhanced contribution deduction. The deduction detail is hidden
+// CPP/QPP first additional contribution deduction. The deduction detail is hidden
 // behind an expandable `<details>` so it doesn't read as a reduction in
 // total tax owing.
 function TaxableIncomeSection({

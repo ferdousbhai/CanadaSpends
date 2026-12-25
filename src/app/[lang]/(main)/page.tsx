@@ -8,9 +8,13 @@ import {
   getProvincialSlugs,
 } from "@/lib/jurisdictions";
 import { Trans } from "@lingui/react/macro";
-import { FiCornerLeftDown, FiCornerRightDown } from "react-icons/fi";
-import { LuReceipt, LuUsersRound } from "react-icons/lu";
-import { PiBank } from "react-icons/pi";
+import {
+  CornerLeftDown,
+  CornerRightDown,
+  Landmark,
+  Receipt,
+  UsersRound,
+} from "lucide-react";
 import { generateHreflangAlternates } from "@/lib/utils";
 import { Metadata } from "next";
 
@@ -69,11 +73,11 @@ export default async function Page(props: PageLangParam) {
             </div>
             <div className="items-center bottom-0 justify-center left-0 opacity-75 pb-3 absolute right-0 flex gap-[0.38rem] m-auto">
               <div className="pt-1 flex">
-                <FiCornerLeftDown className="align-middle inline-block w-3 h-3 max-w-full" />
+                <CornerLeftDown className="align-middle inline-block w-3 h-3 max-w-full" />
               </div>
               <Trans>Start reading</Trans>
               <div className="pt-1 flex">
-                <FiCornerRightDown className="align-middle inline-block w-3 h-3 max-w-full" />
+                <CornerRightDown className="align-middle inline-block w-3 h-3 max-w-full" />
               </div>
             </div>
           </div>
@@ -110,7 +114,7 @@ export default async function Page(props: PageLangParam) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="flex flex-col gap-2 items-center text-center">
                 <div className="text-4xl mb-4">
-                  <PiBank />
+                  <Landmark className="w-9 h-9" />
                 </div>
                 <H3>
                   <Trans>Facts about Spending</Trans>
@@ -125,7 +129,7 @@ export default async function Page(props: PageLangParam) {
               </div>
               <div className="flex flex-col gap-2 items-center text-center">
                 <div className="text-4xl mb-4">
-                  <LuReceipt />
+                  <Receipt className="w-9 h-9" />
                 </div>
                 <H3>
                   <Trans>Based on Data</Trans>
@@ -140,14 +144,14 @@ export default async function Page(props: PageLangParam) {
               </div>
               <div className="flex flex-col gap-2 items-center text-center">
                 <div className="text-4xl mb-4">
-                  <LuUsersRound />
+                  <UsersRound className="w-9 h-9" />
                 </div>
                 <H3>
                   <Trans>Non-Partisan</Trans>
                 </H3>
                 <P>
                   <Trans>
-                    We're strictly non-partisan—we don't judge policies or
+                    We're strictly non-partisan. We don't judge policies or
                     debate spending decisions. Our only goal is to ensure that
                     every Canadian understands how the federal government spends
                     money.

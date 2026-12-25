@@ -1,11 +1,11 @@
 import { transformAsync } from "@babel/core";
-import { lingui } from "@lingui/vite-plugin";
 import { cloudflare } from "@cloudflare/vite-plugin";
+import { lingui } from "@lingui/vite-plugin";
+import mdx from "@mdx-js/rollup";
 import { workersCacheCdnAdapter } from "@vinext/cloudflare/cache/workers-cache-cdn-adapter";
+import rehypeSlug from "rehype-slug";
 import { defineConfig, type Plugin } from "vite";
 import vinext from "vinext";
-
-process.env.VINEXT_USE_VITE_LINGUI = "1";
 
 const LINGUI_MACRO_RE = /@lingui\/(?:react|core)\/macro/;
 
@@ -47,7 +47,10 @@ export default defineConfig({
   plugins: [
     linguiMacroPlugin(),
     lingui(),
-    // vinext auto-injects @mdx-js/rollup with plugins from next.config
+    {
+      enforce: "pre",
+      ...mdx({ rehypePlugins: [rehypeSlug] }),
+    },
     vinext({
       cache: { cdn: workersCacheCdnAdapter() },
     }),

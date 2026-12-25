@@ -284,7 +284,7 @@ async function GlobalAffairsGrants({
       />
       <Detail
         label={<Trans>Regions</Trans>}
-        value={grant.regions?.replace(/[\[\]"]/g, "")}
+        value={grant.regions?.replace(/[[\]"]/g, "")}
       />
     </DetailsPage>
   );
