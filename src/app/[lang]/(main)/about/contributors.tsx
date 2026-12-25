@@ -13,12 +13,6 @@ import toddScheidt from "./todd_scheidt.jpeg";
 import nelsonLee from "./nelson_lee.jpeg";
 
 const contributors: Contributor[] = [
-  // {
-  //   name: "Alfred Yang",
-  //   photoSrc: alfredYang,
-  //   linkedin_username: "alfredqy",
-  //   x_username: "alfredqy",
-  // },
   {
     name: "Brice Scheschuk",
     photoSrc: briceScheschuk,
@@ -31,11 +25,6 @@ const contributors: Contributor[] = [
     x_username: "dynemetis",
     linkedin_username: "joshua-harris-86188983",
   },
-  // {
-  //   name: 'Josh Ossip',
-  //   photoSrc: joshOssip,
-  //   linkedin_username: 'josh-ossip-b37549282'
-  // },
   {
     name: "Lucy Hargreaves",
     photoSrc: lucyHargreaves,

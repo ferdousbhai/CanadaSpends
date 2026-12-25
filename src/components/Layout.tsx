@@ -17,23 +17,6 @@ export const Section = ({
   );
 };
 
-export const GraphMock = ({
-  text,
-  department,
-}: {
-  text?: React.ReactNode;
-  department?: string;
-  className?: string;
-}) => (
-  <div className="mt-8 max-w-5xl mx-auto bg-card rounded-xl shadow-chart slide-up slide-up-delay-2">
-    <div
-      className={`w-full h-80 bg-foreground/60 text-card flex items-center justify-center`}
-    >
-      {department} {text ?? "Graph"}
-    </div>
-  </div>
-);
-
 export const H1 = ({
   children,
   className = "",

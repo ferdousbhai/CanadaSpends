@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import nextConfig from "../next.config";
+import { vinextConfig } from "../vite.config";
 import { pickLocaleFromHeader } from "./middleware";
 
 describe("pickLocaleFromHeader", () => {
@@ -26,9 +26,9 @@ describe("pickLocaleFromHeader", () => {
   });
 });
 
-describe("nextConfig.redirects", () => {
+describe("vinextConfig.redirects", () => {
   it("scopes all locale redirects strictly to /en and /fr so unlocalized paths never double-prefix", async () => {
-    const redirects = await nextConfig.redirects();
+    const redirects = await vinextConfig.redirects();
     expect(redirects.length).toBeGreaterThan(0);
     for (const rule of redirects) {
       expect(rule.source).toMatch(/^\/(?:en|fr)\//);
