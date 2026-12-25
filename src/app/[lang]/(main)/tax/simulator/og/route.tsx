@@ -1,6 +1,10 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import {
+  DISPLAY_FONT_BASE64,
+  LOGO_SVG_DATA_URL,
+  MONO_FONT_BASE64,
+  SERIF_FONT_BASE64,
+} from "@/lib/generated/og-assets";
 
 import {
   formatDollarTick,
@@ -23,8 +27,6 @@ import {
   scenarioTitle,
   toScenarioLang,
 } from "@/lib/tax";
-
-export const runtime = "nodejs";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -51,34 +53,36 @@ const CARD_PAD = 22;
 const Y_GUTTER = 72;
 const X_AXIS_H = 30;
 
-// Fonts and logo are read once per server instance and reused across
-// requests, keeping cold renders fast for social crawlers.
-let assetsPromise: ReturnType<typeof readAssets> | null = null;
-function loadAssets() {
-  assetsPromise ??= readAssets().catch((error) => {
-    assetsPromise = null; // retry on the next request
-    throw error;
-  });
-  return assetsPromise;
+function decodeBase64(b64: string): ArrayBuffer {
+  const binary = atob(b64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes.buffer;
 }
 
-async function readAssets() {
-  const root = process.cwd();
-  const [display, serif, mono, logo] = await Promise.all([
-    readFile(join(root, "src/assets/fonts/soehne-kraftig.ttf")),
-    readFile(join(root, "src/assets/fonts/financier-text-regular.ttf")),
-    readFile(join(root, "src/assets/fonts/founders-grotesk-mono-regular.ttf")),
-    readFile(join(root, "src/components/MainLayout/logo-full.svg")),
-  ]);
-  return {
-    fonts: [
-      { name: "Display", data: display, weight: 500 as const },
-      { name: "Serif", data: serif, weight: 400 as const },
-      { name: "Mono", data: mono, weight: 400 as const },
-    ],
-    // Vector logo (same as the site header) so it stays crisp at small sizes
-    logo: `data:image/svg+xml;base64,${logo.toString("base64")}`,
-  };
+let cachedAssets: {
+  fonts: Array<{ name: string; data: ArrayBuffer; weight: 400 | 500 }>;
+  logo: string;
+} | null = null;
+
+function loadAssets() {
+  if (!cachedAssets) {
+    cachedAssets = {
+      fonts: [
+        {
+          name: "Display",
+          data: decodeBase64(DISPLAY_FONT_BASE64),
+          weight: 500,
+        },
+        { name: "Serif", data: decodeBase64(SERIF_FONT_BASE64), weight: 400 },
+        { name: "Mono", data: decodeBase64(MONO_FONT_BASE64), weight: 400 },
+      ],
+      logo: LOGO_SVG_DATA_URL,
+    };
+  }
+  return cachedAssets;
 }
 
 function truncate(text: string, max: number) {
@@ -354,7 +358,7 @@ export async function GET(
   if (!comparison) {
     return new Response("Unsupported year or province", { status: 400 });
   }
-  const { fonts, logo } = await loadAssets();
+  const { fonts, logo } = loadAssets();
 
   const { plans, reference } = comparison;
   const changed = scenarioHasChanges(scenario);

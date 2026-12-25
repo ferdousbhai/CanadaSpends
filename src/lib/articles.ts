@@ -1,9 +1,5 @@
-import fs from "fs";
-import path from "path";
-import matter from "gray-matter";
 import readingTime from "reading-time";
-
-const articlesDir = path.join(process.cwd(), "articles");
+import contentBundle from "./generated/content-bundle.json";
 
 // ============================================================================
 // Type Definitions
@@ -49,27 +45,28 @@ export interface ArticleWithAuthor extends Article {
   authorData: Author;
 }
 
+interface BundledArticleEntry {
+  slug: string;
+  lang: string;
+  metadata: ArticleMetadata;
+  content: string;
+}
+
+const bundledArticles = (
+  contentBundle as unknown as {
+    articles: {
+      authors: Record<string, Author>;
+      byLang: Record<string, Record<string, BundledArticleEntry>>;
+    };
+  }
+).articles;
+
 // ============================================================================
 // Author Management
 // ============================================================================
 
-let authorsCache: Record<string, Author> | null = null;
-
 export function getAuthors(): Record<string, Author> {
-  if (authorsCache) return authorsCache;
-
-  const authorsPath = path.join(articlesDir, "authors.json");
-
-  if (!fs.existsSync(authorsPath)) {
-    console.warn(
-      "articles/authors.json not found. Please create this file to define authors.",
-    );
-    return {};
-  }
-
-  const authorsData = fs.readFileSync(authorsPath, "utf8");
-  authorsCache = JSON.parse(authorsData);
-  return authorsCache || {};
+  return bundledArticles.authors || {};
 }
 
 export function getAuthor(authorId: string): Author | null {
@@ -81,65 +78,27 @@ export function getAuthor(authorId: string): Author | null {
 // Core Article Functions
 // ============================================================================
 
-/**
- * Get All Article Slugs For A Given Language
- */
 export function getArticleSlugs(lang: string): string[] {
-  const langDir = path.join(articlesDir, lang);
-
-  if (!fs.existsSync(langDir)) {
-    return [];
-  }
-
-  return fs
-    .readdirSync(langDir)
-    .filter((item) => {
-      const itemPath = path.join(langDir, item);
-      return fs.statSync(itemPath).isDirectory();
-    })
-    .filter((slug) => {
-      // Ensure the article has an index.mdx file
-      const mdxPath = path.join(langDir, slug, "index.mdx");
-      return fs.existsSync(mdxPath);
-    });
+  const byLang = bundledArticles.byLang[lang];
+  if (!byLang) return [];
+  return Object.keys(byLang);
 }
 
-/**
- * Get A Single Article By Slug And Language
- */
 export function getArticle(slug: string, lang: string): Article | null {
-  const articlePath = path.join(articlesDir, lang, slug);
-  const mdxPath = path.join(articlePath, "index.mdx");
-  const metadataPath = path.join(articlePath, "metadata.json");
+  const entry = bundledArticles.byLang[lang]?.[slug];
+  if (!entry) return null;
 
-  // Check If Article Exists
-  if (!fs.existsSync(mdxPath) || !fs.existsSync(metadataPath)) {
-    return null;
-  }
-
-  // Read MDX Content
-  const fileContent = fs.readFileSync(mdxPath, "utf8");
-  const { content } = matter(fileContent);
-
-  // Read Metadata
-  const metadataContent = fs.readFileSync(metadataPath, "utf8");
-  const metadata: ArticleMetadata = JSON.parse(metadataContent);
-
-  // Calculate Reading Time
-  const stats = readingTime(content);
+  const stats = readingTime(entry.content);
 
   return {
-    slug,
-    metadata,
-    content,
+    slug: entry.slug,
+    metadata: entry.metadata,
+    content: entry.content,
     readingTime: stats,
-    lang,
+    lang: entry.lang,
   };
 }
 
-/**
- * Get An Article With Author Data Populated
- */
 export function getArticleWithAuthor(
   slug: string,
   lang: string,
@@ -152,7 +111,6 @@ export function getArticleWithAuthor(
     console.warn(
       `Author "${article.metadata.author}" not found for article "${slug}"`,
     );
-    // Return A Default Author To Prevent Errors
     return {
       ...article,
       authorData: {
@@ -170,36 +128,25 @@ export function getArticleWithAuthor(
   };
 }
 
-/**
- * Get All Articles For A Language, Sorted By Publish Date (Newest First)
- */
 export function getAllArticles(lang: string): ArticleWithAuthor[] {
   const slugs = getArticleSlugs(lang);
 
-  const articles = slugs
+  return slugs
     .map((slug) => getArticleWithAuthor(slug, lang))
     .filter((article): article is ArticleWithAuthor => article !== null)
     .sort((a, b) => {
       const dateA = new Date(a.metadata.publishDate);
       const dateB = new Date(b.metadata.publishDate);
-      return dateB.getTime() - dateA.getTime(); // Newest First
+      return dateB.getTime() - dateA.getTime();
     });
-
-  return articles;
 }
 
-/**
- * Get Featured Articles
- */
 export function getFeaturedArticles(lang: string): ArticleWithAuthor[] {
   return getAllArticles(lang).filter(
     (article) => article.metadata.featured === true,
   );
 }
 
-/**
- * Get Related Articles For A Given Article
- */
 export function getRelatedArticles(
   slug: string,
   lang: string,
@@ -208,7 +155,6 @@ export function getRelatedArticles(
   const article = getArticle(slug, lang);
   if (!article) return [];
 
-  // If Article Specifies Related Articles, Use Those
   if (article.metadata.relatedArticles) {
     return article.metadata.relatedArticles
       .map((relatedSlug) => getArticleWithAuthor(relatedSlug, lang))
@@ -216,16 +162,13 @@ export function getRelatedArticles(
       .slice(0, limit);
   }
 
-  // Otherwise, Find Articles With Similar Tags
   const allArticles = getAllArticles(lang);
   const currentTags = article.metadata.tags || [];
 
   if (currentTags.length === 0) {
-    // If No Tags, Just Return Latest Articles (Excluding Current)
     return allArticles.filter((a) => a.slug !== slug).slice(0, limit);
   }
 
-  // Score Articles By Tag Overlap
   const scored = allArticles
     .filter((a) => a.slug !== slug)
     .map((a) => {
@@ -239,9 +182,6 @@ export function getRelatedArticles(
   return scored.slice(0, limit).map((item) => item.article);
 }
 
-/**
- * Get Articles By Tag
- */
 export function getArticlesByTag(
   tag: string,
   lang: string,
@@ -251,9 +191,6 @@ export function getArticlesByTag(
   );
 }
 
-/**
- * Get All Unique Tags Across All Articles
- */
 export function getAllTags(lang: string): string[] {
   const articles = getAllArticles(lang);
   const tagSet = new Set<string>();
@@ -269,9 +206,6 @@ export function getAllTags(lang: string): string[] {
 // Helper Functions
 // ============================================================================
 
-/**
- * Format A Date String For Display
- */
 export function formatDate(dateString: string, locale: string = "en"): string {
   const date = new Date(dateString);
   return date.toLocaleDateString(locale === "fr" ? "fr-CA" : "en-CA", {
@@ -281,16 +215,12 @@ export function formatDate(dateString: string, locale: string = "en"): string {
   });
 }
 
-/**
- * Get The Article Thumbnail URL, Handling Relative Paths
- */
 export function getArticleThumbnail(
   article: Article,
   fallback: string = "/logo.png",
 ): string {
   if (!article.metadata.thumbnail) return fallback;
 
-  // If It's A Relative Path Starting With ./, Construct The Full Path
   if (article.metadata.thumbnail.startsWith("./")) {
     return `/articles/${article.lang}/${article.slug}/${article.metadata.thumbnail.slice(2)}`;
   }

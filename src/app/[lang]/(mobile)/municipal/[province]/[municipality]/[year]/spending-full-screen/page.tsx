@@ -1,29 +1,22 @@
 import { SpendingFullScreen } from "@/components/SpendingFullScreen";
 import {
+  getAvailableYearsForJurisdiction,
   getJurisdictionData,
   getMunicipalitiesByProvince,
-  getAvailableYears,
 } from "@/lib/jurisdictions";
 import { locales } from "@/lib/constants";
-import path from "path";
-
-const dataDir = path.join(process.cwd(), "data");
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const municipalitiesByProvince = getMunicipalitiesByProvince();
 
-  const all = locales.flatMap((lang) =>
+  return locales.flatMap((lang) =>
     municipalitiesByProvince.flatMap(({ province, municipalities }) =>
       municipalities.flatMap((municipality) => {
-        const municipalPath = path.join(
-          dataDir,
-          "municipal",
-          province,
-          municipality.slug,
+        const years = getAvailableYearsForJurisdiction(
+          `${province}/${municipality.slug}`,
         );
-        const years = getAvailableYears(municipalPath);
         return years.map((year) => ({
           lang,
           province,
@@ -33,8 +26,6 @@ export async function generateStaticParams() {
       }),
     ),
   );
-
-  return all;
 }
 
 export default async function FullPageSpending({

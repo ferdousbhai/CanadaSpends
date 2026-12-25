@@ -1,6 +1,7 @@
 import { Page, PageContent, Section } from "@/components/Layout";
 import { AuthorProfile } from "@/components/articles/AuthorProfile";
 import { RelatedArticles } from "@/components/articles/RelatedArticles";
+import { ARTICLE_MDX_LOADERS } from "@/lib/generated/article-mdx";
 import { MDXComponents } from "@/components/mdx-components";
 import {
   getArticleSlugs,
@@ -80,11 +81,12 @@ export default async function ArticlePage(
   // Get related articles
   const relatedArticles = getRelatedArticles(slug, lang, 3);
 
-  // Dynamically import the MDX content
-  // MDX files compiled by Next.js accept a components prop
-  const MDXModule = await import(
-    `../../../../../../articles/${lang}/${slug}/index.mdx`
-  );
+  // Load statically mapped MDX content (works in both Next.js and Vite/Workers)
+  const loadMdx = ARTICLE_MDX_LOADERS[`${lang}/${slug}`];
+  if (!loadMdx) {
+    notFound();
+  }
+  const MDXModule = await loadMdx();
   const MDXContent = MDXModule.default;
 
   return (

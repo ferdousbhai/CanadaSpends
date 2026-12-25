@@ -1,0 +1,5 @@
+.next/
+.cloudflare/
+.vinext/
+dist/
+src/lib/generated/

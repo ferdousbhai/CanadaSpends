@@ -11,7 +11,11 @@ const eslintConfig = [
     ignores: [
       ".venv/**",
       ".next/**",
+      ".cloudflare/**",
+      ".vinext/**",
+      "dist/**",
       "node_modules/**",
+      "src/lib/generated/**",
       "**/(main)/spending/**",
       "**/(main)/federal/spending/**",
     ],

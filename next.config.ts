@@ -48,12 +48,14 @@ const nextConfig: NextConfig = {
     },
   },
   webpack: (config) => {
-    config.module.rules.push({
-      test: /\.po$/,
-      use: {
-        loader: "@lingui/loader",
-      },
-    });
+    if (!process.env.VINEXT_USE_VITE_LINGUI) {
+      config.module.rules.push({
+        test: /\.po$/,
+        use: {
+          loader: "@lingui/loader",
+        },
+      });
+    }
 
     return config;
   },

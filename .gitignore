@@ -62,3 +62,6 @@ bun.lock
 AGENTS.md
 Dockerfile
 docker-compose.yml
+/dist/
+.vinext/
+.cloudflare/

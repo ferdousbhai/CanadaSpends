@@ -51,8 +51,17 @@ import {
   SelectValue,
 } from "@/components/select";
 
+const TypesenseAdapterCtor =
+  typeof TypesenseInstantSearchAdapter === "function"
+    ? TypesenseInstantSearchAdapter
+    : (
+        TypesenseInstantSearchAdapter as unknown as {
+          default: typeof TypesenseInstantSearchAdapter;
+        }
+      ).default;
+
 // Define adapter, client, and index name outside components and export needed constants
-const typesenseAdapter = new TypesenseInstantSearchAdapter({
+const typesenseAdapter = new TypesenseAdapterCtor({
   server: {
     apiKey: "YpZamILESYThUVYZZ87dIBuJorHtRPfa",
     nodes: [

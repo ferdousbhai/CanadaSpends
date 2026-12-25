@@ -1,32 +1,36 @@
 #!/usr/bin/env tsx
 /**
- * Generate static build-time data
- * Scans data/ and articles/ to pre-compute jurisdiction structure, municipality display names,
- * and sitemap file modification times.
+ * Generate static build-time data and Workers-safe bundled content.
+ * Scans data/, articles/, public/site.webmanifest, and OG font/logo assets to emit:
+ *  - data/static-data.json (directory structure + sitemap file mtimes)
+ *  - src/lib/generated/content-bundle.json (all runtime budget JSONs + articles + manifest)
+ *  - src/lib/generated/og-assets.ts (base64-encoded OG fonts and SVG logo)
+ *  - src/lib/generated/article-mdx.ts (static import map for MDX article entries)
  */
 
 import fs from "fs";
 import path from "path";
-import { getArticleSlugs } from "../src/lib/articles";
+import matter from "gray-matter";
 import { locales } from "../src/locales";
 
 const projectRoot = process.cwd();
 const dataDir = path.join(projectRoot, "data");
 const articlesDir = path.join(projectRoot, "articles");
-const outputPath = path.join(projectRoot, "data", "static-data.json");
+const staticDataOutputPath = path.join(projectRoot, "data", "static-data.json");
+const generatedDir = path.join(projectRoot, "src", "lib", "generated");
 
 function toRelativePath(absolutePath: string): string {
-  return path.relative(projectRoot, absolutePath);
+  return path.relative(projectRoot, absolutePath).replace(/\\/g, "/");
 }
 
 interface StaticData {
-  fileStats: Record<string, string | null>; // file path -> ISO date string or null
+  fileStats: Record<string, string | null>;
   structure: {
     provincial: Record<
       string,
       {
         years: string[];
-        departmentsByYear: Record<string, string[]>; // year -> department slugs
+        departmentsByYear: Record<string, string[]>;
       }
     >;
     municipal: Record<
@@ -36,17 +40,42 @@ interface StaticData {
         {
           name: string;
           years: string[];
-          departmentsByYear: Record<string, string[]>; // year -> department slugs
+          departmentsByYear: Record<string, string[]>;
         }
       >
-    >; // province -> municipality -> data
-    articles: Record<string, string[]>; // lang -> article slugs
+    >;
+    articles: Record<string, string[]>;
   };
 }
 
-/**
- * List immediate subdirectory names inside a directory, sorted alphabetically.
- */
+interface BundledJurisdiction {
+  level: "provincial" | "municipal";
+  province: string;
+  slug: string;
+  year: string;
+  dirPath: string;
+  summary: Record<string, unknown>;
+  sankey: Record<string, unknown>;
+  departments: Record<string, Record<string, unknown>>;
+}
+
+interface BundledArticleEntry {
+  slug: string;
+  lang: string;
+  metadata: Record<string, unknown>;
+  content: string;
+}
+
+interface ContentBundle {
+  staticData: StaticData;
+  jurisdictions: Record<string, BundledJurisdiction>;
+  articles: {
+    authors: Record<string, Record<string, unknown>>;
+    byLang: Record<string, Record<string, BundledArticleEntry>>;
+  };
+  webmanifest: Record<string, unknown>;
+}
+
 function listSubdirectories(dirPath: string): string[] {
   if (!fs.existsSync(dirPath)) {
     return [];
@@ -61,11 +90,6 @@ function listSubdirectories(dirPath: string): string[] {
     .sort();
 }
 
-/**
- * Get all available years for a jurisdiction directory.
- * @param jurisdictionPath - Path to the jurisdiction directory
- * @returns Array of year strings, sorted descending (latest first)
- */
 function getAvailableYears(jurisdictionPath: string): string[] {
   if (!fs.existsSync(jurisdictionPath)) {
     return [];
@@ -77,12 +101,12 @@ function getAvailableYears(jurisdictionPath: string): string[] {
       const fullPath = path.join(jurisdictionPath, entry);
       return (
         fs.statSync(fullPath).isDirectory() &&
-        /^\d{4}$/.test(entry) && // Matches 4-digit year folders
-        fs.existsSync(path.join(fullPath, "summary.json")) // Must have summary.json
+        /^\d{4}$/.test(entry) &&
+        fs.existsSync(path.join(fullPath, "summary.json"))
       );
     })
     .map((year) => parseInt(year, 10))
-    .sort((a, b) => b - a); // Sort descending (latest first)
+    .sort((a, b) => b - a);
 
   return yearFolders.map((year) => year.toString());
 }
@@ -94,31 +118,40 @@ function getFileLastModified(filePath: string): string | null {
       return stats.mtime.toISOString();
     }
   } catch {
-    // File doesn't exist or can't be accessed
+    // Ignore unreadable files
   }
   return null;
 }
 
-function readJurisdictionName(summaryPath: string, fallback: string): string {
+function readJsonFile<T>(filePath: string): T | null {
   try {
-    const summaryData = JSON.parse(fs.readFileSync(summaryPath, "utf8")) as {
-      name?: string;
-    };
-    return summaryData.name || fallback;
+    if (!fs.existsSync(filePath)) return null;
+    return JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
   } catch {
-    return fallback;
+    return null;
   }
 }
 
-function generateStaticData(): StaticData {
+function scanArticleSlugs(lang: string): string[] {
+  const langDir = path.join(articlesDir, lang);
+  if (!fs.existsSync(langDir)) {
+    return [];
+  }
+  return listSubdirectories(langDir).filter((slug) =>
+    fs.existsSync(path.join(langDir, slug, "index.mdx")),
+  );
+}
+
+function generateAll(): ContentBundle {
   const fileStats: Record<string, string | null> = {};
   const structure: StaticData["structure"] = {
     provincial: {},
     municipal: {},
     articles: {},
   };
+  const jurisdictions: Record<string, BundledJurisdiction> = {};
 
-  // Provincial pages (discovered directly from filesystem)
+  // Provincial jurisdictions
   const provincialDir = path.join(dataDir, "provincial");
   const provinces = listSubdirectories(provincialDir);
   for (const province of provinces) {
@@ -128,7 +161,6 @@ function generateStaticData(): StaticData {
 
     const departmentsByYear: Record<string, string[]> = {};
 
-    // Latest year summary.json (for non-year pages)
     const latestYear = years[0];
     if (latestYear) {
       const latestYearPath = path.join(
@@ -140,16 +172,20 @@ function generateStaticData(): StaticData {
         getFileLastModified(latestYearPath);
     }
 
-    // Year-specific summary.json files and departments
     for (const year of years) {
-      const yearSummaryPath = path.join(provincialPath, year, "summary.json");
+      const yearDataPath = path.join(provincialPath, year);
+      const yearSummaryPath = path.join(yearDataPath, "summary.json");
+      const yearSankeyPath = path.join(yearDataPath, "sankey.json");
       fileStats[toRelativePath(yearSummaryPath)] =
         getFileLastModified(yearSummaryPath);
 
-      // Department files
-      const yearDataPath = path.join(provincialPath, year);
+      const summary = readJsonFile<Record<string, unknown>>(yearSummaryPath);
+      const sankey = readJsonFile<Record<string, unknown>>(yearSankeyPath);
+
       const departmentsDir = path.join(yearDataPath, "departments");
       const departments: string[] = [];
+      const bundledDepartments: Record<string, Record<string, unknown>> = {};
+
       if (fs.existsSync(departmentsDir)) {
         const departmentFiles = fs
           .readdirSync(departmentsDir)
@@ -165,9 +201,27 @@ function generateStaticData(): StaticData {
           );
           fileStats[toRelativePath(departmentPath)] =
             getFileLastModified(departmentPath);
+          const deptJson =
+            readJsonFile<Record<string, unknown>>(departmentPath);
+          if (deptJson) {
+            bundledDepartments[department] = deptJson;
+          }
         }
       }
       departmentsByYear[year] = departments;
+
+      if (summary && sankey) {
+        jurisdictions[`provincial/${province}/${year}`] = {
+          level: "provincial",
+          province,
+          slug: province,
+          year,
+          dirPath: toRelativePath(yearDataPath),
+          summary,
+          sankey,
+          departments: bundledDepartments,
+        };
+      }
     }
 
     structure.provincial[province] = {
@@ -176,7 +230,7 @@ function generateStaticData(): StaticData {
     };
   }
 
-  // Municipal pages (discovered directly from filesystem)
+  // Municipal jurisdictions
   const municipalDir = path.join(dataDir, "municipal");
   const municipalProvinces = listSubdirectories(municipalDir);
   for (const province of municipalProvinces) {
@@ -193,8 +247,6 @@ function generateStaticData(): StaticData {
       }
 
       const departmentsByYear: Record<string, string[]> = {};
-
-      // Latest year summary.json (for non-year pages & display name)
       const latestYear = years[0];
       const latestYearSummaryPath = path.join(
         municipalPath,
@@ -204,21 +256,25 @@ function generateStaticData(): StaticData {
       fileStats[toRelativePath(latestYearSummaryPath)] = getFileLastModified(
         latestYearSummaryPath,
       );
-      const displayName = readJurisdictionName(
+      const latestSummary = readJsonFile<{ name?: string }>(
         latestYearSummaryPath,
-        municipalitySlug,
       );
+      const displayName = latestSummary?.name || municipalitySlug;
 
-      // Year-specific summary.json files and departments
       for (const year of years) {
-        const yearSummaryPath = path.join(municipalPath, year, "summary.json");
+        const yearDataPath = path.join(municipalPath, year);
+        const yearSummaryPath = path.join(yearDataPath, "summary.json");
+        const yearSankeyPath = path.join(yearDataPath, "sankey.json");
         fileStats[toRelativePath(yearSummaryPath)] =
           getFileLastModified(yearSummaryPath);
 
-        // Department files
-        const yearDataPath = path.join(municipalPath, year);
+        const summary = readJsonFile<Record<string, unknown>>(yearSummaryPath);
+        const sankey = readJsonFile<Record<string, unknown>>(yearSankeyPath);
+
         const departmentsDir = path.join(yearDataPath, "departments");
         const departments: string[] = [];
+        const bundledDepartments: Record<string, Record<string, unknown>> = {};
+
         if (fs.existsSync(departmentsDir)) {
           const departmentFiles = fs
             .readdirSync(departmentsDir)
@@ -234,9 +290,27 @@ function generateStaticData(): StaticData {
             );
             fileStats[toRelativePath(departmentPath)] =
               getFileLastModified(departmentPath);
+            const deptJson =
+              readJsonFile<Record<string, unknown>>(departmentPath);
+            if (deptJson) {
+              bundledDepartments[department] = deptJson;
+            }
           }
         }
         departmentsByYear[year] = departments;
+
+        if (summary && sankey) {
+          jurisdictions[`municipal/${province}/${municipalitySlug}/${year}`] = {
+            level: "municipal",
+            province,
+            slug: municipalitySlug,
+            year,
+            dirPath: toRelativePath(yearDataPath),
+            summary,
+            sankey,
+            departments: bundledDepartments,
+          };
+        }
       }
 
       structure.municipal[province][municipalitySlug] = {
@@ -247,49 +321,152 @@ function generateStaticData(): StaticData {
     }
   }
 
-  // Article pages
+  // Articles
+  const authors =
+    readJsonFile<Record<string, Record<string, unknown>>>(
+      path.join(articlesDir, "authors.json"),
+    ) ?? {};
+  const byLang: Record<string, Record<string, BundledArticleEntry>> = {};
+
   for (const lang of locales) {
-    const articleSlugs = getArticleSlugs(lang);
+    const articleSlugs = scanArticleSlugs(lang);
     structure.articles[lang] = articleSlugs;
+    byLang[lang] = {};
+
     for (const slug of articleSlugs) {
-      const articleMetadataPath = path.join(
-        articlesDir,
-        lang,
-        slug,
-        "metadata.json",
-      );
-      fileStats[toRelativePath(articleMetadataPath)] =
-        getFileLastModified(articleMetadataPath);
+      const articleDir = path.join(articlesDir, lang, slug);
+      const mdxPath = path.join(articleDir, "index.mdx");
+      const metadataPath = path.join(articleDir, "metadata.json");
+      fileStats[toRelativePath(metadataPath)] =
+        getFileLastModified(metadataPath);
+
+      const metadata = readJsonFile<Record<string, unknown>>(metadataPath);
+      if (metadata && fs.existsSync(mdxPath)) {
+        const rawMdx = fs.readFileSync(mdxPath, "utf8");
+        const { content } = matter(rawMdx);
+        byLang[lang][slug] = {
+          slug,
+          lang,
+          metadata,
+          content,
+        };
+      }
     }
   }
 
+  // Web manifest
+  const webmanifest =
+    readJsonFile<Record<string, unknown>>(
+      path.join(projectRoot, "public", "site.webmanifest"),
+    ) ?? {};
+
   return {
-    fileStats,
-    structure,
+    staticData: {
+      fileStats,
+      structure,
+    },
+    jurisdictions,
+    articles: {
+      authors,
+      byLang,
+    },
+    webmanifest,
   };
 }
 
-// Generate static data and write to file
-console.log("Generating static build-time data...");
-const staticData = generateStaticData();
+function generateOgAssetsModule(): string {
+  const displayB64 = fs
+    .readFileSync(path.join(projectRoot, "src/assets/fonts/soehne-kraftig.ttf"))
+    .toString("base64");
+  const serifB64 = fs
+    .readFileSync(
+      path.join(projectRoot, "src/assets/fonts/financier-text-regular.ttf"),
+    )
+    .toString("base64");
+  const monoB64 = fs
+    .readFileSync(
+      path.join(
+        projectRoot,
+        "src/assets/fonts/founders-grotesk-mono-regular.ttf",
+      ),
+    )
+    .toString("base64");
+  const logoB64 = fs
+    .readFileSync(
+      path.join(projectRoot, "src/components/MainLayout/logo-full.svg"),
+    )
+    .toString("base64");
 
-// Add disclaimer as first property
-const outputData = {
+  return [
+    "// AUTO-GENERATED BY scripts/generate-statics.ts — DO NOT EDIT",
+    `export const DISPLAY_FONT_BASE64 = ${JSON.stringify(displayB64)};`,
+    `export const SERIF_FONT_BASE64 = ${JSON.stringify(serifB64)};`,
+    `export const MONO_FONT_BASE64 = ${JSON.stringify(monoB64)};`,
+    `export const LOGO_SVG_DATA_URL = ${JSON.stringify(`data:image/svg+xml;base64,${logoB64}`)};`,
+    "",
+  ].join("\n");
+}
+
+function generateArticleMdxModule(
+  articlesByLang: Record<string, Record<string, BundledArticleEntry>>,
+): string {
+  const entries: string[] = [];
+  for (const lang of Object.keys(articlesByLang).sort()) {
+    for (const slug of Object.keys(articlesByLang[lang]).sort()) {
+      const key = `${lang}/${slug}`;
+      entries.push(
+        `  ${JSON.stringify(key)}: () => import(${JSON.stringify(`../../../articles/${lang}/${slug}/index.mdx`)}),`,
+      );
+    }
+  }
+
+  return [
+    "// AUTO-GENERATED BY scripts/generate-statics.ts — DO NOT EDIT",
+    'import type { ComponentType } from "react";',
+    "",
+    "type MdxModule = { default: ComponentType<{ components?: Record<string, unknown> }> };",
+    "",
+    "export const ARTICLE_MDX_LOADERS: Record<string, () => Promise<MdxModule>> = {",
+    ...entries,
+    "};",
+    "",
+  ].join("\n");
+}
+
+console.log("Generating static build-time data and Workers content bundle...");
+const bundle = generateAll();
+
+const staticDataOutput = {
   _disclaimer:
     "⚠️ AUTO-GENERATED FILE - DO NOT EDIT MANUALLY ⚠️\n" +
     "This file is automatically generated by scripts/generate-statics.ts during the build process.\n" +
     "Any manual changes will be overwritten. To modify this data, update the source files and rebuild.",
-  ...staticData,
+  ...bundle.staticData,
 };
 
-// Ensure data directory exists
-const dataDirPath = path.join(process.cwd(), "data");
-if (!fs.existsSync(dataDirPath)) {
-  fs.mkdirSync(dataDirPath, { recursive: true });
-}
+fs.mkdirSync(dataDir, { recursive: true });
+fs.mkdirSync(generatedDir, { recursive: true });
 
-fs.writeFileSync(outputPath, JSON.stringify(outputData, null, 2));
-console.log(
-  `✓ Generated static data: ${Object.keys(staticData.fileStats).length} file stats, ${Object.keys(staticData.structure.provincial).length} provinces, ${Object.values(staticData.structure.municipal).flatMap((p) => Object.keys(p)).length} municipalities`,
+fs.writeFileSync(
+  staticDataOutputPath,
+  JSON.stringify(staticDataOutput, null, 2),
 );
-console.log(`  Output: ${outputPath}`);
+fs.writeFileSync(
+  path.join(generatedDir, "content-bundle.json"),
+  JSON.stringify(bundle),
+);
+fs.writeFileSync(
+  path.join(generatedDir, "og-assets.ts"),
+  generateOgAssetsModule(),
+);
+fs.writeFileSync(
+  path.join(generatedDir, "article-mdx.ts"),
+  generateArticleMdxModule(bundle.articles.byLang),
+);
+
+const bundleBytes = fs.statSync(
+  path.join(generatedDir, "content-bundle.json"),
+).size;
+console.log(
+  `✓ Generated static data (${Object.keys(bundle.staticData.fileStats).length} file stats, ${Object.keys(bundle.staticData.structure.provincial).length} provinces, ${Object.values(bundle.staticData.structure.municipal).flatMap((p) => Object.keys(p)).length} municipalities) + content-bundle.json (${(bundleBytes / 1024).toFixed(1)} KB)`,
+);

@@ -1,5 +1,4 @@
-import fs from "fs";
-import path from "path";
+import contentBundle from "../generated/content-bundle.json";
 import {
   BudgetSankeyInput,
   BudgetSummaryInput,
@@ -11,8 +10,6 @@ import {
   validateJurisdictionBudget,
 } from "./schema";
 
-const DATA_DIR = path.join(process.cwd(), "data");
-
 interface RawJurisdictionEntry {
   level: JurisdictionLevel;
   province: string;
@@ -22,6 +19,12 @@ interface RawJurisdictionEntry {
   summary: BudgetSummaryInput;
   sankey: BudgetSankeyInput;
 }
+
+const bundledJurisdictions = (
+  contentBundle as unknown as {
+    jurisdictions: Record<string, RawJurisdictionEntry>;
+  }
+).jurisdictions;
 
 let cachedJurisdictions: NormalizedJurisdiction[] | null = null;
 let cachedRawEntries: RawJurisdictionEntry[] | null = null;
@@ -107,87 +110,25 @@ export function getFederalBudgetSnapshot(): NormalizedJurisdiction {
   });
 }
 
-function readJson<T>(filePath: string): T | null {
-  try {
-    return JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
-  } catch {
-    return null;
-  }
-}
-
-function isYearDir(name: string): boolean {
-  return /^\d{4}$/.test(name);
-}
-
 function discoverRawJurisdictions(): RawJurisdictionEntry[] {
   if (cachedRawEntries) return cachedRawEntries;
 
-  const entries: RawJurisdictionEntry[] = [];
+  cachedRawEntries = Object.keys(bundledJurisdictions)
+    .sort()
+    .map((key) => {
+      const entry = bundledJurisdictions[key];
+      return {
+        level: entry.level,
+        province: entry.province,
+        slug: entry.slug,
+        year: entry.year,
+        dirPath: entry.dirPath,
+        summary: entry.summary,
+        sankey: entry.sankey,
+      };
+    });
 
-  // 1. Provincial: data/provincial/{province}/{year}
-  const provincialRoot = path.join(DATA_DIR, "provincial");
-  if (fs.existsSync(provincialRoot)) {
-    for (const province of fs.readdirSync(provincialRoot).sort()) {
-      const provDir = path.join(provincialRoot, province);
-      if (!fs.statSync(provDir).isDirectory()) continue;
-      for (const year of fs.readdirSync(provDir).filter(isYearDir).sort()) {
-        const yearDir = path.join(provDir, year);
-        const summaryPath = path.join(yearDir, "summary.json");
-        const sankeyPath = path.join(yearDir, "sankey.json");
-        if (!fs.existsSync(summaryPath) || !fs.existsSync(sankeyPath)) continue;
-        const summary = readJson<BudgetSummaryInput>(summaryPath);
-        const sankey = readJson<BudgetSankeyInput>(sankeyPath);
-        if (summary && sankey) {
-          entries.push({
-            level: "provincial",
-            province,
-            slug: province,
-            year,
-            dirPath: path.relative(process.cwd(), yearDir),
-            summary,
-            sankey,
-          });
-        }
-      }
-    }
-  }
-
-  // 2. Municipal: data/municipal/{province}/{municipality}/{year}
-  const municipalRoot = path.join(DATA_DIR, "municipal");
-  if (fs.existsSync(municipalRoot)) {
-    for (const province of fs.readdirSync(municipalRoot).sort()) {
-      const provDir = path.join(municipalRoot, province);
-      if (!fs.statSync(provDir).isDirectory()) continue;
-      for (const city of fs.readdirSync(provDir).sort()) {
-        const cityDir = path.join(provDir, city);
-        if (!fs.statSync(cityDir).isDirectory()) continue;
-        for (const year of fs.readdirSync(cityDir).filter(isYearDir).sort()) {
-          const yearDir = path.join(cityDir, year);
-          const summaryPath = path.join(yearDir, "summary.json");
-          const sankeyPath = path.join(yearDir, "sankey.json");
-          if (!fs.existsSync(summaryPath) || !fs.existsSync(sankeyPath)) {
-            continue;
-          }
-          const summary = readJson<BudgetSummaryInput>(summaryPath);
-          const sankey = readJson<BudgetSankeyInput>(sankeyPath);
-          if (summary && sankey) {
-            entries.push({
-              level: "municipal",
-              province,
-              slug: city,
-              year,
-              dirPath: path.relative(process.cwd(), yearDir),
-              summary,
-              sankey,
-            });
-          }
-        }
-      }
-    }
-  }
-
-  cachedRawEntries = entries;
-  return entries;
+  return cachedRawEntries;
 }
 
 export function loadAllJurisdictions(options?: {

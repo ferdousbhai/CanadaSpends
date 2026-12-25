@@ -1,5 +1,5 @@
 /** @type {import('@lingui/conf').LinguiConfig} */
-module.exports = {
+const config = {
   locales: ["en", "fr"],
   sourceLocale: "en",
   fallbackLocales: {
@@ -12,3 +12,5 @@ module.exports = {
     },
   ],
 };
+
+export default config;
