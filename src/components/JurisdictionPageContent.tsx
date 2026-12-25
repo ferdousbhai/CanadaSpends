@@ -10,11 +10,17 @@ import {
   Section,
 } from "@/components/Layout";
 import { JurisdictionSankey } from "@/components/Sankey/JurisdictionSankey";
+import { ShareToolkit } from "@/components/ShareToolkit";
 import { Tooltip } from "@/components/Tooltip";
 import { Jurisdiction, Department } from "@/lib/jurisdictions";
 import { SankeyData } from "@/components/Sankey/SankeyChartD3";
 import { translateDataLabel } from "@/lib/dataLabels";
 import { formatBudgetAmount, formatCount, formatPerPerson } from "@/lib/format";
+import {
+  budgetCardImagePath,
+  budgetEmbedPath,
+  formatBudgetCitation,
+} from "@/lib/share";
 import { localizedPath } from "@/lib/utils";
 import { Trans } from "@lingui/react/macro";
 
@@ -347,6 +353,33 @@ export function JurisdictionPageContent({
     });
   }
 
+  const jurisdictionId = basePath.replace(/^\/(?:en|fr)\//, "");
+  const primarySources =
+    jurisdiction.sources && jurisdiction.sources.length > 0
+      ? jurisdiction.sources
+      : jurisdiction.source
+        ? [
+            {
+              label: `${jurisdiction.name} (${jurisdiction.financialYear})`,
+              url: jurisdiction.source,
+            },
+          ]
+        : [];
+  const citationBody = formatBudgetCitation(
+    {
+      name: jurisdiction.name,
+      financialYear: jurisdiction.financialYear,
+      spendingBillions: totalSpending,
+      revenueBillions: totalRevenue,
+      surplusDeficitBillions: budgetBalance,
+      perCapitaSpendingCad: perCapitaSpending,
+      sourceUrl: jurisdiction.source,
+      sources: primarySources,
+    },
+    "",
+    lang,
+  );
+
   return (
     <Page>
       <PageContent>
@@ -354,6 +387,18 @@ export function JurisdictionPageContent({
           <H1>
             <Trans>{displayName} Government Spending</Trans>
           </H1>
+          <ShareToolkit
+            className="mt-4"
+            compact
+            sharePath={basePath}
+            pngPath={budgetCardImagePath(jurisdictionId, lang, {
+              download: true,
+            })}
+            embedPath={budgetEmbedPath(jurisdictionId, lang)}
+            embedTitle={`${displayName} (${jurisdiction.financialYear}) | Canada Spends`}
+            embedHeight={470}
+            citationBody={citationBody}
+          />
         </Section>
         <Section>
           <H2>

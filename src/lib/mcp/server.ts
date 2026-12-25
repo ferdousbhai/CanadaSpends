@@ -1,6 +1,8 @@
 import {
   API_SOURCE,
+  buildCompareShareLinks,
   buildComparisonMatrix,
+  enrichAnomalyShareLinks,
   executeFederalSearch,
   getAvailableYearsForJurisdiction,
   normalizeSlugParam,
@@ -731,6 +733,7 @@ async function executeToolCall(
         };
       }
 
+      const shareLinks = buildCompareShareLinks(comparison);
       return {
         ok: true,
         result: makeToolResult({
@@ -739,6 +742,7 @@ async function executeToolCall(
           count: comparison.matrix.length,
           comparedIds: comparison.comparedIds,
           unresolvedIds: comparison.unresolvedIds,
+          ...shareLinks,
           peerStats: comparison.peerStats,
           matrix: comparison.matrix,
         }),
@@ -955,17 +959,19 @@ async function executeToolCall(
           limit: limit.value ?? 25,
         });
 
+        const leads = brief.leads.map((lead) => enrichAnomalyShareLinks(lead));
         return {
           ok: true,
           result: makeToolResult({
             source: API_SOURCE,
             generatedAt: brief.generatedAt,
-            count: brief.leads.length,
+            count: leads.length,
             totalLeads: brief.totalLeads,
             macroLeadsCount: brief.macroLeadsCount,
             granularLeadsCount: brief.granularLeadsCount,
             jurisdictionsAnalyzed: brief.jurisdictionsAnalyzed,
-            leads: brief.leads,
+            feedUrl: `${BASE_URL}/feeds/outliers.xml`,
+            leads,
           }),
         };
       } catch (err) {

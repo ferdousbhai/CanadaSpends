@@ -16,6 +16,7 @@ import {
 } from "@/components/Layout";
 import NoSSR from "@/components/NoSSR";
 import { Sankey } from "@/components/Sankey";
+import { ShareToolkit } from "@/components/ShareToolkit";
 import { Trans, useLingui } from "@lingui/react/macro";
 import {
   formatBudgetAmount,
@@ -23,6 +24,7 @@ import {
   formatPerPerson,
   formatShare,
 } from "@/lib/format";
+import { budgetCardImagePath, budgetEmbedPath } from "@/lib/share";
 import { localizedPath } from "@/lib/utils";
 
 const StatBox = ({
@@ -122,6 +124,11 @@ export function SpendingPageContent({
   locale,
 }: SpendingPageContentProps) {
   const { t, i18n } = useLingui();
+  const activeLang = locale ?? i18n.locale;
+  const federalCitationBody =
+    activeLang === "fr"
+      ? `Gouvernement du Canada (2023-24) : 513,94 G$ de dépenses, déficit de 54,41 G$.\nSource: Comptes publics du Canada 2024: https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2024.html`
+      : `Government of Canada (FY 2023-24): $513.94B spent, $54.41B deficit.\nSource: Public Accounts of Canada 2024: https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2024.html`;
   return (
     <Page>
       <PageContent>
@@ -129,6 +136,18 @@ export function SpendingPageContent({
           <H1>
             <Trans>Government Spending</Trans>
           </H1>
+          <ShareToolkit
+            className="mt-4"
+            compact
+            sharePath={localizedPath("/federal/spending", activeLang)}
+            pngPath={budgetCardImagePath("federal/canada/2024", activeLang, {
+              download: true,
+            })}
+            embedPath={budgetEmbedPath("federal/canada/2024", activeLang)}
+            embedTitle={t`Federal Government Spending | Canada Spends`}
+            embedHeight={470}
+            citationBody={federalCitationBody}
+          />
         </Section>
         <Section>
           <H2>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import Link from "next/link";
 import {
@@ -12,6 +12,7 @@ import {
   Copy,
   Download,
 } from "lucide-react";
+import { ShareToolkit } from "@/components/ShareToolkit";
 import { NormalizedJurisdiction } from "@/lib/budgets/schema";
 import { useDataLabels } from "@/lib/dataLabels";
 import {
@@ -21,17 +22,19 @@ import {
   formatShare,
 } from "@/lib/format";
 import { cleanFlowName } from "@/lib/home/budgetView";
+import {
+  compareCardImagePath,
+  compareEmbedPath,
+  comparePagePath,
+  formatCompareCitation,
+  type CompareMetricKey,
+  type CompareScope,
+  type CompareUrlState,
+} from "@/lib/share";
 import { cn, localizedPath } from "@/lib/utils";
 import { Button } from "@/components/button";
 
-type CompareScope = "provincial" | "municipal";
-
-type MetricKey =
-  | "perCapitaSpendingCad"
-  | "spendingBillions"
-  | "surplusDeficitBillions"
-  | "debtInterestShareOfRevenuePct"
-  | "propertyTaxPerCapitaCad";
+type MetricKey = CompareMetricKey;
 
 type SortColumn =
   | "name"
@@ -47,6 +50,7 @@ type SortColumn =
 interface CompareDashboardProps {
   jurisdictions: NormalizedJurisdiction[];
   lang: string;
+  initialState?: CompareUrlState;
 }
 
 function median(values: number[]): number | null {
@@ -70,6 +74,7 @@ function escapeCsvCell(value: unknown): string {
 export function CompareDashboard({
   jurisdictions,
   lang,
+  initialState,
 }: CompareDashboardProps) {
   const { t } = useLingui();
   const label = useDataLabels();
@@ -119,9 +124,11 @@ export function CompareDashboard({
     [jurisdictions],
   );
 
-  const [scope, setScope] = useState<CompareScope>("provincial");
+  const [scope, setScope] = useState<CompareScope>(
+    initialState?.scope ?? "provincial",
+  );
   const [chartMetric, setChartMetric] = useState<MetricKey>(
-    "perCapitaSpendingCad",
+    initialState?.metric ?? "perCapitaSpendingCad",
   );
   const [sortCol, setSortCol] = useState<SortColumn>("perCapitaSpendingCad");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
@@ -129,18 +136,62 @@ export function CompareDashboard({
 
   const activeList = scope === "provincial" ? provinces : municipalities;
 
+  const initialProvA =
+    initialState?.scope === "provincial" &&
+    initialState.a &&
+    provinces.some((p) => p.id === initialState.a)
+      ? initialState.a
+      : (provinces[0]?.id ?? "");
+  const initialProvB =
+    initialState?.scope === "provincial" &&
+    initialState.b &&
+    provinces.some((p) => p.id === initialState.b)
+      ? initialState.b
+      : (provinces[1]?.id ?? provinces[0]?.id ?? "");
+  const initialMuniA =
+    initialState?.scope === "municipal" &&
+    initialState.a &&
+    municipalities.some((m) => m.id === initialState.a)
+      ? initialState.a
+      : (municipalities[0]?.id ?? "");
+  const initialMuniB =
+    initialState?.scope === "municipal" &&
+    initialState.b &&
+    municipalities.some((m) => m.id === initialState.b)
+      ? initialState.b
+      : (municipalities[1]?.id ?? municipalities[0]?.id ?? "");
+
   const [pairByScope, setPairByScope] = useState<
     Record<CompareScope, [string, string]>
   >({
-    provincial: [
-      provinces[0]?.id ?? "",
-      provinces[1]?.id ?? provinces[0]?.id ?? "",
-    ],
-    municipal: [
-      municipalities[0]?.id ?? "",
-      municipalities[1]?.id ?? municipalities[0]?.id ?? "",
-    ],
+    provincial: [initialProvA, initialProvB],
+    municipal: [initialMuniA, initialMuniB],
   });
+
+  const [selectedAId, selectedBId] = pairByScope[scope];
+  const jurisdictionA =
+    activeList.find((j) => j.id === selectedAId) ?? activeList[0] ?? null;
+  const jurisdictionB =
+    activeList.find((j) => j.id === selectedBId) ??
+    activeList[1] ??
+    activeList[0] ??
+    null;
+
+  useEffect(() => {
+    const nextPath = comparePagePath(
+      {
+        scope,
+        metric: chartMetric,
+        a: jurisdictionA?.id,
+        b: jurisdictionB?.id,
+      },
+      lang,
+    );
+    const current = `${window.location.pathname}${window.location.search}`;
+    if (nextPath !== current) {
+      window.history.replaceState(null, "", nextPath);
+    }
+  }, [scope, chartMetric, jurisdictionA?.id, jurisdictionB?.id, lang]);
 
   const handleScopeChange = (next: CompareScope) => {
     setScope(next);
@@ -247,14 +298,28 @@ export function CompareDashboard({
     return formatPct(value);
   };
 
-  const [selectedAId, selectedBId] = pairByScope[scope];
-  const jurisdictionA =
-    activeList.find((j) => j.id === selectedAId) ?? activeList[0] ?? null;
-  const jurisdictionB =
-    activeList.find((j) => j.id === selectedBId) ??
-    activeList[1] ??
-    activeList[0] ??
-    null;
+  const rankState: CompareUrlState = {
+    scope,
+    metric: chartMetric,
+    view: "rank",
+  };
+  const head2HeadState: CompareUrlState = {
+    scope,
+    metric: chartMetric,
+    a: jurisdictionA?.id,
+    b: jurisdictionB?.id,
+    view: "head2head",
+  };
+  const activeMetricLabel =
+    metricTabs.find((tab) => tab.key === chartMetric)?.label ?? "";
+  const rankLeader = barData.items.find((i) => i.value !== null);
+  const rankCitationBody = rankLeader
+    ? `${activeMetricLabel} (${scope === "provincial" ? t`Provinces` : t`Cities`}): ${label(rankLeader.jurisdiction.name)} ${formatMetricValue(chartMetric, rankLeader.value)}${barData.peerMedian !== null ? ` (${t`Median`} ${formatMetricValue(chartMetric, barData.peerMedian)})` : ""}.`
+    : `${activeMetricLabel} (${scope === "provincial" ? t`Provinces` : t`Cities`}).`;
+  const pairCitationBody =
+    jurisdictionA && jurisdictionB
+      ? formatCompareCitation(jurisdictionA, jurisdictionB, "", lang)
+      : "";
 
   const handleDownloadCsv = () => {
     const headers =
@@ -548,6 +613,17 @@ export function CompareDashboard({
             );
           })}
         </div>
+
+        <ShareToolkit
+          className="mt-6"
+          compact
+          sharePath={comparePagePath(rankState, lang)}
+          pngPath={compareCardImagePath(rankState, lang, { download: true })}
+          embedPath={compareEmbedPath(rankState, lang)}
+          embedTitle={`${activeMetricLabel} | Canada Spends`}
+          embedHeight={scope === "municipal" ? 450 : 410}
+          citationBody={rankCitationBody}
+        />
       </div>
 
       {/* Sortable comparison table */}
@@ -961,6 +1037,18 @@ export function CompareDashboard({
               </div>
             ))}
           </div>
+          <ShareToolkit
+            className="mt-6"
+            compact
+            sharePath={comparePagePath(head2HeadState, lang)}
+            pngPath={compareCardImagePath(head2HeadState, lang, {
+              download: true,
+            })}
+            embedPath={compareEmbedPath(head2HeadState, lang)}
+            embedTitle={`${label(jurisdictionA.name)} vs ${label(jurisdictionB.name)} | Canada Spends`}
+            embedHeight={390}
+            citationBody={pairCitationBody}
+          />
         </div>
       )}
 

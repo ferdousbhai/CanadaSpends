@@ -1,7 +1,9 @@
 import { NextRequest } from "next/server";
+import { resolveOriginFromRequest } from "@/lib/siteUrl";
 import {
   anomaliesToCsv,
   csvResponse,
+  enrichAnomalyShareLinks,
   errorResponse,
   jsonEnvelope,
   markdownResponse,
@@ -80,12 +82,18 @@ export async function GET(request: NextRequest) {
       return markdownResponse(formatMarkdown(), "canada-spends-anomalies.md");
     }
 
+    const origin = resolveOriginFromRequest(request);
+    const leads = brief.leads.map((lead) =>
+      enrichAnomalyShareLinks(lead, lang, origin),
+    );
+
     return jsonEnvelope(
       {
         totalLeads: brief.totalLeads,
         macroLeadsCount: brief.macroLeadsCount,
         granularLeadsCount: brief.granularLeadsCount,
         jurisdictionsAnalyzed: brief.jurisdictionsAnalyzed,
+        feedUrl: `${origin}/feeds/outliers.xml${lang === "fr" ? "?lang=fr" : ""}`,
         filters: {
           level: levelParsed.value ?? null,
           severity: severityParsed.value ?? null,
@@ -93,9 +101,9 @@ export async function GET(request: NextRequest) {
           includeGranular,
           limit: limitParsed.value,
         },
-        leads: brief.leads,
+        leads,
       },
-      brief.leads.length,
+      leads.length,
     );
   } catch (err) {
     const message =

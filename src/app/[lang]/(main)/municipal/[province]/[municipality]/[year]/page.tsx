@@ -1,5 +1,6 @@
 import { JurisdictionPageContent } from "@/components/JurisdictionPageContent";
 import { initLingui } from "@/initLingui";
+import { translateDataLabel } from "@/lib/dataLabels";
 import {
   getExpandedDepartments,
   getJurisdictionData,
@@ -7,9 +8,61 @@ import {
   getAvailableYearsForJurisdiction,
 } from "@/lib/jurisdictions";
 import { locales } from "@/lib/constants";
+import { budgetCardImagePath } from "@/lib/share";
+import { resolveOriginFromHeaders } from "@/lib/siteUrl";
+import { generateHreflangAlternates } from "@/lib/utils";
+import { useLingui } from "@lingui/react/macro";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 
 export const dynamicParams = false;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{
+    province: string;
+    municipality: string;
+    year: string;
+    lang: string;
+  }>;
+}): Promise<Metadata> {
+  const { province, municipality, year, lang } = await params;
+  initLingui(lang);
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const { t } = useLingui();
+  let rawName = municipality;
+  try {
+    rawName = getJurisdictionData(`${province}/${municipality}`, year)
+      .jurisdiction.name;
+  } catch {
+    // Fallback to slug
+  }
+  const displayName = translateDataLabel(rawName, lang);
+  const origin = resolveOriginFromHeaders(await headers());
+  const title = t`${displayName} Government Spending | Canada Spends`;
+  const ogImage = `${origin}${budgetCardImagePath(`municipal/${province}/${municipality}/${year}`, lang)}`;
+
+  return {
+    title,
+    alternates: generateHreflangAlternates(
+      lang,
+      `/municipal/${province}/${municipality}/${year}`,
+    ),
+    openGraph: {
+      title,
+      siteName: "Canada Spends",
+      type: "website",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      images: [ogImage],
+    },
+  };
+}
 
 export async function generateStaticParams() {
   const municipalitiesByProvince = getMunicipalitiesByProvince();

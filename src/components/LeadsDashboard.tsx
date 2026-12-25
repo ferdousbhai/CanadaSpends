@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import Link from "next/link";
 import {
@@ -14,6 +14,7 @@ import {
   Plus,
   RefreshCw,
 } from "lucide-react";
+import { ShareToolkit } from "@/components/ShareToolkit";
 import {
   AnomalyCategory,
   AnomalySeverity,
@@ -25,6 +26,12 @@ import { BASE_URL } from "@/lib/constants";
 import { formatShare } from "@/lib/format";
 import { cleanSourceLabel } from "@/lib/home/budgetView";
 import { isLikelyReorganization } from "@/lib/home/findings";
+import {
+  formatOutlierCitation,
+  outlierCardImagePath,
+  outlierEmbedPath,
+  outlierSharePath,
+} from "@/lib/share";
 import { cn, localizedPath } from "@/lib/utils";
 import { Button } from "@/components/button";
 
@@ -34,6 +41,10 @@ interface LeadsDashboardProps {
   jurisdictionsAnalyzed: number;
   generatedAt: string;
   lang: string;
+  initialSelectedId?: string;
+  initialLevel?: "all" | JurisdictionLevel;
+  initialSeverity?: "all" | AnomalySeverity;
+  initialCategory?: "all" | AnomalyCategory;
 }
 
 const ALL_CATEGORIES: readonly AnomalyCategory[] = [
@@ -134,6 +145,10 @@ export function LeadsDashboard({
   jurisdictionsAnalyzed,
   generatedAt,
   lang,
+  initialSelectedId,
+  initialLevel = "all",
+  initialSeverity = "all",
+  initialCategory = "all",
 }: LeadsDashboardProps) {
   const { t } = useLingui();
 
@@ -157,15 +172,34 @@ export function LeadsDashboard({
   };
 
   const [levelFilter, setLevelFilter] = useState<"all" | JurisdictionLevel>(
-    "all",
+    initialLevel,
   );
   const [severityFilter, setSeverityFilter] = useState<"all" | AnomalySeverity>(
-    "all",
+    initialSeverity,
   );
   const [categoryFilter, setCategoryFilter] = useState<"all" | AnomalyCategory>(
-    "all",
+    initialCategory &&
+      ALL_CATEGORIES.includes(initialCategory as AnomalyCategory)
+      ? (initialCategory as AnomalyCategory)
+      : "all",
   );
-  const [includeAudit, setIncludeAudit] = useState(false);
+  const [includeAudit, setIncludeAudit] = useState(
+    Boolean(
+      initialSelectedId?.startsWith("data_reconciliation_drift:") ||
+        initialCategory === "data_reconciliation_drift",
+    ),
+  );
+  const [origin, setOrigin] = useState(BASE_URL);
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+    if (initialSelectedId) {
+      const target = document.getElementById(`lead-${initialSelectedId}`);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+  }, [initialSelectedId]);
 
   const [granularLeads, setGranularLeads] = useState<SpendingAnomaly[]>([]);
   const [granularStatus, setGranularStatus] = useState<
@@ -356,17 +390,22 @@ export function LeadsDashboard({
     {
       key: "anomalies",
       title: t`Outliers`,
-      code: `curl -s "${BASE_URL}/api/v1/anomalies?includeGranular=true&limit=20"`,
+      code: `curl -s "${origin}/api/v1/anomalies?includeGranular=true&limit=20"`,
+    },
+    {
+      key: "rss",
+      title: "RSS",
+      code: `${origin}/feeds/outliers.xml${lang === "fr" ? "?lang=fr" : ""}`,
     },
     {
       key: "compare",
       title: t`Budgets`,
-      code: `curl -s "${BASE_URL}/api/v1/jurisdictions?level=provincial&latest=true"`,
+      code: `curl -s "${origin}/api/v1/jurisdictions?level=provincial&latest=true"`,
     },
     {
-      key: "cli",
-      title: t`Command line`,
-      code: `npx tsx scripts/anomalies/report.ts --granular --format markdown --limit 15`,
+      key: "mcp",
+      title: "MCP",
+      code: `${origin}/api/mcp`,
     },
   ];
 
@@ -449,10 +488,7 @@ export function LeadsDashboard({
 
       {showApiDrawer && (
         <div className="mt-6 grid gap-x-10 gap-y-5 lg:grid-cols-2">
-          {[
-            ...apiSnippets,
-            { key: "mcp", title: "MCP", code: `${BASE_URL}/api/mcp` },
-          ].map((item) => (
+          {apiSnippets.map((item) => (
             <div key={item.key} className="min-w-0">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="display text-lg">{item.title}</span>
@@ -574,6 +610,7 @@ export function LeadsDashboard({
               lead={lead}
               lang={lang}
               categoryLabel={categoryLabels[lead.category] ?? lead.category}
+              isSelected={initialSelectedId === lead.id}
             />
           ))}
         </ul>
@@ -586,10 +623,12 @@ function LeadRow({
   lead,
   lang,
   categoryLabel,
+  isSelected,
 }: {
   lead: SpendingAnomaly;
   lang: string;
   categoryLabel: string;
+  isSelected: boolean;
 }) {
   const isShare =
     lead.category === "deficit_pressure" ||
@@ -600,10 +639,18 @@ function LeadRow({
       : isShare
         ? formatShare(lead.metricValue, lang)
         : formatShare(lead.deltaPct, lang, { signed: true });
+  const isMacro = !isGranularCategory(lead.category);
+  const citationBody = formatOutlierCitation(lead, "");
 
   return (
-    <li className="border-b border-border">
-      <details className="group">
+    <li
+      id={`lead-${lead.id}`}
+      className={cn(
+        "border-b border-border",
+        isSelected && "border-l-2 border-l-primary pl-4",
+      )}
+    >
+      <details className="group" open={isSelected}>
         <summary className="grid cursor-pointer list-none items-center gap-x-8 gap-y-1 py-4 hover:bg-linen-50 md:grid-cols-[150px_minmax(0,1fr)_20px] [&::-webkit-details-marker]:hidden">
           <span className="display text-[1.75rem] leading-none whitespace-nowrap">
             {figure}
@@ -656,6 +703,18 @@ function LeadRow({
               </Link>
             )}
           </div>
+          {isMacro && (
+            <ShareToolkit
+              className="pt-2"
+              compact
+              sharePath={outlierSharePath(lead.id, lang)}
+              pngPath={outlierCardImagePath(lead.id, lang, { download: true })}
+              embedPath={outlierEmbedPath(lead.id, lang)}
+              embedTitle={`${lead.headline} | Canada Spends`}
+              embedHeight={340}
+              citationBody={citationBody}
+            />
+          )}
         </div>
       </details>
     </li>

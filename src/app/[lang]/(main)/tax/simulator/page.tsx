@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { useLingui } from "@lingui/react/macro";
 
 import { buildScenarioMetadata } from "@/components/tax-simulator/metadata";
 import { TaxSimulator } from "@/components/tax-simulator/TaxSimulator";
 import { initLingui } from "@/initLingui";
+import { resolveOriginFromHeaders } from "@/lib/siteUrl";
 
 type Props = {
   params: Promise<{ lang: string }>;
@@ -27,6 +29,7 @@ export async function generateMetadata({
     path: "/tax/simulator",
     fallbackTitle: t`Tax Simulator`,
     fallbackDescription: t`Simulate changes to a province's tax rules and compare them with current law and other provinces.`,
+    origin: resolveOriginFromHeaders(await headers()),
   });
 }
 

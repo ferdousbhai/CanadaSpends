@@ -1,9 +1,11 @@
 import { allMessages } from "@/appRouterI18n";
 import { LinguiClientProvider } from "@/components/LinguiClientProvider";
 import { initLingui, PageLangParam } from "@/initLingui";
+import { resolveOriginFromHeaders } from "@/lib/siteUrl";
 import { generateHreflangAlternates } from "@/lib/utils";
 import { locales } from "@/locales";
 import { useLingui } from "@lingui/react/macro";
+import { headers } from "next/headers";
 import { PropsWithChildren } from "react";
 import { Toaster } from "sonner";
 import "./globals.css";
@@ -21,20 +23,42 @@ export async function generateMetadata(
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = useLingui();
+  const origin = resolveOriginFromHeaders(await headers());
+  const defaultOgImage = `${origin}/${lang === "fr" ? "fr" : "en"}/og/budget`;
+  const title = t`Canada Spends: federal, provincial and city budgets`;
+  const description = t`Federal, provincial and city budgets by department and per person, and a search of federal contracts and grants.`;
 
   return {
-    title: t`Canada Spends: federal, provincial and city budgets`,
-    description: t`Federal, provincial and city budgets by department and per person, and a search of federal contracts and grants.`,
-    alternates: generateHreflangAlternates(lang),
+    title,
+    description,
+    alternates: {
+      ...generateHreflangAlternates(lang),
+      types: {
+        "application/rss+xml":
+          lang === "fr"
+            ? `${origin}/feeds/outliers.xml?lang=fr`
+            : `${origin}/feeds/outliers.xml`,
+      },
+    },
     openGraph: {
+      title,
+      description,
+      siteName: "Canada Spends",
+      type: "website",
       images: [
         {
-          url: `https://canadaspends.com/cs-seo-image.png`,
+          url: defaultOgImage,
           width: 1200,
           height: 630,
           alt: "Canada Spends",
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [defaultOgImage],
     },
     icons: [
       {

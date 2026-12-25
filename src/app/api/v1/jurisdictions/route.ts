@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { loadAllJurisdictions } from "@/lib/budgets/loader";
+import { resolveOriginFromRequest } from "@/lib/siteUrl";
 import {
   csvResponse,
   errorResponse,
@@ -60,7 +61,10 @@ export async function GET(request: NextRequest) {
     return csvResponse(csv, `canada-spends-jurisdictions-${suffix}.csv`);
   }
 
-  const jurisdictions = items.map(serializeJurisdictionSummary);
+  const origin = resolveOriginFromRequest(request);
+  const jurisdictions = items.map((item) =>
+    serializeJurisdictionSummary(item, origin),
+  );
 
   return jsonEnvelope(
     {

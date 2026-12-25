@@ -100,6 +100,19 @@ export const routingConfig = {
   async headers() {
     return [
       {
+        source: "/:lang(en|fr)/embed/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors *",
+          },
+          {
+            key: "Cache-Control",
+            value: "public, s-maxage=3600, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
         source: "/:lang(en|fr)/:path*",
         headers: [
           {

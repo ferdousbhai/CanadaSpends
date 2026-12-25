@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { useLingui } from "@lingui/react/macro";
 
 import { buildScenarioMetadata } from "@/components/tax-simulator/metadata";
 import { TaxPlanView } from "@/components/tax-simulator/TaxPlanView";
 import { initLingui } from "@/initLingui";
+import { resolveOriginFromHeaders } from "@/lib/siteUrl";
 import { parseScenario } from "@/lib/tax";
 
 type Props = {
@@ -27,6 +29,7 @@ export async function generateMetadata({
     path: "/tax/simulator/view",
     fallbackTitle: t`Tax Simulator`,
     fallbackDescription: t`See how different tax rules would change taxes for Canadians at every income.`,
+    origin: resolveOriginFromHeaders(await headers()),
   });
 }
 

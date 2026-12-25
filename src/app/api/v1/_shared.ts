@@ -22,6 +22,17 @@ import type {
 } from "@/lib/budgets/schema";
 import { BASE_URL } from "@/lib/constants";
 import {
+  budgetCardImagePath,
+  budgetEmbedPath,
+  compareCardImagePath,
+  compareEmbedPath,
+  comparePagePath,
+  outlierCardImagePath,
+  outlierEmbedPath,
+  outlierSharePath,
+  type CompareScope,
+} from "@/lib/share";
+import {
   escapeTypesenseFilterValue,
   searchFederalRecords,
   type FederalSpendingRecord,
@@ -309,11 +320,18 @@ export interface JurisdictionSummaryItem {
   sources: BudgetSourceRef[];
   webPath: string;
   webUrl: string;
+  cardImageUrl: string;
+  embedUrl: string;
 }
 
 export function serializeJurisdictionSummary(
   j: NormalizedJurisdiction,
+  origin?: string,
 ): JurisdictionSummaryItem {
+  const resolvedOrigin =
+    typeof origin === "string" && origin.trim() ? origin : BASE_URL;
+  const cleanOrigin = resolvedOrigin.replace(/\/+$/, "");
+  const cleanPath = j.webPath.startsWith("/") ? j.webPath : `/${j.webPath}`;
   return {
     id: j.id,
     level: j.level,
@@ -342,7 +360,71 @@ export function serializeJurisdictionSummary(
     sourceUrl: j.sourceUrl,
     sources: j.sources,
     webPath: j.webPath,
-    webUrl: toFullWebUrl(j.webPath),
+    webUrl: /^https?:\/\//i.test(j.webPath)
+      ? j.webPath
+      : `${cleanOrigin}/en${cleanPath}`,
+    cardImageUrl: `${cleanOrigin}${budgetCardImagePath(j.id, "en")}`,
+    embedUrl: `${cleanOrigin}${budgetEmbedPath(j.id, "en")}`,
+  };
+}
+
+export function enrichAnomalyShareLinks(
+  lead: SpendingAnomaly,
+  lang = "en",
+  origin = BASE_URL,
+): SpendingAnomaly & {
+  shareUrl: string;
+  cardImageUrl?: string;
+  embedUrl?: string;
+} {
+  const cleanOrigin = origin.replace(/\/+$/, "");
+  const isGranular =
+    lead.category === "granular_large_award" ||
+    lead.category === "granular_vendor_concentration";
+  if (isGranular) {
+    const shareUrl = /^https?:\/\//i.test(lead.webPath)
+      ? lead.webPath
+      : `${cleanOrigin}/${lang === "fr" ? "fr" : "en"}${lead.webPath.startsWith("/") ? lead.webPath : `/${lead.webPath}`}`;
+    return { ...lead, shareUrl };
+  }
+  return {
+    ...lead,
+    shareUrl: `${cleanOrigin}${outlierSharePath(lead.id, lang)}`,
+    cardImageUrl: `${cleanOrigin}${outlierCardImagePath(lead.id, lang)}`,
+    embedUrl: `${cleanOrigin}${outlierEmbedPath(lead.id, lang)}`,
+  };
+}
+
+export function buildCompareShareLinks(
+  comparison: ComparisonResult,
+  origin = BASE_URL,
+  lang = "en",
+): { shareUrl: string; cardImageUrl: string; embedUrl: string } | null {
+  if (comparison.matrix.length === 0) return null;
+  const levels = new Set(comparison.matrix.map((m) => m.level));
+  if (levels.size !== 1) return null;
+  const level = comparison.matrix[0].level;
+  if (level !== "provincial" && level !== "municipal") return null;
+  const scope: CompareScope = level;
+  const cleanOrigin = origin.replace(/\/+$/, "");
+  const state =
+    comparison.matrix.length === 2
+      ? {
+          scope,
+          metric: "perCapitaSpendingCad" as const,
+          a: comparison.matrix[0].id,
+          b: comparison.matrix[1].id,
+          view: "head2head" as const,
+        }
+      : {
+          scope,
+          metric: "perCapitaSpendingCad" as const,
+          view: "rank" as const,
+        };
+  return {
+    shareUrl: `${cleanOrigin}${comparePagePath(state, lang)}`,
+    cardImageUrl: `${cleanOrigin}${compareCardImagePath(state, lang)}`,
+    embedUrl: `${cleanOrigin}${compareEmbedPath(state, lang)}`,
   };
 }
 

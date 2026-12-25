@@ -1,10 +1,5 @@
 import { ImageResponse } from "next/og";
-import {
-  DISPLAY_FONT_BASE64,
-  LOGO_SVG_DATA_URL,
-  MONO_FONT_BASE64,
-  SERIF_FONT_BASE64,
-} from "@/lib/generated/og-assets";
+import { loadOgAssets } from "@/lib/og/assets";
 
 import {
   formatDollarTick,
@@ -52,38 +47,6 @@ const CONTENT_W = WIDTH - PAD.side * 2;
 const CARD_PAD = 22;
 const Y_GUTTER = 72;
 const X_AXIS_H = 30;
-
-function decodeBase64(b64: string): ArrayBuffer {
-  const binary = atob(b64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i += 1) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes.buffer;
-}
-
-let cachedAssets: {
-  fonts: Array<{ name: string; data: ArrayBuffer; weight: 400 | 500 }>;
-  logo: string;
-} | null = null;
-
-function loadAssets() {
-  if (!cachedAssets) {
-    cachedAssets = {
-      fonts: [
-        {
-          name: "Display",
-          data: decodeBase64(DISPLAY_FONT_BASE64),
-          weight: 500,
-        },
-        { name: "Serif", data: decodeBase64(SERIF_FONT_BASE64), weight: 400 },
-        { name: "Mono", data: decodeBase64(MONO_FONT_BASE64), weight: 400 },
-      ],
-      logo: LOGO_SVG_DATA_URL,
-    };
-  }
-  return cachedAssets;
-}
 
 function truncate(text: string, max: number) {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
@@ -358,7 +321,7 @@ export async function GET(
   if (!comparison) {
     return new Response("Unsupported year or province", { status: 400 });
   }
-  const { fonts, logo } = loadAssets();
+  const { fonts, logoDark: logo } = loadOgAssets();
 
   const { plans, reference } = comparison;
   const changed = scenarioHasChanges(scenario);

@@ -26,12 +26,14 @@ export function buildScenarioMetadata({
   path,
   fallbackTitle,
   fallbackDescription,
+  origin = BASE_URL,
 }: {
   lang: string;
   searchParams: SearchParams;
   path: string;
   fallbackTitle: string;
   fallbackDescription: string;
+  origin?: string;
 }): Metadata {
   const scenario = parseScenario(searchParams);
   const textLang = toScenarioLang(lang);
@@ -47,7 +49,7 @@ export function buildScenarioMetadata({
       ? describeComparison(scenario, comparison, textLang)
       : fallbackDescription;
   const image = {
-    url: `${BASE_URL}${socialImagePath(query, textLang)}`,
+    url: `${origin}${socialImagePath(query, textLang)}`,
     width: 1200,
     height: 630,
     alt: heading,
@@ -60,7 +62,7 @@ export function buildScenarioMetadata({
     openGraph: {
       title: heading,
       description,
-      url: `${BASE_URL}/${lang}${path}?${query}`,
+      url: `${origin}/${lang}${path}?${query}`,
       siteName: "Canada Spends",
       type: "website",
       images: [image],

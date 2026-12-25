@@ -1,5 +1,7 @@
 import { NextRequest } from "next/server";
+import { resolveOriginFromRequest } from "@/lib/siteUrl";
 import {
+  buildCompareShareLinks,
   buildComparisonMatrix,
   comparisonToCsv,
   csvResponse,
@@ -88,10 +90,14 @@ export async function GET(request: NextRequest) {
     return csvResponse(csv, `canada-spends-compare-${label}.csv`);
   }
 
+  const origin = resolveOriginFromRequest(request);
+  const shareLinks = buildCompareShareLinks(comparison, origin);
+
   return jsonEnvelope(
     {
       comparedIds: comparison.comparedIds,
       unresolvedIds: comparison.unresolvedIds,
+      ...shareLinks,
       peerStats: comparison.peerStats,
       matrix: comparison.matrix,
     },

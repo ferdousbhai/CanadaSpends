@@ -1,0 +1,668 @@
+import { ImageResponse } from "next/og";
+import { loadAllJurisdictions } from "@/lib/budgets/loader";
+import type { NormalizedJurisdiction } from "@/lib/budgets/schema";
+import { translateDataLabel } from "@/lib/dataLabels";
+import { formatBudgetAmount, formatPerPerson, formatShare } from "@/lib/format";
+import { buildOgHeaders, loadOgAssets } from "@/lib/og/assets";
+import {
+  normalizeLang,
+  parseCompareUrlState,
+  type CompareMetricKey,
+} from "@/lib/share";
+
+const WIDTH = 1200;
+const HEIGHT = 630;
+
+const COLORS = {
+  bg: "#f6ece3",
+  card: "#fbf6f1",
+  border: "#dfccb9",
+  rule: "#272727",
+  ink: "#272727",
+  muted: "#5d5d5d",
+  subtle: "#7a736b",
+  primary: "#932f2f",
+  positive: "#2a5236",
+};
+
+const METRIC_TITLES: Record<"en" | "fr", Record<CompareMetricKey, string>> = {
+  en: {
+    perCapitaSpendingCad: "Spending per person",
+    spendingBillions: "Total spending",
+    surplusDeficitBillions: "Budget balance",
+    debtInterestShareOfRevenuePct: "Debt interest, % of revenue",
+    propertyTaxPerCapitaCad: "Property tax per person",
+  },
+  fr: {
+    perCapitaSpendingCad: "Dépenses par personne",
+    spendingBillions: "Dépenses totales",
+    surplusDeficitBillions: "Solde budgétaire",
+    debtInterestShareOfRevenuePct: "Intérêts sur la dette, % des revenus",
+    propertyTaxPerCapitaCad: "Impôt foncier par personne",
+  },
+};
+
+function median(values: number[]): number | null {
+  if (values.length === 0) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 1
+    ? sorted[mid]
+    : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+function formatMetric(
+  key: CompareMetricKey,
+  value: number | null,
+  lang: "en" | "fr",
+): string {
+  if (value === null || !Number.isFinite(value)) return "—";
+  if (key === "perCapitaSpendingCad" || key === "propertyTaxPerCapitaCad") {
+    return formatPerPerson(value, lang);
+  }
+  if (key === "spendingBillions") return formatBudgetAmount(value, lang);
+  if (key === "surplusDeficitBillions") {
+    return formatBudgetAmount(value, lang, { signed: true });
+  }
+  return formatShare(value, lang);
+}
+
+function formatDeltaPct(
+  a: number | null,
+  b: number | null,
+  lang: "en" | "fr",
+): string {
+  if (a === null || b === null || a === 0) return "—";
+  return formatShare(((b - a) / Math.abs(a)) * 100, lang, { signed: true });
+}
+
+function renderHeadToHead(
+  a: NormalizedJurisdiction,
+  b: NormalizedJurisdiction,
+  scope: "provincial" | "municipal",
+  lang: "en" | "fr",
+  logoDark: string,
+) {
+  const isFr = lang === "fr";
+  const nameA = translateDataLabel(a.name, lang);
+  const nameB = translateDataLabel(b.name, lang);
+  const LOGO_W = 122;
+  const LOGO_H = Math.round((LOGO_W * 133) / 433);
+
+  const rows: Array<{
+    label: string;
+    valA: string;
+    valB: string;
+    diff: string;
+  }> = [
+    {
+      label: isFr ? "Dépenses par personne" : "Spending per person",
+      valA:
+        a.perCapitaSpendingCad !== null
+          ? formatPerPerson(a.perCapitaSpendingCad, lang)
+          : "—",
+      valB:
+        b.perCapitaSpendingCad !== null
+          ? formatPerPerson(b.perCapitaSpendingCad, lang)
+          : "—",
+      diff: formatDeltaPct(
+        a.perCapitaSpendingCad,
+        b.perCapitaSpendingCad,
+        lang,
+      ),
+    },
+    {
+      label: isFr ? "Dépenses totales" : "Total spending",
+      valA: formatBudgetAmount(a.spendingBillions, lang),
+      valB: formatBudgetAmount(b.spendingBillions, lang),
+      diff: formatDeltaPct(a.spendingBillions, b.spendingBillions, lang),
+    },
+    {
+      label: isFr ? "Revenus" : "Revenue",
+      valA: formatBudgetAmount(a.revenueBillions, lang),
+      valB: formatBudgetAmount(b.revenueBillions, lang),
+      diff: formatDeltaPct(a.revenueBillions, b.revenueBillions, lang),
+    },
+    {
+      label: isFr ? "Solde" : "Balance",
+      valA: formatBudgetAmount(a.surplusDeficitBillions, lang, {
+        signed: true,
+      }),
+      valB: formatBudgetAmount(b.surplusDeficitBillions, lang, {
+        signed: true,
+      }),
+      diff: formatBudgetAmount(
+        b.surplusDeficitBillions - a.surplusDeficitBillions,
+        lang,
+        { signed: true },
+      ),
+    },
+    scope === "provincial"
+      ? {
+          label: isFr
+            ? "Intérêts sur la dette (% rev.)"
+            : "Debt interest (% rev.)",
+          valA:
+            a.debtInterestShareOfRevenuePct !== null
+              ? formatShare(a.debtInterestShareOfRevenuePct, lang)
+              : "—",
+          valB:
+            b.debtInterestShareOfRevenuePct !== null
+              ? formatShare(b.debtInterestShareOfRevenuePct, lang)
+              : "—",
+          diff:
+            a.debtInterestShareOfRevenuePct !== null &&
+            b.debtInterestShareOfRevenuePct !== null
+              ? (() => {
+                  const delta =
+                    b.debtInterestShareOfRevenuePct -
+                    a.debtInterestShareOfRevenuePct;
+                  const formatted = Math.abs(delta).toFixed(1);
+                  const localized = isFr
+                    ? formatted.replace(".", ",")
+                    : formatted;
+                  const sign = delta > 0 ? "+" : delta < 0 ? "-" : "";
+                  return `${sign}${localized} ${isFr ? "pt" : "pts"}`;
+                })()
+              : "—",
+        }
+      : {
+          label: isFr
+            ? "Impôt foncier par personne"
+            : "Property tax per person",
+          valA:
+            a.propertyTaxPerCapitaCad !== null
+              ? formatPerPerson(a.propertyTaxPerCapitaCad, lang)
+              : "—",
+          valB:
+            b.propertyTaxPerCapitaCad !== null
+              ? formatPerPerson(b.propertyTaxPerCapitaCad, lang)
+              : "—",
+          diff: formatDeltaPct(
+            a.propertyTaxPerCapitaCad,
+            b.propertyTaxPerCapitaCad,
+            lang,
+          ),
+        },
+  ];
+
+  return (
+    <div
+      style={{
+        width: WIDTH,
+        height: HEIGHT,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        background: COLORS.bg,
+        color: COLORS.ink,
+        padding: "38px 54px 30px",
+        fontFamily: "Serif",
+      }}
+    >
+      {/* Header */}
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-end",
+          borderBottom: `2px solid ${COLORS.rule}`,
+          paddingBottom: 18,
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            fontFamily: "Display",
+            fontSize: 44,
+            lineHeight: 1.05,
+            letterSpacing: -1.2,
+          }}
+        >
+          {nameA} {isFr ? "c." : "vs"} {nameB}
+        </div>
+        <div
+          style={{
+            display: "flex",
+            fontFamily: "Mono",
+            fontSize: 18,
+            color: COLORS.muted,
+          }}
+        >
+          {a.financialYear === b.financialYear
+            ? a.financialYear
+            : `${a.financialYear} / ${b.financialYear}`}
+        </div>
+      </div>
+
+      {/* Table */}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          background: COLORS.card,
+          border: `1.5px solid ${COLORS.border}`,
+          padding: "14px 28px",
+        }}
+      >
+        {/* Column headers */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            borderBottom: `1.5px solid ${COLORS.border}`,
+            paddingBottom: 12,
+            marginBottom: 4,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              width: 370,
+              fontSize: 18,
+              color: COLORS.muted,
+            }}
+          >
+            {isFr ? "Indicateur" : "Metric"}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              width: 230,
+              justifyContent: "flex-end",
+              fontFamily: "Display",
+              fontSize: 22,
+            }}
+          >
+            {nameA}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              width: 230,
+              justifyContent: "flex-end",
+              fontFamily: "Display",
+              fontSize: 22,
+            }}
+          >
+            {nameB}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              flex: 1,
+              justifyContent: "flex-end",
+              fontSize: 18,
+              color: COLORS.muted,
+            }}
+          >
+            {isFr ? "Écart" : "Diff"}
+          </div>
+        </div>
+
+        {rows.map((row, idx) => (
+          <div
+            key={row.label}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              padding: "16px 0",
+              borderBottom:
+                idx === rows.length - 1 ? "none" : `1px solid ${COLORS.border}`,
+            }}
+          >
+            <div style={{ display: "flex", width: 370, fontSize: 22 }}>
+              {row.label}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                width: 230,
+                justifyContent: "flex-end",
+                fontFamily: "Mono",
+                fontSize: 24,
+              }}
+            >
+              {row.valA}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                width: 230,
+                justifyContent: "flex-end",
+                fontFamily: "Mono",
+                fontSize: 24,
+              }}
+            >
+              {row.valB}
+            </div>
+            <div
+              style={{
+                display: "flex",
+                flex: 1,
+                justifyContent: "flex-end",
+                fontFamily: "Mono",
+                fontSize: 22,
+                color: COLORS.primary,
+              }}
+            >
+              {row.diff}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Footer */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <div style={{ display: "flex", fontSize: 17, color: COLORS.muted }}>
+          {isFr
+            ? "Comptes publics officiels, comparés par personne"
+            : "Audited Public Accounts, normalized per person"}
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logoDark} width={LOGO_W} height={LOGO_H} alt="" />
+      </div>
+    </div>
+  );
+}
+
+export async function GET(
+  request: Request,
+  { params }: { params: Promise<{ lang: string }> },
+) {
+  const lang = normalizeLang((await params).lang);
+  const { searchParams } = new URL(request.url);
+  const state = parseCompareUrlState(searchParams);
+  const wantsDownload = searchParams.get("download") === "1";
+
+  const latest = loadAllJurisdictions({ latestOnly: true });
+  const list = latest.filter((j) => j.level === state.scope);
+  const federal = latest.find((j) => j.level === "federal") ?? null;
+
+  const { fonts, logoDark } = loadOgAssets();
+  const isFr = lang === "fr";
+
+  const matchA = state.a ? list.find((j) => j.id === state.a) : undefined;
+  const matchB = state.b ? list.find((j) => j.id === state.b) : undefined;
+  const useHeadToHead =
+    (state.view === "head2head" ||
+      (Boolean(matchA) && Boolean(matchB) && state.view !== "rank")) &&
+    list.length >= 2;
+
+  if (useHeadToHead) {
+    const first = matchA ?? list[0];
+    const second = matchB ?? list[1];
+    const filename = wantsDownload
+      ? `canada-spends-${first.slug}-vs-${second.slug}.png`
+      : null;
+    return new ImageResponse(
+      renderHeadToHead(first, second, state.scope, lang, logoDark),
+      {
+        width: WIDTH,
+        height: HEIGHT,
+        fonts,
+        headers: buildOgHeaders(filename),
+      },
+    );
+  }
+
+  const items = list
+    .map((j) => {
+      const v = j[state.metric];
+      return {
+        j,
+        value: typeof v === "number" && Number.isFinite(v) ? v : null,
+      };
+    })
+    .sort((a, b) => {
+      if (a.value === null && b.value === null)
+        return a.j.name.localeCompare(b.j.name);
+      if (a.value === null) return 1;
+      if (b.value === null) return -1;
+      return b.value - a.value;
+    });
+
+  const numericValues = items
+    .map((i) => i.value)
+    .filter((v): v is number => v !== null);
+  const maxAbs = Math.max(...numericValues.map((v) => Math.abs(v)), 1);
+  const peerMedian = median(numericValues);
+  const isDiverging = state.metric === "surplusDeficitBillions";
+  const medianPosPct =
+    !isDiverging && peerMedian !== null && peerMedian > 0
+      ? Math.min(100, (peerMedian / maxAbs) * 100)
+      : null;
+
+  const scopeTitle =
+    state.scope === "provincial"
+      ? isFr
+        ? "Provinces"
+        : "Provinces"
+      : isFr
+        ? "Villes"
+        : "Cities";
+  const heading = `${METRIC_TITLES[lang][state.metric]} (${scopeTitle})`;
+  const LOGO_W = 118;
+  const LOGO_H = Math.round((LOGO_W * 133) / 433);
+  const BAR_AREA_W = 590;
+
+  const filename = wantsDownload
+    ? `canada-spends-compare-${state.scope}-${state.metric}.png`
+    : null;
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: WIDTH,
+          height: HEIGHT,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          background: COLORS.bg,
+          color: COLORS.ink,
+          padding: "36px 54px 28px",
+          fontFamily: "Serif",
+        }}
+      >
+        {/* Header */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-end",
+            borderBottom: `2px solid ${COLORS.rule}`,
+            paddingBottom: 16,
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              fontFamily: "Display",
+              fontSize: 40,
+              lineHeight: 1.05,
+              letterSpacing: -1,
+            }}
+          >
+            {heading}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              gap: 24,
+              fontFamily: "Mono",
+              fontSize: 18,
+              color: COLORS.muted,
+            }}
+          >
+            {peerMedian !== null && (
+              <span>
+                {isFr ? "Médiane" : "Median"}{" "}
+                {formatMetric(state.metric, peerMedian, lang)}
+              </span>
+            )}
+            {state.scope === "provincial" &&
+              federal &&
+              state.metric !== "propertyTaxPerCapitaCad" && (
+                <span>
+                  {isFr ? "Fédéral" : "Federal"}{" "}
+                  {formatMetric(state.metric, federal[state.metric], lang)}
+                </span>
+              )}
+          </div>
+        </div>
+
+        {/* Bars */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            gap: items.length > 7 ? 14 : 18,
+            flex: 1,
+            paddingTop: 14,
+            paddingBottom: 14,
+          }}
+        >
+          {items.map(({ j, value }) => {
+            const widthPx =
+              value !== null
+                ? Math.max(
+                    10,
+                    Math.round((Math.abs(value) / maxAbs) * BAR_AREA_W),
+                  )
+                : 0;
+            const barColor =
+              isDiverging && value !== null && value > 0
+                ? COLORS.positive
+                : COLORS.primary;
+            return (
+              <div
+                key={j.id}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "baseline",
+                    gap: 10,
+                    width: 310,
+                  }}
+                >
+                  <span style={{ fontFamily: "Display", fontSize: 22 }}>
+                    {translateDataLabel(j.name, lang)}
+                  </span>
+                  <span
+                    style={{
+                      fontFamily: "Mono",
+                      fontSize: 15,
+                      color: COLORS.subtle,
+                    }}
+                  >
+                    {j.financialYear}
+                  </span>
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    position: "relative",
+                    width: BAR_AREA_W,
+                    height: 22,
+                    alignItems: "center",
+                  }}
+                >
+                  {value !== null ? (
+                    <div
+                      style={{
+                        display: "flex",
+                        width: widthPx,
+                        height: 18,
+                        background: barColor,
+                      }}
+                    />
+                  ) : (
+                    <div
+                      style={{
+                        display: "flex",
+                        fontSize: 16,
+                        color: COLORS.subtle,
+                      }}
+                    >
+                      {isFr ? "Non déclaré" : "Not reported"}
+                    </div>
+                  )}
+                  {medianPosPct !== null && (
+                    <div
+                      style={{
+                        position: "absolute",
+                        left: Math.round((medianPosPct / 100) * BAR_AREA_W),
+                        top: -8,
+                        bottom: -8,
+                        width: 2,
+                        borderLeft: `2px dashed ${COLORS.ink}`,
+                      }}
+                    />
+                  )}
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    width: 150,
+                    justifyContent: "flex-end",
+                    fontFamily: "Mono",
+                    fontSize: 21,
+                    color:
+                      isDiverging && value !== null
+                        ? value < 0
+                          ? COLORS.primary
+                          : COLORS.positive
+                        : COLORS.ink,
+                  }}
+                >
+                  {formatMetric(state.metric, value, lang)}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Footer */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            borderTop: `1px solid ${COLORS.border}`,
+            paddingTop: 14,
+          }}
+        >
+          <div style={{ display: "flex", fontSize: 17, color: COLORS.muted }}>
+            {isFr
+              ? `${items.length} budgets normalisés, issus des comptes publics officiels`
+              : `${items.length} normalized budgets from official Public Accounts`}
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logoDark} width={LOGO_W} height={LOGO_H} alt="" />
+        </div>
+      </div>
+    ),
+    {
+      width: WIDTH,
+      height: HEIGHT,
+      fonts,
+      headers: buildOgHeaders(filename),
+    },
+  );
+}

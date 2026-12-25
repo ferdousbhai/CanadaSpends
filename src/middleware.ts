@@ -13,6 +13,7 @@ export function middleware(request: NextRequest) {
 
   const pathnameIsPostHog = pathname === "/ph" || pathname.startsWith("/ph/");
   const pathnameIsApi = pathname.startsWith("/api/");
+  const pathnameIsFeeds = pathname.startsWith("/feeds/");
   const pathnameIsSitemap = pathname === "/sitemap.xml";
   const pathnameIsRobots = pathname === "/robots.txt";
   const pathnameIsLlms = pathname === "/llms.txt";
@@ -21,6 +22,7 @@ export function middleware(request: NextRequest) {
     pathnameHasLocale ||
     pathnameIsPostHog ||
     pathnameIsApi ||
+    pathnameIsFeeds ||
     pathnameIsSitemap ||
     pathnameIsRobots ||
     pathnameIsLlms
@@ -89,6 +91,6 @@ export const config = {
      * - llms.txt, robots.txt, sitemap.xml, favicon.ico
      * - static assets & machine-readable files
      */
-    "/((?!_next/static|_next/image|api/|ph(?:/|$)|(?:en|fr)(?:/|$)|llms\\.txt|robots\\.txt|sitemap\\.xml|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|woff2?|txt|xml|json|webmanifest)$).*)",
+    "/((?!_next/static|_next/image|api/|feeds/|ph(?:/|$)|(?:en|fr)(?:/|$)|llms\\.txt|robots\\.txt|sitemap\\.xml|favicon\\.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|woff2?|txt|xml|json|webmanifest)$).*)",
   ],
 };

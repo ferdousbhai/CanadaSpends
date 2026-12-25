@@ -611,6 +611,25 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
           },
         },
       },
+      "/feeds/outliers.xml": {
+        get: {
+          operationId: "getOutliersRssFeed",
+          summary: "RSS 2.0 feed of spending outliers with 1200x630 PNG cards",
+          description:
+            "Valid RSS 2.0 syndication feed of source-cited Canadian budget outliers, including primary source links and 1200x630 PNG card enclosures for newsrooms, Substack, and content pipelines. Supports `lang=en|fr`, `level`, `severity`, and `limit` query filters.",
+          tags: ["Anomalies"],
+          responses: {
+            "200": {
+              description: "RSS 2.0 XML document.",
+              content: {
+                "application/rss+xml": {
+                  schema: { type: "string" },
+                },
+              },
+            },
+          },
+        },
+      },
       "/llms.txt": {
         get: {
           operationId: "getLlmsTxt",
@@ -708,6 +727,8 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
             },
             webPath: { type: "string" },
             webUrl: { type: "string", format: "uri" },
+            cardImageUrl: { type: "string", format: "uri" },
+            embedUrl: { type: "string", format: "uri" },
           },
         },
         JurisdictionsListResponse: {
@@ -900,6 +921,9 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
               items: { $ref: "#/components/schemas/SourceRef" },
             },
             webPath: { type: "string" },
+            shareUrl: { type: "string", format: "uri" },
+            cardImageUrl: { type: "string", format: "uri" },
+            embedUrl: { type: "string", format: "uri" },
           },
         },
         AnomaliesResponse: {
@@ -1014,7 +1038,15 @@ export function buildLlmsTxt(baseUrl = BASE_URL): string {
     `- [Jurisdiction Budget Detail](${cleanBase}/api/v1/jurisdictions/provincial/ontario): Full spending departments, revenue streams, official citations, optional \`includeSankey=true\`, and \`format=csv\`. Municipal slugs support both \`toronto\` and \`ontario--toronto\`.`,
     `- [Compare Jurisdictions](${cleanBase}/api/v1/compare?level=provincial): Side-by-side matrix by \`ids\` (e.g. \`provincial/ontario/2025,provincial/alberta/2025\`) or \`level\` + \`year\`, with per-capita figures, debt-interest share, property tax per capita, and peer averages/medians (\`format=json|csv\`).`,
     `- [Search Federal Spending (2.5M+ Records)](${cleanBase}/api/v1/search?q=*&sort=amount_desc): Search live federal grants and proactive disclosure contracts by \`q\`, \`payer\`, \`recipient\`, \`award_type\`, \`fiscal_year\`, \`min_amount\`, \`sort\`, \`page\`, \`per_page\`, and \`format=json|csv\`.`,
-    `- [Spending Anomalies & Story Leads](${cleanBase}/api/v1/anomalies): Deterministic, source-cited year-over-year surges, per-capita outliers, debt-service flags, and optional granular federal award leads (\`includeGranular=true\`, \`format=json|csv|markdown\`).`,
+    `- [Spending Anomalies & Story Leads](${cleanBase}/api/v1/anomalies): Deterministic, source-cited year-over-year surges, per-capita outliers, debt-service flags, and optional granular federal award leads (\`includeGranular=true\`, \`format=json|csv|markdown\`). Each lead includes \`shareUrl\`, \`cardImageUrl\` (1200x630 PNG), and \`embedUrl\`.`,
+    `- [Outliers RSS Feed](${cleanBase}/feeds/outliers.xml): RSS 2.0 feed of spending outliers with 1200x630 PNG card enclosures (\`?lang=fr\` for French; filter by \`level\`, \`severity\`, \`limit\`).`,
+    "",
+    "## Embeddable Charts & Social Cards",
+    "",
+    `- [Budget PNG Card](${cleanBase}/en/og/budget?id=federal/canada/2024): Dynamic 1200x630 revenue-to-spending river card for any jurisdiction ID (\`/fr/og/budget\` for French; add \`&download=1\` to download).`,
+    `- [Outlier PNG Card](${cleanBase}/en/og/outlier): Dynamic 1200x630 publication card for any outlier ID (\`?id=...\`).`,
+    `- [Comparison PNG Card](${cleanBase}/en/og/compare?scope=provincial&metric=perCapitaSpendingCad): Ranked bar or head-to-head comparison card (\`?a=...&b=...&view=head2head\`).`,
+    `- [Interactive Embeds](${cleanBase}/en/embed/budget?id=federal/canada/2024): Frameless \`iframe\` charts at \`/{lang}/embed/budget\`, \`/{lang}/embed/compare\`, and \`/{lang}/embed/outlier\` with \`frame-ancestors *\`.`,
     "",
     "## Model Context Protocol (MCP)",
     "",

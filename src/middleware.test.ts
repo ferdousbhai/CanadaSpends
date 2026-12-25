@@ -35,4 +35,17 @@ describe("routingConfig.redirects", () => {
       expect(rule.destination).toMatch(/^\/(?:en|fr)\//);
     }
   });
+
+  it("allows iframe embedding on embed routes via frame-ancestors *", async () => {
+    const headers = await routingConfig.headers();
+    const embedRule = headers.find((h) => h.source.includes("/embed/"));
+    expect(embedRule).toBeDefined();
+    expect(
+      embedRule?.headers.some(
+        (h) =>
+          h.key === "Content-Security-Policy" &&
+          h.value.includes("frame-ancestors *"),
+      ),
+    ).toBe(true);
+  });
 });

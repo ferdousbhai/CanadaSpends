@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { resolveOriginFromRequest } from "@/lib/siteUrl";
 import {
   CORS_HEADERS,
   PUBLIC_CACHE_CONTROL,
@@ -10,8 +11,9 @@ export async function OPTIONS() {
   return optionsResponse();
 }
 
-export async function GET() {
-  const body = buildLlmsTxt();
+export async function GET(request?: NextRequest) {
+  const origin = resolveOriginFromRequest(request);
+  const body = buildLlmsTxt(origin);
   return new NextResponse(body, {
     status: 200,
     headers: {

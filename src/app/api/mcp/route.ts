@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PUBLIC_CACHE_CONTROL, optionsResponse } from "@/app/api/v1/_shared";
-import { BASE_URL } from "@/lib/constants";
+import { resolveOriginFromRequest } from "@/lib/siteUrl";
 import {
   DEFAULT_PROTOCOL_VERSION,
   JSON_RPC_ERROR,
@@ -24,13 +24,8 @@ export async function OPTIONS() {
 }
 
 export async function GET(request: NextRequest) {
-  const origin =
-    request.nextUrl.origin && request.nextUrl.origin !== "null"
-      ? request.nextUrl.origin
-      : BASE_URL;
-  const metadata = getMcpDiscoveryMetadata(
-    origin.includes("localhost") ? origin : BASE_URL,
-  );
+  const origin = resolveOriginFromRequest(request);
+  const metadata = getMcpDiscoveryMetadata(origin);
 
   return NextResponse.json(metadata, {
     status: 200,

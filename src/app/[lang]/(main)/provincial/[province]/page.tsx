@@ -7,8 +7,11 @@ import {
   getAvailableYearsForJurisdiction,
 } from "@/lib/jurisdictions";
 import { provinceNames } from "@/lib/provinceNames";
+import { budgetCardImagePath } from "@/lib/share";
+import { resolveOriginFromHeaders } from "@/lib/siteUrl";
 import { generateHreflangAlternates } from "@/lib/utils";
 import { useLingui } from "@lingui/react/macro";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 
@@ -48,14 +51,28 @@ export async function generateMetadata({
 
   // Set canonical URL to the latest year's URL to avoid duplicate content SEO issues
   const canonical = `${BASE_URL}/${lang}/provincial/${province}/${latestYear}`;
+  const origin = resolveOriginFromHeaders(await headers());
+  const title = t`${displayName} Government Spending | Canada Spends`;
+  const ogImage = `${origin}${budgetCardImagePath(`provincial/${province}/${latestYear}`, lang)}`;
 
   return {
-    title: t`${displayName} Government Spending | Canada Spends`,
+    title,
     alternates: {
       ...generateHreflangAlternates(lang, `/provincial/[province]`, {
         province,
       }),
       canonical,
+    },
+    openGraph: {
+      title,
+      siteName: "Canada Spends",
+      type: "website",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      images: [ogImage],
     },
   };
 }

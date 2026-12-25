@@ -6,6 +6,7 @@ import type { NormalizedJurisdiction } from "@/lib/budgets/schema";
 import { formatBudgetAmount, formatPerPerson, formatShare } from "@/lib/format";
 import { useDataLabels } from "@/lib/dataLabels";
 import { cleanSourceLabel } from "@/lib/home/budgetView";
+import { outlierSharePath } from "@/lib/share";
 import { localizedPath } from "@/lib/utils";
 
 export function HomeFindings({
@@ -81,9 +82,12 @@ export function HomeFindings({
             key={f.id}
             className="grid items-center gap-x-8 border-b border-border py-5 md:grid-cols-[210px_minmax(0,1fr)_minmax(0,280px)]"
           >
-            <span className="display text-[2.75rem] leading-none tracking-[-0.03em]">
+            <Link
+              href={outlierSharePath(f.id, lang)}
+              className="display text-[2.75rem] leading-none tracking-[-0.03em] hover:text-primary"
+            >
               {figure}
-            </span>
+            </Link>
             <span className="max-md:pt-2">
               <Link
                 href={localizedPath(f.webPath, lang)}
@@ -91,9 +95,12 @@ export function HomeFindings({
               >
                 {label(f.jurisdictionName)}
               </Link>
-              <span className="block text-lg leading-7 text-charcoal-900">
+              <Link
+                href={outlierSharePath(f.id, lang)}
+                className="block text-lg leading-7 text-charcoal-900 hover:text-primary"
+              >
                 {measure}
-              </span>
+              </Link>
             </span>
             <span className="text-[15px] leading-6 text-charcoal-700 max-md:pt-1">
               <span className="figures block text-foreground">

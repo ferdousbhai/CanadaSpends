@@ -3,6 +3,7 @@ import {
   getJurisdictionByKey,
   loadAllJurisdictions,
 } from "@/lib/budgets/loader";
+import { resolveOriginFromRequest } from "@/lib/siteUrl";
 import {
   csvResponse,
   errorResponse,
@@ -95,8 +96,9 @@ export async function GET(
           ]
         : [];
 
+  const origin = resolveOriginFromRequest(request);
   const payload: Record<string, unknown> = {
-    jurisdiction: serializeJurisdictionSummary(jurisdiction),
+    jurisdiction: serializeJurisdictionSummary(jurisdiction, origin),
     availableYears,
     departments: jurisdiction.departments,
     revenueStreams: jurisdiction.revenueStreams,

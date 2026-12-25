@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { BASE_URL } from "@/lib/constants";
+import { resolveOriginFromRequest } from "@/lib/siteUrl";
 import {
   CORS_HEADERS,
   PUBLIC_CACHE_CONTROL,
@@ -12,13 +12,8 @@ export async function OPTIONS() {
 }
 
 export async function GET(request: NextRequest) {
-  const origin =
-    request.nextUrl.origin && request.nextUrl.origin !== "null"
-      ? request.nextUrl.origin
-      : BASE_URL;
-  const spec = buildOpenApiSpec(
-    origin.includes("localhost") ? origin : BASE_URL,
-  );
+  const origin = resolveOriginFromRequest(request);
+  const spec = buildOpenApiSpec(origin);
 
   return NextResponse.json(spec, {
     status: 200,
