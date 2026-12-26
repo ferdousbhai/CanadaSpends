@@ -2,9 +2,9 @@ import type { AnomalyCategory, SpendingAnomaly } from "@/lib/anomalies/types";
 
 /**
  * City totals that include taxes collected for other authorities
- * (Vancouver $965.9M, Edmonton $533.7M, Halifax $188.1M, per each statement's
- * notes). Calgary and Ottawa report theirs net, so per-person comparisons
- * against these three are not like for like.
+ * (Vancouver $965.9M, Edmonton $533.7M, Halifax $208.7M in FY 2024-25, per
+ * each statement's notes). Calgary and Ottawa report theirs net, so per-person
+ * comparisons against these three are not like for like.
  */
 export const PASS_THROUGH_TAX_CITIES = ["vancouver", "edmonton", "halifax"];
 
@@ -16,10 +16,14 @@ export const PASS_THROUGH_TAX_CITIES = ["vancouver", "edmonton", "halifax"];
  */
 export const LOWER_TIER_CITIES = ["mississauga", "brampton"];
 
-const NON_COMPARABLE_PEER_CITIES = [
+export const NON_COMPARABLE_PEER_CITIES = [
   ...PASS_THROUGH_TAX_CITIES,
   ...LOWER_TIER_CITIES,
 ];
+
+export const NON_COMPARABLE_PEER_CITY_SET: ReadonlySet<string> = new Set(
+  NON_COMPARABLE_PEER_CITIES,
+);
 
 /**
  * The engine's own caveat: swings this large usually mean programs moved

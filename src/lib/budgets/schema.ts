@@ -289,7 +289,8 @@ function findPropertyTaxRevenue(
     return (
       label.includes("property tax") ||
       label.includes("municipal tax") ||
-      label.includes("taxation")
+      label.includes("taxation") ||
+      label.includes("taxes collected for municipal")
     );
   });
   if (!match) return null;

@@ -46,6 +46,14 @@ const FEDERAL_SPENDING = "/federal/spending";
 
 /** Federal lines that belong to one department; the rest span several. */
 const FEDERAL_DEPARTMENT_PATHS: Record<string, string> = {
+  // FY 2025-26 / restated FY 2024-25 Public Accounts segment names
+  "Finance and National Revenue": "department-of-finance",
+  "Employment and Workforce Development":
+    "employment-and-social-development-canada",
+  "Indigenous Services": "indigenous-services-and-northern-affairs",
+  "Crown-Indigenous Relations and Northern Affairs":
+    "indigenous-services-and-northern-affairs",
+  // Legacy FY 2023-24 Public Accounts segment names
   Finance: "department-of-finance",
   "Employment and Social Development":
     "employment-and-social-development-canada",

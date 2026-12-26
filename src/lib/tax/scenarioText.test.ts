@@ -52,14 +52,40 @@ describe("French scenario text", () => {
     );
   });
 
-  it("describes comparisons in French", () => {
+  it("describes comparisons in French with fr-CA currency formatting", () => {
     const text = describeComparison(
       scenario,
       compareScenario(scenario, "fr")!,
       "fr",
     );
-    expect(text).toMatch(/^Pour un revenu de \$100,000\. Changement simulé : /);
-    expect(text).toContain("de moins par année que Colombie-Britannique");
+    expect(text).toMatch(
+      /^Pour un revenu de 100\s000\u00a0\$\. Changement simulé : /,
+    );
+    expect(text).not.toContain("$100,000");
+    expect(text).toMatch(
+      /\d+\u00a0\$ de moins par année que Colombie-Britannique/,
+    );
     expect(text).toMatch(/\d+,\d %/); // French decimal comma
+
+    // Single-plan referenceOnly also uses fr-CA currency formatting
+    const singleScenario: TaxScenario = {
+      income: 100000,
+      plans: [createPlan("quebec")],
+    };
+    const singleText = describeComparison(
+      singleScenario,
+      compareScenario(singleScenario, "fr")!,
+      "fr",
+    );
+    expect(singleText).toMatch(/^Pour un revenu de 100\s000\u00a0\$, /);
+    expect(singleText).not.toMatch(/\$\d/);
+
+    // English retains en-CA currency formatting
+    const enText = describeComparison(
+      scenario,
+      compareScenario(scenario, "en")!,
+      "en",
+    );
+    expect(enText).toMatch(/^At \$100,000 income\. Simulated change: \$/);
   });
 });

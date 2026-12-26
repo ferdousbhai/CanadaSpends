@@ -1,5 +1,5 @@
 import { loadAllJurisdictions } from "@/lib/budgets/loader";
-import { JurisdictionLevel } from "@/lib/budgets/schema";
+import { JurisdictionLevel, isTerritorySlug } from "@/lib/budgets/schema";
 import { BASE_URL } from "@/lib/constants";
 import {
   detectMacroAnomalies,
@@ -115,6 +115,18 @@ export async function generateContentBriefs(
   };
 }
 
+function isRevenueShareCategory(category: AnomalyCategory): boolean {
+  return category === "debt_service_burden" || category === "deficit_pressure";
+}
+
+function displayLevelForLead(lead: SpendingAnomaly): string {
+  if (lead.level === "provincial") {
+    const slug = lead.jurisdictionId.toLowerCase().split("/")[1] ?? "";
+    if (isTerritorySlug(slug)) return "territorial";
+  }
+  return lead.level;
+}
+
 export function formatLeadsMarkdown(brief: ContentLeadBrief): string {
   const lines: string[] = [];
 
@@ -140,7 +152,9 @@ export function formatLeadsMarkdown(brief: ContentLeadBrief): string {
   brief.leads.forEach((lead, idx) => {
     const deltaStr =
       lead.deltaPct !== undefined
-        ? `${lead.deltaPct > 0 ? "+" : ""}${lead.deltaPct.toFixed(1)}%`
+        ? isRevenueShareCategory(lead.category)
+          ? `${lead.metricValue.toFixed(1)}%`
+          : `${lead.deltaPct > 0 ? "+" : ""}${lead.deltaPct.toFixed(1)}%`
         : "—";
     const baseline = lead.baselineFormatted ?? "—";
     const categoryLabel = CATEGORY_LABELS[lead.category] ?? lead.category;
@@ -157,17 +171,23 @@ export function formatLeadsMarkdown(brief: ContentLeadBrief): string {
     const categoryLabel = CATEGORY_LABELS[lead.category] ?? lead.category;
     const canadaSpendsUrl = lead.webPath.startsWith("http")
       ? lead.webPath
-      : `${BASE_URL}${lead.webPath}`;
+      : /^\/(en|fr)(\/|$)/.test(lead.webPath)
+        ? `${BASE_URL}${lead.webPath}`
+        : `${BASE_URL}/en${lead.webPath.startsWith("/") ? lead.webPath : `/${lead.webPath}`}`;
+    const deltaParenthetical =
+      lead.deltaPct !== undefined && !isRevenueShareCategory(lead.category)
+        ? ` (${lead.deltaPct > 0 ? "+" : ""}${lead.deltaPct.toFixed(1)}%)`
+        : "";
 
     lines.push(
       `### ${idx + 1}. [${lead.severity.toUpperCase()}] ${lead.headline}`,
     );
     lines.push("");
     lines.push(
-      `- **Jurisdiction:** ${lead.jurisdictionName} (${lead.level}, FY ${lead.financialYear}) | **Category:** ${categoryLabel} | **Score:** ${lead.score}`,
+      `- **Jurisdiction:** ${lead.jurisdictionName} (${displayLevelForLead(lead)}, FY ${lead.financialYear}) | **Category:** ${categoryLabel} | **Score:** ${lead.score}`,
     );
     lines.push(
-      `- **Metric:** ${lead.metricFormatted}${lead.baselineFormatted ? ` vs ${lead.baselineFormatted}` : ""}${lead.deltaPct !== undefined ? ` (${lead.deltaPct > 0 ? "+" : ""}${lead.deltaPct.toFixed(1)}%)` : ""}`,
+      `- **Metric:** ${lead.metricFormatted}${lead.baselineFormatted ? ` vs ${lead.baselineFormatted}` : ""}${deltaParenthetical}`,
     );
     lines.push(`- **Summary:** ${lead.summary}`);
     lines.push(`- **Content angle:** ${lead.contentAngle}`);

@@ -69,22 +69,86 @@ describe("Ontario surtax", () => {
 });
 
 describe("Ontario Health Premium", () => {
-  // The premium schedule is fixed (not indexed), so every year must
-  // produce the same values at the CRA formula's cap points.
+  // The premium schedule is fixed (not indexed) and CRA Form ON428 applies it
+  // to taxable income (Line 26000, after the Line 22215 enhanced CPP/CPP2
+  // deduction), so every year must produce the same values at the CRA
+  // formula's taxable-income cap points.
   const years = ["2023", "2024", "2025", "2026"];
 
-  it.each(years)("%s: matches the CRA V2 formula at cap points", (year) => {
-    const premiumAt = (income: number) =>
-      calculateDetailedTax(income, "ontario", year).healthPremium;
+  it.each(years)(
+    "%s: matches the CRA V2 formula at taxable-income cap points",
+    (year) => {
+      // Solve for the gross income whose taxable income equals `targetTaxable`
+      // by adding back the Line 22215 enhanced CPP/CPP2 deduction.
+      const premiumAtTaxable = (targetTaxable: number) => {
+        let gross = targetTaxable;
+        for (let i = 0; i < 6; i++) {
+          const probe = calculateDetailedTax(gross, "ontario", year);
+          gross = targetTaxable + probe.cppQppEnhancedDeduction;
+        }
+        const detailed = calculateDetailedTax(gross, "ontario", year);
+        expect(detailed.taxableIncome).toBeCloseTo(targetTaxable, 2);
+        return detailed.healthPremium;
+      };
 
-    expect(premiumAt(20000)).toBe(0);
-    expect(premiumAt(25000)).toBeCloseTo(300, 2); // 6% of $5,000
-    expect(premiumAt(36000)).toBeCloseTo(300, 2); // flat until $36,000
-    expect(premiumAt(38500)).toBeCloseTo(450, 2); // $300 + 6% of $2,500
-    expect(premiumAt(48600)).toBeCloseTo(600, 2); // $450 + 25% of $600
-    expect(premiumAt(72600)).toBeCloseTo(750, 2); // $600 + 25% of $600
-    expect(premiumAt(200600)).toBeCloseTo(900, 2); // $750 + 25% of $600
-    expect(premiumAt(10_000_000)).toBeCloseTo(900, 2); // capped at $900
+      expect(premiumAtTaxable(20000)).toBe(0);
+      expect(premiumAtTaxable(25000)).toBeCloseTo(300, 2); // 6% of $5,000
+      expect(premiumAtTaxable(36000)).toBeCloseTo(300, 2); // flat until $36,000
+      expect(premiumAtTaxable(38500)).toBeCloseTo(450, 2); // $300 + 6% of $2,500
+      expect(premiumAtTaxable(48600)).toBeCloseTo(600, 2); // $450 + 25% of $600
+      expect(premiumAtTaxable(72600)).toBeCloseTo(750, 2); // $600 + 25% of $600
+      expect(premiumAtTaxable(200600)).toBeCloseTo(900, 2); // $750 + 25% of $600
+      expect(premiumAtTaxable(10_000_000)).toBeCloseTo(900, 2); // capped at $900
+    },
+  );
+
+  it("uses taxable income (Line 26000, after Line 22215 deduction) for 2026 Ontario gross scenarios", () => {
+    // 2026 enhanced CPP/CPP2 deduction above $85,000 = $711 + $416 = $1,127.
+    // $201,000 gross -> $199,873 taxable (<= $200,000) -> $750 statutory, not $900.
+    const at201k = calculateDetailedTax(201_000, "ontario", "2026");
+    expect(at201k.taxableIncome).toBeCloseTo(199_873, 2);
+    expect(at201k.healthPremium).toBeCloseTo(750, 2);
+
+    // $200,500 gross -> $199,373 taxable (<= $200,000) -> $750 statutory, not $875,
+    // and no spurious 25% OHP ramp spike in the marginal rate.
+    const at200500 = calculateDetailedTax(200_500, "ontario", "2026");
+    expect(at200500.taxableIncome).toBeCloseTo(199_373, 2);
+    expect(at200500.healthPremium).toBeCloseTo(750, 2);
+    expect(at200500.marginalTaxRate).toBeLessThan(55);
+
+    // $72,500 gross -> enhanced CPP1 = ($72,500 - $3,500) * 1% = $690 -> $71,810 taxable
+    // (<= $72,000) -> $600 statutory, not $725.
+    const at72500 = calculateDetailedTax(72_500, "ontario", "2026");
+    expect(at72500.taxableIncome).toBeCloseTo(71_810, 2);
+    expect(at72500.healthPremium).toBeCloseTo(600, 2);
+  });
+});
+
+describe("province display names in line items", () => {
+  it("formats multi-word province and territory names properly without hyphens", () => {
+    const bc = calculateDetailedTax(100_000, "british-columbia", "2026");
+    expect(
+      bc.lineItems.find((i) => i.id === "provincial-income-tax")?.name,
+    ).toBe("British Columbia Income Tax");
+
+    const pei = calculateDetailedTax(100_000, "prince-edward-island", "2026");
+    expect(
+      pei.lineItems.find((i) => i.id === "provincial-income-tax")?.name,
+    ).toBe("Prince Edward Island Income Tax");
+
+    const nwt = calculateDetailedTax(100_000, "northwest-territories", "2026");
+    expect(
+      nwt.lineItems.find((i) => i.id === "provincial-income-tax")?.name,
+    ).toBe("Northwest Territories Income Tax");
+
+    const nl = calculateDetailedTax(
+      100_000,
+      "newfoundland-and-labrador",
+      "2026",
+    );
+    expect(
+      nl.lineItems.find((i) => i.id === "provincial-income-tax")?.name,
+    ).toBe("Newfoundland and Labrador Income Tax");
   });
 });
 

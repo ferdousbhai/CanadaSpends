@@ -1,10 +1,13 @@
-import { JurisdictionLevel } from "@/lib/budgets/schema";
+import {
+  type BudgetPeerGroup,
+  type JurisdictionLevel,
+  isTerritorySlug,
+} from "@/lib/budgets/schema";
 import { BASE_URL } from "@/lib/constants";
 import { formatShare } from "@/lib/format";
 import { cleanSourceLabel } from "@/lib/home/budgetView";
 import {
-  LOWER_TIER_CITIES,
-  PASS_THROUGH_TAX_CITIES,
+  NON_COMPARABLE_PEER_CITIES,
   isLikelyReorganization,
 } from "@/lib/home/findings";
 import {
@@ -61,17 +64,26 @@ const CATEGORY_LABELS_FR: Record<AnomalyCategory, string> = {
   granular_vendor_concentration: "Concentration fournisseurs",
 };
 
-const LEVEL_LABELS_EN: Record<JurisdictionLevel, string> = {
+const PEER_GROUP_LABELS_EN: Record<BudgetPeerGroup, string> = {
   federal: "Federal",
   provincial: "Provincial",
+  territorial: "Territorial",
   municipal: "Municipal",
 };
 
-const LEVEL_LABELS_FR: Record<JurisdictionLevel, string> = {
+const PEER_GROUP_LABELS_FR: Record<BudgetPeerGroup, string> = {
   federal: "Fédéral",
   provincial: "Provincial",
+  territorial: "Territorial",
   municipal: "Municipal",
 };
+
+function anomalyPeerGroup(lead: SpendingAnomaly): BudgetPeerGroup {
+  if (lead.level === "federal") return "federal";
+  if (lead.level === "municipal") return "municipal";
+  const slug = lead.jurisdictionId.toLowerCase().split("/")[1] ?? "";
+  return isTerritorySlug(slug) ? "territorial" : "provincial";
+}
 
 function isGranularCategory(category: AnomalyCategory): boolean {
   return (
@@ -147,11 +159,6 @@ function jurisdictionKey(anomaly: SpendingAnomaly): string {
   );
 }
 
-const NON_COMPARABLE_PEER_CITIES = [
-  ...PASS_THROUGH_TAX_CITIES,
-  ...LOWER_TIER_CITIES,
-];
-
 function isComparableDigestLead(anomaly: SpendingAnomaly): boolean {
   if (anomaly.category === "data_reconciliation_drift") {
     return false;
@@ -204,7 +211,8 @@ function buildLeadShareUrl(
     const cleanPath = lead.webPath.startsWith("/")
       ? lead.webPath
       : `/${lead.webPath}`;
-    return `${origin}/${lang}${cleanPath}`;
+    const stripped = cleanPath.replace(/^\/(en|fr)(?=\/|$)/, "") || "/";
+    return `${origin}/${lang}${stripped}`;
   }
   return `${origin}${outlierSharePath(lead.id, lang)}`;
 }
@@ -260,28 +268,36 @@ function escapeMarkdownAlt(text: string): string {
 function defaultDigestTitle(lang: "en" | "fr", customTitle?: string): string {
   const trimmed = customTitle ? sanitizeProse(customTitle) : "";
   if (trimmed) return trimmed;
-  return lang === "fr" ? "Canada Dépense Hebdo" : "Canada Spends Weekly";
+  return lang === "fr" ? "Canada Spends Hebdo" : "Canada Spends Weekly";
 }
 
 function formatLevelPhrase(
   leads: SpendingAnomaly[],
   lang: "en" | "fr",
 ): string {
-  const order: JurisdictionLevel[] = ["federal", "provincial", "municipal"];
-  const present = order.filter((lvl) => leads.some((l) => l.level === lvl));
+  const order: BudgetPeerGroup[] = [
+    "federal",
+    "provincial",
+    "territorial",
+    "municipal",
+  ];
+  const present = order.filter((group) =>
+    leads.some((l) => anomalyPeerGroup(l) === group),
+  );
   if (lang === "fr") {
-    const map: Record<JurisdictionLevel, string> = {
+    const map: Record<BudgetPeerGroup, string> = {
       federal: "fédéraux",
       provincial: "provinciaux",
+      territorial: "territoriaux",
       municipal: "municipaux",
     };
-    const words = present.map((lvl) => map[lvl]);
-    if (words.length === 0) return "canadiens";
+    const words = present.map((group) => map[group]);
+    if (words.length === 0 || words.length >= 3) return "canadiens";
     if (words.length === 1) return words[0];
-    return `${words.slice(0, -1).join(", ")} et ${words.at(-1)}`;
+    return `${words[0]} et ${words[1]}`;
   }
   const words = present;
-  if (words.length === 0 || words.length === 3) return "Canadian";
+  if (words.length === 0 || words.length >= 3) return "Canadian";
   if (words.length === 1) return words[0];
   return `${words[0]} and ${words[1]}`;
 }
@@ -482,7 +498,7 @@ function buildClosingPost(
   const prefix = `${totalPosts}/${totalPosts} `;
 
   const fullBody = isFr
-    ? `${prefix}Méthodologie : chaque chiffre provient des comptes publics consolidés. Les écarts ministériels >=75 %, taxes de transfert et villes de palier inférieur sont exclus.`
+    ? `${prefix}Méthodologie : chaque chiffre provient des comptes publics consolidés. Les écarts ministériels >=75 %, taxes perçues pour d'autres administrations et villes de palier inférieur sont exclus.`
     : `${prefix}Methodology: figures come from audited Public Accounts and consolidated statements. Department swings >=75%, pass-through tax cities, and lower-tier regional cities are excluded.`;
 
   const cta = isFr
@@ -493,7 +509,7 @@ function buildClosingPost(
   if (full.length <= X_POST_MAX_LENGTH) return full;
 
   const mediumBody = isFr
-    ? `${prefix}Méthodologie : comptes publics consolidés. Écarts ministériels >=75 %, taxes de transfert et villes de palier inférieur exclus.`
+    ? `${prefix}Méthodologie : comptes publics consolidés. Écarts ministériels >=75 %, taxes perçues pour d'autres administrations et villes de palier inférieur exclus.`
     : `${prefix}Methodology: audited Public Accounts figures only. Department swings >=75%, pass-through tax cities, and lower-tier regional cities excluded.`;
 
   const medium = `${mediumBody}\n\n${leadsUrl}`;
@@ -547,7 +563,7 @@ export function formatNewsletterMarkdown(
   const dateStamp = formatDateStamp(options.generatedAt);
   const leadsUrl = `${origin}/${locale}/leads`;
   const categoryLabels = isFr ? CATEGORY_LABELS_FR : CATEGORY_LABELS_EN;
-  const levelLabels = isFr ? LEVEL_LABELS_FR : LEVEL_LABELS_EN;
+  const levelLabels = isFr ? PEER_GROUP_LABELS_FR : PEER_GROUP_LABELS_EN;
 
   const lines: string[] = [];
   lines.push(`# ${title}`);
@@ -597,7 +613,8 @@ export function formatNewsletterMarkdown(
   lines.push("|---:|---|---|---|---|---|---|---:|");
 
   leads.forEach((lead, idx) => {
-    const levelText = levelLabels[lead.level] ?? lead.level;
+    const peerGroup = anomalyPeerGroup(lead);
+    const levelText = levelLabels[peerGroup] ?? lead.level;
     const catText = categoryLabels[lead.category] ?? lead.category;
     const baselineText = lead.baselineFormatted
       ? escapeMarkdownCell(lead.baselineFormatted)
@@ -618,7 +635,8 @@ export function formatNewsletterMarkdown(
     const cardImageUrl = !isGranularCategory(lead.category)
       ? `${origin}${outlierCardImagePath(lead.id, locale)}`
       : null;
-    const levelText = levelLabels[lead.level] ?? lead.level;
+    const peerGroup = anomalyPeerGroup(lead);
+    const levelText = levelLabels[peerGroup] ?? lead.level;
 
     lines.push(`### ${idx + 1}. ${headline}`);
     lines.push("");

@@ -1,3 +1,4 @@
+import { provinceNames } from "../provinceNames";
 import {
   calculateCappedContribution,
   calculateCpp2Contribution,
@@ -210,6 +211,7 @@ function calculateTaxBreakdown(
   );
   const provincialIncomeTax = provincial.tax;
   const provinceName =
+    provinceNames[config.province] ??
     config.province.charAt(0).toUpperCase() + config.province.slice(1);
   lineItems.push({
     id: "provincial-income-tax",
@@ -238,11 +240,13 @@ function calculateTaxBreakdown(
     }
   }
 
-  // Health premium (if applicable)
+  // Health premium (if applicable). CRA Form ON428 computes Ontario Health
+  // Premium on taxable income (Line 26000, after the Line 22215 enhanced
+  // CPP/CPP2 deduction), not gross income.
   let healthPremium = 0;
   if (config.provincial.healthPremium) {
     healthPremium = calculateHealthPremium(
-      income,
+      taxableIncome,
       config.provincial.healthPremium,
     );
     if (healthPremium > 0) {

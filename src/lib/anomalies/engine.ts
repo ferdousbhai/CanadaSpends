@@ -18,6 +18,7 @@ import {
   formatShare,
 } from "@/lib/format";
 import { cleanFlowName } from "@/lib/home/budgetView";
+import { NON_COMPARABLE_PEER_CITY_SET } from "@/lib/home/findings";
 import {
   AnomalyCitation,
   AnomalySeverity,
@@ -42,6 +43,27 @@ const RESIDUAL_DEPARTMENT_PATTERNS = [
   /^net actuarial losses$/i,
   /^provision for valuation/i,
 ];
+
+const NON_PROGRAM_DEPARTMENT_PATTERNS = [
+  /\bdebt\b/i,
+  /\binterest\b/i,
+  /^consolidated fund services$/i,
+  /^consumption of fixed capital$/i,
+  /^general government(?:\s+services)?$/i,
+  /^general public services$/i,
+  /^central government$/i,
+  /^financing (?:charges|costs|expenses)$/i,
+];
+
+/**
+ * Department-level YoY pairs whose accounting segment structure changed between
+ * publications without a restated comparative baseline (Federal FY 2023-24 uses
+ * PAC 2024/2025 segments whereas FY 2024-25 was restated to PAC 2026 Vol I
+ * Table 12 / Note 2 segments for apples-to-apples comparison against FY 2025-26).
+ */
+const UNRESTATED_DEPARTMENT_YOY_PAIRS: ReadonlySet<string> = new Set([
+  "federal/canada/2024->federal/canada/2025",
+]);
 
 function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
@@ -150,6 +172,14 @@ function isResidualDepartment(name: string): boolean {
   return RESIDUAL_DEPARTMENT_PATTERNS.some((pattern) => pattern.test(trimmed));
 }
 
+function isNonProgramDepartment(name: string): boolean {
+  const trimmed = name.trim();
+  return (
+    isResidualDepartment(trimmed) ||
+    NON_PROGRAM_DEPARTMENT_PATTERNS.some((pattern) => pattern.test(trimmed))
+  );
+}
+
 function getLatestByJurisdiction(
   jurisdictions: NormalizedJurisdiction[],
 ): NormalizedJurisdiction[] {
@@ -194,6 +224,9 @@ function detectYoYTotalSpendingJumps(
       const prev = series[i - 1];
       const curr = series[i];
       if (Number(curr.year) - Number(prev.year) !== 1) continue;
+      if (UNRESTATED_DEPARTMENT_YOY_PAIRS.has(`${prev.id}->${curr.id}`)) {
+        continue;
+      }
       if (prev.spendingBillions <= 0 || curr.spendingBillions <= 0) continue;
 
       const diffBillions = curr.spendingBillions - prev.spendingBillions;
@@ -320,6 +353,9 @@ function detectYoYDepartmentSurges(
       const prev = series[i - 1];
       const curr = series[i];
       if (Number(curr.year) - Number(prev.year) !== 1) continue;
+      if (UNRESTATED_DEPARTMENT_YOY_PAIRS.has(`${prev.id}->${curr.id}`)) {
+        continue;
+      }
 
       const prevBySlug = new Map<string, NormalizedCategory>();
       const prevByNormalized = new Map<string, NormalizedCategory>();
@@ -469,7 +505,9 @@ function detectPerCapitaPeerOutliers(
     {
       key: "city",
       level: "municipal",
-      filter: (j) => j.level === "municipal",
+      filter: (j) =>
+        j.level === "municipal" &&
+        !NON_COMPARABLE_PEER_CITY_SET.has(j.slug.toLowerCase()),
       plural: "municipalities",
       pluralFr: "municipalités",
       medianLabelEn: "the municipal median",
@@ -507,12 +545,12 @@ function detectPerCapitaPeerOutliers(
 
       const caveat = isFr
         ? group.key === "city"
-          ? "Les responsabilités municipales varient selon les provinces : Toronto finance directement le transport en commun (TTC), le logement social et les services sociaux dans son budget, alors qu'à Vancouver et Edmonton plusieurs de ces fonctions relèvent de la province ou d'autorités régionales. Les états consolidés peuvent aussi inclure des taxes perçues pour d'autres administrations."
+          ? "Les responsabilités municipales varient selon les provinces : Toronto finance directement le transport en commun (TTC), le logement social et les services sociaux dans son budget, alors que dans d'autres villes plusieurs de ces fonctions relèvent de la province ou d'autorités régionales. La médiane exclut les villes percevant des taxes pour d'autres administrations (Vancouver, Edmonton, Halifax) et les villes de palier inférieur (Mississauga, Brampton)."
           : group.key === "territory"
             ? "Les dépenses territoriales par personne reflètent la logistique arctique et éloignée, la dispersion démographique et le financement fédéral par formule (FFPT), qui représente 73 % à 85 % des revenus territoriaux."
             : "Les dépenses provinciales par personne varient selon la démographie, les coûts de desserte des régions nordiques et éloignées, les revenus des ressources naturelles et l'exercice financier. Les populations proviennent des rapports ou des estimations 2024 de Statistique Canada."
         : group.key === "city"
-          ? "Municipal service mandates vary widely across provinces: Toronto directly funds transit (TTC), social housing, and social/family services on the city balance sheet, while in Vancouver and Edmonton several of those functions are funded provincially or by regional authorities (such as TransLink). Consolidated statements may also include provincial/regional tax requisitions and accrual capital items."
+          ? "Municipal service mandates vary widely across provinces: Toronto directly funds transit (TTC), social housing, and social/family services on the city balance sheet, while in other cities several of those functions are funded provincially or by regional authorities. Peer medians exclude pass-through tax cities (Vancouver, Edmonton, Halifax) and lower-tier regional cities (Mississauga, Brampton)."
           : group.key === "territory"
             ? "Territorial per-capita spending reflects Arctic and remote service delivery costs, small dispersed populations, and federal Territorial Formula Financing, which supplies 73% to 85% of territorial revenues."
             : "Provincial per-capita spending varies with age demographics, northern and remote service delivery costs, natural-resource revenue cycles, and fiscal year coverage. Population figures use summary.json where provided or Statistics Canada 2024 estimates.";
@@ -573,7 +611,25 @@ function detectDebtServiceBurden(
         (a.debtInterestShareOfRevenuePct ?? 0),
     );
 
-  return candidates.map((j, index) => {
+  // Rank provinces strictly against provinces (and territories against
+  // territories); keep sovereign federal debt standalone instead of mixing
+  // sovereign and sub-national budgets into a single ranking.
+  const provincialRanks = new Map<string, number>();
+  const territorialRanks = new Map<string, number>();
+  let provRank = 0;
+  let terrRank = 0;
+  for (const j of candidates) {
+    if (j.level !== "provincial") continue;
+    if (TERRITORY_SLUGS.has(j.slug)) {
+      terrRank += 1;
+      territorialRanks.set(j.id, terrRank);
+    } else {
+      provRank += 1;
+      provincialRanks.set(j.id, provRank);
+    }
+  }
+
+  return candidates.map((j) => {
     const sharePct = j.debtInterestShareOfRevenuePct!;
     const debtInt = j.debtInterestBillions!;
     const perCapitaInterest =
@@ -589,9 +645,7 @@ function detectDebtServiceBurden(
       (d) =>
         d.amountBillions > 0 &&
         d.amountBillions < debtInt &&
-        !d.name.toLowerCase().includes("debt") &&
-        !d.name.toLowerCase().includes("interest") &&
-        !isResidualDepartment(d.name) &&
+        !isNonProgramDepartment(d.name) &&
         d.amountBillions >= debtInt * 0.4,
     );
 
@@ -608,6 +662,27 @@ function detectDebtServiceBurden(
           : ` (${formatCad(perCapitaInterest)} per resident)`
         : "";
 
+    let summary: string;
+    if (j.level === "federal") {
+      summary = isFr
+        ? `Le ${jName} a consacré ${formatMoney(debtInt, "fr")} aux intérêts de la dette publique en ${j.financialYear}, soit ${formatPct(sharePct, "fr")} des ${formatMoney(j.revenueBillions, "fr")} de revenus fédéraux totaux.${comparisonNote}`
+        : `${j.name} spent ${formatBillions(debtInt)} on public debt interest in FY ${j.financialYear}, absorbing ${sharePct.toFixed(1)}% of ${formatBillions(j.revenueBillions)} in total federal revenue.${comparisonNote}`;
+    } else if (TERRITORY_SLUGS.has(j.slug)) {
+      const rank = territorialRanks.get(j.id) ?? 1;
+      summary = isFr
+        ? territorialRanks.size > 1
+          ? `Au rang n° ${rank} parmi les territoires suivis, ${jName} a consacré ${formatMoney(debtInt, "fr")} aux intérêts de la dette publique en ${j.financialYear}, soit ${formatPct(sharePct, "fr")} des ${formatMoney(j.revenueBillions, "fr")} de revenus totaux.${comparisonNote}`
+          : `${jName} a consacré ${formatMoney(debtInt, "fr")} aux intérêts de la dette publique en ${j.financialYear}, soit ${formatPct(sharePct, "fr")} des ${formatMoney(j.revenueBillions, "fr")} de revenus totaux.${comparisonNote}`
+        : territorialRanks.size > 1
+          ? `Ranked #${rank} among tracked territories, ${j.name} spent ${formatBillions(debtInt)} on public debt interest in FY ${j.financialYear}, absorbing ${sharePct.toFixed(1)}% of ${formatBillions(j.revenueBillions)} in total revenue.${comparisonNote}`
+          : `${j.name} spent ${formatBillions(debtInt)} on public debt interest in FY ${j.financialYear}, absorbing ${sharePct.toFixed(1)}% of ${formatBillions(j.revenueBillions)} in total revenue.${comparisonNote}`;
+    } else {
+      const rank = provincialRanks.get(j.id) ?? 1;
+      summary = isFr
+        ? `Au rang n° ${rank} parmi les provinces suivies, ${jName} a consacré ${formatMoney(debtInt, "fr")} aux intérêts de la dette publique en ${j.financialYear}, soit ${formatPct(sharePct, "fr")} des ${formatMoney(j.revenueBillions, "fr")} de revenus totaux.${comparisonNote}`
+        : `Ranked #${rank} among tracked provinces, ${j.name} spent ${formatBillions(debtInt)} on public debt interest in FY ${j.financialYear}, absorbing ${sharePct.toFixed(1)}% of ${formatBillions(j.revenueBillions)} in total revenue.${comparisonNote}`;
+    }
+
     return {
       id: `debt_service_burden:${j.id}`,
       category: "debt_service_burden",
@@ -620,9 +695,7 @@ function detectDebtServiceBurden(
       headline: isFr
         ? `Les intérêts de la dette absorbent ${formatPct(sharePct, "fr")} des revenus (${jName}, ${formatMoney(debtInt, "fr")} en ${j.financialYear})`
         : `Debt interest takes ${sharePct.toFixed(1)}% of ${j.name} revenue (${formatBillions(debtInt)} in FY ${j.financialYear})`,
-      summary: isFr
-        ? `Au rang n° ${index + 1} parmi les budgets fédéral et provinciaux suivis, ${jName} a consacré ${formatMoney(debtInt, "fr")} aux intérêts de la dette publique en ${j.financialYear}, soit ${formatPct(sharePct, "fr")} des ${formatMoney(j.revenueBillions, "fr")} de revenus totaux.${comparisonNote}`
-        : `Ranked #${index + 1} among tracked federal and provincial budgets, ${j.name} spent ${formatBillions(debtInt)} on public debt interest in FY ${j.financialYear}, absorbing ${sharePct.toFixed(1)}% of ${formatBillions(j.revenueBillions)} in total revenue.${comparisonNote}`,
+      summary,
       metricValue: round(sharePct, 2),
       metricFormatted: isFr
         ? `${formatPct(sharePct, "fr")} des rev. (${formatMoney(debtInt, "fr")})`
@@ -723,6 +796,7 @@ function detectPropertyTaxOutliers(
   const cities = latestJurisdictions.filter(
     (j) =>
       j.level === "municipal" &&
+      !NON_COMPARABLE_PEER_CITY_SET.has(j.slug.toLowerCase()) &&
       j.propertyTaxPerCapitaCad !== null &&
       j.propertyTaxPerCapitaCad > 0,
   );
@@ -780,8 +854,8 @@ function detectPropertyTaxOutliers(
         ? `Distinguer dans ces ${formatCad(value, "fr")}/hab. (${cName}) la part des taxes résidentielles de celle des immeubles commerciaux et industriels et des taxes perçues pour d'autres administrations.`
         : `Disentangle how much of ${city.name}'s ${formatCad(value)}/capita property tax figure comes from residential levies versus commercial/industrial assessment bases and pass-through provincial or regional requisitions.`,
       caveat: isFr
-        ? "L'impôt foncier par personne inclut les immeubles résidentiels, commerciaux et industriels ainsi que, dans certaines villes comme Vancouver, les taxes scolaires provinciales et régionales perçues sur la facture municipale."
-        : "Per-capita property tax figures include both residential and commercial/industrial taxes and, in cities such as Vancouver, can include provincial education and regional authority requisitions collected through city billing. High commercial assessment density or commuter inflows lift per-resident totals without directly reflecting household tax rates.",
+        ? "L'impôt foncier par personne inclut les immeubles résidentiels, commerciaux et industriels. La médiane exclut les villes percevant des taxes pour d'autres administrations (Vancouver, Edmonton, Halifax) et les villes de palier inférieur (Mississauga, Brampton). Une forte assiette commerciale ou les navetteurs peuvent hausser le total par habitant sans refléter directement le taux résidentiel."
+        : "Per-capita property tax figures include both residential and commercial/industrial taxes. Peer medians exclude pass-through tax cities (Vancouver, Edmonton, Halifax) and lower-tier regional cities (Mississauga, Brampton). High commercial assessment density or commuter inflows lift per-resident totals without directly reflecting household tax rates.",
       citations: buildCitations(city),
       webPath: city.webPath,
     });

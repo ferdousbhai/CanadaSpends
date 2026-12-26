@@ -11,16 +11,21 @@ export type SalaryData = {
   [year: string]: GroupData;
 };
 
-// Inflation data (Consumer Price Index, base year 2025)
+// Inflation conversion factors to 2026 CAD derived from Statistics Canada
+// All-Items CPI (2002=100): Table 18-10-0005-01 annual averages (2021: 141.6,
+// 2022: 151.2, 2023: 157.1, 2024: 160.9, 2025: 164.2) and Table 18-10-0004-01
+// Jan-Nov 2026 average (168.6).
 export const inflationData = {
-  "2021": 1.1, // 10% inflation from 2021 to 2025
-  "2022": 1.07, // 7% inflation from 2022 to 2025
-  "2023": 1.04, // 4% inflation from 2023 to 2025
-  "2024": 1.02, // 2% inflation from 2024 to 2025
-  "2025": 1.0, // Base year
+  "2021": 1.1907, // 168.6 / 141.6 (+19.1% from 2021 to 2026)
+  "2022": 1.1151, // 168.6 / 151.2 (+11.5% from 2022 to 2026)
+  "2023": 1.0732, // 168.6 / 157.1 (+7.3% from 2023 to 2026)
+  "2024": 1.0479, // 168.6 / 160.9 (+4.8% from 2024 to 2026)
+  "2025": 1.0268, // 168.6 / 164.2 (+2.7% from 2025 to 2026)
+  "2026": 1.0, // Base year
 };
 
-// Utility function to adjust salary range for inflation
+// Utility function to adjust salary range for inflation in a single pass
+// so adjusted lower bounds never collide with unadjusted upper bounds.
 export const adjustSalaryRangeForInflation = (
   range: string,
   year: string,
@@ -28,22 +33,10 @@ export const adjustSalaryRangeForInflation = (
   const inflationFactor = inflationData[year as keyof typeof inflationData];
   if (!inflationFactor || inflationFactor === 1.0) return range;
 
-  // Extract numbers from salary range
-  const numbers = range.match(/\d+/g);
-  if (!numbers) return range;
-
-  const adjustedNumbers = numbers.map((num) => {
-    const adjusted = Math.round(parseInt(num) * inflationFactor);
-    return adjusted.toLocaleString();
+  return range.replace(/\$(\d+)K/g, (_, num: string) => {
+    const adjusted = Math.round(parseInt(num, 10) * inflationFactor);
+    return `$${adjusted}K`;
   });
-
-  // Reconstruct the range with adjusted numbers
-  let adjustedRange = range;
-  numbers.forEach((num, index) => {
-    adjustedRange = adjustedRange.replace(num, adjustedNumbers[index]);
-  });
-
-  return adjustedRange;
 };
 
 export const salaryData: SalaryData = {

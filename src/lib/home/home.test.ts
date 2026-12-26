@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest";
 import { detectMacroAnomalies } from "@/lib/anomalies/engine";
 import { loadAllJurisdictions } from "@/lib/budgets/loader";
 import {
+  FR_DATA_LABELS,
+  translateDataLabel,
+  translateDataLabelShort,
+} from "@/lib/dataLabelsFr";
+import {
   formatCount,
   formatBudgetAmount,
   formatPerPerson,
@@ -90,6 +95,61 @@ describe("budget views", () => {
     expect(folded.at(-1)).toMatchObject({ foldedCount: 3 });
     expect(sum(folded.map((f) => f.amountBillions))).toBeCloseTo(150);
   });
+
+  it("links top FY 2025-26 federal outflows directly to their department pages", () => {
+    const federal = views.find((v) => v.level === "federal")!;
+    const byName = new Map(federal.outflows.map((f) => [f.name, f.href]));
+
+    expect(byName.get("Finance and National Revenue")).toBe(
+      "/federal/spending/department-of-finance",
+    );
+    expect(byName.get("Employment and Workforce Development")).toBe(
+      "/federal/spending/employment-and-social-development-canada",
+    );
+    expect(byName.get("National Defence")).toBe(
+      "/federal/spending/national-defence",
+    );
+    expect(byName.get("Indigenous Services")).toBe(
+      "/federal/spending/indigenous-services-and-northern-affairs",
+    );
+    expect(byName.get("Health")).toBe("/federal/spending/health-canada");
+    expect(byName.get("Housing, Infrastructure and Communities")).toBe(
+      "/federal/spending/housing-infrastructure-communities",
+    );
+    expect(byName.get("Public Safety")).toBe(
+      "/federal/spending/public-safety-canada",
+    );
+
+    // Legacy FY 2023-24 department names continue to link to department pages
+    const allFederal = toBudgetViews(
+      loadAllJurisdictions({ level: "federal" }),
+    );
+    const federal2024 = allFederal.find((v) => v.year === "2024")!;
+    const legacyByName = new Map(
+      federal2024.outflows.map((f) => [f.name, f.href]),
+    );
+    expect(legacyByName.get("Finance")).toBe(
+      "/federal/spending/department-of-finance",
+    );
+    expect(legacyByName.get("Employment and Social Development")).toBe(
+      "/federal/spending/employment-and-social-development-canada",
+    );
+    expect(legacyByName.get("National Revenue")).toBe(
+      "/federal/spending/canada-revenue-agency",
+    );
+    expect(
+      legacyByName.get("Indigenous Services and Crown-Indigenous Relations"),
+    ).toBe("/federal/spending/indigenous-services-and-northern-affairs");
+
+    // FY 2024-25 Crown-Indigenous Relations and Northern Affairs also resolves
+    const federal2025 = allFederal.find((v) => v.year === "2025")!;
+    const fy25ByName = new Map(
+      federal2025.outflows.map((f) => [f.name, f.href]),
+    );
+    expect(
+      fy25ByName.get("Crown-Indigenous Relations and Northern Affairs"),
+    ).toBe("/federal/spending/indigenous-services-and-northern-affairs");
+  });
 });
 
 describe("river layout", () => {
@@ -171,5 +231,28 @@ describe("display formats", () => {
     expect(formatPerPerson(12448, "fr")).toMatch(/^12\s448\u00a0\$$/);
     expect(formatShare(7.96, "en")).toBe("8.0%");
     expect(formatShare(-39.2, "fr", { signed: true })).toBe("-39,2\u00a0%");
+  });
+
+  it("translates every top-level budget flow in French and distinguishes compact tax labels", () => {
+    for (const view of views) {
+      for (const flow of [...view.inflows, ...view.outflows]) {
+        if (!flow.name) continue;
+        expect(FR_DATA_LABELS[flow.name]).toBeDefined();
+      }
+    }
+
+    // Concise labels for narrow cards remain distinct even when truncated to 24 chars
+    const shortLabels = [
+      translateDataLabelShort("Individual Income Taxes", "fr"),
+      translateDataLabelShort("Corporate Income Taxes", "fr"),
+      translateDataLabelShort("Non-resident Income Taxes", "fr"),
+    ];
+    expect(new Set(shortLabels.map((l) => l.slice(0, 24))).size).toBe(3);
+    expect(translateDataLabel("Ministry of Health", "fr")).toBe(
+      "Ministère de la Santé",
+    );
+    expect(translateDataLabel("Revenue → Investment Income", "fr")).toBe(
+      "Revenus → Revenus de placements",
+    );
   });
 });

@@ -1,4 +1,3 @@
-import { getFederalBudgetSnapshot } from "@/lib/budgets/loader";
 import { BASE_URL } from "@/lib/constants";
 import { formatCompactCurrency } from "@/components/search/insights";
 import { decodeHtmlEntities } from "@/lib/htmlEntities";
@@ -35,6 +34,22 @@ function formatDollarsCompact(amount: number, lang = "en"): string {
   return `${sign}$${Math.round(abs).toLocaleString("en-CA")}`;
 }
 
+function federalJurisdictionIdForFiscalYear(fiscalYear?: string): string {
+  if (!fiscalYear) return "federal/canada";
+  const trimmed = fiscalYear.trim();
+  const rangeMatch = /^\d{4}-(\d{2,4})$/.exec(trimmed);
+  if (rangeMatch) {
+    const endPart = rangeMatch[1];
+    const endYear = endPart.length === 2 ? `20${endPart}` : endPart;
+    return `federal/canada/${endYear}`;
+  }
+  const singleYearMatch = /^(\d{4})$/.exec(trimmed);
+  if (singleYearMatch) {
+    return `federal/canada/${singleYearMatch[1]}`;
+  }
+  return "federal/canada";
+}
+
 function getRecordWebPath(record: FederalSpendingRecord): string {
   const typeSlug = record.type?.split("/")[1] || "contracts-over-10k";
   const detailKey = encodeURIComponent(String(record.key || record.id));
@@ -46,13 +61,14 @@ function buildRecordCitations(
   lang = "en",
 ): AnomalyCitation[] {
   const isFr = lang === "fr";
+  const locale = isFr ? "fr" : "en";
   const webPath = getRecordWebPath(record);
   const citations: AnomalyCitation[] = [
     {
       label: isFr
         ? `Fiche Canada Spends n° ${record.id} (${record.payer})`
         : `Canada Spends record #${record.id} (${record.payer})`,
-      url: `${BASE_URL}${isFr ? "/fr" : ""}${webPath}`,
+      url: `${BASE_URL}/${locale}${webPath}`,
       recordId: record.id,
     },
   ];
@@ -178,7 +194,7 @@ export function analyzeGranularRecords(
         severity,
         score,
         level: "federal",
-        jurisdictionId: getFederalBudgetSnapshot().id,
+        jurisdictionId: federalJurisdictionIdForFiscalYear(record.fiscal_year),
         jurisdictionName: isFr
           ? "Gouvernement du Canada"
           : "Government of Canada",
@@ -280,13 +296,14 @@ export function analyzeGranularRecords(
       const totalText = formatDollarsCompact(entry.totalAmount, lang);
       const poolText = formatDollarsCompact(totalPoolAmount, lang);
 
+      const locale = isFr ? "fr" : "en";
       const citations: AnomalyCitation[] = entry.records
         .slice(0, 3)
         .map((r) => ({
           label: isFr
             ? `Fiche n° ${r.id} : ${formatDollarsCompact(r.amount, "fr")} (${decodeHtmlEntities(r.payer)}, ${r.fiscal_year})`
             : `Record #${r.id}: ${formatDollarsCompact(r.amount)} (${decodeHtmlEntities(r.payer)}, FY ${r.fiscal_year})`,
-          url: `${BASE_URL}${isFr ? "/fr" : ""}${getRecordWebPath(r)}`,
+          url: `${BASE_URL}/${locale}${getRecordWebPath(r)}`,
           recordId: r.id,
         }));
       const sourceUrl = entry.records.find((r) => r.source_url)?.source_url;
@@ -306,7 +323,10 @@ export function analyzeGranularRecords(
         severity,
         score,
         level: "federal",
-        jurisdictionId: getFederalBudgetSnapshot().id,
+        jurisdictionId:
+          entry.fiscalYears.size === 1
+            ? federalJurisdictionIdForFiscalYear([...entry.fiscalYears][0])
+            : "federal/canada",
         jurisdictionName: isFr
           ? "Gouvernement du Canada"
           : "Government of Canada",
@@ -392,7 +412,7 @@ export function analyzeGranularRecords(
         severity,
         score,
         level: "federal",
-        jurisdictionId: getFederalBudgetSnapshot().id,
+        jurisdictionId: federalJurisdictionIdForFiscalYear(record.fiscal_year),
         jurisdictionName: isFr
           ? "Gouvernement du Canada"
           : "Government of Canada",

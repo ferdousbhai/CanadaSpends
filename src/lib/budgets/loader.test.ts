@@ -93,6 +93,16 @@ describe("loadAllJurisdictions", () => {
       (j) => j.level === "provincial" && j.slug === "ontario",
     );
     expect(latestOntario?.year).toBe("2025");
+
+    // Every latest municipality (including Edmonton 2024) has property tax revenue
+    const latestMunicipal = latest.filter((j) => j.level === "municipal");
+    expect(latestMunicipal.length).toBeGreaterThanOrEqual(14);
+    for (const city of latestMunicipal) {
+      expect(city.propertyTaxRevenueBillions).not.toBeNull();
+      expect(city.propertyTaxPerCapitaCad).toBeGreaterThan(0);
+    }
+    const edmonton2024 = latestMunicipal.find((j) => j.slug === "edmonton");
+    expect(edmonton2024?.propertyTaxRevenueBillions).toBeCloseTo(2.6706, 4);
   });
 
   it("reuses cached array until clearBudgetCache is called", () => {

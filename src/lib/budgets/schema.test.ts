@@ -288,6 +288,62 @@ describe("normalizeJurisdiction", () => {
     expect(normalized.propertyTaxPerCapitaCad).toBe(2000);
   });
 
+  it("extracts property tax revenue from 'Taxes Collected for Municipal & Provincial Purposes' (Edmonton 2024)", () => {
+    const { summary, sankey } = makeValidBudget();
+    summary.name = "Edmonton";
+    delete summary.population;
+    delete summary.propertyTaxRevenue;
+    sankey.spending = 4.353534;
+    sankey.revenue = 5.335634;
+    sankey.total = 5.335634;
+    sankey.revenue_data = {
+      name: "Revenue",
+      children: [
+        {
+          name: "Taxes Collected for Municipal & Provincial Purposes",
+          children: [
+            { name: "Taxes Collected → Property taxes", amount: 2.61634 },
+            {
+              name: "Taxes Collected → Community revitalization levy (CRL)",
+              amount: 0.040729,
+            },
+            {
+              name: "Taxes Collected → Revenue in lieu of taxes",
+              amount: 0.02571,
+            },
+            {
+              name: "Taxes Collected → Special tax - alley lighting",
+              amount: 0.000897,
+            },
+            {
+              name: "Taxes Collected → Tax appeals and allowances",
+              amount: -0.026549,
+            },
+            { name: "Taxes Collected → Other", amount: 0.013473 },
+          ],
+        },
+        { name: "User fees and sale of goods and services", amount: 2.665034 },
+      ],
+    };
+
+    const normalized = normalizeJurisdiction({
+      level: "municipal",
+      province: "alberta",
+      slug: "edmonton",
+      year: "2024",
+      summary,
+      sankey,
+    });
+
+    expect(normalized.propertyTaxRevenueBillions).toBeCloseTo(2.6706, 6);
+    expect(normalized.propertyTaxPerCapitaCad).toBe(
+      Math.round(
+        (2.6706 * 1_000_000_000) /
+          STATCAN_POPULATION_FALLBACK["municipal:edmonton"],
+      ),
+    );
+  });
+
   it("uses federal webPath for federal level", () => {
     const { summary, sankey } = makeValidBudget();
     const normalized = normalizeJurisdiction({

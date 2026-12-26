@@ -633,14 +633,862 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Solid waste": "Matières résiduelles",
   "Surrey City Energy": "Surrey City Energy",
   Water: "Eau",
+
+  // Sankey roots & structural prefixes
+  Revenue: "Revenus",
+  Spending: "Dépenses",
+  Deficit: "Déficit",
+  Surplus: "Surplus",
+  "Taxes Collected": "Taxes perçues",
+  "Tax Transfers": "Transferts fiscaux",
+  "Capital Funding": "Financement en immobilisations",
+
+  // British Columbia "Ministry of ..." top-level Sankey categories
+  "Ministry of Agriculture and Food":
+    "Ministère de l'Agriculture et de l'Alimentation",
+  "Ministry of Attorney General": "Ministère du Procureur général",
+  "Ministry of Children and Family Development":
+    "Ministère du Développement de l'enfance et de la famille",
+  "Ministry of Citizens Services": "Ministère des Services aux citoyens",
+  "Ministry of Citizens' Services": "Ministère des Services aux citoyens",
+  "Ministry of Education and Child Care":
+    "Ministère de l'Éducation et de la Garde d'enfants",
+  "Ministry of Emergency Management and Climate Readiness":
+    "Ministère de la Gestion des urgences et de la Préparation climatique",
+  "Ministry of Energy and Climate Solutions":
+    "Ministère de l'Énergie et des Solutions climatiques",
+  "Ministry of Energy, Mines and Low Carbon Innovation":
+    "Ministère de l'Énergie, des Mines et de l'Innovation sobre en carbone",
+  "Ministry of Environment and Climate Change Strategy":
+    "Ministère de l'Environnement et de la Stratégie climatique",
+  "Ministry of Environment and Parks":
+    "Ministère de l'Environnement et des Parcs",
+  "Ministry of Finance": "Ministère des Finances",
+  "Ministry of Forests": "Ministère des Forêts",
+  "Ministry of Health": "Ministère de la Santé",
+  "Ministry of Housing": "Ministère du Logement",
+  "Ministry of Housing and Municipal Affairs":
+    "Ministère du Logement et des Affaires municipales",
+  "Ministry of Indigenous Relations and Reconciliation":
+    "Ministère des Relations avec les Autochtones et de la Réconciliation",
+  "Ministry of Infrastructure": "Ministère de l'Infrastructure",
+  "Ministry of Jobs, Economic Development and Innovation":
+    "Ministère de l'Emploi, du Développement économique et de l'Innovation",
+  "Ministry of Labour": "Ministère du Travail",
+  "Ministry of Mental Health and Addictions":
+    "Ministère de la Santé mentale et des Dépendances",
+  "Ministry of Mining and Critical Minerals":
+    "Ministère des Mines et des Minéraux critiques",
+  "Ministry of Municipal Affairs": "Ministère des Affaires municipales",
+  "Ministry of Post-Secondary Education and Future Skills":
+    "Ministère de l'Éducation postsecondaire et des Compétences futures",
+  "Ministry of Public Safety and Solicitor General":
+    "Ministère de la Sécurité publique et du Solliciteur général",
+  "Ministry of Social Development and Poverty Reduction":
+    "Ministère du Développement social et de la Réduction de la pauvreté",
+  "Ministry of Tourism, Arts, Culture and Sport":
+    "Ministère du Tourisme, des Arts, de la Culture et du Sport",
+  "Ministry of Transportation and Infrastructure":
+    "Ministère des Transports et de l'Infrastructure",
+  "Ministry of Transportation and Transit":
+    "Ministère des Transports et du Transport en commun",
+  "Ministry of Water, Land and Resource Stewardship":
+    "Ministère de l'Intendance de l'eau, des terres et des ressources",
+
+  // Tax visualizer spending categories
+  "Attorney and Solicitor General": "Procureur général et Solliciteur général",
+  Defence: "Défense",
+  "Economic Development and Trade": "Développement économique et Commerce",
+  "Employment Insurance": "Assurance-emploi",
+  "Fisheries and Agriculture": "Pêches et Agriculture",
+  "Indigenous Priorities": "Priorités autochtones",
+  "Innovation and Research": "Innovation et Recherche",
+  "Interest on Debt": "Intérêts sur la dette",
+  "K-12 Education": "Éducation (maternelle à 12e année)",
+  "Labour and Skills Development": "Travail et Développement des compétences",
+  "Retirement Benefits": "Prestations de retraite",
+  "Standard of Living": "Niveau de vie",
+  "Standard of Living, including training, carbon tax rebate, and other supports":
+    "Niveau de vie (formation, remise sur le carbone et autres soutiens)",
+  "Transfer to Alberta": "Transfert à l'Alberta",
+  "Transfer to Ontario": "Transfert à l'Ontario",
+  "Transfers to Other Provinces": "Transferts aux autres provinces",
+
+  // Provincial, territorial & municipal Sankey revenue leaves
+  "Accommodation and Non-Insured Health Services":
+    "Hébergement et services de santé non assurés",
+  "Adapted public transit": "Transport en commun adapté",
+  "Aging with Dignity": "Vieillir dans la dignité",
+  "Alcoholic Beverages Tax": "Taxe sur les boissons alcoolisées",
+  "Ambulance services": "Services ambulanciers",
+  "Amusement, accommodation & mobile home":
+    "Divertissement, hébergement et maisons mobiles",
+  "Application fees": "Frais de demande",
+  "Area specific": "Taxes de secteur",
+  "Arterial and collector roads": "Artères et rues collectrices",
+  "Arts, Culture & Community Services":
+    "Arts, culture et services communautaires",
+  "Asset Dispositions": "Cessions d'actifs",
+  "Atlantic Accord (2019)": "Accord atlantique (2019)",
+  "Automobile and Motor Carrier Licences and Fees":
+    "Permis et droits des véhicules automobiles et transporteurs routiers",
+  "BC Housing non-market housing operating subsidies":
+    "Subventions d'exploitation de BC Housing (logement hors marché)",
+  "BC Liquor Distribution Branch":
+    "Direction de la distribution des alcools de la C.-B.",
+  "BC Lottery Corporation": "Société des loteries de la C.-B.",
+  "BIA grants": "Subventions aux zones d'amélioration commerciale",
+  "Beer, Wine and Spirits Tax": "Taxe sur la bière, le vin et les spiritueux",
+  "Biligualism Development": "Développement du bilinguisme",
+  "Bitumen Royalties": "Redevances sur le bitume",
+  "British Columbia Liquor Distribution Branch":
+    "Direction de la distribution des alcools de la Colombie-Britannique",
+  "British Columbia Lottery Corporation":
+    "Société des loteries de la Colombie-Britannique",
+  "Business taxes and payments-in-lieu":
+    "Taxes d'affaires et paiements tenant lieu d'impôts",
+  "CEGEPs and universities": "Cégeps et universités",
+  "COVID Safe Restart Grant": "Subvention de relance sécuritaire COVID",
+  "Canada Community Building Fund":
+    "Fonds pour le développement des collectivités du Canada",
+  "Canada Conditional Grants": "Subventions conditionnelles du Canada",
+  "Canada Grants for Tangible Capital Assets":
+    "Subventions fédérales pour immobilisations corporelles",
+  "Canada Health Transfers": "Transferts canadiens en matière de santé",
+  "Canada Health and Social Transfers":
+    "Transferts canadiens en matière de santé et de programmes sociaux",
+  "Canada Mortgage Housing Corporation - Rapid Housing Initiative":
+    "SCHL : Initiative pour la création rapide de logements",
+  "Canada Mortgage Housing Corporation - Seed Fund": "SCHL : Fonds d'amorçage",
+  "Canada Social Transfer / Canada Health Transfer":
+    "Transfert canadien en matière de programmes sociaux et de santé",
+  "Canada Social Transfers":
+    "Transferts canadiens en matière de programmes sociaux",
+  "Canada-wide Early Learning and Child Care":
+    "Système pancanadien d'apprentissage et de garde des jeunes enfants",
+  "Cannabis Tax": "Taxe sur le cannabis",
+  "Cannabis and Vaping Products Tax":
+    "Taxe sur le cannabis et les produits de vapotage",
+  Capital: "Immobilisations",
+  "Capital & investing activities":
+    "Activités d'immobilisation et de placement",
+  "Capital other revenues": "Autres revenus d'immobilisations",
+  "Capital transfers": "Transferts d'immobilisations",
+  Carbon: "Carbone",
+  "Child care": "Services de garde d'enfants",
+  "Children's Aid Societies": "Sociétés d'aide à l'enfance",
+  "Civil security": "Sécurité civile",
+  "Climate Action Program": "Programme d'action climatique",
+  "Collection and transport": "Collecte et transport",
+  Colleges: "Collèges",
+  "Columbia Power Corporation": "Columbia Power Corporation",
+  "Commissions on Collection of Public Funds":
+    "Commissions sur la perception des fonds publics",
+  "Communauté métropolitaine de Montréal":
+    "Communauté métropolitaine de Montréal",
+  "Community Service & Safety": "Services communautaires et sécurité",
+  "Community revitalization levy (CRL)":
+    "Prélèvement de revitalisation communautaire",
+  "Contributions for Health Services": "Contributions aux services de santé",
+  "Contributions in lieu of land dedication":
+    "Contributions tenant lieu de cession de terrains",
+  "Corporate Income": "Revenu des sociétés",
+  "Corporate Taxes": "Impôts sur les sociétés",
+  "Corporation Income Tax": "Impôt sur le revenu des sociétés",
+  "Corporations Tax": "Impôt sur les sociétés",
+  "Corporations Taxes": "Impôts sur les sociétés",
+  "Cost Recoveries": "Recouvrements de coûts",
+  "Cost-Shared Programs": "Programmes à frais partagés",
+  "Court security": "Sécurité des tribunaux",
+  "Cultural activities": "Activités culturelles",
+  "Debt service": "Service de la dette",
+  "Developer and customer contributions - capital":
+    "Contributions des promoteurs et clients (immobilisations)",
+  Developers: "Promoteurs",
+  "Developers' contributions": "Contributions des promoteurs",
+  "Direct Transfer to Broader Public Sector Organizations":
+    "Transferts directs aux organismes du secteur parapublic",
+  "Dividend income from ENMAX": "Revenus de dividendes d'ENMAX",
+  "Domestic and assimilated waste": "Déchets domestiques et assimilés",
+  "Drainage parcel taxes": "Taxes de parcelle pour le drainage",
+  "Drinking water distribution network": "Réseau de distribution d'eau potable",
+  "Drug Insurance Premiums": "Primes d'assurance médicaments",
+  "Early Learning and Child Care": "Apprentissage et garde des jeunes enfants",
+  "Economic promotion and development": "Promotion et développement économique",
+  "Education Property Tax": "Taxe foncière scolaire",
+  "Education Property Taxes": "Taxes foncières scolaires",
+  "Electricity Payments-In-Lieu of Taxes":
+    "Paiements tenant lieu d'impôts (électricité)",
+  "Electricity and natural gas sales taxes":
+    "Taxes de vente sur l'électricité et le gaz naturel",
+  "Emergency centers 9-1-1": "Centres d'urgence 9-1-1",
+  "Employer Health": "Contribution santé des employeurs",
+  "Employer Health Tax": "Impôt-santé des employeurs",
+  "Environmental health (water, sewer, waste and environment)":
+    "Hygiène du milieu (eau, égouts, matières résiduelles et environnement)",
+  "Environmental health services": "Services d'hygiène du milieu",
+  "Environmental health – Domestic and assimilated waste":
+    "Hygiène du milieu : déchets domestiques et assimilés",
+  "Environmental protection": "Protection de l'environnement",
+  Equalization: "Péréquation",
+  "Equalization Payments": "Paiements de péréquation",
+  "Equity in gain from ENMAX": "Quote-part des gains d'ENMAX",
+  Federal: "Fédéral",
+  "Federal Gas Tax Fund": "Fonds de la taxe sur l'essence fédéral",
+  "Federal and provincial gas tax":
+    "Taxes fédérale et provinciale sur l'essence",
+  "Federal government": "Gouvernement fédéral",
+  "Federal grants": "Subventions fédérales",
+  Fees: "Droits et tarifs",
+  Fines: "Amendes",
+  "Fines and Costs and Other Legal":
+    "Amendes, frais et autres droits juridiques",
+  "Fines, Forfeitures and Recoveries":
+    "Amendes, confiscations et recouvrements",
+  "Fire Protection": "Protection contre les incendies",
+  "Fire safety – Other": "Sécurité incendie : autres",
+  Fuel: "Carburants",
+  "Fuel Tax": "Taxe sur les carburants",
+  "Fuel Taxes": "Taxes sur les carburants",
+  "Gain on disposal of tangible assets":
+    "Gain sur cession d'immobilisations corporelles",
+  "Gain on disposal of tangible assets and investments":
+    "Gain sur cession d'immobilisations corporelles et de placements",
+  "Gain on sale": "Gain sur vente",
+  "Gain on sale of assets": "Gain sur vente d'actifs",
+  "Gasoline Tax": "Taxe sur l'essence",
+  "General administration and public safety":
+    "Administration générale et sécurité publique",
+  "General administration services": "Services d'administration générale",
+  "General administration – Other": "Administration générale : autres",
+  "General property tax": "Impôt foncier général",
+  "General taxation power": "Pouvoir général de taxation",
+  "Government of Canada and its enterprises":
+    "Gouvernement du Canada et ses entreprises",
+  "Government of Canada and its enterprises – Property value taxes":
+    "Gouvernement du Canada et ses entreprises : impôts fonciers",
+  "Government of Québec": "Gouvernement du Québec",
+  "Government of Québec and its enterprises":
+    "Gouvernement du Québec et ses entreprises",
+  "Government transfers - capital":
+    "Transferts gouvernementaux (immobilisations)",
+  "Grants-in-lieu of taxes": "Subventions tenant lieu d'impôts",
+  "Greenhouse Gas Emissions": "Émissions de gaz à effet de serre",
+  "Halifax-Dartmouth Bridge Commission":
+    "Commission des ponts Halifax-Dartmouth",
+  "Heads and beds levy on public hospitals, provincial mental health facilities, universities, colleges, and correctional institutions":
+    "Prélèvement par place sur les hôpitaux publics, établissements de santé mentale, universités, collèges et établissements correctionnels",
+  "Health Transfers": "Transferts en matière de santé",
+  "Health and Social Transfers": "Transferts en santé et programmes sociaux",
+  "Health and social services": "Santé et services sociaux",
+  "Health and well-being (housing and other)":
+    "Santé et bien-être (logement et autres)",
+  "Health and well-being (social housing)":
+    "Santé et bien-être (logement social)",
+  "Health, social and family services": "Santé, services sociaux et familiaux",
+  "Heritage / Endowment Fund Investment Income":
+    "Revenus de placements des fonds du patrimoine et de dotation",
+  "Highway 104 Western Alignment Corporation":
+    "Highway 104 Western Alignment Corporation",
+  Hospitals: "Hôpitaux",
+  "Hotel, lodging and sign tax": "Taxes d'hébergement et d'affichage",
+  "Housing & Homeless": "Logement et itinérance",
+  "Hydro One Limited": "Hydro One Limited",
+  "Hydro-Québec": "Hydro-Québec",
+  "Income from business partnerships": "Revenus des partenariats d'affaires",
+  "Income on Accounts Receivable and Loans":
+    "Revenus sur comptes débiteurs et prêts",
+  "Income on Investments": "Revenus de placements",
+  "Independent Electricity System Operator Revenue":
+    "Revenus de la Société indépendante d'exploitation du réseau d'électricité",
+  "Indian Welfare Services Agreement":
+    "Entente sur les services de bien-être social des Autochtones",
+  "Individual Income Tax": "Impôt sur le revenu des particuliers",
+  "Infrastructure Programs": "Programmes d'infrastructure",
+  Insurance: "Assurances",
+  Interest: "Intérêts",
+  "Interest Revenue": "Revenus d'intérêts",
+  "Interest on cash and other interest":
+    "Intérêts sur l'encaisse et autres intérêts",
+  "Investissement Québec": "Investissement Québec",
+  "Investment Earnings": "Revenus de placements",
+  "Labor Market Development Agreement":
+    "Entente sur le développement du marché du travail",
+  "Land Transfer Tax": "Droits de cession immobilière",
+  "Land sales": "Ventes de terrains",
+  "Leases and rentals": "Baux et locations",
+  "Legal Aid - Criminal": "Aide juridique (droit criminel)",
+  "Levy for Health and Education": "Contribution à la santé et à l'éducation",
+  Libraries: "Bibliothèques",
+  "Libraries - Cultural activities": "Bibliothèques : activités culturelles",
+  Library: "Bibliothèque",
+  "Licenses and permits": "Licences et permis",
+  "Liquor Control Board of Ontario": "Régie des alcools de l'Ontario (LCBO)",
+  "Local Services Realignment": "Réalignement des services locaux",
+  "Local improvement and frontage levies":
+    "Taxes d'améliorations locales et de façade",
+  "Local improvement levies": "Taxes d'améliorations locales",
+  "Local improvements": "Améliorations locales",
+  "Long term care": "Soins de longue durée",
+  "Long-term care homes": "Foyers de soins de longue durée",
+  "Loto-Québec": "Loto-Québec",
+  "Major Road Network and Bike": "Réseau routier principal et pistes cyclables",
+  "Major Road Rehabilitation": "Réfection des routes principales",
+  "Medical Services Plan Premiums": "Primes du régime de services médicaux",
+  "Minerals and Petroleum": "Minéraux et pétrole",
+  "Mining and Mineral Rights Tax": "Impôt minier et droits miniers",
+  Miscellaneous: "Divers",
+  "Miscellaneous (incl. Tobacco Litigation Proceeds)":
+    "Divers (incluant produits du litige sur le tabac)",
+  "Miscellaneous (incl. Tobacco Settlement)":
+    "Divers (incluant règlement sur le tabac)",
+  "Miscellaneous revenue": "Revenus divers",
+  "Motive Fuel Tax": "Taxe sur les carburants",
+  "Motor Vehicle Licences and Permits":
+    "Permis et immatriculations des véhicules automobiles",
+  "Motor Vehicles": "Véhicules automobiles",
+  "Motorist contributions for public transit":
+    "Contributions des automobilistes au transport en commun",
+  "Municipal Contributions to Regional Centres for Education":
+    "Contributions municipales aux centres régionaux pour l'éducation",
+  "Municipal organizations and other": "Organismes municipaux et autres",
+  "Municipal property taxes": "Impôts fonciers municipaux",
+  "Municipal roads": "Voirie municipale",
+  "National Strategy for Drugs for Rare Diseases":
+    "Stratégie nationale visant les médicaments pour le traitement des maladies rares",
+  "Net Gain on Disposal of Crown Assets":
+    "Gain net sur cession d'actifs de la Couronne",
+  "Net Profits Interest": "Participation aux bénéfices nets",
+  "New Licensed Childcare Space": "Nouvelles places agréées en garderie",
+  "Newfoundland and Labrador Hydro": "Newfoundland and Labrador Hydro",
+  "Newfoundland and Labrador Liquor Corporation":
+    "Société des alcools de Terre-Neuve-et-Labrador",
+  "Non-Resident Deed Transfer Tax":
+    "Taxe sur les transferts immobiliers des non-résidents",
+  "Nova Scotia Gaming Corporation": "Société des jeux de la Nouvelle-Écosse",
+  "Nova Scotia Liquor Corporation": "Société des alcools de la Nouvelle-Écosse",
+  "Oil and Natural Gas": "Pétrole et gaz naturel",
+  "On another basis": "Sur une autre base",
+  "On property value (property taxes)":
+    "Sur la valeur foncière (impôts fonciers)",
+  "Ontario Cannabis Retail Corporation":
+    "Société ontarienne de vente du cannabis",
+  "Ontario Conditional Grants": "Subventions conditionnelles de l'Ontario",
+  "Ontario Grants for Tangible Capital Assets":
+    "Subventions ontariennes pour immobilisations corporelles",
+  "Ontario Health Premium": "Contribution-santé de l'Ontario",
+  "Ontario Lottery and Gaming Corporation":
+    "Société des loteries et des jeux de l'Ontario",
+  "Ontario Portion of the Federal Cannabis Excise Duty":
+    "Part ontarienne du droit d'accise fédéral sur le cannabis",
+  "Ontario Power Generation Inc.": "Ontario Power Generation Inc.",
+  Operating: "Fonctionnement",
+  "Operating activities": "Activités de fonctionnement",
+  "Operating other revenues": "Autres revenus de fonctionnement",
+  "Operating transfers": "Transferts de fonctionnement",
+  "Operations and maintenance": "Exploitation et entretien",
+  "Other - Cultural activities": "Autres : activités culturelles",
+  "Other Consumption Taxes": "Autres taxes à la consommation",
+  "Other Contributions": "Autres contributions",
+  "Other Duties and Permits": "Autres droits et permis",
+  "Other Duties, Permits and Royalties": "Autres droits, permis et redevances",
+  "Other Federal Programs": "Autres programmes fédéraux",
+  "Other Federal Sources": "Autres sources fédérales",
+  "Other Fees and Licences": "Autres droits et permis",
+  "Other Fees and Licenses": "Autres droits et permis",
+  "Other Government Charges": "Autres frais gouvernementaux",
+  "Other Government Enterprises": "Autres entreprises publiques",
+  "Other Investment Income": "Autres revenus de placements",
+  "Other Miscellaneous Revenue": "Autres revenus divers",
+  "Other Non-Federal Transfers": "Autres transferts non fédéraux",
+  "Other Non-Renewable Resource Revenue":
+    "Autres revenus des ressources non renouvelables",
+  "Other Non-Renewable Resources": "Autres ressources non renouvelables",
+  "Other Premiums, Fees and Licenses": "Autres primes, droits et permis",
+  "Other Revenue of Governmental Units":
+    "Autres revenus des entités gouvernementales",
+  "Other Services Rendered": "Autres services rendus",
+  "Other Tax Revenue": "Autres revenus fiscaux",
+  "Other Taxation": "Autres taxes",
+  "Other Taxation (net of Carbon Tax)":
+    "Autres taxes (nettes de la taxe sur le carbone)",
+  "Other Transfers From Government of Canada":
+    "Autres transferts du gouvernement du Canada",
+  "Other capital transfers": "Autres transferts d'immobilisations",
+  "Other fees and user charges": "Autres droits et frais d'utilisation",
+  "Other grants": "Autres subventions",
+  "Other income": "Autres revenus",
+  "Other miscellaneous revenues": "Autres revenus divers",
+  "Other obligatory reserves": "Autres réserves obligatoires",
+  "Other protective services": "Autres services de protection",
+  "Other sales of goods and services": "Autres ventes de biens et services",
+  "Other services rendered": "Autres services rendus",
+  "Other taxation": "Autres taxes",
+  "Other user-based taxes": "Autres taxes liées à l'utilisation",
+  "Output-Based Performance Standards":
+    "Système de tarification fondé sur le rendement",
+  "Paramedic services": "Services paramédicaux",
+  "Parkland and park development": "Parcs et aménagement de parcs",
+  "Parks & Recreation": "Parcs et loisirs",
+  "Parks and recreation": "Parcs et loisirs",
+  "Parks, Forestry and Other Conservation":
+    "Parcs, foresterie et autre conservation",
+  "Payment in lieu of taxes": "Paiement tenant lieu d'impôts",
+  "Payments in lieu of tax": "Paiements tenant lieu d'impôts",
+  "Payments-in-lieu of property taxes":
+    "Paiements tenant lieu d'impôts fonciers",
+  "Penalties, Fines and Recoveries": "Pénalités, amendes et recouvrements",
+  "Personal Income": "Revenu des particuliers",
+  "Petroleum Royalties": "Redevances pétrolières",
+  "Petroleum, Natural Gas and Minerals": "Pétrole, gaz naturel et minéraux",
+  "Planning & Development": "Urbanisme et aménagement",
+  "Planning, urbanism and development services":
+    "Services d'urbanisme et de mise en valeur",
+  "Planning, urbanism and zoning": "Aménagement, urbanisme et zonage",
+  Police: "Police",
+  "Police Protection": "Protection policière",
+  Policing: "Services policiers",
+  "Policing Services": "Services policiers",
+  "Post-Secondary Education and Other Social Programs":
+    "Éducation postsecondaire et autres programmes sociaux",
+  "Post-Secondary Institution Tuition Fees":
+    "Droits de scolarité des établissements postsecondaires",
+  Potash: "Potasse",
+  "Power Supply Contract Recoveries":
+    "Recouvrements des contrats d'approvisionnement en électricité",
+  "Primary and secondary schools": "Écoles primaires et secondaires",
+  "Proceeds from disposal of properties for resale":
+    "Produits de cession de biens immobiliers destinés à la revente",
+  Property: "Biens fonciers",
+  "Property Tax": "Impôt foncier",
+  "Property Transfer": "Droits de mutation immobilière",
+  "Property tax and business taxes": "Impôts fonciers et taxes d'affaires",
+  "Province of Alberta": "Province de l'Alberta",
+  "Province of Manitoba": "Province du Manitoba",
+  Provincial: "Provincial",
+  "Provincial Government Transfers": "Transferts du gouvernement provincial",
+  "Provincial Sales": "Ventes provinciales",
+  "Provincial Sales Tax": "Taxe de vente provinciale",
+  "Provincial buildings and establishments":
+    "Immeubles et établissements provinciaux",
+  "Provincial gas tax": "Taxe provinciale sur l'essence",
+  "Provincial government and other": "Gouvernement provincial et autres",
+  "Provincial grants": "Subventions provinciales",
+  "Public health": "Santé publique",
+  "Public safety services": "Services de sécurité publique",
+  "Public safety – Other": "Sécurité publique : autres",
+  "Public transit": "Transport en commun",
+  "Public transit fares and services":
+    "Tarifs et services de transport en commun",
+  "Public transit – adapted": "Transport en commun adapté",
+  "Public transit – regular": "Transport en commun régulier",
+  "Quarry and sandpit duties": "Droits de carrières et sablières",
+  "Real estate transfer duties": "Droits de mutation immobilière",
+  Recoveries: "Recouvrements",
+  "Recovery from Government Business Enterprises and Other Investment Earnings":
+    "Recouvrements des entreprises publiques et autres revenus de placements",
+  "Recreation and culture services": "Services de loisirs et de culture",
+  "Recreation and culture – Other": "Loisirs et culture : autres",
+  "Recreation and culture – Recreational activities":
+    "Loisirs et culture : activités récréatives",
+  "Recreational activities": "Activités récréatives",
+  "Recyclable materials": "Matières recyclables",
+  "Recyclable materials selective collection compensation":
+    "Compensation pour la collecte sélective des matières recyclables",
+  "Regions and Rurality Fund and other statutory transfers":
+    "Fonds régions et ruralité et autres transferts statutaires",
+  "Registry of Motor Vehicles": "Registre des véhicules automobiles",
+  "Regular public transit": "Transport en commun régulier",
+  "Regulatory fees": "Droits réglementaires",
+  "Residual materials": "Matières résiduelles",
+  "Residual materials – Domestic and assimilated waste":
+    "Matières résiduelles : déchets domestiques et assimilés",
+  "Resource Surcharge": "Surtaxe sur les ressources",
+  "Restricted to the sinking fund": "Affecté au fonds d'amortissement",
+  "Retail Sales Tax": "Taxe de vente au détail",
+  "Revenue From Other Municipalities": "Revenus d'autres municipalités",
+  "Revenue From Other Municipalities for Tangible Capital Assets":
+    "Revenus d'autres municipalités pour immobilisations corporelles",
+  "Revenue Sharing": "Partage des revenus",
+  "Revenue in lieu of taxes": "Revenus tenant lieu d'impôts",
+  "Road network": "Réseau routier",
+  "Road network and other transportation":
+    "Réseau routier et autres transports",
+  "Road network and other transportation services":
+    "Services du réseau routier et autres transports",
+  "SQI buildings": "Immeubles de la SQI",
+  "SUCH Sector Sales, Rentals / Fundraising, Donations":
+    "Ventes, locations, collectes et dons du secteur SUCH",
+  "Sale of properties and recycled materials":
+    "Vente de biens et de matières recyclées",
+  "Sales Tax": "Taxe de vente",
+  "Sales Tax (QST)": "Taxe de vente du Québec (TVQ)",
+  "Sales and Rentals": "Ventes et locations",
+  "School Boards": "Conseils scolaires",
+  "School Childcare Services": "Services de garde en milieu scolaire",
+  "School Property Tax": "Taxe foncière scolaire",
+  "Sector taxes - Debt service": "Taxes de secteur : service de la dette",
+  "Sector taxes - Operating activities":
+    "Taxes de secteur : activités de fonctionnement",
+  "Sectors – Debt service": "Secteurs : service de la dette",
+  "Service Fees and Other Miscellaneous Charges":
+    "Frais de service et autres frais divers",
+  "Services rendered to municipal organizations":
+    "Services rendus à des organismes municipaux",
+  "Sewer networks": "Réseaux d'égouts",
+  "Share of one-point growth in QST":
+    "Part de la croissance d'un point de la TVQ",
+  "Shared Cost and Other Transfers": "Frais partagés et autres transferts",
+  "Shared Health Priorities": "Priorités partagées en santé",
+  "Sinking Fund and Public Debt Management Fund Earnings":
+    "Revenus du fonds d'amortissement et du fonds de gestion de la dette",
+  "Snow removal": "Déneigement",
+  "Social Housing": "Logement social",
+  "Social assistance": "Aide sociale",
+  "Société des alcools du Québec": "Société des alcools du Québec",
+  "Société des alcools du Québec (SAQ)": "Société des alcools du Québec (SAQ)",
+  "Sorting and conditioning": "Tri et conditionnement",
+  "South Coast British Columbia Transportation Authority":
+    "TransLink (South Coast BC Transportation Authority)",
+  "Special tax - alley lighting": "Taxe spéciale : éclairage des ruelles",
+  "Statutory transfers": "Transferts statutaires",
+  "Statutory transfers – Share of one-point growth in QST":
+    "Transferts statutaires : part d'un point de croissance de la TVQ",
+  "Sustainable Canadian Agricultural Partnership":
+    "Partenariat canadien pour une agriculture durable",
+  "TCA Cost Shared Revenue":
+    "Revenus à frais partagés (immobilisations corporelles)",
+  "Tax Targeting Home Flipping Activity":
+    "Taxe visant la revente précipitée de propriétés",
+  "Tax appeals and allowances": "Appels fiscaux et provisions",
+  "Tax arrears": "Arrérages d'impôts",
+  "Tax levies from annual return of the property assessment roll":
+    "Prélèvements fiscaux du rôle annuel d'évaluation foncière",
+  "Tax levies from supplementary and omitted returns of the property assessment roll":
+    "Prélèvements fiscaux des rôles supplémentaires et omis",
+  "Third-Party Donations": "Dons de tiers",
+  Tobacco: "Tabac",
+  "Toronto Hydro Corporation": "Toronto Hydro Corporation",
+  "Toronto Parking Authority": "Toronto Parking Authority",
+  "Transfers from Other Governments": "Transferts d'autres gouvernements",
+  "Transfers related to cost-sharing agreements and other transfers":
+    "Transferts liés aux ententes à frais partagés et autres transferts",
+  "Transit fares": "Tarifs du transport en commun",
+  "Transportation System Improvement": "Amélioration du réseau de transport",
+  "Transportation – Municipal roads": "Transports : voirie municipale",
+  "Tuition Fees": "Droits de scolarité",
+  Unrestricted: "Non affecté",
+  "Urban renovation": "Rénovation urbaine",
+  "User Contributions (Health & Social Services Network)":
+    "Contributions des usagers (réseau de la santé et des services sociaux)",
+  Utilities: "Services publics",
+  "Utilities cut and other recoveries":
+    "Réfections de chaussée (services publics) et autres recouvrements",
+  "Utility rates and fees": "Tarifs et frais des services publics",
+  "Valuation Adjustments": "Rajustements d'évaluation",
+  "Vehicle and Driver Registration Fees":
+    "Droits d'immatriculation et de permis de conduire",
+  "Waste and recycling services": "Services des déchets et du recyclage",
+  "Waste diversion": "Réacheminement des déchets",
+  "Wastewater treatment": "Traitement des eaux usées",
+  "Water Power Rentals": "Redevances hydroélectriques",
+  "Water and Other": "Eau et autres",
+  "Water and sewer": "Eau et égouts",
+  "Water sales and sewage services": "Ventes d'eau et services d'égouts",
+  "Water supply and treatment": "Approvisionnement et traitement de l'eau",
+  "Water, sewer and drainage": "Eau, égouts et drainage",
+  "Workforce Development Agreement":
+    "Entente sur le développement de la main-d'œuvre",
+  "Youth Criminal Justice": "Justice pénale pour les adolescents",
+  "Zero Emission Vehicle Program": "Programme pour véhicules zéro émission",
+  "iGaming Ontario": "iGaming Ontario",
+
+  // Municipal & territorial Sankey spending leaves
+  "Air transport": "Transport aérien",
+  "Ambulance Dispatch": "Répartition des ambulances",
+  "Ambulance Services": "Services ambulanciers",
+  Amortization: "Amortissement",
+  "Arts, Culture, & Community Services Expense":
+    "Dépenses : arts, culture et services communautaires",
+  Assessment: "Évaluation foncière",
+  "Assets under construction": "Actifs en construction",
+  "Assistance to Seniors": "Aide aux aînés",
+  "BC Assessment Authority": "BC Assessment Authority",
+  "Blatchford renewable energy utility":
+    "Service public d'énergie renouvelable de Blatchford",
+  "Building Permit and Inspection Services":
+    "Permis de construire et services d'inspection",
+  "Building and building improvements": "Bâtiments et améliorations",
+  "Bus and light rail transit": "Autobus et train léger",
+  "Business improvement area and other":
+    "Zones d'amélioration commerciale et autres",
+  "Bylaw enforcement": "Application des règlements municipaux",
+  "Child Care and Early Years Learning":
+    "Garde d'enfants et apprentissage des jeunes enfants",
+  "Clerk and law enforcement": "Greffe et application de la loi",
+  "Commercial and Industrial": "Commercial et industriel",
+  "Communications and other": "Communications et autres",
+  "Community and family": "Communauté et famille",
+  "Community centers": "Centres communautaires",
+  "Computer systems": "Systèmes informatiques",
+  "Conservation Authority": "Office de protection de la nature",
+  "Contract services": "Services contractuels",
+  "Contracted Services": "Services contractuels",
+  "Convention and tourism": "Congrès et tourisme",
+  "Corporate Management": "Gestion générale",
+  "Corporate administration": "Administration générale",
+  Council: "Conseil municipal",
+  "Court Security": "Sécurité des tribunaux",
+  "Cultural Services": "Services culturels",
+  "Cultural community centers": "Centres communautaires culturels",
+  "Debt Charges": "Frais de la dette",
+  Disposal: "Élimination",
+  "Domestic waste - collection and transport":
+    "Déchets domestiques : collecte et transport",
+  "Domestic waste - disposal": "Déchets domestiques : élimination",
+  "Domestic waste – collection and transport":
+    "Déchets domestiques : collecte et transport",
+  "Dry materials": "Matériaux secs",
+  EMS: "Services médicaux d'urgence",
+  "Education requisition": "Réquisition scolaire provinciale",
+  "Emergency Measures": "Mesures d'urgence",
+  "Engineering Expense": "Dépenses de génie",
+  "Environmental protection and other":
+    "Protection de l'environnement et autres",
+  "Environmental protection and watercourses":
+    "Protection de l'environnement et cours d'eau",
+  "Exhibitions and fairs": "Expositions et foires",
+  "External Transfers": "Transferts externes",
+  "Financial and administrative management":
+    "Gestion financière et administrative",
+  Fire: "Incendie",
+  "Fire Protection Expense": "Dépenses de protection contre les incendies",
+  "Fire rescue": "Service d'incendie et de secours",
+  "Fire safety": "Sécurité incendie",
+  "Future employee benefits": "Avantages sociaux futurs",
+  "Future employee benefits financing":
+    "Financement des avantages sociaux futurs",
+  "General Assistance": "Aide générale",
+  "General Government Expense": "Dépenses d'administration générale",
+  "General municipal": "Administration municipale générale",
+  Governance: "Gouvernance",
+  "Heritage properties": "Propriétés patrimoniales",
+  "Housing – Social housing": "Logement : logement social",
+  "Human resources management": "Gestion des ressources humaines",
+  "Ice rinks": "Patinoires",
+  "Industries and commerce": "Industries et commerce",
+  "Interest and other costs on long-term debt – municipal organization":
+    "Intérêts et autres frais de la dette à long terme (organisation municipale)",
+  "Interest on Long Term Debt": "Intérêts sur la dette à long terme",
+  Land: "Terrains",
+  "Land enterprise": "Entreprise foncière",
+  "Land improvements": "Améliorations foncières",
+  "Leasehold improvements": "Améliorations locatives",
+  "Library Expense": "Dépenses des bibliothèques",
+  "Library books and materials": "Livres et documents de bibliothèque",
+  "Litter Collection & Environmental Initiatives":
+    "Collecte des déchets et initiatives environnementales",
+  "Long-term debt interest": "Intérêts sur la dette à long terme",
+  "Management plan": "Plan de gestion",
+  Materials: "Matériaux",
+  "Metro Vancouver": "Metro Vancouver",
+  "Municipal Finance Authority": "Municipal Finance Authority",
+  Museums: "Musées",
+  "Museums and exhibition centers": "Musées et centres d'exposition",
+  "Museums and heritage resources": "Musées et ressources patrimoniales",
+  "Organic materials - collection and transport":
+    "Matières organiques : collecte et transport",
+  "Organic materials - treatment": "Matières organiques : traitement",
+  "Organic materials – collection and transport":
+    "Matières organiques : collecte et transport",
+  "Organic materials – treatment": "Matières organiques : traitement",
+  "Other (adjustment)": "Autres (rajustement)",
+  "Other costs": "Autres coûts",
+  "Other culture": "Autres activités culturelles",
+  "Other environmental health": "Autre hygiène du milieu",
+  "Other financing costs": "Autres frais de financement",
+  "Other general administration": "Autre administration générale",
+  "Other health and well-being": "Autre santé et bien-être",
+  "Other heritage resources": "Autres ressources patrimoniales",
+  "Other housing": "Autre logement",
+  "Other long-term debt costs": "Autres frais de la dette à long terme",
+  "Other planning and urbanism": "Autre aménagement et urbanisme",
+  "Other promotion and development": "Autre promotion et développement",
+  "Other promotion/development": "Autre promotion et développement",
+  "Other properties": "Autres propriétés",
+  "Other public safety": "Autre sécurité publique",
+  "Other recreation": "Autres loisirs",
+  "Other recreation and cultural": "Autres loisirs et culture",
+  "Other social programs": "Autres programmes sociaux",
+  "Other transportation": "Autres transports",
+  "Other-Environmental": "Autres : environnement",
+  "Other-Health": "Autres : santé",
+  "Other-Housing": "Autres : logement",
+  "Other-Planning & Dev": "Autres : urbanisme et aménagement",
+  Parks: "Parcs",
+  "Parks and Recreation Expense": "Dépenses des parcs et loisirs",
+  "Parks and playgrounds": "Parcs et terrains de jeux",
+  "Planning and Development Expense": "Dépenses d'urbanisme et d'aménagement",
+  "Planning and Zoning": "Urbanisme et zonage",
+  "Planning and corporate properties": "Urbanisme et immeubles municipaux",
+  "Police Protection Expense": "Dépenses de protection policière",
+  "Pools, beaches and marinas": "Piscines, plages et marinas",
+  "Prisoner Transportation": "Transport des détenus",
+  "Program Support": "Soutien aux programmes",
+  "Protective Inspection and Control": "Inspection et contrôle de protection",
+  "Province of BC - School Taxes": "Province de la C.-B. : taxes scolaires",
+  "Provincial Offences Act (POA)": "Loi sur les infractions provinciales",
+  "Public Health Services": "Services de santé publique",
+  "Public Housing": "Logement public",
+  "Public housing": "Logement public",
+  "Public library": "Bibliothèque publique",
+  "Recreation Facilities - All Other":
+    "Installations récréatives : toutes autres",
+  "Recreation Facilities - Golf Course, Marina, Ski Hill":
+    "Installations récréatives : golf, marina, ski",
+  "Recreation Programs": "Programmes de loisirs",
+  "Recyclable materials - collection and transport":
+    "Matières recyclables : collecte et transport",
+  "Recyclable materials - sorting and conditioning":
+    "Matières recyclables : tri et conditionnement",
+  "Recyclable materials – collection and transport":
+    "Matières recyclables : collecte et transport",
+  "Rents, Financial Expenses & Accretion Expense":
+    "Loyers, frais financiers et frais de désactualisation",
+  "Roads - Bridges and Culverts": "Routes : ponts et ponceaux",
+  "Roads - Paved": "Routes asphaltées",
+  "Roads - Traffic Operations & Roadside":
+    "Routes : circulation et abords routiers",
+  "Roadway and parking": "Voirie et stationnement",
+  "Salaries, Wages and Employee Benefits":
+    "Traitements, salaires et avantages sociaux",
+  "Sewer system": "Réseau d'égouts",
+  "Solid Waste Collection": "Collecte des déchets solides",
+  "Solid Waste Disposal": "Élimination des déchets solides",
+  "South Coast BC Transportation Authority":
+    "TransLink (South Coast BC Transportation Authority)",
+  "Street Lighting": "Éclairage des rues",
+  "Street and structures, including landfill":
+    "Rues et ouvrages, y compris site d'enfouissement",
+  "Street lighting": "Éclairage des rues",
+  "Supplies, material and equipment": "Fournitures, matériel et équipement",
+  "Support Services": "Services de soutien",
+  "Traffic and parking": "Circulation et stationnement",
+  "Transferred to Local Business Boards (Business Improvement Areas)":
+    "Transféré aux sociétés d'amélioration commerciale",
+  "Transferred to the Provincial Government (Education Tax)":
+    "Transféré au gouvernement provincial (taxe scolaire)",
+  "Transit - Conventional": "Transport en commun régulier",
+  Unreported: "Non déclaré",
+  "Urban Storm Sewer System": "Réseau pluvial urbain",
+  "Utilities Expense": "Dépenses des services publics",
+  "Vehicles, equipment and furniture": "Véhicules, équipement et mobilier",
+  "Wages, salaries and benefits": "Salaires, traitements et avantages sociaux",
+  "Waste Diversion": "Réacheminement des déchets",
+  "Waste management plan and other": "Plan de gestion des déchets et autres",
+  "Waste services utility": "Service public des matières résiduelles",
+  "Wastewater Collection / Conveyance": "Collecte et transport des eaux usées",
+  "Wastewater Treatment & Disposal": "Traitement et évacuation des eaux usées",
+  "Water Distribution / Transmission": "Distribution et transport de l'eau",
+  "Water Treatment": "Traitement de l'eau",
+  "Water system": "Réseau d'aqueduc",
+  Watercourses: "Cours d'eau",
+  "Winter Control - Except Sidewalks, Parking Lots":
+    "Entretien hivernal (hors trottoirs et stationnements)",
+  "Winter Control - Sidewalks, Parking Lots Only":
+    "Entretien hivernal (trottoirs et stationnements)",
+};
+
+/**
+ * Concise Canadian French labels for narrow card slots (`og/budget`,
+ * `EmbedBudgetCard`) so distinct flows stay distinguishable when truncated.
+ */
+export const FR_SHORT_DATA_LABELS: Record<string, string> = {
+  "Individual Income Taxes": "Impôt des particuliers",
+  "Corporate Income Taxes": "Impôt des sociétés",
+  "Non-resident Income Taxes": "Impôt des non-résidents",
+  "Personal Income Tax": "Impôt des particuliers",
+  "Corporate Income Tax": "Impôt des sociétés",
+  "Goods and Services Tax (GST)": "TPS",
+  "Employment Insurance Premiums": "Cotisations d'AE",
+  "Other Taxes, Excise & Customs Duties": "Accise et droits",
+  "Other Non-tax Revenue": "Revenus non fiscaux",
+  "Finance and National Revenue": "Finances et Revenu",
+  "Employment and Workforce Development": "Emploi et main-d'œuvre",
+  "Employment and Social Development": "Emploi et Dév. social",
+  "Housing, Infrastructure and Communities": "Logement et infras.",
+  "Crown-Indigenous Relations and Northern Affairs":
+    "Rel. Couronne-Autochtones",
+  "Indigenous Services and Crown-Indigenous Relations":
+    "Services aux Autochtones",
+  "Innovation, Science and Industry": "Innovation et Industrie",
+  "Immigration, Refugees and Citizenship": "Immigration et Citoyenneté",
+  "Public Services and Procurement": "Services publics et Approv.",
+  "Children, Community and Social Services": "Enfance et services sociaux",
+  "Interest and Other Debt Servicing Charges": "Intérêts sur la dette",
+  "Taxes Collected for Municipal & Provincial Purposes": "Taxes mun. et prov.",
+  "User fees and sale of goods and services": "Tarifs et ventes",
+  "Property taxes & taxation from other governments": "Impôts fonciers",
+  "Property taxes (net of education taxes)": "Impôts fonciers (nets)",
+  "Property taxes (net of provincial requisition)": "Impôts fonciers (nets)",
+  "Property taxes, penalties and interest": "Impôts fonciers et intérêts",
+  "Government transfers - operating": "Transferts (fonct.)",
+  "Health, Seniors and Long-Term Care": "Santé et aînés",
+  "Education and Early Childhood Learning": "Éducation et petite enfance",
+  "Education and Early Childhood Development": "Éducation et petite enfance",
+  "Post-Secondary Education and Future Skills": "Éducation postsecondaire",
+  "Social Development and Poverty Reduction": "Développement social",
+  "Environment, Conservation and Parks": "Environnement et Parcs",
+  "Environment and Climate Change": "Environnement et Climat",
+  "Labour, Immigration, Training and Skills Development":
+    "Travail et Formation",
+  "Economic Development, Job Creation and Trade": "Développement économique",
+  "Non-Renewable Resource Revenue": "Ressources non renouv.",
+  "Transfers From Government of Canada": "Transferts fédéraux",
+  "Transfers from Government of Canada": "Transferts fédéraux",
+  "Federal Government Transfers": "Transferts fédéraux",
+  "Federal Transfers and Grants": "Transferts fédéraux",
+  "Net Income from Government Business Enterprises": "Entreprises publiques",
+  "Net Income / (Loss) From Government Business Enterprises":
+    "Entreprises publiques",
+  "Net Income of Government Business Enterprises": "Entreprises publiques",
+  "Income from Government Business Enterprises": "Entreprises publiques",
+  "Government Business Enterprises and Investment Earnings":
+    "Entreprises pub. et plac.",
 };
 
 /**
  * Pure translation helper safe for Node CLI scripts, Route Handlers, and RSC.
+ * Supports exact lookups, optional concise card labels (`compact: true`), and
+ * segment-by-segment translation of `"Parent → Child"` Sankey labels.
  */
-export function translateDataLabel(name: string, lang: string): string {
-  if (lang === "fr") {
-    return FR_DATA_LABELS[name] ?? name;
+export function translateDataLabel(
+  name: string,
+  lang: string,
+  options?: { compact?: boolean },
+): string {
+  if (lang !== "fr") return name;
+  if (options?.compact && FR_SHORT_DATA_LABELS[name]) {
+    return FR_SHORT_DATA_LABELS[name];
   }
+  if (FR_DATA_LABELS[name]) return FR_DATA_LABELS[name];
+
+  if (name.includes(" → ")) {
+    const parts = name.split(" → ").map((part) => part.trim());
+    const translated = parts.map((part) =>
+      translateDataLabel(part, lang, options),
+    );
+    if (translated.some((part, i) => part !== parts[i])) {
+      return translated.join(" → ");
+    }
+  }
+
   return name;
+}
+
+/**
+ * Concise French label helper for narrow card slots (`og/budget`, `EmbedBudgetCard`).
+ */
+export function translateDataLabelShort(name: string, lang: string): string {
+  return translateDataLabel(name, lang, { compact: true });
 }

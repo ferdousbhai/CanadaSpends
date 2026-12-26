@@ -226,17 +226,44 @@ describe("detectMacroAnomalies (live repo datasets)", () => {
           a.headline.includes("Treasury Board"),
       ),
     ).toBe(true);
+    // Unrestated federal/2024 -> restated federal/2025 department comparisons are skipped
+    expect(
+      federalSurges.some((a) => a.jurisdictionId === "federal/canada/2025"),
+    ).toBe(false);
   });
 
-  it("ranks debt-service burden highest share of revenue first", () => {
+  it("ranks provincial debt-service burden separately from sovereign federal debt and excludes accounting buckets", () => {
     const debtLeads = detectMacroAnomalies({ category: "debt_service_burden" });
     expect(debtLeads.length).toBeGreaterThanOrEqual(4);
     expect(debtLeads[0].jurisdictionName).toBe("Newfoundland and Labrador");
     expect(debtLeads[1].jurisdictionName).toBe("Government of Canada");
     expect(debtLeads[0].metricValue).toBeGreaterThan(debtLeads[1].metricValue);
+
+    const nlLead = debtLeads.find(
+      (a) => a.jurisdictionName === "Newfoundland and Labrador",
+    )!;
+    const fedLead = debtLeads.find(
+      (a) => a.jurisdictionName === "Government of Canada",
+    )!;
+    const mbLead = debtLeads.find((a) => a.jurisdictionName === "Manitoba")!;
+    const peiLead = debtLeads.find(
+      (a) => a.jurisdictionName === "Prince Edward Island",
+    )!;
+
+    // Provincial ranking stays strictly among provinces; federal is described standalone
+    expect(nlLead.summary).toContain("Ranked #1 among tracked provinces");
+    expect(mbLead.summary).toContain("Ranked #2 among tracked provinces");
+    expect(fedLead.summary).not.toContain("Ranked #");
+    expect(fedLead.summary).not.toContain("federal and provincial");
+
+    // Non-program accounting buckets must never be used as program comparisons
+    expect(nlLead.summary).not.toContain("Consolidated Fund Services");
+    expect(peiLead.summary).not.toContain("Consumption of Fixed Capital");
+
     for (const lead of debtLeads) {
       expect(lead.metricValue).toBeGreaterThanOrEqual(5);
       expect(lead.level).not.toBe("municipal");
+      expect(lead.summary).not.toContain("federal and provincial");
     }
   });
 
@@ -250,7 +277,15 @@ describe("detectMacroAnomalies (live repo datasets)", () => {
     }
   });
 
-  it("detects municipal per-capita and property tax outliers", () => {
+  it("detects municipal per-capita and property tax outliers on comparable single-tier cities only", () => {
+    const excludedCities = new Set([
+      "Vancouver",
+      "Edmonton",
+      "Halifax",
+      "Mississauga",
+      "Brampton",
+    ]);
+
     const perCapita = detectMacroAnomalies({
       category: "per_capita_peer_outlier",
       level: "municipal",
@@ -259,16 +294,22 @@ describe("detectMacroAnomalies (live repo datasets)", () => {
     expect(
       perCapita.some(
         (a) =>
-          a.jurisdictionName === "Vancouver" ||
-          a.jurisdictionName === "Toronto" ||
-          a.jurisdictionName === "Winnipeg",
+          a.jurisdictionName === "Toronto" || a.jurisdictionName === "Winnipeg",
       ),
     ).toBe(true);
+    expect(
+      perCapita.every((a) => !excludedCities.has(a.jurisdictionName)),
+    ).toBe(true);
+    // 9 comparable single-tier cities median is Quebec City ($3,584)
+    expect(perCapita[0].baselineValue).toBe(3584);
     expect(Math.abs(perCapita[0].deltaPct ?? 0)).toBeGreaterThanOrEqual(15);
     expect(perCapita[0].caveat.toLowerCase()).toContain("transit");
 
     const propTax = detectMacroAnomalies({ category: "property_tax_outlier" });
     expect(propTax.length).toBeGreaterThanOrEqual(1);
+    expect(propTax.every((a) => !excludedCities.has(a.jurisdictionName))).toBe(
+      true,
+    );
     expect(Math.abs(propTax[0].deltaPct ?? 0)).toBeGreaterThanOrEqual(20);
   });
 
@@ -646,19 +687,33 @@ describe("granular federal contract & grant analyzer", () => {
       (l) => l.category === "granular_vendor_concentration",
     );
     expect(concentration).toBeDefined();
+    expect(concentration!.jurisdictionId).toBe("federal/canada");
     expect(concentration!.metricValue).toBe(3_400_000_000);
     expect(concentration!.headline).toContain("ACME AEROSPACE INC");
     expect(concentration!.headline).toContain("2 of the top 3");
     expect(concentration!.citations.some((c) => c.recordId === "1001")).toBe(
       true,
     );
+    expect(
+      concentration!.citations.some(
+        (c) =>
+          c.url === "https://canadaspends.com/en/search/contracts-over-10k/k1",
+      ),
+    ).toBe(true);
 
     const largeContract = leads.find(
       (l) => l.id === "granular_large_award:contract:1001",
     );
     expect(largeContract).toBeDefined();
+    expect(largeContract!.jurisdictionId).toBe("federal/canada/2025");
     expect(largeContract!.webPath).toBe("/search/contracts-over-10k/k1");
     expect(largeContract!.summary).toContain("Aircraft & Support");
+    expect(
+      largeContract!.citations.some(
+        (c) =>
+          c.url === "https://canadaspends.com/en/search/contracts-over-10k/k1",
+      ),
+    ).toBe(true);
     expect(
       largeContract!.citations.some(
         (c) => c.url === "https://search.open.canada.ca/contracts/",
@@ -676,7 +731,13 @@ describe("granular federal contract & grant analyzer", () => {
       (l) => l.id === "granular_large_award:grant:2002",
     );
     expect(grantLead).toBeDefined();
+    expect(grantLead!.jurisdictionId).toBe("federal/canada/2024");
     expect(grantLead!.webPath).toBe("/search/cihr_grants/g2");
+    expect(
+      grantLead!.citations.some(
+        (c) => c.url === "https://canadaspends.com/en/search/cihr_grants/g2",
+      ),
+    ).toBe(true);
   });
 
   it("fails gracefully and returns [] when Typesense is unreachable offline", async () => {
@@ -711,6 +772,18 @@ describe("generateContentBriefs & formatLeadsMarkdown", () => {
     expect(md).toContain("**Content angle:**");
     expect(md).toContain("**Caveat:**");
     expect(md).toContain("**Sources:**");
-    expect(md).toContain("https://canadaspends.com/");
+    expect(md).toContain("https://canadaspends.com/en/");
+  });
+
+  it("formats debt_service_burden as a share of revenue without a leading plus sign", async () => {
+    const debtBrief = await generateContentBriefs({
+      includeGranular: false,
+      category: "debt_service_burden",
+      limit: 3,
+    });
+    const md = formatLeadsMarkdown(debtBrief);
+    expect(md).toContain("| 10.7% |");
+    expect(md).not.toContain("+10.7%");
+    expect(md).not.toContain("+10.2%");
   });
 });

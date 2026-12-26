@@ -301,8 +301,9 @@ describe("formatXPost and formatXThread", () => {
 
       // Hook post
       expect(posts[0]).toContain(
-        lang === "fr" ? "Canada Dépense Hebdo" : "Canada Spends Weekly",
+        lang === "fr" ? "Canada Spends Hebdo" : "Canada Spends Weekly",
       );
+      expect(posts[0]).not.toContain("Canada Dépense");
       expect(posts[0]).toContain(`${TEST_ORIGIN}/${lang}/leads`);
 
       // Each lead post contains its share URL
@@ -315,6 +316,7 @@ describe("formatXPost and formatXThread", () => {
       // Closing post
       const closing = posts[posts.length - 1];
       expect(closing).toContain(lang === "fr" ? "Méthodologie" : "Methodology");
+      expect(closing).not.toContain("taxes de transfert");
       expect(closing).toContain(`${TEST_ORIGIN}/${lang}/leads`);
 
       const joined = joinXThread(posts);
@@ -347,8 +349,10 @@ describe("formatNewsletterMarkdown and buildWeeklyDigest", () => {
       expect(JSON.stringify(digest)).not.toContain("\u2014");
       expect(md).not.toContain("\u2014");
       expect(md).toContain(
-        lang === "fr" ? "# Canada Dépense Hebdo" : "# Canada Spends Weekly",
+        lang === "fr" ? "# Canada Spends Hebdo" : "# Canada Spends Weekly",
       );
+      expect(md).not.toContain("Canada Dépense");
+      expect(md).not.toContain("taxes de transfert");
       expect(md).toContain("2026-12-26");
       expect(md).toContain(`${TEST_ORIGIN}/${lang}/leads`);
       expect(md).toContain("|---:|---|---|---|---|---|---|---:|");
@@ -381,6 +385,37 @@ describe("formatNewsletterMarkdown and buildWeeklyDigest", () => {
           generatedAt: TEST_TIMESTAMP,
         }),
       ).toBe(md);
+    }
+  });
+
+  it("renders Territorial instead of Provincial for Yukon, NWT, and Nunavut in tables and summaries", () => {
+    const territoryLeads = [
+      makeAnomaly({
+        id: "yoy_total_spending_jump:provincial/yukon/2025",
+        level: "provincial",
+        jurisdictionId: "provincial/yukon/2025",
+        jurisdictionName: "Yukon",
+      }),
+      makeAnomaly({
+        id: "yoy_total_spending_jump:provincial/nunavut/2025",
+        level: "provincial",
+        jurisdictionId: "provincial/nunavut/2025",
+        jurisdictionName: "Nunavut",
+      }),
+    ];
+
+    for (const lang of ["en", "fr"] as const) {
+      const md = formatNewsletterMarkdown(territoryLeads, {
+        lang,
+        origin: TEST_ORIGIN,
+      });
+      expect(md).toContain("| Territorial | Yukon |");
+      expect(md).toContain("| Territorial | Nunavut |");
+      expect(md).toContain(
+        lang === "fr" ? "Territorial, 2024-25" : "Territorial, FY 2024-25",
+      );
+      expect(md).not.toContain("| Provincial | Yukon |");
+      expect(md).not.toContain("| Provincial | Nunavut |");
     }
   });
 
@@ -451,7 +486,8 @@ describe("GET /api/v1/briefing", () => {
       "text/markdown; charset=utf-8",
     );
     const mdText = await mdRes.text();
-    expect(mdText).toContain("# Canada Dépense Hebdo");
+    expect(mdText).toContain("# Canada Spends Hebdo");
+    expect(mdText).not.toContain("Canada Dépense");
     expect(mdText).toContain(`${TEST_ORIGIN}/fr/og/outlier?id=`);
     expect(mdText).not.toContain("\u2014");
 

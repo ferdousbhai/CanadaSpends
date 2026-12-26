@@ -1,4 +1,4 @@
-import { formatWholeDollars } from "../format";
+import { formatPerPerson, formatWholeDollars } from "../format";
 import { provinceNames } from "../provinceNames";
 
 import { calculateTaxWithConfig } from "./calculator";
@@ -586,6 +586,20 @@ function roundChartIncome(target: number): number {
 }
 
 /**
+ * Format whole CAD dollars for a scenario locale: "$100,000" (en-CA) or
+ * "100 000 $" (fr-CA).
+ */
+export function formatScenarioDollars(
+  amount: number,
+  lang: ScenarioLang = "en",
+): string {
+  if (lang === "fr") {
+    return formatPerPerson(amount, "fr");
+  }
+  return formatWholeDollars(amount);
+}
+
+/**
  * Plain-language summary of a comparison, e.g. for link previews:
  * "At $100,000 income. Proposed change: $2,412 less a year than Ontario 2026
  * (43.4% → 41.1% marginal)."
@@ -600,8 +614,9 @@ export function describeComparison(
     lang === "fr"
       ? `${rate.toFixed(1).replace(".", ",")} %`
       : `${rate.toFixed(1)}%`;
+  const dollars = (amount: number) => formatScenarioDollars(amount, lang);
   const { reference } = comparison;
-  const income = formatWholeDollars(scenario.income);
+  const income = dollars(scenario.income);
   // French puts a space before the colon
   const sep = lang === "fr" ? " : " : ": ";
   const parts = comparison.plans.slice(1).map((p) => {
@@ -611,7 +626,7 @@ export function describeComparison(
       p.result.marginalTaxRate,
     )} ${text.marginal}`;
     return `${p.label}${sep}${text.moreOrLess(
-      formatWholeDollars(Math.abs(diff)),
+      dollars(Math.abs(diff)),
       diff > 0,
       reference.label,
     )} (${rates})`;
@@ -620,7 +635,7 @@ export function describeComparison(
     return text.referenceOnly(
       income,
       reference.label,
-      formatWholeDollars(reference.result.totalTax),
+      dollars(reference.result.totalTax),
       lang === "fr"
         ? reference.result.marginalTaxRate.toFixed(1).replace(".", ",")
         : reference.result.marginalTaxRate.toFixed(1),
