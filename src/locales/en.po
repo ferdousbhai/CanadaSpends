@@ -62,7 +62,7 @@ msgid "{0} audited Public Accounts"
 msgstr "{0} audited Public Accounts"
 
 #. placeholder {0}: perPerson(flow.perPersonCad)
-#: src/components/home/SpendingInstrument.tsx:396
+#: src/components/home/SpendingInstrument.tsx:439
 msgid "{0} each"
 msgstr "{0} each"
 
@@ -117,7 +117,7 @@ msgstr "{0} of federal income tax"
 
 #. placeholder {0}: flow.foldedCount
 #: src/components/embed/EmbedBudgetCard.tsx:39
-#: src/components/home/SpendingInstrument.tsx:63
+#: src/components/home/SpendingInstrument.tsx:69
 msgid "{0} others, net"
 msgstr "{0} others, net"
 
@@ -189,7 +189,7 @@ msgstr "{displayName} Government Workforce"
 msgid "{displayName}'s Revenue and Spending in Financial Year {0}"
 msgstr "{displayName}'s Revenue and Spending in Financial Year {0}"
 
-#: src/components/home/SpendingInstrument.tsx:70
+#: src/components/home/SpendingInstrument.tsx:76
 msgid "{name} spending, {year}"
 msgstr "{name} spending, {year}"
 
@@ -259,7 +259,7 @@ msgstr "+{extraCount} more"
 
 #. placeholder {0}: money(combined)
 #. placeholder {1}: budgets.length
-#: src/components/home/SpendingInstrument.tsx:252
+#: src/components/home/SpendingInstrument.tsx:295
 msgid "<0>{0}</0> across {1} budgets"
 msgstr "<0>{0}</0> across {1} budgets"
 
@@ -271,11 +271,11 @@ msgstr "<0>Minister of Foreign Affairs</0>: Responsible for diplomacy, internati
 msgid "<0>Minister of International Trade</0>: Oversees Canada's trade negotiations, export promotion, and economic policy engagement."
 msgstr "<0>Minister of International Trade</0>: Oversees Canada's trade negotiations, export promotion, and economic policy engagement."
 
-#: src/components/home/SpendingInstrument.tsx:429
+#: src/components/home/SpendingInstrument.tsx:472
 msgid "<0>Search {records} <1>federal </1>contracts and grants</0>"
 msgstr "<0>Search {records} <1>federal </1>contracts and grants</0>"
 
-#: src/components/home/SpendingInstrument.tsx:422
+#: src/components/home/SpendingInstrument.tsx:465
 msgid "<0>Search <1>federal </1>contracts and grants</0>"
 msgstr "<0>Search <1>federal </1>contracts and grants</0>"
 
@@ -715,7 +715,7 @@ msgstr "Back to Results"
 #: src/components/CompareDashboard.tsx:909
 #: src/components/embed/EmbedBudgetCard.tsx:55
 #: src/components/home/BudgetAtlas.tsx:46
-#: src/components/home/SpendingInstrument.tsx:85
+#: src/components/home/SpendingInstrument.tsx:91
 msgid "Balance"
 msgstr "Balance"
 
@@ -979,8 +979,8 @@ msgstr "Cite"
 #: src/components/CompareDashboard.tsx:318
 #: src/components/CompareDashboard.tsx:457
 #: src/components/home/BudgetAtlas.tsx:41
-#: src/components/home/SpendingInstrument.tsx:164
-#: src/components/home/SpendingInstrument.tsx:227
+#: src/components/home/SpendingInstrument.tsx:177
+#: src/components/home/SpendingInstrument.tsx:270
 #: src/components/MainLayout/nav.ts:61
 msgid "Cities"
 msgstr "Cities"
@@ -1332,7 +1332,7 @@ msgstr "Defence Team"
 
 #: src/app/[lang]/(main)/federal/budget/page.tsx:243
 #: src/components/embed/EmbedBudgetCard.tsx:37
-#: src/components/home/SpendingInstrument.tsx:61
+#: src/components/home/SpendingInstrument.tsx:67
 #: src/components/LeadsDashboard.tsx:160
 msgid "Deficit"
 msgstr "Deficit"
@@ -1752,7 +1752,7 @@ msgstr "Featured Articles"
 
 #: src/components/CompareDashboard.tsx:526
 #: src/components/home/BudgetAtlas.tsx:39
-#: src/components/home/SpendingInstrument.tsx:201
+#: src/components/home/SpendingInstrument.tsx:228
 #: src/components/JurisdictionComparisonChart.tsx:146
 #: src/components/JurisdictionComparisonChart.tsx:269
 #: src/components/LeadsDashboard.tsx:169
@@ -2199,8 +2199,8 @@ msgid "Gottfriedson Band Class Settlement"
 msgstr "Gottfriedson Band Class Settlement"
 
 #: src/components/home/BudgetAtlas.tsx:136
-#: src/components/home/SpendingInstrument.tsx:146
-#: src/components/home/SpendingInstrument.tsx:195
+#: src/components/home/SpendingInstrument.tsx:157
+#: src/components/home/SpendingInstrument.tsx:222
 msgid "Government"
 msgstr "Government"
 
@@ -3563,8 +3563,8 @@ msgstr "Per Capita Spending"
 #: src/components/embed/EmbedBudgetCard.tsx:50
 #: src/components/embed/EmbedBudgetCard.tsx:60
 #: src/components/home/BudgetAtlas.tsx:45
-#: src/components/home/SpendingInstrument.tsx:80
-#: src/components/home/SpendingInstrument.tsx:90
+#: src/components/home/SpendingInstrument.tsx:86
+#: src/components/home/SpendingInstrument.tsx:96
 msgid "Per person"
 msgstr "Per person"
 
@@ -3765,11 +3765,14 @@ msgstr "Province/Territory"
 #: src/components/CompareDashboard.tsx:317
 #: src/components/CompareDashboard.tsx:318
 #: src/components/CompareDashboard.tsx:443
-#: src/components/home/BudgetAtlas.tsx:40
-#: src/components/home/SpendingInstrument.tsx:214
+#: src/components/home/SpendingInstrument.tsx:241
 #: src/components/MainLayout/nav.ts:55
 msgid "Provinces"
 msgstr "Provinces"
+
+#: src/components/home/BudgetAtlas.tsx:40
+msgid "Provinces & Territories"
+msgstr "Provinces & Territories"
 
 #: src/components/JurisdictionComparisonChart.tsx:152
 #: src/components/JurisdictionComparisonChart.tsx:276
@@ -4084,7 +4087,7 @@ msgstr "Return on Investments"
 #: src/app/[lang]/(main)/federal/spending/page.tsx:170
 #: src/components/CompareDashboard.tsx:668
 #: src/components/embed/EmbedBudgetCard.tsx:53
-#: src/components/home/SpendingInstrument.tsx:83
+#: src/components/home/SpendingInstrument.tsx:89
 #: src/components/Sankey/BudgetSankey.tsx:456
 #: src/components/Sankey/index.tsx:700
 msgid "Revenue"
@@ -4151,7 +4154,7 @@ msgstr "Save your receipt code securely. You will need it to check for responses
 msgid "Scrap surtax & health premium"
 msgstr "Scrap surtax & health premium"
 
-#: src/components/home/SpendingInstrument.tsx:441
+#: src/components/home/SpendingInstrument.tsx:484
 msgid "Search"
 msgstr "Search"
 
@@ -4237,12 +4240,12 @@ msgid "Share"
 msgstr "Share"
 
 #: src/components/embed/EmbedBudgetCard.tsx:47
-#: src/components/home/SpendingInstrument.tsx:77
+#: src/components/home/SpendingInstrument.tsx:83
 msgid "Share of revenue"
 msgstr "Share of revenue"
 
 #: src/components/embed/EmbedBudgetCard.tsx:47
-#: src/components/home/SpendingInstrument.tsx:77
+#: src/components/home/SpendingInstrument.tsx:83
 msgid "Share of spending"
 msgstr "Share of spending"
 
@@ -4514,7 +4517,7 @@ msgid "Support for Veterans"
 msgstr "Support for Veterans"
 
 #: src/components/embed/EmbedBudgetCard.tsx:38
-#: src/components/home/SpendingInstrument.tsx:62
+#: src/components/home/SpendingInstrument.tsx:68
 msgid "Surplus"
 msgstr "Surplus"
 
@@ -4609,6 +4612,11 @@ msgstr "Term"
 #: src/components/Sankey/BudgetSankey.tsx:395
 msgid "Territorial Formula Financing"
 msgstr "Territorial Formula Financing"
+
+#: src/components/home/SpendingInstrument.tsx:193
+#: src/components/home/SpendingInstrument.tsx:255
+msgid "Territories"
+msgstr "Territories"
 
 #: src/app/[lang]/(main)/federal/spending/page.tsx:322
 msgid "The average employee is 43.3 years old"

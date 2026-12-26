@@ -119,6 +119,13 @@ describe("detectMacroAnomalies (live repo datasets)", () => {
     expect(ontarioJump).toBeDefined();
     expect(ontarioJump!.deltaPct).toBeGreaterThanOrEqual(8);
     expect(ontarioJump!.citations.length).toBeGreaterThanOrEqual(2);
+    expect(
+      yoyTotal.some(
+        (a) =>
+          a.jurisdictionId === "provincial/yukon/2025" ||
+          a.jurisdictionId === "provincial/nunavut/2025",
+      ),
+    ).toBe(true);
 
     const deptSurges = detectMacroAnomalies({
       category: "yoy_department_surge",

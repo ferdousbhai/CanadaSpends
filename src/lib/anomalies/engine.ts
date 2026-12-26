@@ -426,6 +426,8 @@ function detectYoYDepartmentSurges(
   return anomalies;
 }
 
+const TERRITORY_SLUGS = new Set(["yukon", "northwest-territories", "nunavut"]);
+
 function detectPerCapitaPeerOutliers(
   latestJurisdictions: NormalizedJurisdiction[],
   lang: string,
@@ -433,29 +435,55 @@ function detectPerCapitaPeerOutliers(
   const anomalies: SpendingAnomaly[] = [];
   const isFr = lang === "fr";
   const peerGroups: Array<{
+    key: "province" | "territory" | "city";
     level: "provincial" | "municipal";
+    filter: (j: NormalizedJurisdiction) => boolean;
     plural: string;
     pluralFr: string;
+    medianLabelEn: string;
     medianLabelFr: string;
+    shortUnitEn: string;
+    shortUnitFr: string;
   }> = [
     {
+      key: "province",
       level: "provincial",
+      filter: (j) => j.level === "provincial" && !TERRITORY_SLUGS.has(j.slug),
       plural: "provinces",
       pluralFr: "provinces",
+      medianLabelEn: "the provincial median",
       medianLabelFr: "la médiane provinciale",
+      shortUnitEn: "province",
+      shortUnitFr: "provinces",
     },
     {
+      key: "territory",
+      level: "provincial",
+      filter: (j) => j.level === "provincial" && TERRITORY_SLUGS.has(j.slug),
+      plural: "territories",
+      pluralFr: "territoires",
+      medianLabelEn: "the territorial median",
+      medianLabelFr: "la médiane territoriale",
+      shortUnitEn: "territory",
+      shortUnitFr: "territoires",
+    },
+    {
+      key: "city",
       level: "municipal",
+      filter: (j) => j.level === "municipal",
       plural: "municipalities",
       pluralFr: "municipalités",
+      medianLabelEn: "the municipal median",
       medianLabelFr: "la médiane municipale",
+      shortUnitEn: "city",
+      shortUnitFr: "villes",
     },
   ];
 
   for (const group of peerGroups) {
     const peers = latestJurisdictions.filter(
       (j) =>
-        j.level === group.level &&
+        group.filter(j) &&
         j.perCapitaSpendingCad !== null &&
         j.perCapitaSpendingCad > 0,
     );
@@ -479,12 +507,16 @@ function detectPerCapitaPeerOutliers(
       const jName = placeName(j.name, lang);
 
       const caveat = isFr
-        ? group.level === "municipal"
+        ? group.key === "city"
           ? "Les responsabilités municipales varient selon les provinces : Toronto finance directement le transport en commun (TTC), le logement social et les services sociaux dans son budget, alors qu'à Vancouver et Edmonton plusieurs de ces fonctions relèvent de la province ou d'autorités régionales. Les états consolidés peuvent aussi inclure des taxes perçues pour d'autres administrations."
-          : "Les dépenses provinciales par personne varient selon la démographie, les coûts de desserte des régions nordiques et éloignées, les revenus des ressources naturelles et l'exercice financier. Les populations proviennent des rapports ou des estimations 2024 de Statistique Canada."
-        : group.level === "municipal"
+          : group.key === "territory"
+            ? "Les dépenses territoriales par personne reflètent la logistique arctique et éloignée, la dispersion démographique et le financement fédéral par formule (FFPT), qui représente 73 % à 85 % des revenus territoriaux."
+            : "Les dépenses provinciales par personne varient selon la démographie, les coûts de desserte des régions nordiques et éloignées, les revenus des ressources naturelles et l'exercice financier. Les populations proviennent des rapports ou des estimations 2024 de Statistique Canada."
+        : group.key === "city"
           ? "Municipal service mandates vary widely across provinces: Toronto directly funds transit (TTC), social housing, and social/family services on the city balance sheet, while in Vancouver and Edmonton several of those functions are funded provincially or by regional authorities (such as TransLink). Consolidated statements may also include provincial/regional tax requisitions and accrual capital items."
-          : "Provincial per-capita spending varies with age demographics, northern and remote service delivery costs, natural-resource revenue cycles, and fiscal year coverage. Population figures use summary.json where provided or Statistics Canada 2024 estimates.";
+          : group.key === "territory"
+            ? "Territorial per-capita spending reflects Arctic and remote service delivery costs, small dispersed populations, and federal Territorial Formula Financing, which supplies 73% to 85% of territorial revenues."
+            : "Provincial per-capita spending varies with age demographics, northern and remote service delivery costs, natural-resource revenue cycles, and fiscal year coverage. Population figures use summary.json where provided or Statistics Canada 2024 estimates.";
 
       anomalies.push({
         id: `per_capita_peer_outlier:${j.id}`,
@@ -497,7 +529,7 @@ function detectPerCapitaPeerOutliers(
         financialYear: j.financialYear,
         headline: isFr
           ? `${jName} dépense ${formatCad(value, "fr")} par personne (${formatPct(absDelta, "fr")} ${above ? "au-dessus de" : "sous"} ${group.medianLabelFr})`
-          : `${j.name} spends ${formatCad(value)} per person (${absDelta.toFixed(1)}% ${above ? "above" : "below"} the ${group.level} median)`,
+          : `${j.name} spends ${formatCad(value)} per person (${absDelta.toFixed(1)}% ${above ? "above" : "below"} ${group.medianLabelEn})`,
         summary: isFr
           ? `${jName} a dépensé ${formatCad(value, "fr")} par habitant en ${j.financialYear} (${formatMoney(j.spendingBillions, "fr")} pour ${formatCount(j.population!, "fr")} habitants), soit un écart de ${formatCad(diffCad, "fr")} (${formatSignedPct(deltaPct, 1, "fr")}) par rapport à la médiane de ${formatCad(peerMedian, "fr")} des ${peers.length} ${group.pluralFr} suivies.`
           : `${j.name} spent ${formatCad(value)} per resident in FY ${j.financialYear} (${formatBillions(j.spendingBillions)} across ${j.population!.toLocaleString("en-CA")} residents), which is ${formatCad(diffCad)} (${formatSignedPct(deltaPct)}) relative to the ${formatCad(peerMedian)} median across ${peers.length} tracked ${group.plural}.`,
@@ -507,8 +539,8 @@ function detectPerCapitaPeerOutliers(
           : `${formatCad(value)}/capita`,
         baselineValue: Math.round(peerMedian),
         baselineFormatted: isFr
-          ? `${formatCad(peerMedian, "fr")}/hab. (médiane de ${peers.length} ${group.level === "provincial" ? "provinces" : "villes"})`
-          : `${formatCad(peerMedian)}/capita (${peers.length}-${group.level === "provincial" ? "province" : "city"} median)`,
+          ? `${formatCad(peerMedian, "fr")}/hab. (médiane de ${peers.length} ${group.shortUnitFr})`
+          : `${formatCad(peerMedian)}/capita (${peers.length}-${group.shortUnitEn} median)`,
         deltaPct: round(deltaPct, 1),
         contentAngle: isFr
           ? `Comparer les principaux postes de dépenses par habitant (${jName}) aux autres ${group.pluralFr} pour distinguer les différences de mandat des écarts de coûts unitaires.`

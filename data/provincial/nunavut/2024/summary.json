@@ -1,0 +1,119 @@
+{
+  "name": "Nunavut",
+  "financialYear": "2023-24",
+  "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010001701",
+  "sources": [
+    {
+      "label": "Statistics Canada Table 10-10-0017-01: Canadian Government Finance Statistics, Nunavut (2023-24)",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010001701",
+      "scope": "Consolidated territorial Statement of Operations revenues, expenses, capital consumption, interest, and balance sheet (CGFS basis)"
+    },
+    {
+      "label": "Statistics Canada Table 10-10-0024-01: Classification of Functions of Government (CCOFOG), Nunavut (2023-24)",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010002401",
+      "scope": "Territorial government expenditure by socioeconomic function (Health, Education, Social Protection, Economic Affairs, Housing, etc.)"
+    },
+    {
+      "label": "Department of Finance Canada: Fiscal Reference Tables 2025, Table 31 (Nunavut)",
+      "url": "https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2025/part-5.html",
+      "scope": "Historical Public Accounts fiscal context"
+    }
+  ],
+  "totalProvincialSpending": 3.004,
+  "totalProvincialSpendingFormatted": "$3.00B",
+  "totalEmployees": null,
+  "netDebt": -1.183,
+  "totalDebt": 0.889,
+  "debtInterest": 0.013,
+  "ministries": [
+    {
+      "name": "Health",
+      "slug": "health",
+      "totalSpending": 0.875,
+      "totalSpendingFormatted": "$875.0M",
+      "percentage": 29.13,
+      "percentageFormatted": "29.1%"
+    },
+    {
+      "name": "Economic Affairs",
+      "slug": "economic-affairs",
+      "totalSpending": 0.494,
+      "totalSpendingFormatted": "$494.0M",
+      "percentage": 16.44,
+      "percentageFormatted": "16.4%"
+    },
+    {
+      "name": "General Public Services",
+      "slug": "general-public-services",
+      "totalSpending": 0.445,
+      "totalSpendingFormatted": "$445.0M",
+      "percentage": 14.81,
+      "percentageFormatted": "14.8%"
+    },
+    {
+      "name": "Social Protection",
+      "slug": "social-protection",
+      "totalSpending": 0.399,
+      "totalSpendingFormatted": "$399.0M",
+      "percentage": 13.28,
+      "percentageFormatted": "13.3%"
+    },
+    {
+      "name": "Education",
+      "slug": "education",
+      "totalSpending": 0.303,
+      "totalSpendingFormatted": "$303.0M",
+      "percentage": 10.09,
+      "percentageFormatted": "10.1%"
+    },
+    {
+      "name": "Consumption of Fixed Capital",
+      "slug": "consumption-of-fixed-capital",
+      "totalSpending": 0.167,
+      "totalSpendingFormatted": "$167.0M",
+      "percentage": 5.56,
+      "percentageFormatted": "5.6%"
+    },
+    {
+      "name": "Public Order and Safety",
+      "slug": "public-order-and-safety",
+      "totalSpending": 0.16,
+      "totalSpendingFormatted": "$160.0M",
+      "percentage": 5.33,
+      "percentageFormatted": "5.3%"
+    },
+    {
+      "name": "Housing and Community Amenities",
+      "slug": "housing-and-community-amenities",
+      "totalSpending": 0.094,
+      "totalSpendingFormatted": "$94.0M",
+      "percentage": 3.13,
+      "percentageFormatted": "3.1%"
+    },
+    {
+      "name": "Recreation, Culture and Religion",
+      "slug": "recreation-culture-and-religion",
+      "totalSpending": 0.042,
+      "totalSpendingFormatted": "$42.0M",
+      "percentage": 1.4,
+      "percentageFormatted": "1.4%"
+    },
+    {
+      "name": "Public Debt Interest",
+      "slug": "public-debt-interest",
+      "totalSpending": 0.013,
+      "totalSpendingFormatted": "$13.0M",
+      "percentage": 0.43,
+      "percentageFormatted": "0.4%"
+    },
+    {
+      "name": "Environmental Protection",
+      "slug": "environmental-protection",
+      "totalSpending": 0.012,
+      "totalSpendingFormatted": "$12.0M",
+      "percentage": 0.4,
+      "percentageFormatted": "0.4%"
+    }
+  ],
+  "methodology": "Compiled from Statistics Canada Canadian Government Finance Statistics (CGFS) Tables 10-10-0017-01 and 10-10-0024-01 for FY 2023-24 (REF_DATE 2023: $3.221B revenue including $2.676B in federal transfers/Territorial Formula Financing, $3.004B expenses, $0.013B interest), with Public Debt Interest separated from CCOFOG General Public Services per StatCan Note 6 and Consumption of Fixed Capital added per Note 2. Net debt ($-1.183B; negative values indicate net financial assets) reflects StatCan CGFS Stocks (-Net financial worth)."
+}

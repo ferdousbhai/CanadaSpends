@@ -1,0 +1,113 @@
+{
+  "total": 3.221,
+  "spending": 3.004,
+  "revenue": 3.221,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Health",
+        "amount": 0.875
+      },
+      {
+        "name": "Economic Affairs",
+        "amount": 0.494
+      },
+      {
+        "name": "General Public Services",
+        "amount": 0.445
+      },
+      {
+        "name": "Social Protection",
+        "amount": 0.399
+      },
+      {
+        "name": "Education",
+        "amount": 0.303
+      },
+      {
+        "name": "Consumption of Fixed Capital",
+        "amount": 0.167
+      },
+      {
+        "name": "Public Order and Safety",
+        "amount": 0.16
+      },
+      {
+        "name": "Housing and Community Amenities",
+        "amount": 0.094
+      },
+      {
+        "name": "Recreation, Culture and Religion",
+        "amount": 0.042
+      },
+      {
+        "name": "Public Debt Interest",
+        "amount": 0.013
+      },
+      {
+        "name": "Environmental Protection",
+        "amount": 0.012
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Federal Transfers and Grants",
+        "amount": 2.676
+      },
+      {
+        "name": "Other Territorial Revenue",
+        "children": [
+          {
+            "name": "Sales of Goods and Services",
+            "amount": 0.297
+          },
+          {
+            "name": "Investment and Property Income",
+            "amount": 0.071
+          },
+          {
+            "name": "Fines, Penalties and Miscellaneous Revenue",
+            "amount": 0.007
+          }
+        ]
+      },
+      {
+        "name": "Personal Income Tax",
+        "amount": 0.082
+      },
+      {
+        "name": "Other Taxes and Monopolies",
+        "children": [
+          {
+            "name": "Excise Taxes",
+            "amount": 0.044
+          },
+          {
+            "name": "Motor Vehicle and Licence Taxes",
+            "amount": 0.002
+          },
+          {
+            "name": "Profits of Fiscal Monopolies",
+            "amount": 0.008
+          },
+          {
+            "name": "Taxes on Specific Services",
+            "amount": 0.004
+          }
+        ]
+      },
+      {
+        "name": "Corporate Income Tax",
+        "amount": 0.015
+      },
+      {
+        "name": "Property Taxes",
+        "amount": 0.015
+      }
+    ]
+  }
+}

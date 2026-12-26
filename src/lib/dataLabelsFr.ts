@@ -556,6 +556,7 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Motor Vehicle and Licence Taxes":
     "Taxes sur les véhicules automobiles et permis",
   "Other Taxes and Monopolies": "Autres taxes et monopoles fiscaux",
+  "Other Territorial Revenue": "Autres revenus territoriaux",
   "Profits of Fiscal Monopolies": "Bénéfices des monopoles fiscaux",
   "Property Taxes": "Impôts fonciers",
   "Public Debt Interest": "Intérêts sur la dette publique",

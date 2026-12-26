@@ -20,6 +20,8 @@ const EXAMPLE_QUERIES: Record<string, readonly string[]> = {
   fr: ["McKinsey", "GC Strategies", "Consultation", "Autochtones", "Défense"],
 };
 
+const TERRITORY_NAMES = new Set(["Yukon", "Northwest Territories", "Nunavut"]);
+
 const WIDE = { stack: 250, minSlot: 34, height: 424 };
 const NARROW = { stack: 260, minSlot: 62, height: 0 };
 
@@ -117,7 +119,12 @@ export function SpendingInstrument({
   const records = recordCount === null ? null : formatCount(recordCount, lang);
 
   const federal = budgets.filter((b) => b.level === "federal");
-  const provinces = budgets.filter((b) => b.level === "provincial");
+  const provinces = budgets.filter(
+    (b) => b.level === "provincial" && !TERRITORY_NAMES.has(b.name),
+  );
+  const territories = budgets.filter(
+    (b) => b.level === "provincial" && TERRITORY_NAMES.has(b.name),
+  );
   const cities = budgets.filter((b) => b.level === "municipal");
 
   const renderBudgetButton = (b: BudgetView, extraClass?: string) => (
@@ -158,16 +165,32 @@ export function SpendingInstrument({
             )}
             {provinces.map((b) => renderBudgetButton(b))}
           </div>
-          {cities.length > 0 && (
+          {(cities.length > 0 || territories.length > 0) && (
             <div className="flex flex-wrap items-baseline justify-start gap-x-3.5 gap-y-1.5">
-              <span className="min-w-[3.75rem] text-[11px] font-medium tracking-[0.12em] text-linen-100/45 uppercase">
-                <Trans>Cities</Trans>
-              </span>
-              <span
-                aria-hidden="true"
-                className="h-3.5 w-px self-center bg-linen-100/20"
-              />
-              {cities.map((b) => renderBudgetButton(b))}
+              {cities.length > 0 && (
+                <>
+                  <span className="min-w-[3.75rem] text-[11px] font-medium tracking-[0.12em] text-linen-100/45 uppercase">
+                    <Trans>Cities</Trans>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="h-3.5 w-px self-center bg-linen-100/20"
+                  />
+                  {cities.map((b) => renderBudgetButton(b))}
+                </>
+              )}
+              {territories.length > 0 && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="ml-2 h-3.5 w-px self-center bg-linen-100/20"
+                  />
+                  <span className="text-[11px] font-medium tracking-[0.12em] text-linen-100/45 uppercase">
+                    <Trans>Territories</Trans>
+                  </span>
+                  {territories.map((b) => renderBudgetButton(b))}
+                </>
+              )}
             </div>
           )}
         </div>
@@ -213,6 +236,22 @@ export function SpendingInstrument({
                   {provinces.length > 0 && (
                     <optgroup label={t`Provinces`} className="text-foreground">
                       {provinces.map((b) => (
+                        <option
+                          key={b.id}
+                          value={b.id}
+                          className="text-base text-foreground"
+                        >
+                          {budgetCaption(b)}
+                        </option>
+                      ))}
+                    </optgroup>
+                  )}
+                  {territories.length > 0 && (
+                    <optgroup
+                      label={t`Territories`}
+                      className="text-foreground"
+                    >
+                      {territories.map((b) => (
                         <option
                           key={b.id}
                           value={b.id}

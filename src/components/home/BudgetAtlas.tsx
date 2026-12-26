@@ -37,7 +37,7 @@ export function BudgetAtlas({
   const levels: Array<{ key: "all" | JurisdictionLevel; label: string }> = [
     { key: "all", label: t`All` },
     { key: "federal", label: t`Federal` },
-    { key: "provincial", label: t`Provinces` },
+    { key: "provincial", label: t`Provinces & Territories` },
     { key: "municipal", label: t`Cities` },
   ];
   const metrics: Array<{ key: Metric; label: string }> = [

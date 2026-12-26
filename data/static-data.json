@@ -12,7 +12,11 @@
     "data/provincial/new-brunswick/2024/summary.json": "2026-12-25T15:49:26.805Z",
     "data/provincial/newfoundland-and-labrador/2026/summary.json": "2026-12-25T15:21:28.967Z",
     "data/provincial/newfoundland-and-labrador/2025/summary.json": "2026-12-25T15:21:28.729Z",
+    "data/provincial/northwest-territories/2025/summary.json": "2026-12-26T01:19:06.288Z",
+    "data/provincial/northwest-territories/2024/summary.json": "2026-12-26T01:19:06.288Z",
     "data/provincial/nova-scotia/2025/summary.json": "2026-12-25T12:54:05.533Z",
+    "data/provincial/nunavut/2025/summary.json": "2026-12-26T01:19:06.288Z",
+    "data/provincial/nunavut/2024/summary.json": "2026-12-26T01:19:06.289Z",
     "data/provincial/ontario/2025/summary.json": "2026-12-25T12:54:05.950Z",
     "data/provincial/ontario/2024/summary.json": "2026-12-25T12:54:05.950Z",
     "data/provincial/prince-edward-island/2025/summary.json": "2026-12-26T01:07:28.324Z",
@@ -20,6 +24,8 @@
     "data/provincial/quebec/2025/summary.json": "2026-12-25T12:54:05.534Z",
     "data/provincial/quebec/2024/summary.json": "2026-12-25T15:21:29.203Z",
     "data/provincial/saskatchewan/2025/summary.json": "2026-12-25T12:54:05.534Z",
+    "data/provincial/yukon/2025/summary.json": "2026-12-26T01:19:06.287Z",
+    "data/provincial/yukon/2024/summary.json": "2026-12-26T01:19:06.287Z",
     "data/municipal/alberta/calgary/2024/summary.json": "2026-12-25T12:54:05.400Z",
     "data/municipal/alberta/edmonton/2024/summary.json": "2026-12-25T12:54:05.949Z",
     "data/municipal/british-columbia/vancouver/2024/summary.json": "2026-12-25T12:54:05.949Z",
@@ -71,9 +77,23 @@
           "2026": []
         }
       },
+      "northwest-territories": {
+        "years": ["2025", "2024"],
+        "departmentsByYear": {
+          "2024": [],
+          "2025": []
+        }
+      },
       "nova-scotia": {
         "years": ["2025"],
         "departmentsByYear": {
+          "2025": []
+        }
+      },
+      "nunavut": {
+        "years": ["2025", "2024"],
+        "departmentsByYear": {
+          "2024": [],
           "2025": []
         }
       },
@@ -101,6 +121,13 @@
       "saskatchewan": {
         "years": ["2025"],
         "departmentsByYear": {
+          "2025": []
+        }
+      },
+      "yukon": {
+        "years": ["2025", "2024"],
+        "departmentsByYear": {
+          "2024": [],
           "2025": []
         }
       }
