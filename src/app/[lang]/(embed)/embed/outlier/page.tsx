@@ -5,7 +5,7 @@ import { initLingui } from "@/initLingui";
 import { detectMacroAnomalies } from "@/lib/anomalies/engine";
 import { translateDataLabel } from "@/lib/dataLabels";
 import { formatShare } from "@/lib/format";
-import { cleanSourceLabel } from "@/lib/home/budgetView";
+import { cleanSourceLabel, localizeSourceLabel } from "@/lib/home/budgetView";
 import { outlierSharePath } from "@/lib/share";
 
 export const metadata: Metadata = {
@@ -80,7 +80,7 @@ export default async function EmbedOutlierPage({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 underline decoration-linen-100/30 underline-offset-4 hover:text-white"
             >
-              {cleanSourceLabel(source.label)}
+              {localizeSourceLabel(cleanSourceLabel(source.label), lang)}
               <ArrowUpRight className="size-3" aria-hidden="true" />
             </a>
           ) : (

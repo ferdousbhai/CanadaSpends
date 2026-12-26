@@ -1,9 +1,13 @@
 import { ImageResponse } from "next/og";
 import { resolveJurisdictionById } from "@/app/api/v1/_shared";
 import { loadAllJurisdictions } from "@/lib/budgets/loader";
-import { translateDataLabel } from "@/lib/dataLabels";
+import { translateDataLabel, translateDataLabelShort } from "@/lib/dataLabels";
 import { formatBudgetAmount, formatPerPerson, formatShare } from "@/lib/format";
-import { toBudgetViews, type Flow } from "@/lib/home/budgetView";
+import {
+  localizeSourceLabel,
+  toBudgetViews,
+  type Flow,
+} from "@/lib/home/budgetView";
 import { layoutRiver, type Band } from "@/lib/home/river";
 import { buildOgHeaders, loadOgAssets } from "@/lib/og/assets";
 import { normalizeLang } from "@/lib/share";
@@ -29,36 +33,6 @@ const COLORS = {
 };
 
 const MAX_CARD_FLOWS = 6;
-
-const FR_SHORT_FLOW_LABELS: Record<string, string> = {
-  "Individual Income Taxes": "Impôt des particuliers",
-  "Personal Income Tax": "Impôt des particuliers",
-  "Corporate Income Taxes": "Impôt des sociétés",
-  "Corporate Income Tax": "Impôt des sociétés",
-  "Non-resident Income Taxes": "Impôt des non-résidents",
-  "Goods and Services Tax (GST)": "TPS (produits et serv.)",
-  "Other Taxes, Excise & Customs Duties": "Accise, douanes et autres",
-  "Employment and Workforce Development": "Emploi et main-d'œuvre",
-  "Crown-Indigenous Relations and Northern Affairs": "Couronne-Autochtones",
-  "Impôts sur le revenu des particuliers": "Impôt des particuliers",
-  "Impôt sur le revenu des particuliers": "Impôt des particuliers",
-  "Impôts sur le revenu des sociétés": "Impôt des sociétés",
-  "Impôt sur le revenu des sociétés": "Impôt des sociétés",
-  "Impôts sur le revenu des non-résidents": "Impôt des non-résidents",
-};
-
-function localizeSourceLabel(raw: string, lang: "en" | "fr"): string {
-  if (lang !== "fr") return raw;
-  return raw
-    .replace(/^Public Accounts of Canada\b/i, "Comptes publics du Canada")
-    .replace(/^Public Accounts\b/i, "Comptes publics")
-    .replace(/^Statistics Canada Table\b/i, "Tableau de Statistique Canada")
-    .replace(
-      /\(Audited Consolidated Financial Statements\)/gi,
-      "(états financiers consolidés vérifiés)",
-    )
-    .replace(/\bVolume I\b/g, "Volume I");
-}
 
 function truncate(text: string, max: number): string {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
@@ -104,14 +78,7 @@ function flowLabel(flow: Flow, lang: "en" | "fr"): string {
       ? `${flow.foldedCount} autres, net`
       : `${flow.foldedCount} others, net`;
   }
-  if (lang === "fr" && FR_SHORT_FLOW_LABELS[flow.name]) {
-    return FR_SHORT_FLOW_LABELS[flow.name];
-  }
-  const translated = translateDataLabel(flow.name, lang);
-  if (lang === "fr" && FR_SHORT_FLOW_LABELS[translated]) {
-    return FR_SHORT_FLOW_LABELS[translated];
-  }
-  return translated;
+  return translateDataLabelShort(flow.name, lang);
 }
 
 function flowColors(kind: Flow["kind"]): { fill: string; stroke: string } {

@@ -173,8 +173,12 @@ export function FirstNationsPageContent({
     "remuneration",
   );
 
+  const parsedYear = parseInt(year, 10);
   const sankeyData: SankeyData | null = statementOfOperations
-    ? statementOfOperationsToSankey(statementOfOperations)
+    ? statementOfOperationsToSankey(
+        statementOfOperations,
+        Number.isFinite(parsedYear) ? parsedYear : undefined,
+      )
     : null;
 
   const financialStats: {

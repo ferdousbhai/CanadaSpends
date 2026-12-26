@@ -85,6 +85,18 @@ export function cleanSourceLabel(label: string): string {
   return label.replace(/\s+—\s+/g, ", ");
 }
 
+export function localizeSourceLabel(raw: string, lang: string): string {
+  if (lang !== "fr") return raw;
+  return raw
+    .replace(/^Public Accounts of Canada\b/i, "Comptes publics du Canada")
+    .replace(/^Public Accounts\b/i, "Comptes publics")
+    .replace(/^Statistics Canada Table\b/i, "Tableau de Statistique Canada")
+    .replace(
+      /\(Audited Consolidated Financial Statements\)/gi,
+      "(états financiers consolidés vérifiés)",
+    );
+}
+
 /**
  * Keeps the largest lines by name and folds the rest into one net remainder,
  * so the flows always add up to the published total. Consolidation offsets

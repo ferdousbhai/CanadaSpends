@@ -3,7 +3,7 @@ import { detectMacroAnomalies } from "@/lib/anomalies/engine";
 import type { AnomalyCategory, SpendingAnomaly } from "@/lib/anomalies/types";
 import { translateDataLabel } from "@/lib/dataLabels";
 import { formatShare } from "@/lib/format";
-import { cleanSourceLabel } from "@/lib/home/budgetView";
+import { cleanSourceLabel, localizeSourceLabel } from "@/lib/home/budgetView";
 import { buildOgHeaders, loadOgAssets } from "@/lib/og/assets";
 import { normalizeLang } from "@/lib/share";
 
@@ -45,18 +45,6 @@ const CATEGORY_LABELS: Record<"en" | "fr", Record<AnomalyCategory, string>> = {
     granular_vendor_concentration: "Concentration de fournisseurs fédéraux",
   },
 };
-
-function localizeSourceLabel(raw: string, lang: "en" | "fr"): string {
-  if (lang !== "fr") return raw;
-  return raw
-    .replace(/^Public Accounts of Canada\b/i, "Comptes publics du Canada")
-    .replace(/^Public Accounts\b/i, "Comptes publics")
-    .replace(/^Statistics Canada Table\b/i, "Tableau de Statistique Canada")
-    .replace(
-      /\(Audited Consolidated Financial Statements\)/gi,
-      "(états financiers consolidés vérifiés)",
-    );
-}
 
 function truncate(text: string, max: number): string {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;

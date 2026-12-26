@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { translateDataLabel } from "./dataLabelsFr";
 
-export { translateDataLabel } from "./dataLabelsFr";
+export { translateDataLabel, translateDataLabelShort } from "./dataLabelsFr";
 
 /**
  * Translates names that come from budget data. Names without an entry stay as
