@@ -1,0 +1,84 @@
+{
+  "total": 5.546036,
+  "spending": 4.657747,
+  "revenue": 5.546036,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Operational services",
+        "amount": 2.146059
+      },
+      {
+        "name": "Community services",
+        "amount": 1.565365
+      },
+      {
+        "name": "Infrastructure services",
+        "amount": 0.377687
+      },
+      {
+        "name": "General government",
+        "amount": 0.367654
+      },
+      {
+        "name": "Planning and development services",
+        "amount": 0.200982
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Property taxes (net of provincial requisition)",
+        "amount": 2.607604
+      },
+      {
+        "name": "Sales of goods and services",
+        "amount": 1.359983
+      },
+      {
+        "name": "Government transfers",
+        "children": [
+          {
+            "name": "Government transfers - operating",
+            "amount": 0.179306
+          },
+          {
+            "name": "Government transfers - capital",
+            "amount": 0.462316
+          }
+        ]
+      },
+      {
+        "name": "Developer contributions-in-kind (capital)",
+        "amount": 0.288695
+      },
+      {
+        "name": "Investment income",
+        "amount": 0.219934
+      },
+      {
+        "name": "Developer contributions (capital)",
+        "amount": 0.18883
+      },
+      {
+        "name": "Licences, permits and fees",
+        "amount": 0.134083
+      },
+      {
+        "name": "Fines and penalties",
+        "amount": 0.07765
+      },
+      {
+        "name": "Miscellaneous revenue & gain on sale",
+        "amount": 0.043243
+      },
+      {
+        "name": "Equity in earnings of ENMAX Corporation",
+        "amount": -0.015608
+      }
+    ]
+  }
+}

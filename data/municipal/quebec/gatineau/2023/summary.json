@@ -1,0 +1,87 @@
+{
+  "name": "Gatineau",
+  "financialYear": "2023",
+  "source": "https://www.gatineau.ca/upload/documents/f3a6fcef-e2f6-47cb-a69d-ff562317ad4b.pdf",
+  "sources": [
+    {
+      "label": "Ville de Gatineau \u2014 Rapport financier consolid\u00e9 2024",
+      "url": "https://www.gatineau.ca/upload/documents/f3a6fcef-e2f6-47cb-a69d-ff562317ad4b.pdf",
+      "scope": "Audited consolidated revenue, expenses, debt, and property taxation"
+    }
+  ],
+  "totalProvincialSpending": 0.820447,
+  "totalProvincialSpendingFormatted": "$820.4M",
+  "totalEmployees": null,
+  "netDebt": 0.166876,
+  "totalDebt": 0.828208,
+  "debtInterest": 0.027579,
+  "population": null,
+  "propertyTaxRevenue": 0.553925,
+  "ministries": [
+    {
+      "name": "Transportation",
+      "slug": "transportation",
+      "totalSpending": 0.247325,
+      "totalSpendingFormatted": "$247.3M",
+      "percentage": 30.15,
+      "percentageFormatted": "30.1%"
+    },
+    {
+      "name": "Public safety",
+      "slug": "public-safety",
+      "totalSpending": 0.152203,
+      "totalSpendingFormatted": "$152.2M",
+      "percentage": 18.55,
+      "percentageFormatted": "18.6%"
+    },
+    {
+      "name": "Environmental health",
+      "slug": "environmental-health",
+      "totalSpending": 0.126084,
+      "totalSpendingFormatted": "$126.1M",
+      "percentage": 15.37,
+      "percentageFormatted": "15.4%"
+    },
+    {
+      "name": "Recreation and culture",
+      "slug": "recreation-and-culture",
+      "totalSpending": 0.116712,
+      "totalSpendingFormatted": "$116.7M",
+      "percentage": 14.23,
+      "percentageFormatted": "14.2%"
+    },
+    {
+      "name": "General administration",
+      "slug": "general-administration",
+      "totalSpending": 0.112299,
+      "totalSpendingFormatted": "$112.3M",
+      "percentage": 13.69,
+      "percentageFormatted": "13.7%"
+    },
+    {
+      "name": "Planning, urbanism and development",
+      "slug": "planning-urbanism-and-development",
+      "totalSpending": 0.033727,
+      "totalSpendingFormatted": "$33.7M",
+      "percentage": 4.11,
+      "percentageFormatted": "4.1%"
+    },
+    {
+      "name": "Financing costs",
+      "slug": "financing-costs",
+      "totalSpending": 0.027579,
+      "totalSpendingFormatted": "$27.6M",
+      "percentage": 3.36,
+      "percentageFormatted": "3.4%"
+    },
+    {
+      "name": "Health and well-being",
+      "slug": "health-and-well-being",
+      "totalSpending": 0.004516,
+      "totalSpendingFormatted": "$4.5M",
+      "percentage": 0.55,
+      "percentageFormatted": "0.6%"
+    }
+  ],
+  "methodology": "Audited comparative 2023 figures from Ville de Gatineau Rapport financier consolid\u00e9 2024 (\u00c9tat consolid\u00e9 des r\u00e9sultats p. S7, \u00c9tat consolid\u00e9 de la situation financi\u00e8re p. S8), aligned 1:1 with Gatineau 2024."
+}

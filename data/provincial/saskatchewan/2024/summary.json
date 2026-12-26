@@ -1,0 +1,114 @@
+{
+  "name": "Saskatchewan",
+  "financialYear": "2023-24",
+  "source": "https://publications.saskatchewan.ca/api/v1/products/126507/formats/148484/download",
+  "sources": [
+    {
+      "label": "2024-25 Public Accounts of Saskatchewan \u2014 Volume 1: Summary Financial Statements",
+      "url": "https://publications.saskatchewan.ca/api/v1/products/126507/formats/148484/download",
+      "scope": "Audited Statement of Financial Position (p. 47), Statement of Operations (p. 48), Schedule 3 GBEs (pp. 68\u201369), Schedule 9 Public Debt (p. 76), Schedule 14 Revenue (p. 82), Schedule 15 Expense by Object (p. 83), Schedule 16 Financing Charges (p. 83), and Schedule 17 Segmented Reporting (pp. 84\u201385)"
+    },
+    {
+      "label": "Government of Saskatchewan Publications Centre \u2014 Public Accounts Documents",
+      "url": "https://publications.saskatchewan.ca/#/categories/893",
+      "scope": "Official publication index for Saskatchewan Public Accounts"
+    }
+  ],
+  "totalProvincialSpending": 20.81084,
+  "totalProvincialSpendingFormatted": "$20.81B",
+  "totalEmployees": null,
+  "netDebt": 14.346745,
+  "totalDebt": 19.806005,
+  "debtInterest": 0.839596,
+  "ministries": [
+    {
+      "name": "Health",
+      "slug": "health",
+      "totalSpending": 7.676751,
+      "totalSpendingFormatted": "$7.677B",
+      "percentage": 36.89,
+      "percentageFormatted": "36.9%"
+    },
+    {
+      "name": "Education",
+      "slug": "education",
+      "totalSpending": 4.243326,
+      "totalSpendingFormatted": "$4.243B",
+      "percentage": 20.39,
+      "percentageFormatted": "20.4%"
+    },
+    {
+      "name": "Agriculture",
+      "slug": "agriculture",
+      "totalSpending": 2.503867,
+      "totalSpendingFormatted": "$2.504B",
+      "percentage": 12.03,
+      "percentageFormatted": "12.0%"
+    },
+    {
+      "name": "Social Services and Assistance",
+      "slug": "social-services-and-assistance",
+      "totalSpending": 1.685105,
+      "totalSpendingFormatted": "$1.685B",
+      "percentage": 8.1,
+      "percentageFormatted": "8.1%"
+    },
+    {
+      "name": "Protection of Persons and Property",
+      "slug": "protection-of-persons-and-property",
+      "totalSpending": 1.073692,
+      "totalSpendingFormatted": "$1.074B",
+      "percentage": 5.16,
+      "percentageFormatted": "5.2%"
+    },
+    {
+      "name": "Community Development",
+      "slug": "community-development",
+      "totalSpending": 0.875135,
+      "totalSpendingFormatted": "$875.1M",
+      "percentage": 4.21,
+      "percentageFormatted": "4.2%"
+    },
+    {
+      "name": "Financing Charges",
+      "slug": "financing-charges",
+      "totalSpending": 0.839596,
+      "totalSpendingFormatted": "$839.6M",
+      "percentage": 4.03,
+      "percentageFormatted": "4.0%"
+    },
+    {
+      "name": "Transportation",
+      "slug": "transportation",
+      "totalSpending": 0.649648,
+      "totalSpendingFormatted": "$649.6M",
+      "percentage": 3.12,
+      "percentageFormatted": "3.1%"
+    },
+    {
+      "name": "General Government",
+      "slug": "general-government",
+      "totalSpending": 0.563077,
+      "totalSpendingFormatted": "$563.1M",
+      "percentage": 2.71,
+      "percentageFormatted": "2.7%"
+    },
+    {
+      "name": "Economic Development",
+      "slug": "economic-development",
+      "totalSpending": 0.370284,
+      "totalSpendingFormatted": "$370.3M",
+      "percentage": 1.78,
+      "percentageFormatted": "1.8%"
+    },
+    {
+      "name": "Environment and Natural Resources",
+      "slug": "environment-and-natural-resources",
+      "totalSpending": 0.330359,
+      "totalSpendingFormatted": "$330.4M",
+      "percentage": 1.59,
+      "percentageFormatted": "1.6%"
+    }
+  ],
+  "methodology": "Audited comparative FY 2023-24 Summary Financial Statements from the Government of Saskatchewan 2024-25 Public Accounts Volume 1 (Statement of Financial Position p. 47, Statement of Operations p. 48, Schedule 14 Revenue p. 82, Schedule 16 Financing Charges p. 83), aligned 1:1 with Saskatchewan's FY 2024-25 functional categories."
+}

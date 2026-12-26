@@ -1,0 +1,79 @@
+{
+  "name": "Halifax",
+  "financialYear": "2024-25",
+  "source": "https://www.halifax.ca/sites/default/files/documents/city-hall/budget-finances/financialstatementsmarch312025_0.pdf",
+  "sources": [
+    {
+      "label": "Halifax Regional Municipality Consolidated Financial Statements (FY ended March 31, 2025)",
+      "url": "https://www.halifax.ca/sites/default/files/documents/city-hall/budget-finances/financialstatementsmarch312025_0.pdf",
+      "scope": "Audited KPMG Consolidated Statement of Financial Position (p. 3) and Statement of Operations (p. 4)"
+    }
+  ],
+  "totalProvincialSpending": 1.350788,
+  "totalProvincialSpendingFormatted": "$1.35B",
+  "totalEmployees": null,
+  "netDebt": -0.431927,
+  "totalDebt": 0.226922,
+  "debtInterest": null,
+  "population": 503000,
+  "propertyTaxRevenue": 1.024576,
+  "ministries": [
+    {
+      "name": "Transportation services",
+      "slug": "transportation-services",
+      "totalSpending": 0.378725,
+      "totalSpendingFormatted": "$378.7M",
+      "percentage": 28.04,
+      "percentageFormatted": "28.0%"
+    },
+    {
+      "name": "Protective services",
+      "slug": "protective-services",
+      "totalSpending": 0.303946,
+      "totalSpendingFormatted": "$303.9M",
+      "percentage": 22.5,
+      "percentageFormatted": "22.5%"
+    },
+    {
+      "name": "Educational services",
+      "slug": "educational-services",
+      "totalSpending": 0.208661,
+      "totalSpendingFormatted": "$208.7M",
+      "percentage": 15.45,
+      "percentageFormatted": "15.4%"
+    },
+    {
+      "name": "Recreation and cultural services",
+      "slug": "recreation-and-cultural-services",
+      "totalSpending": 0.188283,
+      "totalSpendingFormatted": "$188.3M",
+      "percentage": 13.94,
+      "percentageFormatted": "13.9%"
+    },
+    {
+      "name": "General government services",
+      "slug": "general-government-services",
+      "totalSpending": 0.163236,
+      "totalSpendingFormatted": "$163.2M",
+      "percentage": 12.08,
+      "percentageFormatted": "12.1%"
+    },
+    {
+      "name": "Environmental services",
+      "slug": "environmental-services",
+      "totalSpending": 0.055162,
+      "totalSpendingFormatted": "$55.2M",
+      "percentage": 4.08,
+      "percentageFormatted": "4.1%"
+    },
+    {
+      "name": "Planning and development services",
+      "slug": "planning-and-development-services",
+      "totalSpending": 0.052775,
+      "totalSpendingFormatted": "$52.8M",
+      "percentage": 3.91,
+      "percentageFormatted": "3.9%"
+    }
+  ],
+  "methodology": "Audited Consolidated Financial Statements of Halifax Regional Municipality for FY ended March 31, 2025 (KPMG LLP). Includes $208.7M in provincial mandatory education contributions collected via municipal property tax."
+}

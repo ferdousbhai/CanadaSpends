@@ -87,10 +87,10 @@ export default function DesktopNav(props: NavProps) {
       <TopMenu
         label={<Trans>Budgets</Trans>}
         active={nav.budgets.some(isActive)}
-        className="grid grid-cols-3 gap-x-4 p-4"
+        className="grid grid-cols-4 gap-x-4 p-4"
       >
         {nav.budgets.map((group) => (
-          <DropdownMenu.Group key={group.label} className="min-w-44">
+          <DropdownMenu.Group key={group.label} className="min-w-40">
             <DropdownMenu.Label className="display px-3 pb-2 text-[15px]">
               {group.label}
             </DropdownMenu.Label>

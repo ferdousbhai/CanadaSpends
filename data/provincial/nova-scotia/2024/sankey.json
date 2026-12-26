@@ -1,0 +1,235 @@
+{
+  "total": 16.50437,
+  "spending": 16.362629,
+  "revenue": 16.50437,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Health and Wellness",
+        "amount": 5.78919
+      },
+      {
+        "name": "Education and Early Childhood Development",
+        "amount": 2.28249
+      },
+      {
+        "name": "Opportunities and Social Development",
+        "amount": 1.386676
+      },
+      {
+        "name": "Seniors and Long-Term Care",
+        "amount": 1.250913
+      },
+      {
+        "name": "Advanced Education",
+        "amount": 0.849569
+      },
+      {
+        "name": "Debt Servicing Costs",
+        "amount": 0.780687
+      },
+      {
+        "name": "Public Works",
+        "amount": 0.722487
+      },
+      {
+        "name": "Growth and Development",
+        "amount": 0.481471
+      },
+      {
+        "name": "Justice",
+        "amount": 0.452975
+      },
+      {
+        "name": "Municipal Affairs",
+        "amount": 0.341783
+      },
+      {
+        "name": "Cyber Security and Digital Solutions",
+        "amount": 0.225679
+      },
+      {
+        "name": "Service Nova Scotia",
+        "amount": 0.217493
+      },
+      {
+        "name": "Communities, Culture, Tourism and Heritage",
+        "amount": 0.210638
+      },
+      {
+        "name": "Labour, Skills and Immigration",
+        "amount": 0.205891
+      },
+      {
+        "name": "Restructuring Costs",
+        "amount": 0.184829
+      },
+      {
+        "name": "Public Service",
+        "amount": 0.17716
+      },
+      {
+        "name": "Natural Resources",
+        "amount": 0.161025
+      },
+      {
+        "name": "Environment and Climate Change",
+        "amount": 0.155556
+      },
+      {
+        "name": "Refundable Tax Credits",
+        "amount": 0.125224
+      },
+      {
+        "name": "Emergency Management",
+        "amount": 0.118246
+      },
+      {
+        "name": "Agriculture",
+        "amount": 0.072642
+      },
+      {
+        "name": "Finance and Treasury Board",
+        "amount": 0.071257
+      },
+      {
+        "name": "Pension Valuation Adjustment",
+        "amount": 0.051467
+      },
+      {
+        "name": "Energy",
+        "amount": 0.030367
+      },
+      {
+        "name": "Fisheries and Aquaculture",
+        "amount": 0.013775
+      },
+      {
+        "name": "Net Loss on Disposal of Crown Assets",
+        "amount": 0.003139
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Tax Revenue",
+        "children": [
+          {
+            "name": "Personal Income Tax",
+            "amount": 4.127396
+          },
+          {
+            "name": "Harmonized Sales Tax",
+            "amount": 2.882436
+          },
+          {
+            "name": "Corporate Income Tax",
+            "amount": 0.744864
+          },
+          {
+            "name": "Motive Fuel Tax",
+            "amount": 0.285789
+          },
+          {
+            "name": "Other Tax Revenue",
+            "amount": 0.280749
+          },
+          {
+            "name": "Tobacco Tax",
+            "amount": 0.132188
+          },
+          {
+            "name": "Cannabis and Vaping Products Tax",
+            "amount": 0.020441
+          },
+          {
+            "name": "Non-Resident Deed Transfer Tax",
+            "amount": 0.011204
+          }
+        ]
+      },
+      {
+        "name": "Federal Sources",
+        "children": [
+          {
+            "name": "Equalization Payments",
+            "amount": 2.802849
+          },
+          {
+            "name": "Canada Health Transfer",
+            "amount": 1.36238
+          },
+          {
+            "name": "Recoveries",
+            "amount": 0.612707
+          },
+          {
+            "name": "Canada Social Transfer",
+            "amount": 0.435909
+          },
+          {
+            "name": "Other Federal Transfers",
+            "amount": 0.229653
+          },
+          {
+            "name": "TCA Cost Shared Revenue",
+            "amount": 0.0758
+          }
+        ]
+      },
+      {
+        "name": "Other Provincial Revenue",
+        "children": [
+          {
+            "name": "Recoveries",
+            "amount": 0.608073
+          },
+          {
+            "name": "Other Revenue of Governmental Units",
+            "amount": 0.538841
+          },
+          {
+            "name": "Municipal Contributions to Regional Centres for Education",
+            "amount": 0.321039
+          },
+          {
+            "name": "Miscellaneous",
+            "amount": 0.157319
+          },
+          {
+            "name": "Registry of Motor Vehicles",
+            "amount": 0.149667
+          },
+          {
+            "name": "Other Government Charges",
+            "amount": 0.062438
+          },
+          {
+            "name": "Petroleum Royalties",
+            "amount": 5e-5
+          }
+        ]
+      },
+      {
+        "name": "Net Income from Government Business Enterprises",
+        "amount": 0.478369
+      },
+      {
+        "name": "Investment Income",
+        "children": [
+          {
+            "name": "Interest Revenue",
+            "amount": 0.15984
+          },
+          {
+            "name": "Sinking Fund and Public Debt Management Fund Earnings",
+            "amount": 0.024369
+          }
+        ]
+      }
+    ]
+  }
+}

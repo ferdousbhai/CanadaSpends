@@ -1,0 +1,88 @@
+{
+  "total": 1.410626,
+  "spending": 1.350788,
+  "revenue": 1.410626,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Transportation services",
+        "amount": 0.378725
+      },
+      {
+        "name": "Protective services",
+        "amount": 0.303946
+      },
+      {
+        "name": "Educational services",
+        "amount": 0.208661
+      },
+      {
+        "name": "Recreation and cultural services",
+        "amount": 0.188283
+      },
+      {
+        "name": "General government services",
+        "amount": 0.163236
+      },
+      {
+        "name": "Environmental services",
+        "amount": 0.055162
+      },
+      {
+        "name": "Planning and development services",
+        "amount": 0.052775
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Property taxes & taxation from other governments",
+        "children": [
+          {
+            "name": "Taxation",
+            "amount": 1.024576
+          },
+          {
+            "name": "Taxation from other governments",
+            "amount": 0.051787
+          }
+        ]
+      },
+      {
+        "name": "User fees and charges",
+        "amount": 0.176109
+      },
+      {
+        "name": "Government grants",
+        "amount": 0.075932
+      },
+      {
+        "name": "Investment income",
+        "amount": 0.036072
+      },
+      {
+        "name": "Land sales, contributions and other revenue",
+        "amount": 0.022772
+      },
+      {
+        "name": "Penalties, fines and interest",
+        "amount": 0.01455
+      },
+      {
+        "name": "Grant in lieu of tax from Halifax Regional Water Commission",
+        "amount": 0.006816
+      },
+      {
+        "name": "Development levies",
+        "amount": 0.002519
+      },
+      {
+        "name": "Increase in investment in Halifax Regional Water Commission",
+        "amount": -0.000507
+      }
+    ]
+  }
+}

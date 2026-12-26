@@ -1,0 +1,84 @@
+{
+  "total": 2.292237,
+  "spending": 1.915408,
+  "revenue": 2.292237,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Protection and community services",
+        "amount": 0.611446
+      },
+      {
+        "name": "Utility operations",
+        "amount": 0.542594
+      },
+      {
+        "name": "Public works",
+        "amount": 0.355627
+      },
+      {
+        "name": "Property and development",
+        "amount": 0.137561
+      },
+      {
+        "name": "Finance and administration",
+        "amount": 0.116026
+      },
+      {
+        "name": "Civic corporations",
+        "amount": 0.103148
+      },
+      {
+        "name": "General government",
+        "amount": 0.049006
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Sales of services and regulatory fees",
+        "amount": 0.690991
+      },
+      {
+        "name": "Property taxes",
+        "amount": 0.674106
+      },
+      {
+        "name": "Government transfers",
+        "children": [
+          {
+            "name": "Operating transfers",
+            "amount": 0.262451
+          },
+          {
+            "name": "Capital transfers",
+            "amount": 0.214933
+          }
+        ]
+      },
+      {
+        "name": "Other municipal taxation",
+        "amount": 0.210336
+      },
+      {
+        "name": "Developer contributions-in-kind (capital)",
+        "amount": 0.142178
+      },
+      {
+        "name": "Investment income",
+        "amount": 0.064387
+      },
+      {
+        "name": "Land sales and other revenue",
+        "amount": 0.025433
+      },
+      {
+        "name": "Other capital contributions",
+        "amount": 0.007422
+      }
+    ]
+  }
+}

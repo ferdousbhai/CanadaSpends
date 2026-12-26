@@ -1,0 +1,218 @@
+{
+  "name": "Manitoba",
+  "financialYear": "2023-24",
+  "source": "https://www.gov.mb.ca/asset_library/en/proactive/20242025/publicaccounts/AnnualReportPublicAccounts2024-25.pdf",
+  "sources": [
+    {
+      "label": "Province of Manitoba Annual Report and Public Accounts for the Year Ended March 31, 2025",
+      "url": "https://www.gov.mb.ca/asset_library/en/proactive/20242025/publicaccounts/AnnualReportPublicAccounts2024-25.pdf",
+      "scope": "Audited Consolidated Statement of Financial Position (p. 63), Consolidated Statement of Operations (pp. 64\u201365), Schedule 3 Government Business Enterprises (p. 109), and Schedule 4 Consolidated Statement of Public Debt (p. 110)"
+    },
+    {
+      "label": "Manitoba Finance \u2014 Annual Reports and Public Accounts Portal",
+      "url": "https://www.gov.mb.ca/government/finances/annualreports-publicaccounts.html",
+      "scope": "Official publication portal for Manitoba financial reports"
+    }
+  ],
+  "totalProvincialSpending": 23.763,
+  "totalProvincialSpendingFormatted": "$23.76B",
+  "totalEmployees": null,
+  "netDebt": 32.316,
+  "totalDebt": null,
+  "debtInterest": 2.156,
+  "ministries": [
+    {
+      "name": "Health, Seniors and Long-Term Care",
+      "slug": "health-seniors-and-long-term-care",
+      "totalSpending": 8.57,
+      "totalSpendingFormatted": "$8.570B",
+      "percentage": 36.06,
+      "percentageFormatted": "36.1%"
+    },
+    {
+      "name": "Education and Early Childhood Learning",
+      "slug": "education-and-early-childhood-learning",
+      "totalSpending": 3.649,
+      "totalSpendingFormatted": "$3.649B",
+      "percentage": 15.36,
+      "percentageFormatted": "15.4%"
+    },
+    {
+      "name": "Families",
+      "slug": "families",
+      "totalSpending": 2.511,
+      "totalSpendingFormatted": "$2.511B",
+      "percentage": 10.57,
+      "percentageFormatted": "10.6%"
+    },
+    {
+      "name": "Debt Servicing",
+      "slug": "debt-servicing",
+      "totalSpending": 2.156,
+      "totalSpendingFormatted": "$2.156B",
+      "percentage": 9.07,
+      "percentageFormatted": "9.1%"
+    },
+    {
+      "name": "Advanced Education and Training",
+      "slug": "advanced-education-and-training",
+      "totalSpending": 1.737,
+      "totalSpendingFormatted": "$1.737B",
+      "percentage": 7.31,
+      "percentageFormatted": "7.3%"
+    },
+    {
+      "name": "Justice",
+      "slug": "justice",
+      "totalSpending": 1.018,
+      "totalSpendingFormatted": "$1.018B",
+      "percentage": 4.28,
+      "percentageFormatted": "4.3%"
+    },
+    {
+      "name": "Housing, Addictions and Homelessness",
+      "slug": "housing-addictions-and-homelessness",
+      "totalSpending": 0.738,
+      "totalSpendingFormatted": "$738.0M",
+      "percentage": 3.11,
+      "percentageFormatted": "3.1%"
+    },
+    {
+      "name": "Transportation and Infrastructure",
+      "slug": "transportation-and-infrastructure",
+      "totalSpending": 0.625,
+      "totalSpendingFormatted": "$625.0M",
+      "percentage": 2.63,
+      "percentageFormatted": "2.6%"
+    },
+    {
+      "name": "Municipal and Northern Relations",
+      "slug": "municipal-and-northern-relations",
+      "totalSpending": 0.624,
+      "totalSpendingFormatted": "$624.0M",
+      "percentage": 2.63,
+      "percentageFormatted": "2.6%"
+    },
+    {
+      "name": "Agriculture",
+      "slug": "agriculture",
+      "totalSpending": 0.482,
+      "totalSpendingFormatted": "$482.0M",
+      "percentage": 2.03,
+      "percentageFormatted": "2.0%"
+    },
+    {
+      "name": "Public Service Delivery",
+      "slug": "public-service-delivery",
+      "totalSpending": 0.325,
+      "totalSpendingFormatted": "$325.0M",
+      "percentage": 1.37,
+      "percentageFormatted": "1.4%"
+    },
+    {
+      "name": "Business, Mining, Trade and Job Creation",
+      "slug": "business-mining-trade-and-job-creation",
+      "totalSpending": 0.223,
+      "totalSpendingFormatted": "$223.0M",
+      "percentage": 0.94,
+      "percentageFormatted": "0.9%"
+    },
+    {
+      "name": "Tax Credits",
+      "slug": "tax-credits",
+      "totalSpending": 0.208,
+      "totalSpendingFormatted": "$208.0M",
+      "percentage": 0.88,
+      "percentageFormatted": "0.9%"
+    },
+    {
+      "name": "Environment and Climate Change",
+      "slug": "environment-and-climate-change",
+      "totalSpending": 0.178,
+      "totalSpendingFormatted": "$178.0M",
+      "percentage": 0.75,
+      "percentageFormatted": "0.8%"
+    },
+    {
+      "name": "Sport, Culture, Heritage and Tourism",
+      "slug": "sport-culture-heritage-and-tourism",
+      "totalSpending": 0.156,
+      "totalSpendingFormatted": "$156.0M",
+      "percentage": 0.66,
+      "percentageFormatted": "0.7%"
+    },
+    {
+      "name": "Natural Resources and Indigenous Futures",
+      "slug": "natural-resources-and-indigenous-futures",
+      "totalSpending": 0.13,
+      "totalSpendingFormatted": "$130.0M",
+      "percentage": 0.55,
+      "percentageFormatted": "0.6%"
+    },
+    {
+      "name": "Innovation and New Technology",
+      "slug": "innovation-and-new-technology",
+      "totalSpending": 0.128,
+      "totalSpendingFormatted": "$128.0M",
+      "percentage": 0.54,
+      "percentageFormatted": "0.5%"
+    },
+    {
+      "name": "Finance",
+      "slug": "finance",
+      "totalSpending": 0.091,
+      "totalSpendingFormatted": "$91.0M",
+      "percentage": 0.38,
+      "percentageFormatted": "0.4%"
+    },
+    {
+      "name": "Legislative Assembly",
+      "slug": "legislative-assembly",
+      "totalSpending": 0.075,
+      "totalSpendingFormatted": "$75.0M",
+      "percentage": 0.32,
+      "percentageFormatted": "0.3%"
+    },
+    {
+      "name": "Public Service Commission",
+      "slug": "public-service-commission",
+      "totalSpending": 0.039,
+      "totalSpendingFormatted": "$39.0M",
+      "percentage": 0.16,
+      "percentageFormatted": "0.2%"
+    },
+    {
+      "name": "Enabling Appropriations",
+      "slug": "enabling-appropriations",
+      "totalSpending": 0.033,
+      "totalSpendingFormatted": "$33.0M",
+      "percentage": 0.14,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "Labour and Immigration",
+      "slug": "labour-and-immigration",
+      "totalSpending": 0.032,
+      "totalSpendingFormatted": "$32.0M",
+      "percentage": 0.13,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "Emergency Expenditures",
+      "slug": "emergency-expenditures",
+      "totalSpending": 0.029,
+      "totalSpendingFormatted": "$29.0M",
+      "percentage": 0.12,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "Executive Council",
+      "slug": "executive-council",
+      "totalSpending": 0.006,
+      "totalSpendingFormatted": "$6.0M",
+      "percentage": 0.03,
+      "percentageFormatted": "0.0%"
+    }
+  ],
+  "methodology": "Audited restated comparative FY 2023-24 figures from the Province of Manitoba 2024-25 Annual Report and Public Accounts (Consolidated Statement of Financial Position p. 63, Consolidated Statement of Operations pp. 64-65, Auditor General opinion Sept 25, 2025), aligned 1:1 with Manitoba's FY 2024-25 ministries and revenue groups."
+}

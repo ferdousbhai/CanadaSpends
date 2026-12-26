@@ -1,0 +1,84 @@
+{
+  "name": "Winnipeg",
+  "financialYear": "2023",
+  "source": "https://legacy.winnipeg.ca/finance/files/2024AnnualReport.pdf",
+  "sources": [
+    {
+      "label": "The City of Winnipeg \u2014 2024 Annual Financial Report (Audited Consolidated Financial Statements)",
+      "url": "https://legacy.winnipeg.ca/finance/files/2024AnnualReport.pdf",
+      "scope": "Consolidated Statement of Financial Position (p. 70), Statement of Operations (p. 71), Notes 9 & 15\u201319 (pp. 86, 98\u2013100), Five-Year Review (pp. 110\u2013111)"
+    },
+    {
+      "label": "The City of Winnipeg \u2014 Corporate Finance Portal",
+      "url": "https://www.winnipeg.ca/finance/",
+      "scope": "Official municipal financial reports portal"
+    }
+  ],
+  "totalProvincialSpending": 1.915408,
+  "totalProvincialSpendingFormatted": "$1.92B",
+  "totalEmployees": 10550,
+  "netDebt": 1.16891,
+  "totalDebt": 1.411222,
+  "debtInterest": null,
+  "population": 816097,
+  "propertyTaxRevenue": 0.674106,
+  "ministries": [
+    {
+      "name": "Protection and community services",
+      "slug": "protection-and-community-services",
+      "totalSpending": 0.611446,
+      "totalSpendingFormatted": "$611.4M",
+      "percentage": 31.92,
+      "percentageFormatted": "31.9%"
+    },
+    {
+      "name": "Utility operations",
+      "slug": "utility-operations",
+      "totalSpending": 0.542594,
+      "totalSpendingFormatted": "$542.6M",
+      "percentage": 28.33,
+      "percentageFormatted": "28.3%"
+    },
+    {
+      "name": "Public works",
+      "slug": "public-works",
+      "totalSpending": 0.355627,
+      "totalSpendingFormatted": "$355.6M",
+      "percentage": 18.57,
+      "percentageFormatted": "18.6%"
+    },
+    {
+      "name": "Property and development",
+      "slug": "property-and-development",
+      "totalSpending": 0.137561,
+      "totalSpendingFormatted": "$137.6M",
+      "percentage": 7.18,
+      "percentageFormatted": "7.2%"
+    },
+    {
+      "name": "Finance and administration",
+      "slug": "finance-and-administration",
+      "totalSpending": 0.116026,
+      "totalSpendingFormatted": "$116.0M",
+      "percentage": 6.06,
+      "percentageFormatted": "6.1%"
+    },
+    {
+      "name": "Civic corporations",
+      "slug": "civic-corporations",
+      "totalSpending": 0.103148,
+      "totalSpendingFormatted": "$103.1M",
+      "percentage": 5.39,
+      "percentageFormatted": "5.4%"
+    },
+    {
+      "name": "General government",
+      "slug": "general-government",
+      "totalSpending": 0.049006,
+      "totalSpendingFormatted": "$49.0M",
+      "percentage": 2.56,
+      "percentageFormatted": "2.6%"
+    }
+  ],
+  "methodology": "Audited comparative 2023 figures from City of Winnipeg 2024 Annual Financial Report (Consolidated Statement of Financial Position p. 70, Consolidated Statement of Operations p. 71, Five-Year Review p. 110), aligned 1:1 with Winnipeg 2024."
+}

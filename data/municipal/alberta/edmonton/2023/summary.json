@@ -1,0 +1,100 @@
+{
+  "name": "Edmonton",
+  "financialYear": "2023",
+  "source": "https://www.edmonton.ca/sites/default/files/public-files/FinancialAnnualReportConsolidatedFinancialStatements2024.pdf?cb=1761586265",
+  "sources": [
+    {
+      "label": "Financial Annual Report Consolidated Financial Statements 2024",
+      "url": "https://www.edmonton.ca/sites/default/files/public-files/FinancialAnnualReportConsolidatedFinancialStatements2024.pdf?cb=1761586265",
+      "scope": "City-level revenue and spending"
+    },
+    {
+      "label": "Financial Annual Report 2024",
+      "url": "https://www.edmonton.ca/sites/default/files/public-files/2024FinancialAnnualReport.pdf?cb=1746489478",
+      "scope": "Debt and employee data"
+    }
+  ],
+  "totalProvincialSpending": 4.160124,
+  "totalProvincialSpendingFormatted": "$4.16B",
+  "totalEmployees": null,
+  "netDebt": -2.831988,
+  "totalDebt": 4.167486,
+  "debtInterest": null,
+  "population": null,
+  "propertyTaxRevenue": 2.428893,
+  "ministries": [
+    {
+      "name": "Transportation Services",
+      "slug": "transportation-services",
+      "totalSpending": 1.038686,
+      "totalSpendingFormatted": "$1.039B",
+      "percentage": 24.97,
+      "percentageFormatted": "25.0%"
+    },
+    {
+      "name": "Protective Services",
+      "slug": "protective-services",
+      "totalSpending": 0.846059,
+      "totalSpendingFormatted": "$846.1M",
+      "percentage": 20.34,
+      "percentageFormatted": "20.3%"
+    },
+    {
+      "name": "Community Services",
+      "slug": "community-services",
+      "totalSpending": 0.803888,
+      "totalSpendingFormatted": "$803.9M",
+      "percentage": 19.32,
+      "percentageFormatted": "19.3%"
+    },
+    {
+      "name": "Transfers to Partners",
+      "slug": "transfers-to-partners",
+      "totalSpending": 0.501383,
+      "totalSpendingFormatted": "$501.4M",
+      "percentage": 12.05,
+      "percentageFormatted": "12.1%"
+    },
+    {
+      "name": "General Municipal",
+      "slug": "general-municipal",
+      "totalSpending": 0.395491,
+      "totalSpendingFormatted": "$395.5M",
+      "percentage": 9.51,
+      "percentageFormatted": "9.5%"
+    },
+    {
+      "name": "Utility and Enterprise Services",
+      "slug": "utility-and-enterprise-services",
+      "totalSpending": 0.279137,
+      "totalSpendingFormatted": "$279.1M",
+      "percentage": 6.71,
+      "percentageFormatted": "6.7%"
+    },
+    {
+      "name": "Corporate Administration",
+      "slug": "corporate-administration",
+      "totalSpending": 0.249185,
+      "totalSpendingFormatted": "$249.2M",
+      "percentage": 5.99,
+      "percentageFormatted": "6.0%"
+    },
+    {
+      "name": "Fleet Services",
+      "slug": "fleet-services",
+      "totalSpending": 0.041897,
+      "totalSpendingFormatted": "$41.9M",
+      "percentage": 1.01,
+      "percentageFormatted": "1.0%"
+    },
+    {
+      "name": "Ed Tel Endowment Fund",
+      "slug": "ed-tel-endowment-fund",
+      "totalSpending": 0.004398,
+      "totalSpendingFormatted": "$4.4M",
+      "percentage": 0.11,
+      "percentageFormatted": "0.1%"
+    }
+  ],
+  "methodology": "Audited comparative 2023 Consolidated Financial Statements of the City of Edmonton (pp. 6-7 & Note 20 p. 42), aligned 1:1 with Edmonton 2024 grossed-up presentation including $501.4M in provincial education and BIA requisitions (Transfers to Partners)."
+}

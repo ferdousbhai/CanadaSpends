@@ -1,0 +1,83 @@
+{
+  "total": 0.943167,
+  "spending": 0.820447,
+  "revenue": 0.943167,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Transportation",
+        "amount": 0.247325
+      },
+      {
+        "name": "Public safety",
+        "amount": 0.152203
+      },
+      {
+        "name": "Environmental health",
+        "amount": 0.126084
+      },
+      {
+        "name": "Recreation and culture",
+        "amount": 0.116712
+      },
+      {
+        "name": "General administration",
+        "amount": 0.112299
+      },
+      {
+        "name": "Planning, urbanism and development",
+        "amount": 0.033727
+      },
+      {
+        "name": "Financing costs",
+        "amount": 0.027579
+      },
+      {
+        "name": "Health and well-being",
+        "amount": 0.004516
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Taxes",
+        "amount": 0.553925
+      },
+      {
+        "name": "Transfers",
+        "amount": 0.127547
+      },
+      {
+        "name": "Payments in lieu of taxes",
+        "amount": 0.079756
+      },
+      {
+        "name": "Services rendered",
+        "amount": 0.065256
+      },
+      {
+        "name": "Imposition of fees",
+        "amount": 0.043682
+      },
+      {
+        "name": "Other revenues",
+        "amount": 0.029466
+      },
+      {
+        "name": "Portfolio investment income",
+        "amount": 0.022471
+      },
+      {
+        "name": "Fines and penalties",
+        "amount": 0.016703
+      },
+      {
+        "name": "Other interest income",
+        "amount": 0.004361
+      }
+    ]
+  }
+}

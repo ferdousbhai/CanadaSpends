@@ -1,0 +1,91 @@
+{
+  "total": 5.440693,
+  "spending": 4.575837,
+  "revenue": 5.440693,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Transit",
+        "amount": 0.781055
+      },
+      {
+        "name": "Protection to persons and property",
+        "amount": 0.758321
+      },
+      {
+        "name": "Social and family services",
+        "amount": 0.72413
+      },
+      {
+        "name": "Environmental services",
+        "amount": 0.517004
+      },
+      {
+        "name": "Roads, traffic and parking",
+        "amount": 0.493362
+      },
+      {
+        "name": "Social housing",
+        "amount": 0.435553
+      },
+      {
+        "name": "Recreation and cultural services",
+        "amount": 0.404117
+      },
+      {
+        "name": "Health services",
+        "amount": 0.258974
+      },
+      {
+        "name": "General government",
+        "amount": 0.115682
+      },
+      {
+        "name": "Planning and development",
+        "amount": 0.087639
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Property taxes (net of education taxes)",
+        "amount": 2.282933
+      },
+      {
+        "name": "Government transfers",
+        "amount": 1.308108
+      },
+      {
+        "name": "Fees and user charges",
+        "amount": 0.959863
+      },
+      {
+        "name": "Contributed tangible capital assets",
+        "amount": 0.488087
+      },
+      {
+        "name": "Development charges",
+        "amount": 0.170256
+      },
+      {
+        "name": "Investment income",
+        "amount": 0.095691
+      },
+      {
+        "name": "Other revenue",
+        "amount": 0.056603
+      },
+      {
+        "name": "Fines and penalties",
+        "amount": 0.055048
+      },
+      {
+        "name": "Share of earnings of government business enterprise (Hydro Ottawa)",
+        "amount": 0.024104
+      }
+    ]
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "total": 4.937982,
+  "spending": 4.160124,
+  "revenue": 4.937982,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Transportation Services",
+        "children": [
+          {
+            "name": "Transportation Services \u2192 Bus and light rail transit",
+            "amount": 0.51819
+          },
+          {
+            "name": "Transportation Services \u2192 Roadway and parking",
+            "amount": 0.520496
+          }
+        ]
+      },
+      {
+        "name": "Protective Services",
+        "children": [
+          {
+            "name": "Protective Services \u2192 Police",
+            "amount": 0.531467
+          },
+          {
+            "name": "Protective Services \u2192 Fire rescue",
+            "amount": 0.241975
+          },
+          {
+            "name": "Protective Services \u2192 Bylaw enforcement",
+            "amount": 0.072617
+          }
+        ]
+      },
+      {
+        "name": "Community Services",
+        "children": [
+          {
+            "name": "Community Services \u2192 Parks and recreation",
+            "amount": 0.304184
+          },
+          {
+            "name": "Community Services \u2192 Planning and corporate properties",
+            "amount": 0.18178
+          },
+          {
+            "name": "Community Services \u2192 Convention and tourism",
+            "amount": 0.10003
+          },
+          {
+            "name": "Community Services \u2192 Public housing",
+            "amount": 0.08823
+          },
+          {
+            "name": "Community Services \u2192 Public library",
+            "amount": 0.068463
+          },
+          {
+            "name": "Community Services \u2192 Community and family",
+            "amount": 0.061201
+          }
+        ]
+      },
+      {
+        "name": "Transfers to Partners",
+        "children": [
+          {
+            "name": "Transfers to Partners \u2192 Education requisition",
+            "amount": 0.49711
+          },
+          {
+            "name": "Transfers to Partners \u2192 Business improvement area and other",
+            "amount": 0.004273
+          }
+        ]
+      },
+      {
+        "name": "General Municipal",
+        "amount": 0.395491
+      },
+      {
+        "name": "Utility and Enterprise Services",
+        "children": [
+          {
+            "name": "Utility and Enterprise Services \u2192 Waste services utility",
+            "amount": 0.21357
+          },
+          {
+            "name": "Utility and Enterprise Services \u2192 Land enterprise",
+            "amount": 0.063434
+          },
+          {
+            "name": "Utility and Enterprise Services \u2192 Blatchford renewable energy utility",
+            "amount": 0.002133
+          }
+        ]
+      },
+      {
+        "name": "Corporate Administration",
+        "amount": 0.249185
+      },
+      {
+        "name": "Fleet Services",
+        "amount": 0.041897
+      },
+      {
+        "name": "Ed Tel Endowment Fund",
+        "amount": 0.004398
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Taxes Collected for Municipal & Provincial Purposes",
+        "amount": 2.428893
+      },
+      {
+        "name": "Other",
+        "children": [
+          {
+            "name": "Government transfers - capital",
+            "amount": 0.643903
+          },
+          {
+            "name": "Contributed tangible capital assets",
+            "amount": 0.080556
+          },
+          {
+            "name": "Developer and customer contributions - capital",
+            "amount": 0.024903
+          },
+          {
+            "name": "Local improvements",
+            "amount": 0.01316
+          }
+        ]
+      },
+      {
+        "name": "User fees and sale of goods and services",
+        "amount": 0.713048
+      },
+      {
+        "name": "Subsidiary operations - EPCOR",
+        "amount": 0.36125
+      },
+      {
+        "name": "Franchise fees",
+        "amount": 0.206844
+      },
+      {
+        "name": "Government transfers - operating",
+        "amount": 0.140294
+      },
+      {
+        "name": "Investment earnings",
+        "amount": 0.138313
+      },
+      {
+        "name": "Licences and permits",
+        "amount": 0.074484
+      },
+      {
+        "name": "Fines and penalties",
+        "amount": 0.069454
+      },
+      {
+        "name": "Developer and customer contributions - operating",
+        "amount": 0.04288
+      }
+    ]
+  }
+}

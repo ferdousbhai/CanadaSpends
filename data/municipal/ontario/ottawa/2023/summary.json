@@ -1,0 +1,108 @@
+{
+  "name": "Ottawa",
+  "financialYear": "2023",
+  "source": "https://documents.ottawa.ca/sites/default/files/EN%20-%202024%20Annual%20Report.pdf",
+  "sources": [
+    {
+      "label": "The City of Ottawa \u2014 2024 Annual Report (with Audited Consolidated Financial Statements & Statistical Schedules)",
+      "url": "https://documents.ottawa.ca/sites/default/files/EN%20-%202024%20Annual%20Report.pdf",
+      "scope": "Consolidated Statement of Financial Position (p. 43), Statement of Operations (p. 44), Notes 12, 20\u201322 (pp. 77, 91\u201393), Statistical Schedules (pp. 128\u2013135)"
+    },
+    {
+      "label": "The City of Ottawa \u2014 2024 Audited Consolidated Financial Statements (Standalone)",
+      "url": "https://documents.ottawa.ca/sites/default/files/EN%20-%202024%20Financial%20Statement-AODA.pdf",
+      "scope": "Standalone audited consolidated financial statements"
+    }
+  ],
+  "totalProvincialSpending": 4.575837,
+  "totalProvincialSpendingFormatted": "$4.58B",
+  "totalEmployees": null,
+  "netDebt": 3.366968,
+  "totalDebt": 3.305549,
+  "debtInterest": null,
+  "population": null,
+  "propertyTaxRevenue": 2.282933,
+  "ministries": [
+    {
+      "name": "Transit",
+      "slug": "transit",
+      "totalSpending": 0.781055,
+      "totalSpendingFormatted": "$781.1M",
+      "percentage": 17.07,
+      "percentageFormatted": "17.1%"
+    },
+    {
+      "name": "Protection to persons and property",
+      "slug": "protection-to-persons-and-property",
+      "totalSpending": 0.758321,
+      "totalSpendingFormatted": "$758.3M",
+      "percentage": 16.57,
+      "percentageFormatted": "16.6%"
+    },
+    {
+      "name": "Social and family services",
+      "slug": "social-and-family-services",
+      "totalSpending": 0.72413,
+      "totalSpendingFormatted": "$724.1M",
+      "percentage": 15.83,
+      "percentageFormatted": "15.8%"
+    },
+    {
+      "name": "Environmental services",
+      "slug": "environmental-services",
+      "totalSpending": 0.517004,
+      "totalSpendingFormatted": "$517.0M",
+      "percentage": 11.3,
+      "percentageFormatted": "11.3%"
+    },
+    {
+      "name": "Roads, traffic and parking",
+      "slug": "roads-traffic-and-parking",
+      "totalSpending": 0.493362,
+      "totalSpendingFormatted": "$493.4M",
+      "percentage": 10.78,
+      "percentageFormatted": "10.8%"
+    },
+    {
+      "name": "Social housing",
+      "slug": "social-housing",
+      "totalSpending": 0.435553,
+      "totalSpendingFormatted": "$435.6M",
+      "percentage": 9.52,
+      "percentageFormatted": "9.5%"
+    },
+    {
+      "name": "Recreation and cultural services",
+      "slug": "recreation-and-cultural-services",
+      "totalSpending": 0.404117,
+      "totalSpendingFormatted": "$404.1M",
+      "percentage": 8.83,
+      "percentageFormatted": "8.8%"
+    },
+    {
+      "name": "Health services",
+      "slug": "health-services",
+      "totalSpending": 0.258974,
+      "totalSpendingFormatted": "$259.0M",
+      "percentage": 5.66,
+      "percentageFormatted": "5.7%"
+    },
+    {
+      "name": "General government",
+      "slug": "general-government",
+      "totalSpending": 0.115682,
+      "totalSpendingFormatted": "$115.7M",
+      "percentage": 2.53,
+      "percentageFormatted": "2.5%"
+    },
+    {
+      "name": "Planning and development",
+      "slug": "planning-and-development",
+      "totalSpending": 0.087639,
+      "totalSpendingFormatted": "$87.6M",
+      "percentage": 1.92,
+      "percentageFormatted": "1.9%"
+    }
+  ],
+  "methodology": "Audited comparative 2023 figures from City of Ottawa 2024 Consolidated Financial Statements (Statement of Financial Position p. 7, Statement of Operations p. 8), aligned 1:1 with Ottawa 2024."
+}

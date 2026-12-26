@@ -8,6 +8,7 @@
     "data/provincial/british-columbia/2025/summary.json": "2026-12-25T12:54:05.949Z",
     "data/provincial/british-columbia/2024/summary.json": "2026-12-25T15:21:29.441Z",
     "data/provincial/manitoba/2025/summary.json": "2026-12-25T12:54:05.533Z",
+    "data/provincial/manitoba/2024/summary.json": "2026-12-26T01:29:55.508Z",
     "data/provincial/new-brunswick/2025/summary.json": "2026-12-25T15:49:26.804Z",
     "data/provincial/new-brunswick/2024/summary.json": "2026-12-25T15:49:26.805Z",
     "data/provincial/newfoundland-and-labrador/2026/summary.json": "2026-12-25T15:21:28.967Z",
@@ -15,6 +16,7 @@
     "data/provincial/northwest-territories/2025/summary.json": "2026-12-26T01:19:06.288Z",
     "data/provincial/northwest-territories/2024/summary.json": "2026-12-26T01:19:06.288Z",
     "data/provincial/nova-scotia/2025/summary.json": "2026-12-25T12:54:05.533Z",
+    "data/provincial/nova-scotia/2024/summary.json": "2026-12-26T01:29:55.508Z",
     "data/provincial/nunavut/2025/summary.json": "2026-12-26T01:19:06.288Z",
     "data/provincial/nunavut/2024/summary.json": "2026-12-26T01:19:06.289Z",
     "data/provincial/ontario/2025/summary.json": "2026-12-25T12:54:05.950Z",
@@ -24,16 +26,23 @@
     "data/provincial/quebec/2025/summary.json": "2026-12-25T12:54:05.534Z",
     "data/provincial/quebec/2024/summary.json": "2026-12-25T15:21:29.203Z",
     "data/provincial/saskatchewan/2025/summary.json": "2026-12-25T12:54:05.534Z",
+    "data/provincial/saskatchewan/2024/summary.json": "2026-12-26T01:29:55.508Z",
     "data/provincial/yukon/2025/summary.json": "2026-12-26T01:19:06.287Z",
     "data/provincial/yukon/2024/summary.json": "2026-12-26T01:19:06.287Z",
     "data/municipal/alberta/calgary/2024/summary.json": "2026-12-25T12:54:05.400Z",
+    "data/municipal/alberta/calgary/2023/summary.json": "2026-12-26T01:33:37.430Z",
     "data/municipal/alberta/edmonton/2024/summary.json": "2026-12-25T12:54:05.949Z",
+    "data/municipal/alberta/edmonton/2023/summary.json": "2026-12-26T01:33:37.430Z",
     "data/municipal/british-columbia/vancouver/2024/summary.json": "2026-12-25T12:54:05.949Z",
     "data/municipal/manitoba/winnipeg/2024/summary.json": "2026-12-25T12:54:05.424Z",
+    "data/municipal/manitoba/winnipeg/2023/summary.json": "2026-12-26T01:33:37.431Z",
+    "data/municipal/nova-scotia/halifax/2025/summary.json": "2026-12-26T01:33:37.430Z",
     "data/municipal/nova-scotia/halifax/2024/summary.json": "2026-12-25T12:54:05.424Z",
     "data/municipal/ontario/ottawa/2024/summary.json": "2026-12-25T12:54:05.426Z",
+    "data/municipal/ontario/ottawa/2023/summary.json": "2026-12-26T01:33:37.431Z",
     "data/municipal/ontario/toronto/2024/summary.json": "2026-12-23T14:47:37.266Z",
     "data/municipal/quebec/gatineau/2024/summary.json": "2026-12-25T15:21:29.467Z",
+    "data/municipal/quebec/gatineau/2023/summary.json": "2026-12-26T01:33:37.431Z",
     "data/municipal/quebec/montreal/2024/summary.json": "2026-12-25T12:54:05.427Z",
     "articles/en/understanding-federal-budget-2025/metadata.json": "2026-12-23T14:47:37.246Z",
     "articles/fr/understanding-federal-budget-2025/metadata.json": "2026-12-23T14:47:37.246Z"
@@ -58,8 +67,9 @@
         }
       },
       "manitoba": {
-        "years": ["2025"],
+        "years": ["2025", "2024"],
         "departmentsByYear": {
+          "2024": [],
           "2025": []
         }
       },
@@ -85,8 +95,9 @@
         }
       },
       "nova-scotia": {
-        "years": ["2025"],
+        "years": ["2025", "2024"],
         "departmentsByYear": {
+          "2024": [],
           "2025": []
         }
       },
@@ -119,8 +130,9 @@
         }
       },
       "saskatchewan": {
-        "years": ["2025"],
+        "years": ["2025", "2024"],
         "departmentsByYear": {
+          "2024": [],
           "2025": []
         }
       },
@@ -136,15 +148,17 @@
       "alberta": {
         "calgary": {
           "name": "Calgary",
-          "years": ["2024"],
+          "years": ["2024", "2023"],
           "departmentsByYear": {
+            "2023": [],
             "2024": []
           }
         },
         "edmonton": {
           "name": "Edmonton",
-          "years": ["2024"],
+          "years": ["2024", "2023"],
           "departmentsByYear": {
+            "2023": [],
             "2024": []
           }
         }
@@ -161,8 +175,9 @@
       "manitoba": {
         "winnipeg": {
           "name": "Winnipeg",
-          "years": ["2024"],
+          "years": ["2024", "2023"],
           "departmentsByYear": {
+            "2023": [],
             "2024": []
           }
         }
@@ -170,17 +185,19 @@
       "nova-scotia": {
         "halifax": {
           "name": "Halifax",
-          "years": ["2024"],
+          "years": ["2025", "2024"],
           "departmentsByYear": {
-            "2024": []
+            "2024": [],
+            "2025": []
           }
         }
       },
       "ontario": {
         "ottawa": {
           "name": "Ottawa",
-          "years": ["2024"],
+          "years": ["2024", "2023"],
           "departmentsByYear": {
+            "2023": [],
             "2024": []
           }
         },
@@ -195,8 +212,9 @@
       "quebec": {
         "gatineau": {
           "name": "Gatineau",
-          "years": ["2024"],
+          "years": ["2024", "2023"],
           "departmentsByYear": {
+            "2023": [],
             "2024": []
           }
         },

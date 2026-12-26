@@ -3,6 +3,8 @@ import { useDataLabels } from "@/lib/dataLabels";
 import { provinceNames } from "@/lib/provinceNames";
 import { localizedPath } from "@/lib/utils";
 
+const TERRITORY_SLUGS = new Set(["yukon", "northwest-territories", "nunavut"]);
+
 interface MunicipalitiesOfProvince {
   province: string;
   municipalities: Array<{ slug: string; name: string }>;
@@ -43,6 +45,9 @@ export function useNavigation({
     };
   };
 
+  const provinceSlugs = provinces.filter((slug) => !TERRITORY_SLUGS.has(slug));
+  const territorySlugs = provinces.filter((slug) => TERRITORY_SLUGS.has(slug));
+
   const budgets: NavGroup[] = [
     {
       label: t`Federal`,
@@ -53,10 +58,20 @@ export function useNavigation({
     },
     {
       label: t`Provinces`,
-      links: provinces.map((slug) =>
+      links: provinceSlugs.map((slug) =>
         link(place(provinceNames[slug] ?? slug), `/provincial/${slug}`),
       ),
     },
+    ...(territorySlugs.length > 0
+      ? [
+          {
+            label: t`Territories`,
+            links: territorySlugs.map((slug) =>
+              link(place(provinceNames[slug] ?? slug), `/provincial/${slug}`),
+            ),
+          },
+        ]
+      : []),
     {
       label: t`Cities`,
       links: municipalitiesByProvince

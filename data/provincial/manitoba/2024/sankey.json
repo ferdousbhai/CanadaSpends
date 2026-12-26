@@ -1,0 +1,228 @@
+{
+  "total": 23.763,
+  "spending": 23.763,
+  "revenue": 21.792,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Health, Seniors and Long-Term Care",
+        "amount": 8.57
+      },
+      {
+        "name": "Education and Early Childhood Learning",
+        "amount": 3.649
+      },
+      {
+        "name": "Families",
+        "amount": 2.511
+      },
+      {
+        "name": "Debt Servicing",
+        "amount": 2.156
+      },
+      {
+        "name": "Advanced Education and Training",
+        "amount": 1.737
+      },
+      {
+        "name": "Justice",
+        "amount": 1.018
+      },
+      {
+        "name": "Housing, Addictions and Homelessness",
+        "amount": 0.738
+      },
+      {
+        "name": "Transportation and Infrastructure",
+        "amount": 0.625
+      },
+      {
+        "name": "Municipal and Northern Relations",
+        "amount": 0.624
+      },
+      {
+        "name": "Agriculture",
+        "amount": 0.482
+      },
+      {
+        "name": "Public Service Delivery",
+        "amount": 0.325
+      },
+      {
+        "name": "Business, Mining, Trade and Job Creation",
+        "amount": 0.223
+      },
+      {
+        "name": "Tax Credits",
+        "amount": 0.208
+      },
+      {
+        "name": "Environment and Climate Change",
+        "amount": 0.178
+      },
+      {
+        "name": "Sport, Culture, Heritage and Tourism",
+        "amount": 0.156
+      },
+      {
+        "name": "Natural Resources and Indigenous Futures",
+        "amount": 0.13
+      },
+      {
+        "name": "Innovation and New Technology",
+        "amount": 0.128
+      },
+      {
+        "name": "Finance",
+        "amount": 0.091
+      },
+      {
+        "name": "Legislative Assembly",
+        "amount": 0.075
+      },
+      {
+        "name": "Public Service Commission",
+        "amount": 0.039
+      },
+      {
+        "name": "Enabling Appropriations",
+        "amount": 0.033
+      },
+      {
+        "name": "Labour and Immigration",
+        "amount": 0.032
+      },
+      {
+        "name": "Emergency Expenditures",
+        "amount": 0.029
+      },
+      {
+        "name": "Executive Council",
+        "amount": 0.006
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Federal Transfers",
+        "children": [
+          {
+            "name": "Equalization",
+            "amount": 3.51
+          },
+          {
+            "name": "Canada Health Transfers",
+            "amount": 1.871
+          },
+          {
+            "name": "Shared Cost and Other Transfers",
+            "amount": 1.182
+          },
+          {
+            "name": "Canada Social Transfers",
+            "amount": 0.597
+          }
+        ]
+      },
+      {
+        "name": "Income Taxes",
+        "children": [
+          {
+            "name": "Individual Income Tax",
+            "amount": 4.469
+          },
+          {
+            "name": "Corporation Income Tax",
+            "amount": 0.9
+          }
+        ]
+      },
+      {
+        "name": "Other Taxes",
+        "children": [
+          {
+            "name": "Retail Sales Tax",
+            "amount": 2.703
+          },
+          {
+            "name": "Education Property Taxes",
+            "amount": 0.698
+          },
+          {
+            "name": "Levy for Health and Education",
+            "amount": 0.431
+          },
+          {
+            "name": "Corporations Taxes",
+            "amount": 0.381
+          },
+          {
+            "name": "Fuel Taxes",
+            "amount": 0.238
+          },
+          {
+            "name": "Land Transfer Tax",
+            "amount": 0.127
+          },
+          {
+            "name": "Tobacco Tax",
+            "amount": 0.123
+          },
+          {
+            "name": "Other Taxes",
+            "amount": 0.015
+          }
+        ]
+      },
+      {
+        "name": "Fees and Other Revenue",
+        "children": [
+          {
+            "name": "Service Fees and Other Miscellaneous Charges",
+            "amount": 1.774
+          },
+          {
+            "name": "Tuition Fees",
+            "amount": 0.465
+          },
+          {
+            "name": "Automobile and Motor Carrier Licences and Fees",
+            "amount": 0.256
+          },
+          {
+            "name": "Fines and Costs and Other Legal",
+            "amount": 0.063
+          },
+          {
+            "name": "Parks, Forestry and Other Conservation",
+            "amount": 0.06
+          },
+          {
+            "name": "Water Power Rentals",
+            "amount": 0.051
+          },
+          {
+            "name": "Minerals and Petroleum",
+            "amount": 0.021
+          }
+        ]
+      },
+      {
+        "name": "Government Business Enterprises and Investment Earnings",
+        "children": [
+          {
+            "name": "Recovery from Government Business Enterprises and Other Investment Earnings",
+            "amount": 1.393
+          },
+          {
+            "name": "Net Income from Government Business Enterprises",
+            "amount": 0.464
+          }
+        ]
+      }
+    ]
+  }
+}

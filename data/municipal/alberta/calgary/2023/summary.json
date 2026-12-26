@@ -1,0 +1,68 @@
+{
+  "name": "Calgary",
+  "financialYear": "2023",
+  "source": "https://www.calgary.ca/content/dam/www/cfod/finance/documents/Finance-2024-Annual-Report.pdf",
+  "sources": [
+    {
+      "label": "The City of Calgary \u2014 2024 Annual Financial Report (Audited Consolidated Financial Statements)",
+      "url": "https://www.calgary.ca/content/dam/www/cfod/finance/documents/Finance-2024-Annual-Report.pdf",
+      "scope": "Consolidated Statement of Financial Position (p. 42), Consolidated Statement of Operations (p. 43), Notes 15, 21, 23\u201325 (pp. 69\u201382), Statistical Schedules (pp. 126\u2013127)"
+    },
+    {
+      "label": "The City of Calgary \u2014 Annual Reports Portal",
+      "url": "https://www.calgary.ca/our-services/reports/annual-reports.html",
+      "scope": "Official annual financial reports portal"
+    }
+  ],
+  "totalProvincialSpending": 4.657747,
+  "totalProvincialSpendingFormatted": "$4.66B",
+  "totalEmployees": null,
+  "netDebt": -4.523301,
+  "totalDebt": 2.700337,
+  "debtInterest": null,
+  "population": null,
+  "propertyTaxRevenue": 2.607604,
+  "ministries": [
+    {
+      "name": "Operational services",
+      "slug": "operational-services",
+      "totalSpending": 2.146059,
+      "totalSpendingFormatted": "$2.146B",
+      "percentage": 46.08,
+      "percentageFormatted": "46.1%"
+    },
+    {
+      "name": "Community services",
+      "slug": "community-services",
+      "totalSpending": 1.565365,
+      "totalSpendingFormatted": "$1.565B",
+      "percentage": 33.61,
+      "percentageFormatted": "33.6%"
+    },
+    {
+      "name": "Infrastructure services",
+      "slug": "infrastructure-services",
+      "totalSpending": 0.377687,
+      "totalSpendingFormatted": "$377.7M",
+      "percentage": 8.11,
+      "percentageFormatted": "8.1%"
+    },
+    {
+      "name": "General government",
+      "slug": "general-government",
+      "totalSpending": 0.367654,
+      "totalSpendingFormatted": "$367.7M",
+      "percentage": 7.89,
+      "percentageFormatted": "7.9%"
+    },
+    {
+      "name": "Planning and development services",
+      "slug": "planning-and-development-services",
+      "totalSpending": 0.200982,
+      "totalSpendingFormatted": "$201.0M",
+      "percentage": 4.32,
+      "percentageFormatted": "4.3%"
+    }
+  ],
+  "methodology": "Audited comparative 2023 figures from The City of Calgary 2024 Annual Financial Report (Consolidated Statement of Financial Position p. 42, Consolidated Statement of Operations p. 43), aligned 1:1 with Calgary 2024."
+}

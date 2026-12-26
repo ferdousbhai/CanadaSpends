@@ -565,6 +565,14 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Social Contributions (WCB)": "Cotisations sociales (CAT)",
   "Social Protection": "Protection sociale",
   "Taxes on Specific Services": "Taxes sur des services déterminés",
+
+  // Municipal revenue labels
+  "Developer and customer contributions - operating":
+    "Contributions des promoteurs et clients (fonctionnement)",
+  "Development levies": "Droits d'aménagement",
+  "Grant in lieu of tax from Halifax Regional Water Commission":
+    "Subvention tenant lieu d'impôt (Halifax Water)",
+  "Miscellaneous revenue & gain on sale": "Revenus divers et gain sur cession",
 };
 
 /**

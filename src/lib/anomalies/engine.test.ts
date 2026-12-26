@@ -178,6 +178,42 @@ describe("detectMacroAnomalies (live repo datasets)", () => {
           a.headline.includes("Social Protection"),
       ),
     ).toBe(true);
+    expect(
+      deptSurges.some(
+        (a) =>
+          a.jurisdictionId === "provincial/nova-scotia/2025" &&
+          a.headline.includes("Restructuring"),
+      ),
+    ).toBe(true);
+    expect(
+      deptSurges.some(
+        (a) =>
+          a.jurisdictionId === "provincial/saskatchewan/2025" &&
+          a.headline.includes("Environment and Natural Resources"),
+      ),
+    ).toBe(true);
+    expect(
+      deptSurges.some(
+        (a) =>
+          a.jurisdictionId === "provincial/manitoba/2025" &&
+          a.headline.includes("Environment and Climate Change"),
+      ),
+    ).toBe(true);
+
+    const municipalSurges = detectMacroAnomalies({
+      category: "yoy_department_surge",
+      level: "municipal",
+    });
+    expect(
+      municipalSurges.some(
+        (a) => a.jurisdictionId === "municipal/alberta/calgary/2024",
+      ),
+    ).toBe(true);
+    expect(
+      municipalSurges.some(
+        (a) => a.jurisdictionId === "municipal/manitoba/winnipeg/2024",
+      ),
+    ).toBe(true);
 
     const federalSurges = detectMacroAnomalies({
       category: "yoy_department_surge",

@@ -1,0 +1,234 @@
+{
+  "name": "Nova Scotia",
+  "financialYear": "2023-24",
+  "source": "https://notices.novascotia.ca/files/public-accounts/2025/pa-volume-1-financial-statements-2025.pdf",
+  "sources": [
+    {
+      "label": "Province of Nova Scotia Public Accounts \u2014 Volume 1: Consolidated Financial Statements (FY ended March 31, 2025)",
+      "url": "https://notices.novascotia.ca/files/public-accounts/2025/pa-volume-1-financial-statements-2025.pdf",
+      "scope": "Audited Statement 1 Financial Position (p. 79), Statement 2 Operations (p. 80), Note 7 Debt Servicing Costs (p. 101), Schedule 1 Revenue (p. 116), Schedule 2 Expenses (pp. 117\u2013120), Schedule 4 Unmatured Debt (p. 123), and Schedule 6 Government Business Enterprises (p. 126)"
+    },
+    {
+      "label": "Province of Nova Scotia \u2014 Public Accounts Portal",
+      "url": "https://beta.novascotia.ca/public-accounts",
+      "scope": "Official portal for Nova Scotia Public Accounts publications"
+    }
+  ],
+  "totalProvincialSpending": 16.362629,
+  "totalProvincialSpendingFormatted": "$16.36B",
+  "totalEmployees": null,
+  "netDebt": 19.100212,
+  "totalDebt": 17.631906,
+  "debtInterest": 0.780687,
+  "ministries": [
+    {
+      "name": "Health and Wellness",
+      "slug": "health-and-wellness",
+      "totalSpending": 5.78919,
+      "totalSpendingFormatted": "$5.789B",
+      "percentage": 35.38,
+      "percentageFormatted": "35.4%"
+    },
+    {
+      "name": "Education and Early Childhood Development",
+      "slug": "education-and-early-childhood-development",
+      "totalSpending": 2.28249,
+      "totalSpendingFormatted": "$2.282B",
+      "percentage": 13.95,
+      "percentageFormatted": "13.9%"
+    },
+    {
+      "name": "Opportunities and Social Development",
+      "slug": "opportunities-and-social-development",
+      "totalSpending": 1.386676,
+      "totalSpendingFormatted": "$1.387B",
+      "percentage": 8.47,
+      "percentageFormatted": "8.5%"
+    },
+    {
+      "name": "Seniors and Long-Term Care",
+      "slug": "seniors-and-long-term-care",
+      "totalSpending": 1.250913,
+      "totalSpendingFormatted": "$1.251B",
+      "percentage": 7.64,
+      "percentageFormatted": "7.6%"
+    },
+    {
+      "name": "Advanced Education",
+      "slug": "advanced-education",
+      "totalSpending": 0.849569,
+      "totalSpendingFormatted": "$849.6M",
+      "percentage": 5.19,
+      "percentageFormatted": "5.2%"
+    },
+    {
+      "name": "Debt Servicing Costs",
+      "slug": "debt-servicing-costs",
+      "totalSpending": 0.780687,
+      "totalSpendingFormatted": "$780.7M",
+      "percentage": 4.77,
+      "percentageFormatted": "4.8%"
+    },
+    {
+      "name": "Public Works",
+      "slug": "public-works",
+      "totalSpending": 0.722487,
+      "totalSpendingFormatted": "$722.5M",
+      "percentage": 4.42,
+      "percentageFormatted": "4.4%"
+    },
+    {
+      "name": "Growth and Development",
+      "slug": "growth-and-development",
+      "totalSpending": 0.481471,
+      "totalSpendingFormatted": "$481.5M",
+      "percentage": 2.94,
+      "percentageFormatted": "2.9%"
+    },
+    {
+      "name": "Justice",
+      "slug": "justice",
+      "totalSpending": 0.452975,
+      "totalSpendingFormatted": "$453.0M",
+      "percentage": 2.77,
+      "percentageFormatted": "2.8%"
+    },
+    {
+      "name": "Municipal Affairs",
+      "slug": "municipal-affairs",
+      "totalSpending": 0.341783,
+      "totalSpendingFormatted": "$341.8M",
+      "percentage": 2.09,
+      "percentageFormatted": "2.1%"
+    },
+    {
+      "name": "Cyber Security and Digital Solutions",
+      "slug": "cyber-security-and-digital-solutions",
+      "totalSpending": 0.225679,
+      "totalSpendingFormatted": "$225.7M",
+      "percentage": 1.38,
+      "percentageFormatted": "1.4%"
+    },
+    {
+      "name": "Service Nova Scotia",
+      "slug": "service-nova-scotia",
+      "totalSpending": 0.217493,
+      "totalSpendingFormatted": "$217.5M",
+      "percentage": 1.33,
+      "percentageFormatted": "1.3%"
+    },
+    {
+      "name": "Communities, Culture, Tourism and Heritage",
+      "slug": "communities-culture-tourism-and-heritage",
+      "totalSpending": 0.210638,
+      "totalSpendingFormatted": "$210.6M",
+      "percentage": 1.29,
+      "percentageFormatted": "1.3%"
+    },
+    {
+      "name": "Labour, Skills and Immigration",
+      "slug": "labour-skills-and-immigration",
+      "totalSpending": 0.205891,
+      "totalSpendingFormatted": "$205.9M",
+      "percentage": 1.26,
+      "percentageFormatted": "1.3%"
+    },
+    {
+      "name": "Restructuring Costs",
+      "slug": "restructuring-costs",
+      "totalSpending": 0.184829,
+      "totalSpendingFormatted": "$184.8M",
+      "percentage": 1.13,
+      "percentageFormatted": "1.1%"
+    },
+    {
+      "name": "Public Service",
+      "slug": "public-service",
+      "totalSpending": 0.17716,
+      "totalSpendingFormatted": "$177.2M",
+      "percentage": 1.08,
+      "percentageFormatted": "1.1%"
+    },
+    {
+      "name": "Natural Resources",
+      "slug": "natural-resources",
+      "totalSpending": 0.161025,
+      "totalSpendingFormatted": "$161.0M",
+      "percentage": 0.98,
+      "percentageFormatted": "1.0%"
+    },
+    {
+      "name": "Environment and Climate Change",
+      "slug": "environment-and-climate-change",
+      "totalSpending": 0.155556,
+      "totalSpendingFormatted": "$155.6M",
+      "percentage": 0.95,
+      "percentageFormatted": "0.9%"
+    },
+    {
+      "name": "Refundable Tax Credits",
+      "slug": "refundable-tax-credits",
+      "totalSpending": 0.125224,
+      "totalSpendingFormatted": "$125.2M",
+      "percentage": 0.77,
+      "percentageFormatted": "0.8%"
+    },
+    {
+      "name": "Emergency Management",
+      "slug": "emergency-management",
+      "totalSpending": 0.118246,
+      "totalSpendingFormatted": "$118.2M",
+      "percentage": 0.72,
+      "percentageFormatted": "0.7%"
+    },
+    {
+      "name": "Agriculture",
+      "slug": "agriculture",
+      "totalSpending": 0.072642,
+      "totalSpendingFormatted": "$72.6M",
+      "percentage": 0.44,
+      "percentageFormatted": "0.4%"
+    },
+    {
+      "name": "Finance and Treasury Board",
+      "slug": "finance-and-treasury-board",
+      "totalSpending": 0.071257,
+      "totalSpendingFormatted": "$71.3M",
+      "percentage": 0.44,
+      "percentageFormatted": "0.4%"
+    },
+    {
+      "name": "Pension Valuation Adjustment",
+      "slug": "pension-valuation-adjustment",
+      "totalSpending": 0.051467,
+      "totalSpendingFormatted": "$51.5M",
+      "percentage": 0.31,
+      "percentageFormatted": "0.3%"
+    },
+    {
+      "name": "Energy",
+      "slug": "energy",
+      "totalSpending": 0.030367,
+      "totalSpendingFormatted": "$30.4M",
+      "percentage": 0.19,
+      "percentageFormatted": "0.2%"
+    },
+    {
+      "name": "Fisheries and Aquaculture",
+      "slug": "fisheries-and-aquaculture",
+      "totalSpending": 0.013775,
+      "totalSpendingFormatted": "$13.8M",
+      "percentage": 0.08,
+      "percentageFormatted": "0.1%"
+    },
+    {
+      "name": "Net Loss on Disposal of Crown Assets",
+      "slug": "net-loss-on-disposal-of-crown-assets",
+      "totalSpending": 0.003139,
+      "totalSpendingFormatted": "$3.1M",
+      "percentage": 0.02,
+      "percentageFormatted": "0.0%"
+    }
+  ],
+  "methodology": "Audited restated comparative FY 2023-24 Consolidated Financial Statements from the Province of Nova Scotia 2024-25 Public Accounts Volume 1 (Statement 1 Financial Position p. 79, Statement 2 Operations p. 80, Schedule 1 Revenue p. 116), aligned 1:1 with Nova Scotia's FY 2024-25 departments and revenue streams."
+}
