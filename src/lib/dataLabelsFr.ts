@@ -541,6 +541,29 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Tourism, Heritage and Culture": "Tourisme, Patrimoine et Culture",
   "Transportation and Infrastructure Operations":
     "Exploitation des transports et de l'infrastructure",
+
+  // PEI / Statistics Canada CGFS & CCOFOG labels
+  "Consumption of Fixed Capital": "Consommation de capital fixe",
+  "Economic Affairs": "Affaires économiques",
+  "Environmental Protection": "Protection de l'environnement",
+  "Excise Taxes": "Taxes d'accise",
+  "Federal Transfers and Grants": "Transferts et subventions fédéraux",
+  "Fines, Penalties and Miscellaneous Revenue":
+    "Amendes, pénalités et revenus divers",
+  "General Public Services": "Services publics généraux",
+  "Housing and Community Amenities": "Logement et équipements collectifs",
+  "Investment and Property Income": "Revenus de placements et de propriété",
+  "Motor Vehicle and Licence Taxes":
+    "Taxes sur les véhicules automobiles et permis",
+  "Other Taxes and Monopolies": "Autres taxes et monopoles fiscaux",
+  "Profits of Fiscal Monopolies": "Bénéfices des monopoles fiscaux",
+  "Property Taxes": "Impôts fonciers",
+  "Public Debt Interest": "Intérêts sur la dette publique",
+  "Public Order and Safety": "Ordre et sécurité publics",
+  "Recreation, Culture and Religion": "Loisirs, culture et cultes",
+  "Social Contributions (WCB)": "Cotisations sociales (CAT)",
+  "Social Protection": "Protection sociale",
+  "Taxes on Specific Services": "Taxes sur des services déterminés",
 };
 
 /**

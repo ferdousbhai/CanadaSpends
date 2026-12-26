@@ -1,0 +1,124 @@
+{
+  "name": "Prince Edward Island",
+  "financialYear": "2024-25",
+  "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010001701",
+  "sources": [
+    {
+      "label": "Statistics Canada Table 10-10-0017-01: Canadian Government Finance Statistics, PEI (2024-25)",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010001701",
+      "scope": "Statement of Operations revenues, total expenses, consumption of fixed capital, and interest expense (CGFS basis)"
+    },
+    {
+      "label": "Statistics Canada Table 10-10-0024-01: Classification of Functions of Government (CCOFOG), PEI (2024-25)",
+      "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010002401",
+      "scope": "Provincial government expenditure by socioeconomic function (Health, Education, Economic Affairs, Social Protection, etc.)"
+    },
+    {
+      "label": "Department of Finance Canada: Fiscal Reference Tables 2025, Table 19 (Prince Edward Island)",
+      "url": "https://www.canada.ca/en/department-finance/services/publications/fiscal-reference-tables/2025/part-4.html",
+      "scope": "Public Accounts net debt ($3,027.8M) and headline fiscal reconciliation"
+    },
+    {
+      "label": "Government of PEI: 2024-2025 Public Accounts News Release",
+      "url": "https://www.princeedwardisland.ca/en/news/pei-2024-2025-public-accounts-show-continued-investments-in-healthcare-education",
+      "scope": "Official October 8, 2025 release confirming $3,123.5M PA revenue, -$163.9M deficit, and $3,027.8M net debt"
+    }
+  ],
+  "totalProvincialSpending": 3.331,
+  "totalProvincialSpendingFormatted": "$3.33B",
+  "totalEmployees": null,
+  "netDebt": 3.0278,
+  "totalDebt": null,
+  "debtInterest": 0.171,
+  "ministries": [
+    {
+      "name": "Health",
+      "slug": "health",
+      "totalSpending": 1.143,
+      "totalSpendingFormatted": "$1.143B",
+      "percentage": 34.31,
+      "percentageFormatted": "34.3%"
+    },
+    {
+      "name": "Education",
+      "slug": "education",
+      "totalSpending": 0.583,
+      "totalSpendingFormatted": "$583.0M",
+      "percentage": 17.5,
+      "percentageFormatted": "17.5%"
+    },
+    {
+      "name": "Economic Affairs",
+      "slug": "economic-affairs",
+      "totalSpending": 0.447,
+      "totalSpendingFormatted": "$447.0M",
+      "percentage": 13.42,
+      "percentageFormatted": "13.4%"
+    },
+    {
+      "name": "Social Protection",
+      "slug": "social-protection",
+      "totalSpending": 0.361,
+      "totalSpendingFormatted": "$361.0M",
+      "percentage": 10.84,
+      "percentageFormatted": "10.8%"
+    },
+    {
+      "name": "General Public Services",
+      "slug": "general-public-services",
+      "totalSpending": 0.216,
+      "totalSpendingFormatted": "$216.0M",
+      "percentage": 6.48,
+      "percentageFormatted": "6.5%"
+    },
+    {
+      "name": "Public Debt Interest",
+      "slug": "public-debt-interest",
+      "totalSpending": 0.171,
+      "totalSpendingFormatted": "$171.0M",
+      "percentage": 5.13,
+      "percentageFormatted": "5.1%"
+    },
+    {
+      "name": "Consumption of Fixed Capital",
+      "slug": "consumption-of-fixed-capital",
+      "totalSpending": 0.126,
+      "totalSpendingFormatted": "$126.0M",
+      "percentage": 3.78,
+      "percentageFormatted": "3.8%"
+    },
+    {
+      "name": "Environmental Protection",
+      "slug": "environmental-protection",
+      "totalSpending": 0.103,
+      "totalSpendingFormatted": "$103.0M",
+      "percentage": 3.09,
+      "percentageFormatted": "3.1%"
+    },
+    {
+      "name": "Public Order and Safety",
+      "slug": "public-order-and-safety",
+      "totalSpending": 0.085,
+      "totalSpendingFormatted": "$85.0M",
+      "percentage": 2.55,
+      "percentageFormatted": "2.5%"
+    },
+    {
+      "name": "Housing and Community Amenities",
+      "slug": "housing-and-community-amenities",
+      "totalSpending": 0.08,
+      "totalSpendingFormatted": "$80.0M",
+      "percentage": 2.4,
+      "percentageFormatted": "2.4%"
+    },
+    {
+      "name": "Recreation, Culture and Religion",
+      "slug": "recreation-culture-and-religion",
+      "totalSpending": 0.016,
+      "totalSpendingFormatted": "$16.0M",
+      "percentage": 0.48,
+      "percentageFormatted": "0.5%"
+    }
+  ],
+  "methodology": "Compiled from Statistics Canada Canadian Government Finance Statistics (CGFS) Tables 10-10-0017-01 and 10-10-0024-01 for FY 2024-25 (REF_DATE 2024: $3.074B revenue, $3.331B expenses, $0.171B interest), with Public Debt Interest separated from CCOFOG General Public Services per StatCan Note 6 and Consumption of Fixed Capital added per Note 2. Net debt ($3.0278B) is sourced from PEI Public Accounts via Finance Canada Fiscal Reference Tables 2025 (Table 19). Note: On PEI's provincial PSAS Public Accounts presentation, FY 2024-25 reported $3.1235B revenue, $3.2874B expenses, and a $-0.1639B balance; differences reflect IMF-GFS/CGFS statistical gross-ups and capital consumption adjustments."
+}

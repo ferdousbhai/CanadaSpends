@@ -15,6 +15,8 @@
     "data/provincial/nova-scotia/2025/summary.json": "2026-12-25T12:54:05.533Z",
     "data/provincial/ontario/2025/summary.json": "2026-12-25T12:54:05.950Z",
     "data/provincial/ontario/2024/summary.json": "2026-12-25T12:54:05.950Z",
+    "data/provincial/prince-edward-island/2025/summary.json": "2026-12-26T01:07:28.324Z",
+    "data/provincial/prince-edward-island/2024/summary.json": "2026-12-26T01:07:28.324Z",
     "data/provincial/quebec/2025/summary.json": "2026-12-25T12:54:05.534Z",
     "data/provincial/quebec/2024/summary.json": "2026-12-25T15:21:29.203Z",
     "data/provincial/saskatchewan/2025/summary.json": "2026-12-25T12:54:05.534Z",
@@ -76,6 +78,13 @@
         }
       },
       "ontario": {
+        "years": ["2025", "2024"],
+        "departmentsByYear": {
+          "2024": [],
+          "2025": []
+        }
+      },
+      "prince-edward-island": {
         "years": ["2025", "2024"],
         "departmentsByYear": {
           "2024": [],

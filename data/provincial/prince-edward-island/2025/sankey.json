@@ -1,0 +1,121 @@
+{
+  "total": 3.331,
+  "spending": 3.331,
+  "revenue": 3.074,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Health",
+        "amount": 1.143
+      },
+      {
+        "name": "Education",
+        "amount": 0.583
+      },
+      {
+        "name": "Economic Affairs",
+        "amount": 0.447
+      },
+      {
+        "name": "Social Protection",
+        "amount": 0.361
+      },
+      {
+        "name": "General Public Services",
+        "amount": 0.216
+      },
+      {
+        "name": "Public Debt Interest",
+        "amount": 0.171
+      },
+      {
+        "name": "Consumption of Fixed Capital",
+        "amount": 0.126
+      },
+      {
+        "name": "Environmental Protection",
+        "amount": 0.103
+      },
+      {
+        "name": "Public Order and Safety",
+        "amount": 0.085
+      },
+      {
+        "name": "Housing and Community Amenities",
+        "amount": 0.08
+      },
+      {
+        "name": "Recreation, Culture and Religion",
+        "amount": 0.016
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Federal Transfers and Grants",
+        "amount": 1.216
+      },
+      {
+        "name": "Personal Income Tax",
+        "amount": 0.613
+      },
+      {
+        "name": "Harmonized Sales Tax",
+        "amount": 0.449
+      },
+      {
+        "name": "Other Taxes and Monopolies",
+        "children": [
+          {
+            "name": "Excise Taxes",
+            "amount": 0.08
+          },
+          {
+            "name": "Motor Vehicle and Licence Taxes",
+            "amount": 0.067
+          },
+          {
+            "name": "Profits of Fiscal Monopolies",
+            "amount": 0.044
+          },
+          {
+            "name": "Taxes on Specific Services",
+            "amount": 0.027
+          }
+        ]
+      },
+      {
+        "name": "Property Taxes",
+        "amount": 0.19
+      },
+      {
+        "name": "Other Provincial Revenue",
+        "children": [
+          {
+            "name": "Sales of Goods and Services",
+            "amount": 0.113
+          },
+          {
+            "name": "Investment and Property Income",
+            "amount": 0.06
+          },
+          {
+            "name": "Fines, Penalties and Miscellaneous Revenue",
+            "amount": 0.011
+          }
+        ]
+      },
+      {
+        "name": "Corporate Income Tax",
+        "amount": 0.16
+      },
+      {
+        "name": "Social Contributions (WCB)",
+        "amount": 0.044
+      }
+    ]
+  }
+}

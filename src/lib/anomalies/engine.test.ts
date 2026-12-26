@@ -164,6 +164,13 @@ describe("detectMacroAnomalies (live repo datasets)", () => {
           a.headline.includes("Social Development"),
       ),
     ).toBe(true);
+    expect(
+      deptSurges.some(
+        (a) =>
+          a.jurisdictionId === "provincial/prince-edward-island/2025" &&
+          a.headline.includes("Social Protection"),
+      ),
+    ).toBe(true);
 
     const federalSurges = detectMacroAnomalies({
       category: "yoy_department_surge",
