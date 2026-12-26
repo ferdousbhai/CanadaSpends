@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { TenureChart } from "@/app/[lang]/(main)/federal/spending/TenureChart";
 import { SalaryDistributionChart } from "@/app/[lang]/(main)/federal/spending/SalaryDistributionChart";
 import { BarChart } from "@/components/BarChart";
@@ -155,6 +155,13 @@ export function SpendingPageContent({
   const [selectedYear, setSelectedYear] = useState<"2026" | "2025" | "2024">(
     "2026",
   );
+
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("year");
+    if (param === "2026" || param === "2025" || param === "2024") {
+      setSelectedYear(param);
+    }
+  }, []);
 
   const selectedSankey = useMemo<SankeyData | null>(() => {
     if (selectedYear === "2024") return null;

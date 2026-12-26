@@ -5,6 +5,7 @@ import {
 import {
   NormalizedCategory,
   NormalizedJurisdiction,
+  TERRITORY_SLUGS,
   ValidationReport,
   formatBillions,
   slugify,
@@ -425,8 +426,6 @@ function detectYoYDepartmentSurges(
 
   return anomalies;
 }
-
-const TERRITORY_SLUGS = new Set(["yukon", "northwest-territories", "nunavut"]);
 
 function detectPerCapitaPeerOutliers(
   latestJurisdictions: NormalizedJurisdiction[],

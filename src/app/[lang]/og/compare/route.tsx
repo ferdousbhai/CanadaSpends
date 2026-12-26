@@ -5,9 +5,11 @@ import { translateDataLabel } from "@/lib/dataLabels";
 import { formatBudgetAmount, formatPerPerson, formatShare } from "@/lib/format";
 import { buildOgHeaders, loadOgAssets } from "@/lib/og/assets";
 import {
+  filterByCompareScope,
   normalizeLang,
   parseCompareUrlState,
   type CompareMetricKey,
+  type CompareScope,
 } from "@/lib/share";
 
 const WIDTH = 1200;
@@ -79,7 +81,7 @@ function formatDeltaPct(
 function renderHeadToHead(
   a: NormalizedJurisdiction,
   b: NormalizedJurisdiction,
-  scope: "provincial" | "municipal",
+  scope: CompareScope,
   lang: "en" | "fr",
   logoDark: string,
 ) {
@@ -137,7 +139,7 @@ function renderHeadToHead(
         { signed: true },
       ),
     },
-    scope === "provincial"
+    scope !== "municipal"
       ? {
           label: isFr
             ? "Intérêts sur la dette (% rev.)"
@@ -382,8 +384,7 @@ export async function GET(
   const wantsDownload = searchParams.get("download") === "1";
 
   const latest = loadAllJurisdictions({ latestOnly: true });
-  const list = latest.filter((j) => j.level === state.scope);
-  const federal = latest.find((j) => j.level === "federal") ?? null;
+  const list = filterByCompareScope(latest, state.scope);
 
   const { fonts, logoDark } = loadOgAssets();
   const isFr = lang === "fr";
@@ -441,16 +442,29 @@ export async function GET(
 
   const scopeTitle =
     state.scope === "provincial"
-      ? isFr
-        ? "Provinces"
-        : "Provinces"
-      : isFr
-        ? "Villes"
-        : "Cities";
+      ? "Provinces"
+      : state.scope === "territorial"
+        ? isFr
+          ? "Territoires"
+          : "Territories"
+        : isFr
+          ? "Villes"
+          : "Cities";
   const heading = `${METRIC_TITLES[lang][state.metric]} (${scopeTitle})`;
-  const LOGO_W = 118;
+  const LOGO_W = 110;
   const LOGO_H = Math.round((LOGO_W * 133) / 433);
-  const BAR_AREA_W = 590;
+  const LABEL_W = 355;
+  const BAR_AREA_W = 565;
+  const VALUE_W = 140;
+  const isDense = items.length > 10;
+  const isMedium = items.length > 5 && items.length <= 10;
+  const rowGap = isDense ? 8 : isMedium ? 12 : 24;
+  const barHeight = isDense ? 12 : isMedium ? 16 : 18;
+  const rowHeight = isDense ? 22 : isMedium ? 28 : 34;
+  const nameFontSize = isDense ? 17 : isMedium ? 19 : 22;
+  const yearFontSize = isDense ? 13 : isMedium ? 14 : 15;
+  const valueFontSize = isDense ? 17 : isMedium ? 19 : 21;
+  const medianOverhang = isDense ? -4 : isMedium ? -6 : -8;
 
   const filename = wantsDownload
     ? `canada-spends-compare-${state.scope}-${state.metric}.png`
@@ -467,7 +481,7 @@ export async function GET(
           justifyContent: "space-between",
           background: COLORS.bg,
           color: COLORS.ink,
-          padding: "36px 54px 28px",
+          padding: "26px 48px 20px",
           fontFamily: "Serif",
         }}
       >
@@ -478,16 +492,16 @@ export async function GET(
             justifyContent: "space-between",
             alignItems: "flex-end",
             borderBottom: `2px solid ${COLORS.rule}`,
-            paddingBottom: 16,
+            paddingBottom: 12,
           }}
         >
           <div
             style={{
               display: "flex",
               fontFamily: "Display",
-              fontSize: 40,
+              fontSize: 34,
               lineHeight: 1.05,
-              letterSpacing: -1,
+              letterSpacing: -0.9,
             }}
           >
             {heading}
@@ -497,7 +511,7 @@ export async function GET(
               display: "flex",
               gap: 24,
               fontFamily: "Mono",
-              fontSize: 18,
+              fontSize: 17,
               color: COLORS.muted,
             }}
           >
@@ -507,14 +521,6 @@ export async function GET(
                 {formatMetric(state.metric, peerMedian, lang)}
               </span>
             )}
-            {state.scope === "provincial" &&
-              federal &&
-              state.metric !== "propertyTaxPerCapitaCad" && (
-                <span>
-                  {isFr ? "Fédéral" : "Federal"}{" "}
-                  {formatMetric(state.metric, federal[state.metric], lang)}
-                </span>
-              )}
           </div>
         </div>
 
@@ -524,10 +530,10 @@ export async function GET(
             display: "flex",
             flexDirection: "column",
             justifyContent: "center",
-            gap: items.length > 7 ? 14 : 18,
+            gap: rowGap,
             flex: 1,
-            paddingTop: 14,
-            paddingBottom: 14,
+            paddingTop: 12,
+            paddingBottom: 12,
           }}
         >
           {items.map(({ j, value }) => {
@@ -549,6 +555,7 @@ export async function GET(
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
+                  height: rowHeight,
                 }}
               >
                 <div
@@ -556,17 +563,24 @@ export async function GET(
                     display: "flex",
                     alignItems: "baseline",
                     gap: 10,
-                    width: 310,
+                    width: LABEL_W,
                   }}
                 >
-                  <span style={{ fontFamily: "Display", fontSize: 22 }}>
+                  <span
+                    style={{
+                      fontFamily: "Display",
+                      fontSize: nameFontSize,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
                     {translateDataLabel(j.name, lang)}
                   </span>
                   <span
                     style={{
                       fontFamily: "Mono",
-                      fontSize: 15,
+                      fontSize: yearFontSize,
                       color: COLORS.subtle,
+                      whiteSpace: "nowrap",
                     }}
                   >
                     {j.financialYear}
@@ -578,7 +592,7 @@ export async function GET(
                     display: "flex",
                     position: "relative",
                     width: BAR_AREA_W,
-                    height: 22,
+                    height: rowHeight,
                     alignItems: "center",
                   }}
                 >
@@ -587,7 +601,7 @@ export async function GET(
                       style={{
                         display: "flex",
                         width: widthPx,
-                        height: 18,
+                        height: barHeight,
                         background: barColor,
                       }}
                     />
@@ -595,7 +609,7 @@ export async function GET(
                     <div
                       style={{
                         display: "flex",
-                        fontSize: 16,
+                        fontSize: 15,
                         color: COLORS.subtle,
                       }}
                     >
@@ -607,8 +621,8 @@ export async function GET(
                       style={{
                         position: "absolute",
                         left: Math.round((medianPosPct / 100) * BAR_AREA_W),
-                        top: -8,
-                        bottom: -8,
+                        top: medianOverhang,
+                        bottom: medianOverhang,
                         width: 2,
                         borderLeft: `2px dashed ${COLORS.ink}`,
                       }}
@@ -619,10 +633,11 @@ export async function GET(
                 <div
                   style={{
                     display: "flex",
-                    width: 150,
+                    width: VALUE_W,
                     justifyContent: "flex-end",
                     fontFamily: "Mono",
-                    fontSize: 21,
+                    fontSize: valueFontSize,
+                    whiteSpace: "nowrap",
                     color:
                       isDiverging && value !== null
                         ? value < 0
@@ -645,7 +660,7 @@ export async function GET(
             alignItems: "center",
             justifyContent: "space-between",
             borderTop: `1px solid ${COLORS.border}`,
-            paddingTop: 14,
+            paddingTop: 10,
           }}
         >
           <div style={{ display: "flex", fontSize: 17, color: COLORS.muted }}>

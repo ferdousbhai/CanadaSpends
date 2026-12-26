@@ -9,6 +9,7 @@ import { translateDataLabel } from "@/lib/dataLabels";
 import {
   compareCardImagePath,
   comparePagePath,
+  filterByCompareScope,
   parseCompareUrlState,
 } from "@/lib/share";
 import { resolveOriginFromHeaders } from "@/lib/siteUrl";
@@ -32,7 +33,7 @@ export async function generateMetadata({
   const state = parseCompareUrlState(sp);
   const origin = resolveOriginFromHeaders(await headers());
   const latest = loadAllJurisdictions({ latestOnly: true });
-  const scoped = latest.filter((j) => j.level === state.scope);
+  const scoped = filterByCompareScope(latest, state.scope);
   const matchA = state.a ? scoped.find((j) => j.id === state.a) : undefined;
   const matchB = state.b ? scoped.find((j) => j.id === state.b) : undefined;
 
@@ -44,7 +45,7 @@ export async function generateMetadata({
     ? lang === "fr"
       ? `Budget par personne, dépenses totales et solde : ${translateDataLabel(matchA!.name, lang)} (${matchA!.financialYear}) et ${translateDataLabel(matchB!.name, lang)} (${matchB!.financialYear}).`
       : `Per-person spending, total budget, and fiscal balance: ${matchA!.name} (${matchA!.financialYear}) vs ${matchB!.name} (${matchB!.financialYear}).`
-    : t`Provincial and city spending, revenue, balance, debt interest and property tax per person, side by side.`;
+    : t`Provincial, territorial, and city spending, revenue, balance, debt interest and property tax per person, side by side.`;
 
   const ogImageUrl = `${origin}${compareCardImagePath(state, lang)}`;
   const shareUrl = `${origin}${comparePagePath(state, lang)}`;

@@ -1,7 +1,9 @@
-import type {
-  JurisdictionLevel,
-  NormalizedCategory,
-  NormalizedJurisdiction,
+import {
+  getBudgetPeerGroup,
+  type BudgetPeerGroup,
+  type JurisdictionLevel,
+  type NormalizedCategory,
+  type NormalizedJurisdiction,
 } from "@/lib/budgets/schema";
 
 type FlowKind = "revenue" | "deficit" | "spending" | "surplus";
@@ -23,7 +25,10 @@ export interface Flow {
 export interface BudgetView {
   id: string;
   level: JurisdictionLevel;
+  peerGroup: BudgetPeerGroup;
+  slug: string;
   name: string;
+  year: string;
   financialYear: string;
   href: string;
   source: { label: string; url: string } | null;
@@ -167,7 +172,10 @@ function toBudgetView(j: NormalizedJurisdiction): BudgetView {
   return {
     id: j.id,
     level: j.level,
+    peerGroup: getBudgetPeerGroup(j),
+    slug: j.slug,
     name: j.name,
+    year: j.year,
     financialYear: j.financialYear,
     href: j.webPath,
     source: source && {
@@ -184,13 +192,14 @@ function toBudgetView(j: NormalizedJurisdiction): BudgetView {
   };
 }
 
-const LEVEL_ORDER: Record<JurisdictionLevel, number> = {
+const PEER_GROUP_ORDER: Record<BudgetPeerGroup, number> = {
   federal: 0,
   provincial: 1,
-  municipal: 2,
+  territorial: 2,
+  municipal: 3,
 };
 
-/** Federal, then provinces, then cities, each by spending. */
+/** Federal, then provinces, territories, and cities, each by spending. */
 export function toBudgetViews(
   jurisdictions: NormalizedJurisdiction[],
 ): BudgetView[] {
@@ -198,7 +207,7 @@ export function toBudgetViews(
     .map(toBudgetView)
     .sort(
       (a, b) =>
-        LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level] ||
+        PEER_GROUP_ORDER[a.peerGroup] - PEER_GROUP_ORDER[b.peerGroup] ||
         b.spendingBillions - a.spendingBillions,
     );
 }

@@ -20,8 +20,6 @@ const EXAMPLE_QUERIES: Record<string, readonly string[]> = {
   fr: ["McKinsey", "GC Strategies", "Consultation", "Autochtones", "Défense"],
 };
 
-const TERRITORY_NAMES = new Set(["Yukon", "Northwest Territories", "Nunavut"]);
-
 const WIDE = { stack: 250, minSlot: 34, height: 424 };
 const NARROW = { stack: 260, minSlot: 62, height: 0 };
 
@@ -48,7 +46,6 @@ export function SpendingInstrument({
     [...budget.inflows, ...budget.outflows].find((f) => f.id === activeId) ??
     null;
 
-  const combined = budgets.reduce((sum, b) => sum + b.spendingBillions, 0);
   const href = (path: string) => localizedPath(path, lang);
   const money = (billions: number) => formatBudgetAmount(billions, lang);
   const perPerson = (cad: number | null) =>
@@ -118,14 +115,10 @@ export function SpendingInstrument({
 
   const records = recordCount === null ? null : formatCount(recordCount, lang);
 
-  const federal = budgets.filter((b) => b.level === "federal");
-  const provinces = budgets.filter(
-    (b) => b.level === "provincial" && !TERRITORY_NAMES.has(b.name),
-  );
-  const territories = budgets.filter(
-    (b) => b.level === "provincial" && TERRITORY_NAMES.has(b.name),
-  );
-  const cities = budgets.filter((b) => b.level === "municipal");
+  const federal = budgets.filter((b) => b.peerGroup === "federal");
+  const provinces = budgets.filter((b) => b.peerGroup === "provincial");
+  const territories = budgets.filter((b) => b.peerGroup === "territorial");
+  const cities = budgets.filter((b) => b.peerGroup === "municipal");
 
   const renderBudgetButton = (b: BudgetView, extraClass?: string) => (
     <button
@@ -288,10 +281,7 @@ export function SpendingInstrument({
               href="#budgets"
               className="group w-fit text-lg text-linen-100/75 hover:text-white max-lg:hidden"
             >
-              <Trans>
-                <span className="figures text-white">{money(combined)}</span>{" "}
-                across {budgets.length} budgets
-              </Trans>
+              <Trans>{budgets.length} budgets by level</Trans>
               <ArrowDown
                 aria-hidden="true"
                 className="ml-2 inline size-4 transition-transform group-hover:translate-y-0.5"

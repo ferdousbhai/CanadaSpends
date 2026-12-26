@@ -1,10 +1,14 @@
 import type { SpendingAnomaly } from "@/lib/anomalies/types";
-import type { NormalizedJurisdiction } from "@/lib/budgets/schema";
+import {
+  getBudgetPeerGroup,
+  isTerritorySlug,
+  type NormalizedJurisdiction,
+} from "@/lib/budgets/schema";
 import { translateDataLabel } from "@/lib/dataLabelsFr";
 import { formatBudgetAmount, formatPerPerson, formatShare } from "@/lib/format";
 import { cleanSourceLabel } from "@/lib/home/budgetView";
 
-export type CompareScope = "provincial" | "municipal";
+export type CompareScope = "provincial" | "territorial" | "municipal";
 
 export type CompareMetricKey =
   | "perCapitaSpendingCad"
@@ -58,23 +62,49 @@ export function normalizeLang(lang: string | null | undefined): "en" | "fr" {
   return lang === "fr" ? "fr" : "en";
 }
 
+function isTerritoryJurisdictionId(id: string | undefined): boolean {
+  if (!id) return false;
+  const parts = id.toLowerCase().split("/");
+  return (
+    parts[0] === "provincial" && Boolean(parts[1]) && isTerritorySlug(parts[1])
+  );
+}
+
+export function filterByCompareScope<
+  T extends Pick<NormalizedJurisdiction, "level" | "slug">,
+>(jurisdictions: readonly T[], scope: CompareScope): T[] {
+  return jurisdictions.filter((j) => getBudgetPeerGroup(j) === scope);
+}
+
 export function parseCompareUrlState(
   input: URLSearchParams | Record<string, string | string[] | undefined>,
 ): CompareUrlState {
   const rawScope = readParam(input, "scope");
-  const scope: CompareScope =
-    rawScope === "municipal" ? "municipal" : "provincial";
+  const a = readParam(input, "a")?.trim() || undefined;
+  const b = readParam(input, "b")?.trim() || undefined;
+
+  let scope: CompareScope;
+  if (rawScope === "municipal") {
+    scope = "municipal";
+  } else if (rawScope === "territorial") {
+    scope = "territorial";
+  } else if (
+    !rawScope &&
+    (isTerritoryJurisdictionId(a) || isTerritoryJurisdictionId(b))
+  ) {
+    scope = "territorial";
+  } else {
+    scope = "provincial";
+  }
 
   const rawMetric = readParam(input, "metric") as CompareMetricKey | undefined;
   const allowedMetrics =
-    scope === "provincial" ? PROVINCIAL_METRICS : MUNICIPAL_METRICS;
+    scope === "municipal" ? MUNICIPAL_METRICS : PROVINCIAL_METRICS;
   const metric: CompareMetricKey =
     rawMetric && allowedMetrics.includes(rawMetric)
       ? rawMetric
       : "perCapitaSpendingCad";
 
-  const a = readParam(input, "a")?.trim() || undefined;
-  const b = readParam(input, "b")?.trim() || undefined;
   const rawView = readParam(input, "view");
   const view: CompareViewMode | undefined =
     rawView === "head2head" || rawView === "rank" ? rawView : undefined;

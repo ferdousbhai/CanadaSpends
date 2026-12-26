@@ -7,6 +7,7 @@ import { translateDataLabel } from "@/lib/dataLabels";
 import { formatBudgetAmount, formatPerPerson, formatShare } from "@/lib/format";
 import {
   comparePagePath,
+  filterByCompareScope,
   parseCompareUrlState,
   type CompareMetricKey,
 } from "@/lib/share";
@@ -56,7 +57,7 @@ export default async function EmbedComparePage({
 
   const state = parseCompareUrlState(sp);
   const latest = loadAllJurisdictions({ latestOnly: true });
-  const list = latest.filter((j) => j.level === state.scope);
+  const list = filterByCompareScope(latest, state.scope);
   const fullCompareUrl = comparePagePath(state, lang);
 
   const matchA = state.a ? list.find((j) => j.id === state.a) : undefined;
@@ -105,7 +106,7 @@ export default async function EmbedComparePage({
           { signed: true },
         ),
       },
-      state.scope === "provincial"
+      state.scope !== "municipal"
         ? {
             label: t`Debt interest`,
             a:

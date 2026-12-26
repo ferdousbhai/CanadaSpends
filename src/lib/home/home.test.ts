@@ -20,11 +20,29 @@ const views = toBudgetViews(jurisdictions);
 const sum = (values: number[]) => values.reduce((s, v) => s + v, 0);
 
 describe("budget views", () => {
-  it("covers every latest budget, federal first, then by spending", () => {
+  it("covers every latest budget, grouped federal, provincial, territorial, municipal", () => {
     expect(views).toHaveLength(jurisdictions.length);
-    expect(views[0].level).toBe("federal");
-    expect(views[1].level).toBe("provincial");
-    expect(views.at(-1)?.level).toBe("municipal");
+    expect(views[0].peerGroup).toBe("federal");
+    expect(views.filter((v) => v.peerGroup === "provincial")).toHaveLength(10);
+    expect(views.filter((v) => v.peerGroup === "territorial")).toHaveLength(3);
+    expect(
+      views.filter((v) => v.peerGroup === "municipal").length,
+    ).toBeGreaterThanOrEqual(14);
+    expect(views[1].peerGroup).toBe("provincial");
+    expect(views.at(-1)?.peerGroup).toBe("municipal");
+    expect(views.map((v) => v.peerGroup)).toEqual(
+      views
+        .map((v) => v.peerGroup)
+        .sort((a, b) => {
+          const order = {
+            federal: 0,
+            provincial: 1,
+            territorial: 2,
+            municipal: 3,
+          };
+          return order[a] - order[b];
+        }),
+    );
   });
 
   it.each(views.map((v) => [v.id, v] as const))(

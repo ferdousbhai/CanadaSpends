@@ -1,9 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
+import { isTerritorySlug } from "@/lib/budgets/schema";
 import { useDataLabels } from "@/lib/dataLabels";
 import { provinceNames } from "@/lib/provinceNames";
 import { localizedPath } from "@/lib/utils";
-
-const TERRITORY_SLUGS = new Set(["yukon", "northwest-territories", "nunavut"]);
 
 interface MunicipalitiesOfProvince {
   province: string;
@@ -45,8 +44,8 @@ export function useNavigation({
     };
   };
 
-  const provinceSlugs = provinces.filter((slug) => !TERRITORY_SLUGS.has(slug));
-  const territorySlugs = provinces.filter((slug) => TERRITORY_SLUGS.has(slug));
+  const provinceSlugs = provinces.filter((slug) => !isTerritorySlug(slug));
+  const territorySlugs = provinces.filter((slug) => isTerritorySlug(slug));
 
   const budgets: NavGroup[] = [
     {

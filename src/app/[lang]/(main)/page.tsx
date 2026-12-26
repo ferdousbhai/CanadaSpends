@@ -2,14 +2,13 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { ArrowRight } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
-import { BudgetAtlas } from "@/components/home/BudgetAtlas";
+import { BudgetAtlas, type AtlasBudget } from "@/components/home/BudgetAtlas";
 import { HomeFindings } from "@/components/home/HomeFindings";
 import { SpendingInstrument } from "@/components/home/SpendingInstrument";
 import { initLingui, PageLangParam } from "@/initLingui";
 import { detectMacroAnomalies } from "@/lib/anomalies/engine";
 import { loadAllJurisdictions } from "@/lib/budgets/loader";
-import { formatBudgetAmount } from "@/lib/format";
-import { toBudgetViews } from "@/lib/home/budgetView";
+import { toBudgetViews, type BudgetView } from "@/lib/home/budgetView";
 import { selectHomeFindings } from "@/lib/home/findings";
 import { searchFederalRecords } from "@/lib/typesense";
 import { generateHreflangAlternates, localizedPath } from "@/lib/utils";
@@ -44,8 +43,24 @@ export default async function Page(props: PageLangParam) {
 
   const jurisdictions = loadAllJurisdictions({ latestOnly: true });
   const budgets = toBudgetViews(jurisdictions);
+  const federalHistory = toBudgetViews(
+    loadAllJurisdictions({ level: "federal" }),
+  ).sort((a, b) => Number(b.year) - Number(a.year));
+  const latestFederalYear = federalHistory[0]?.year;
   const anomalies = detectMacroAnomalies();
-  const total = budgets.reduce((sum, b) => sum + b.spendingBillions, 0);
+
+  const toAtlasBudget = (b: BudgetView, href = b.href): AtlasBudget => ({
+    id: b.id,
+    peerGroup: b.peerGroup,
+    name: b.name,
+    year: b.year,
+    financialYear: b.financialYear,
+    href,
+    spendingBillions: b.spendingBillions,
+    perPersonCad: b.perPersonCad,
+    balanceBillions: b.balanceBillions,
+    debtInterestPct: b.debtInterestPct,
+  });
 
   const tools = [
     {
@@ -74,37 +89,19 @@ export default async function Page(props: PageLangParam) {
       />
 
       <section id="budgets" className="shell pt-16 pb-20">
-        <div className="flex flex-col gap-x-12 gap-y-4 pb-8 md:flex-row md:items-end md:justify-between">
-          <h2 className="font-medium">
-            <span className="block text-[clamp(3rem,13vw,5rem)] leading-none tracking-[-0.03em]">
-              {formatBudgetAmount(total, lang)}
-            </span>
-            <span className="mt-2 block font-sans text-xl font-normal sm:text-2xl">
-              <Trans>Spent across {budgets.length} budgets</Trans>
-            </span>
-          </h2>
-          <p className="max-w-[56ch] text-[15px] leading-6 text-charcoal-700">
-            <Trans>
-              Transfers between governments count in both budgets. Federal
-              figures exclude net actuarial losses. Vancouver, Edmonton and
-              Halifax include taxes they collect for other authorities. Debt
-              interest is a share of revenue.
-            </Trans>
-          </p>
-        </div>
         <BudgetAtlas
           lang={lang}
-          budgets={budgets.map((b) => ({
-            id: b.id,
-            level: b.level,
-            name: b.name,
-            financialYear: b.financialYear,
-            href: b.href,
-            spendingBillions: b.spendingBillions,
-            perPersonCad: b.perPersonCad,
-            balanceBillions: b.balanceBillions,
-            debtInterestPct: b.debtInterestPct,
-          }))}
+          budgets={budgets
+            .filter((b) => b.peerGroup !== "federal")
+            .map((b) => toAtlasBudget(b))}
+          federalYears={federalHistory.map((b) =>
+            toAtlasBudget(
+              b,
+              b.year === latestFederalYear
+                ? b.href
+                : `${b.href}?year=${b.year}`,
+            ),
+          )}
         />
       </section>
 

@@ -13,6 +13,7 @@ import {
   compareCardImagePath,
   compareEmbedPath,
   comparePagePath,
+  filterByCompareScope,
   formatBudgetCitation,
   formatCompareCitation,
   formatOutlierCitation,
@@ -54,6 +55,38 @@ describe("share URL and citation helpers", () => {
       ),
     );
     expect(sanitized.metric).toBe("perCapitaSpendingCad");
+
+    // Supports territorial scope with debt-interest metric and legacy territory URLs
+    const territorial = parseCompareUrlState(
+      new URLSearchParams(
+        "scope=territorial&metric=debtInterestShareOfRevenuePct&a=provincial/yukon/2025&b=provincial/nunavut/2025",
+      ),
+    );
+    expect(territorial).toEqual({
+      scope: "territorial",
+      metric: "debtInterestShareOfRevenuePct",
+      a: "provincial/yukon/2025",
+      b: "provincial/nunavut/2025",
+      view: undefined,
+    });
+    expect(serializeCompareQuery(territorial)).toContain("scope=territorial");
+
+    const inferredTerritorial = parseCompareUrlState(
+      new URLSearchParams("a=provincial/yukon/2025&b=provincial/nunavut/2025"),
+    );
+    expect(inferredTerritorial.scope).toBe("territorial");
+
+    const latest = loadAllJurisdictions({ latestOnly: true });
+    expect(filterByCompareScope(latest, "provincial")).toHaveLength(10);
+    expect(filterByCompareScope(latest, "territorial")).toHaveLength(3);
+    expect(
+      filterByCompareScope(latest, "municipal").length,
+    ).toBeGreaterThanOrEqual(14);
+    expect(
+      filterByCompareScope(latest, "provincial").some((j) =>
+        ["yukon", "northwest-territories", "nunavut"].includes(j.slug),
+      ),
+    ).toBe(false);
 
     expect(serializeCompareQuery(parsed)).toContain("scope=municipal");
     expect(comparePagePath(parsed, "fr")).toContain("/fr/compare?");
@@ -236,12 +269,47 @@ describe("RSS feed and API share enrichment", () => {
       ),
     );
     const cBody = (await cRes.json()) as {
-      shareUrl: string;
-      cardImageUrl: string;
-      embedUrl: string;
+      shareUrl?: string;
+      cardImageUrl?: string;
+      embedUrl?: string;
     };
     expect(cBody.shareUrl).toContain("/en/compare?");
     expect(cBody.cardImageUrl).toContain("/en/og/compare?");
     expect(cBody.embedUrl).toContain("/en/embed/compare?");
+
+    const tRes = await getCompareRoute(
+      new NextRequest(
+        "https://canadaspends.ferdousbhai.com/api/v1/compare?ids=provincial/yukon/2025,provincial/nunavut/2025",
+      ),
+    );
+    const tBody = (await tRes.json()) as {
+      shareUrl?: string;
+      cardImageUrl?: string;
+    };
+    expect(tBody.shareUrl).toContain("scope=territorial");
+    expect(tBody.cardImageUrl).toContain("scope=territorial");
+
+    // Mixed-tier comparisons (e.g. federal + provincial or province + territory) must not emit single-scale share cards
+    const mixedRes = await getCompareRoute(
+      new NextRequest(
+        "https://canadaspends.ferdousbhai.com/api/v1/compare?ids=federal/canada/2026,provincial/ontario/2025",
+      ),
+    );
+    const mixedBody = (await mixedRes.json()) as {
+      shareUrl?: string;
+      cardImageUrl?: string;
+    };
+    expect(mixedBody.shareUrl).toBeUndefined();
+    expect(mixedBody.cardImageUrl).toBeUndefined();
+
+    const provTerrRes = await getCompareRoute(
+      new NextRequest(
+        "https://canadaspends.ferdousbhai.com/api/v1/compare?ids=provincial/ontario/2025,provincial/nunavut/2025",
+      ),
+    );
+    const provTerrBody = (await provTerrRes.json()) as {
+      shareUrl?: string;
+    };
+    expect(provTerrBody.shareUrl).toBeUndefined();
   });
 });

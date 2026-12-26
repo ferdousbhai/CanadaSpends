@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import Link from "next/link";
-import type { JurisdictionLevel } from "@/lib/budgets/schema";
+import type { BudgetPeerGroup } from "@/lib/budgets/schema";
 import { formatBudgetAmount, formatPerPerson, formatShare } from "@/lib/format";
 import { useDataLabels } from "@/lib/dataLabels";
 import type { BudgetView } from "@/lib/home/budgetView";
@@ -16,30 +16,59 @@ type Metric =
   | "balanceBillions"
   | "debtInterestPct";
 
-type AtlasBudget = Pick<
+export type AtlasBudget = Pick<
   BudgetView,
-  "id" | "level" | "name" | "financialYear" | "href" | Metric
+  "id" | "peerGroup" | "name" | "year" | "financialYear" | "href" | Metric
 >;
 
 export function BudgetAtlas({
   budgets,
+  federalYears,
   lang,
 }: {
   budgets: AtlasBudget[];
+  federalYears: AtlasBudget[];
   lang: string;
 }) {
   const { t } = useLingui();
   const label = useDataLabels();
-  const [level, setLevel] = useState<"all" | JurisdictionLevel>("all");
+  const [group, setGroup] = useState<BudgetPeerGroup>("provincial");
   const [metric, setMetric] = useState<Metric>("spendingBillions");
   const [descending, setDescending] = useState(true);
 
-  const levels: Array<{ key: "all" | JurisdictionLevel; label: string }> = [
-    { key: "all", label: t`All` },
-    { key: "federal", label: t`Federal` },
-    { key: "provincial", label: t`Provinces & Territories` },
-    { key: "municipal", label: t`Cities` },
+  const byGroup = useMemo<Record<BudgetPeerGroup, AtlasBudget[]>>(
+    () => ({
+      provincial: budgets.filter((b) => b.peerGroup === "provincial"),
+      territorial: budgets.filter((b) => b.peerGroup === "territorial"),
+      municipal: budgets.filter((b) => b.peerGroup === "municipal"),
+      federal: federalYears,
+    }),
+    [budgets, federalYears],
+  );
+
+  const tabs: Array<{ key: BudgetPeerGroup; label: string; count: string }> = [
+    {
+      key: "provincial",
+      label: t`Provinces`,
+      count: String(byGroup.provincial.length),
+    },
+    {
+      key: "territorial",
+      label: t`Territories`,
+      count: String(byGroup.territorial.length),
+    },
+    {
+      key: "municipal",
+      label: t`Cities`,
+      count: String(byGroup.municipal.length),
+    },
+    {
+      key: "federal",
+      label: t`Federal`,
+      count: t`${byGroup.federal.length} yrs`,
+    },
   ];
+
   const metrics: Array<{ key: Metric; label: string }> = [
     { key: "spendingBillions", label: t`Spending` },
     { key: "perPersonCad", label: t`Per person` },
@@ -47,23 +76,25 @@ export function BudgetAtlas({
     { key: "debtInterestPct", label: t`Debt interest` },
   ];
 
-  const inLevel = (key: "all" | JurisdictionLevel) =>
-    budgets.filter((b) => key === "all" || b.level === key);
-
+  const activeItems = byGroup[group];
   const rows = useMemo(
     () =>
-      budgets
-        .filter((b) => level === "all" || b.level === level)
-        .sort((a, b) => {
-          const av = a[metric];
-          const bv = b[metric];
-          if (av === null) return bv === null ? 0 : 1;
-          if (bv === null) return -1;
-          return descending ? bv - av : av - bv;
-        }),
-    [budgets, level, metric, descending],
+      [...activeItems].sort((a, b) => {
+        const av = a[metric];
+        const bv = b[metric];
+        if (av === null) return bv === null ? 0 : 1;
+        if (bv === null) return -1;
+        return descending ? bv - av : av - bv;
+      }),
+    [activeItems, metric, descending],
   );
   const scale = Math.max(...rows.map((b) => Math.abs(b[metric] ?? 0)), 1e-9);
+
+  const latestFederal = byGroup.federal[0];
+  const headlineAmount =
+    group === "federal"
+      ? (latestFederal?.spendingBillions ?? 0)
+      : activeItems.reduce((sum, b) => sum + b.spendingBillions, 0);
 
   const sortBy = (key: Metric) => {
     setDescending(key === metric ? !descending : true);
@@ -83,28 +114,76 @@ export function BudgetAtlas({
 
   return (
     <div>
+      <div className="flex flex-col gap-x-12 gap-y-4 pb-8 md:flex-row md:items-end md:justify-between">
+        <h2 className="font-medium">
+          <span className="block text-[clamp(3rem,13vw,5rem)] leading-none tracking-[-0.03em]">
+            {formatBudgetAmount(headlineAmount, lang)}
+          </span>
+          <span className="mt-2 block font-sans text-xl font-normal sm:text-2xl">
+            {group === "provincial" && (
+              <Trans>Spent across {activeItems.length} provinces</Trans>
+            )}
+            {group === "territorial" && (
+              <Trans>Spent across {activeItems.length} territories</Trans>
+            )}
+            {group === "municipal" && (
+              <Trans>Spent across {activeItems.length} cities</Trans>
+            )}
+            {group === "federal" && latestFederal && (
+              <Trans>
+                {label(latestFederal.name)}, {latestFederal.financialYear}
+              </Trans>
+            )}
+          </span>
+        </h2>
+        <p className="max-w-[56ch] text-[15px] leading-6 text-charcoal-700">
+          {group === "provincial" && (
+            <Trans>Debt interest is a share of revenue.</Trans>
+          )}
+          {group === "territorial" && (
+            <Trans>
+              Federal formula transfers fund 73% to 85% of territorial revenue.
+              Debt interest is a share of revenue.
+            </Trans>
+          )}
+          {group === "municipal" && (
+            <Trans>
+              Vancouver, Edmonton and Halifax include taxes collected for other
+              authorities. Mississauga and Brampton exclude Region of Peel
+              services. Debt interest is a share of revenue.
+            </Trans>
+          )}
+          {group === "federal" && (
+            <Trans>
+              Federal figures exclude net actuarial losses. Debt interest is a
+              share of revenue.
+            </Trans>
+          )}
+        </p>
+      </div>
+
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b border-foreground">
         <div
           role="group"
           aria-label={t`Level of government`}
-          className="-mb-px flex gap-6"
+          className="-mb-px flex flex-wrap gap-x-6 gap-y-1"
         >
-          {levels.map(({ key, label: text }) => (
+          {tabs.map(({ key, label: text, count }) => (
             <button
               key={key}
               type="button"
-              aria-pressed={level === key}
-              onClick={() => setLevel(key)}
+              aria-pressed={group === key}
+              onClick={() => setGroup(key)}
               className={cn(
                 "cursor-pointer border-b-2 pt-2 pb-2.5 text-[17px]",
-                level === key
+                group === key
                   ? "border-primary text-foreground"
                   : "border-transparent text-charcoal-700 hover:text-foreground",
               )}
             >
               {text}{" "}
               <span className="figures text-[13px] text-charcoal-700">
-                {inLevel(key).length}
+                {count}
               </span>
             </button>
           ))}
@@ -171,6 +250,7 @@ export function BudgetAtlas({
           {rows.map((b) => {
             const value = b[metric];
             const width = `${(Math.abs(value ?? 0) / scale) * (metric === "balanceBillions" ? 50 : 100)}%`;
+            const isFederalRow = group === "federal";
             return (
               <tr
                 key={b.id}
@@ -184,10 +264,10 @@ export function BudgetAtlas({
                     href={localizedPath(b.href, lang)}
                     className="display text-[19px] whitespace-nowrap group-hover:text-primary after:absolute after:inset-0"
                   >
-                    {label(b.name)}
+                    {isFederalRow ? b.financialYear : label(b.name)}
                   </Link>
                   <span className="figures text-[13px] whitespace-nowrap text-charcoal-700">
-                    {b.financialYear}
+                    {isFederalRow ? label(b.name) : b.financialYear}
                   </span>
                 </th>
                 <td
@@ -198,17 +278,19 @@ export function BudgetAtlas({
                     {metric === "balanceBillions" && (
                       <span className="absolute inset-y-[-3px] left-1/2 w-px bg-charcoal-700" />
                     )}
-                    <span
-                      className={cn(
-                        "absolute inset-y-0 min-w-px",
-                        metric !== "balanceBillions"
-                          ? "left-0 bg-primary"
-                          : (value ?? 0) < 0
-                            ? "right-1/2 bg-primary"
-                            : "left-1/2 bg-pine-600",
-                      )}
-                      style={{ width }}
-                    />
+                    {value !== null && (
+                      <span
+                        className={cn(
+                          "absolute inset-y-0 min-w-px",
+                          metric !== "balanceBillions"
+                            ? "left-0 bg-primary"
+                            : value < 0
+                              ? "right-1/2 bg-primary"
+                              : "left-1/2 bg-pine-600",
+                        )}
+                        style={{ width }}
+                      />
+                    )}
                   </div>
                 </td>
                 {metrics.map(({ key, label: text }) => (

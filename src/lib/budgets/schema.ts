@@ -1,5 +1,29 @@
 export type JurisdictionLevel = "federal" | "provincial" | "municipal";
 
+export type BudgetPeerGroup =
+  | "federal"
+  | "provincial"
+  | "territorial"
+  | "municipal";
+
+export const TERRITORY_SLUGS: ReadonlySet<string> = new Set([
+  "yukon",
+  "northwest-territories",
+  "nunavut",
+]);
+
+export function isTerritorySlug(slug: string): boolean {
+  return TERRITORY_SLUGS.has(slug.toLowerCase());
+}
+
+export function getBudgetPeerGroup(
+  jurisdiction: Pick<NormalizedJurisdiction, "level" | "slug">,
+): BudgetPeerGroup {
+  if (jurisdiction.level === "federal") return "federal";
+  if (jurisdiction.level === "municipal") return "municipal";
+  return isTerritorySlug(jurisdiction.slug) ? "territorial" : "provincial";
+}
+
 export interface BudgetSourceRef {
   label: string;
   url: string;

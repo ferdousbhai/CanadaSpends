@@ -14,11 +14,12 @@ import {
   loadAllJurisdictions,
   toCsv,
 } from "@/lib/budgets/loader";
-import type {
-  BudgetSankeyInput,
-  BudgetSourceRef,
-  JurisdictionLevel,
-  NormalizedJurisdiction,
+import {
+  getBudgetPeerGroup,
+  type BudgetSankeyInput,
+  type BudgetSourceRef,
+  type JurisdictionLevel,
+  type NormalizedJurisdiction,
 } from "@/lib/budgets/schema";
 import { BASE_URL } from "@/lib/constants";
 import {
@@ -401,11 +402,13 @@ export function buildCompareShareLinks(
   lang = "en",
 ): { shareUrl: string; cardImageUrl: string; embedUrl: string } | null {
   if (comparison.matrix.length === 0) return null;
-  const levels = new Set(comparison.matrix.map((m) => m.level));
-  if (levels.size !== 1) return null;
-  const level = comparison.matrix[0].level;
-  if (level !== "provincial" && level !== "municipal") return null;
-  const scope: CompareScope = level;
+  const peerGroups = new Set(
+    comparison.matrix.map((m) => getBudgetPeerGroup(m)),
+  );
+  if (peerGroups.size !== 1) return null;
+  const peerGroup = getBudgetPeerGroup(comparison.matrix[0]);
+  if (peerGroup === "federal") return null;
+  const scope: CompareScope = peerGroup;
   const cleanOrigin = origin.replace(/\/+$/, "");
   const state =
     comparison.matrix.length === 2

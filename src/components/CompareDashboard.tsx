@@ -26,6 +26,7 @@ import {
   compareCardImagePath,
   compareEmbedPath,
   comparePagePath,
+  filterByCompareScope,
   formatCompareCitation,
   type CompareMetricKey,
   type CompareScope,
@@ -112,15 +113,15 @@ export function CompareDashboard({
   };
 
   const provinces = useMemo(
-    () => jurisdictions.filter((j) => j.level === "provincial"),
+    () => filterByCompareScope(jurisdictions, "provincial"),
+    [jurisdictions],
+  );
+  const territories = useMemo(
+    () => filterByCompareScope(jurisdictions, "territorial"),
     [jurisdictions],
   );
   const municipalities = useMemo(
-    () => jurisdictions.filter((j) => j.level === "municipal"),
-    [jurisdictions],
-  );
-  const federal = useMemo(
-    () => jurisdictions.find((j) => j.level === "federal") ?? null,
+    () => filterByCompareScope(jurisdictions, "municipal"),
     [jurisdictions],
   );
 
@@ -134,39 +135,40 @@ export function CompareDashboard({
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
   const [copiedApi, setCopiedApi] = useState(false);
 
-  const activeList = scope === "provincial" ? provinces : municipalities;
+  const activeList =
+    scope === "provincial"
+      ? provinces
+      : scope === "territorial"
+        ? territories
+        : municipalities;
+  const isMunicipalScope = scope === "municipal";
 
-  const initialProvA =
-    initialState?.scope === "provincial" &&
-    initialState.a &&
-    provinces.some((p) => p.id === initialState.a)
-      ? initialState.a
-      : (provinces[0]?.id ?? "");
-  const initialProvB =
-    initialState?.scope === "provincial" &&
-    initialState.b &&
-    provinces.some((p) => p.id === initialState.b)
-      ? initialState.b
-      : (provinces[1]?.id ?? provinces[0]?.id ?? "");
-  const initialMuniA =
-    initialState?.scope === "municipal" &&
-    initialState.a &&
-    municipalities.some((m) => m.id === initialState.a)
-      ? initialState.a
-      : (municipalities[0]?.id ?? "");
-  const initialMuniB =
-    initialState?.scope === "municipal" &&
-    initialState.b &&
-    municipalities.some((m) => m.id === initialState.b)
-      ? initialState.b
-      : (municipalities[1]?.id ?? municipalities[0]?.id ?? "");
+  const pickInitialPair = (
+    targetScope: CompareScope,
+    list: NormalizedJurisdiction[],
+  ): [string, string] => {
+    const a =
+      initialState?.scope === targetScope &&
+      initialState.a &&
+      list.some((j) => j.id === initialState.a)
+        ? initialState.a
+        : (list[0]?.id ?? "");
+    const b =
+      initialState?.scope === targetScope &&
+      initialState.b &&
+      list.some((j) => j.id === initialState.b)
+        ? initialState.b
+        : (list[1]?.id ?? list[0]?.id ?? "");
+    return [a, b];
+  };
 
   const [pairByScope, setPairByScope] = useState<
     Record<CompareScope, [string, string]>
-  >({
-    provincial: [initialProvA, initialProvB],
-    municipal: [initialMuniA, initialMuniB],
-  });
+  >(() => ({
+    provincial: pickInitialPair("provincial", provinces),
+    territorial: pickInitialPair("territorial", territories),
+    municipal: pickInitialPair("municipal", municipalities),
+  }));
 
   const [selectedAId, selectedBId] = pairByScope[scope];
   const jurisdictionA =
@@ -195,7 +197,7 @@ export function CompareDashboard({
 
   const handleScopeChange = (next: CompareScope) => {
     setScope(next);
-    if (next === "provincial" && chartMetric === "propertyTaxPerCapitaCad") {
+    if (next !== "municipal" && chartMetric === "propertyTaxPerCapitaCad") {
       setChartMetric("perCapitaSpendingCad");
     } else if (
       next === "municipal" &&
@@ -204,7 +206,7 @@ export function CompareDashboard({
       setChartMetric("perCapitaSpendingCad");
     }
     if (
-      next === "provincial" &&
+      next !== "municipal" &&
       (sortCol === "propertyTaxPerCapitaCad" || sortCol === "totalEmployees")
     ) {
       setSortCol("perCapitaSpendingCad");
@@ -242,23 +244,22 @@ export function CompareDashboard({
     });
   }, [activeList, sortCol, sortDir]);
 
-  const metricTabs: Array<{ key: MetricKey; label: string }> =
-    scope === "provincial"
-      ? [
-          { key: "perCapitaSpendingCad", label: t`Spending per person` },
-          { key: "spendingBillions", label: t`Total spending` },
-          { key: "surplusDeficitBillions", label: t`Balance` },
-          {
-            key: "debtInterestShareOfRevenuePct",
-            label: t`Debt interest, % of revenue`,
-          },
-        ]
-      : [
-          { key: "perCapitaSpendingCad", label: t`Spending per person` },
-          { key: "spendingBillions", label: t`Total spending` },
-          { key: "surplusDeficitBillions", label: t`Balance` },
-          { key: "propertyTaxPerCapitaCad", label: t`Property tax per person` },
-        ];
+  const metricTabs: Array<{ key: MetricKey; label: string }> = !isMunicipalScope
+    ? [
+        { key: "perCapitaSpendingCad", label: t`Spending per person` },
+        { key: "spendingBillions", label: t`Total spending` },
+        { key: "surplusDeficitBillions", label: t`Balance` },
+        {
+          key: "debtInterestShareOfRevenuePct",
+          label: t`Debt interest, % of revenue`,
+        },
+      ]
+    : [
+        { key: "perCapitaSpendingCad", label: t`Spending per person` },
+        { key: "spendingBillions", label: t`Total spending` },
+        { key: "surplusDeficitBillions", label: t`Balance` },
+        { key: "propertyTaxPerCapitaCad", label: t`Property tax per person` },
+      ];
 
   const barData = useMemo(() => {
     const items = activeList.map((j) => {
@@ -312,47 +313,52 @@ export function CompareDashboard({
   };
   const activeMetricLabel =
     metricTabs.find((tab) => tab.key === chartMetric)?.label ?? "";
+  const scopeLabel =
+    scope === "provincial"
+      ? t`Provinces`
+      : scope === "territorial"
+        ? t`Territories`
+        : t`Cities`;
   const rankLeader = barData.items.find((i) => i.value !== null);
   const rankCitationBody = rankLeader
-    ? `${activeMetricLabel} (${scope === "provincial" ? t`Provinces` : t`Cities`}): ${label(rankLeader.jurisdiction.name)} ${formatMetricValue(chartMetric, rankLeader.value)}${barData.peerMedian !== null ? ` (${t`Median`} ${formatMetricValue(chartMetric, barData.peerMedian)})` : ""}.`
-    : `${activeMetricLabel} (${scope === "provincial" ? t`Provinces` : t`Cities`}).`;
+    ? `${activeMetricLabel} (${scopeLabel}): ${label(rankLeader.jurisdiction.name)} ${formatMetricValue(chartMetric, rankLeader.value)}${barData.peerMedian !== null ? ` (${t`Median`} ${formatMetricValue(chartMetric, barData.peerMedian)})` : ""}.`
+    : `${activeMetricLabel} (${scopeLabel}).`;
   const pairCitationBody =
     jurisdictionA && jurisdictionB
       ? formatCompareCitation(jurisdictionA, jurisdictionB, "", lang)
       : "";
 
   const handleDownloadCsv = () => {
-    const headers =
-      scope === "provincial"
-        ? [
-            "Jurisdiction",
-            "Fiscal Year",
-            "Spending ($B)",
-            "Revenue ($B)",
-            "Surplus/Deficit ($B)",
-            "Population",
-            "Per-Capita Spending ($)",
-            "Debt Interest ($B)",
-            "Debt Interest (% Revenue)",
-            "Net debt per person ($)",
-            "Primary Source",
-          ]
-        : [
-            "Municipality",
-            "Province",
-            "Fiscal Year",
-            "Spending ($B)",
-            "Revenue ($B)",
-            "Balance ($B)",
-            "Population",
-            "Per-Capita Spending ($)",
-            "Property Tax / Capita ($)",
-            "Employees",
-            "Primary Source",
-          ];
+    const headers = !isMunicipalScope
+      ? [
+          "Jurisdiction",
+          "Fiscal Year",
+          "Spending ($B)",
+          "Revenue ($B)",
+          "Surplus/Deficit ($B)",
+          "Population",
+          "Per-Capita Spending ($)",
+          "Debt Interest ($B)",
+          "Debt Interest (% Revenue)",
+          "Net debt per person ($)",
+          "Primary Source",
+        ]
+      : [
+          "Municipality",
+          "Province",
+          "Fiscal Year",
+          "Spending ($B)",
+          "Revenue ($B)",
+          "Balance ($B)",
+          "Population",
+          "Per-Capita Spending ($)",
+          "Property Tax / Capita ($)",
+          "Employees",
+          "Primary Source",
+        ];
 
     const rows = sortedRows.map((j) =>
-      scope === "provincial"
+      !isMunicipalScope
         ? [
             j.name,
             j.financialYear,
@@ -398,7 +404,9 @@ export function CompareDashboard({
   };
 
   const handleCopyApiUrl = async () => {
-    const apiUrl = `${window.location.origin}/api/v1/jurisdictions?level=${scope}&latest=true`;
+    const apiUrl = isMunicipalScope
+      ? `${window.location.origin}/api/v1/jurisdictions?level=municipal&latest=true`
+      : `${window.location.origin}/api/v1/compare?ids=${activeList.map((j) => j.id).join(",")}`;
     try {
       await navigator.clipboard.writeText(apiUrl);
       setCopiedApi(true);
@@ -424,7 +432,7 @@ export function CompareDashboard({
       {/* Scope toggle & export actions */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div
-          className="flex gap-6"
+          className="flex flex-wrap gap-x-6 gap-y-2"
           role="tablist"
           aria-label={t`Jurisdiction level`}
         >
@@ -441,6 +449,20 @@ export function CompareDashboard({
             )}
           >
             <Trans>Provinces</Trans> ({provinces.length})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={scope === "territorial"}
+            onClick={() => handleScopeChange("territorial")}
+            className={cn(
+              "cursor-pointer border-b-2 py-1.5 text-xl transition-colors",
+              scope === "territorial"
+                ? "border-primary text-foreground"
+                : "border-transparent text-charcoal-700 hover:text-foreground",
+            )}
+          >
+            <Trans>Territories</Trans> ({territories.length})
           </button>
           <button
             type="button"
@@ -519,16 +541,6 @@ export function CompareDashboard({
                 </strong>
               </span>
             )}
-            {scope === "provincial" &&
-              federal &&
-              chartMetric !== "propertyTaxPerCapitaCad" && (
-                <span>
-                  <Trans>Federal</Trans> {federal.financialYear}{" "}
-                  <strong className="font-normal text-foreground">
-                    {formatMetricValue(chartMetric, federal[chartMetric])}
-                  </strong>
-                </span>
-              )}
           </div>
         </div>
 
@@ -621,7 +633,9 @@ export function CompareDashboard({
           pngPath={compareCardImagePath(rankState, lang, { download: true })}
           embedPath={compareEmbedPath(rankState, lang)}
           embedTitle={`${activeMetricLabel} | Canada Spends`}
-          embedHeight={scope === "municipal" ? 450 : 410}
+          embedHeight={
+            scope === "municipal" ? 560 : scope === "territorial" ? 260 : 440
+          }
           citationBody={rankCitationBody}
         />
       </div>
@@ -640,6 +654,8 @@ export function CompareDashboard({
                   >
                     {scope === "provincial" ? (
                       <Trans>Province</Trans>
+                    ) : scope === "territorial" ? (
+                      <Trans>Territory</Trans>
                     ) : (
                       <Trans>City</Trans>
                     )}
@@ -689,7 +705,7 @@ export function CompareDashboard({
                     <SortIcon col="perCapitaSpendingCad" />
                   </button>
                 </th>
-                {scope === "provincial" ? (
+                {!isMunicipalScope ? (
                   <>
                     <th className="py-3 px-3 font-normal text-right">
                       <button
@@ -773,7 +789,7 @@ export function CompareDashboard({
                   <td className="py-3 px-3 text-right font-mono tabular-nums">
                     {formatCad(j.perCapitaSpendingCad)}
                   </td>
-                  {scope === "provincial" ? (
+                  {!isMunicipalScope ? (
                     <>
                       <td className="py-3 px-3 text-right font-mono tabular-nums">
                         {formatPct(j.debtInterestShareOfRevenuePct)}
@@ -958,7 +974,7 @@ export function CompareDashboard({
                       : "—"}
                   </td>
                 </tr>
-                {scope === "provincial" ? (
+                {!isMunicipalScope ? (
                   <tr>
                     <td className="py-2.5 pr-3 font-sans text-base">
                       <Trans>Debt interest, % of revenue</Trans>
@@ -1058,11 +1074,18 @@ export function CompareDashboard({
             Debt interest is a share of revenue. Population comes from each
             report, or Statistics Canada 2024 estimates where a report has none.
           </Trans>
+        ) : scope === "territorial" ? (
+          <Trans>
+            Federal formula transfers fund 73% to 85% of territorial revenue,
+            and Arctic delivery lifts per-person spending. Debt interest is a
+            share of revenue.
+          </Trans>
         ) : (
           <Trans>
             City duties differ: Toronto funds transit and social housing.
-            Vancouver, Edmonton and Halifax include taxes they collect for other
-            authorities. Population comes from each report, or Statistics Canada
+            Vancouver, Edmonton and Halifax include taxes collected for other
+            authorities. Mississauga and Brampton exclude Region of Peel
+            services. Population comes from each report, or Statistics Canada
             2024 estimates where a report has none.
           </Trans>
         )}
