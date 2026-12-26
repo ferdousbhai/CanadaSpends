@@ -3,6 +3,7 @@ import { Trans } from "@lingui/react/macro";
 import { ArrowUpRight } from "lucide-react";
 import { initLingui } from "@/initLingui";
 import { detectMacroAnomalies } from "@/lib/anomalies/engine";
+import { translateDataLabel } from "@/lib/dataLabels";
 import { formatShare } from "@/lib/format";
 import { cleanSourceLabel } from "@/lib/home/budgetView";
 import { outlierSharePath } from "@/lib/share";
@@ -47,7 +48,7 @@ export default async function EmbedOutlierPage({
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-linen-100/15 pb-3">
           <div className="flex items-baseline gap-3">
             <span className="display text-xl text-white">
-              {lead.jurisdictionName}
+              {translateDataLabel(lead.jurisdictionName, lang)}
             </span>
             <span className="font-mono text-xs text-linen-100/65">
               {lead.financialYear}

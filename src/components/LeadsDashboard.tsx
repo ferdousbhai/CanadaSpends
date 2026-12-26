@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
-  ChevronUp,
   Copy,
   Download,
   ExternalLink as ExternalLinkIcon,
@@ -15,6 +14,14 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { ShareToolkit } from "@/components/ShareToolkit";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/dropdown-menu";
 import { buildWeeklyDigest, formatXPost } from "@/lib/anomalies/briefings";
 import {
   AnomalyCategory,
@@ -22,7 +29,7 @@ import {
   ContentLeadBrief,
   SpendingAnomaly,
 } from "@/lib/anomalies/types";
-import { JurisdictionLevel } from "@/lib/budgets/schema";
+import { type BudgetPeerGroup, isTerritorySlug } from "@/lib/budgets/schema";
 import { BASE_URL } from "@/lib/constants";
 import { formatShare } from "@/lib/format";
 import { cleanSourceLabel } from "@/lib/home/budgetView";
@@ -36,6 +43,8 @@ import {
 import { cn, localizedPath } from "@/lib/utils";
 import { Button } from "@/components/button";
 
+type LeadLevelFilter = "all" | BudgetPeerGroup;
+
 interface LeadsDashboardProps {
   initialLeads: SpendingAnomaly[];
   auditLeads: SpendingAnomaly[];
@@ -43,7 +52,7 @@ interface LeadsDashboardProps {
   generatedAt: string;
   lang: string;
   initialSelectedId?: string;
-  initialLevel?: "all" | JurisdictionLevel;
+  initialLevel?: LeadLevelFilter;
   initialSeverity?: "all" | AnomalySeverity;
   initialCategory?: "all" | AnomalyCategory;
 }
@@ -73,6 +82,22 @@ function isGranularCategory(category: AnomalyCategory): boolean {
   );
 }
 
+function isRevenueShareCategory(category: AnomalyCategory): boolean {
+  return category === "deficit_pressure" || category === "debt_service_burden";
+}
+
+function getLeadPeerGroup(
+  lead: Pick<SpendingAnomaly, "level" | "jurisdictionId">,
+): BudgetPeerGroup {
+  if (lead.level === "federal") return "federal";
+  if (lead.level === "municipal") return "municipal";
+  const parts = lead.jurisdictionId.toLowerCase().split("/");
+  if (parts[0] === "provincial" && parts[1] && isTerritorySlug(parts[1])) {
+    return "territorial";
+  }
+  return "provincial";
+}
+
 function escapeCsvCell(value: unknown): string {
   if (value === null || value === undefined) return "";
   const str = String(value);
@@ -85,43 +110,104 @@ function escapeCsvCell(value: unknown): string {
 function buildClientMarkdown(
   brief: ContentLeadBrief,
   categoryLabels: Record<AnomalyCategory, string>,
+  lang: string,
+  origin: string,
 ): string {
+  const isFr = lang === "fr";
+  const baseOrigin = origin.replace(/\/+$/, "") || BASE_URL;
+  const severityLabels: Record<AnomalySeverity, string> = isFr
+    ? { high: "ÉLEVÉ", medium: "MOYEN", low: "FAIBLE" }
+    : { high: "HIGH", medium: "MEDIUM", low: "LOW" };
+  const groupLabels: Record<BudgetPeerGroup, string> = isFr
+    ? {
+        federal: "fédéral",
+        provincial: "provincial",
+        territorial: "territorial",
+        municipal: "municipal",
+      }
+    : {
+        federal: "federal",
+        provincial: "provincial",
+        territorial: "territorial",
+        municipal: "municipal",
+      };
+
   const lines: string[] = [
-    "# Canada Spends: Spending Anomaly & Content Lead Brief",
+    isFr
+      ? "# Canada Spends : Écarts budgétaires et pistes d'analyse"
+      : "# Canada Spends: Spending Outliers Brief",
     "",
-    `Generated: ${brief.generatedAt} | Jurisdictions analyzed: ${brief.jurisdictionsAnalyzed} | Leads: ${brief.totalLeads} (${brief.macroLeadsCount} macro, ${brief.granularLeadsCount} granular)`,
+    isFr
+      ? `Généré le : ${brief.generatedAt} | Administrations analysées : ${brief.jurisdictionsAnalyzed} | Écarts : ${brief.totalLeads} (${brief.macroLeadsCount} budgétaires, ${brief.granularLeadsCount} contrats/subventions)`
+      : `Generated: ${brief.generatedAt} | Jurisdictions analyzed: ${brief.jurisdictionsAnalyzed} | Outliers: ${brief.totalLeads} (${brief.macroLeadsCount} macro, ${brief.granularLeadsCount} granular)`,
     "",
   ];
 
   brief.leads.forEach((lead, idx) => {
     const csUrl = lead.webPath.startsWith("http")
       ? lead.webPath
-      : `${BASE_URL}${lead.webPath}`;
+      : `${baseOrigin}${localizedPath(lead.webPath, lang)}`;
+    const peerGroup = getLeadPeerGroup(lead);
     const deltaStr =
-      lead.deltaPct !== undefined
-        ? ` (${lead.deltaPct > 0 ? "+" : ""}${lead.deltaPct.toFixed(1)}%)`
+      lead.deltaPct !== undefined && !isRevenueShareCategory(lead.category)
+        ? ` (${formatShare(lead.deltaPct, lang, { signed: true })})`
         : "";
+    const baselinePart = lead.baselineFormatted
+      ? isFr
+        ? ` c. ${lead.baselineFormatted}`
+        : ` vs ${lead.baselineFormatted}`
+      : "";
+    const fyLabel = isFr ? lead.financialYear : `FY ${lead.financialYear}`;
+
     lines.push(
-      `## ${idx + 1}. [${lead.severity.toUpperCase()}] ${lead.headline}`,
+      `## ${idx + 1}. [${severityLabels[lead.severity]}] ${lead.headline}`,
     );
     lines.push("");
     lines.push(
-      `- **Jurisdiction:** ${lead.jurisdictionName} (${lead.level}, FY ${lead.financialYear}) | **Category:** ${categoryLabels[lead.category] ?? lead.category} | **Score:** ${lead.score}`,
+      isFr
+        ? `- **Administration :** ${lead.jurisdictionName} (${groupLabels[peerGroup]}, ${fyLabel}) | **Catégorie :** ${categoryLabels[lead.category] ?? lead.category} | **Score :** ${lead.score}`
+        : `- **Jurisdiction:** ${lead.jurisdictionName} (${groupLabels[peerGroup]}, ${fyLabel}) | **Category:** ${categoryLabels[lead.category] ?? lead.category} | **Score:** ${lead.score}`,
     );
     lines.push(
-      `- **Metric:** ${lead.metricFormatted}${lead.baselineFormatted ? ` vs ${lead.baselineFormatted}` : ""}${deltaStr}`,
+      isFr
+        ? `- **Indicateur :** ${lead.metricFormatted}${baselinePart}${deltaStr}`
+        : `- **Metric:** ${lead.metricFormatted}${baselinePart}${deltaStr}`,
     );
-    lines.push(`- **Summary:** ${lead.summary}`);
-    lines.push(`- **Content angle:** ${lead.contentAngle}`);
-    lines.push(`- **Caveat:** ${lead.caveat}`);
+    lines.push(
+      isFr
+        ? `- **Résumé :** ${lead.summary}`
+        : `- **Summary:** ${lead.summary}`,
+    );
+    lines.push(
+      isFr
+        ? `- **Angle :** ${lead.contentAngle}`
+        : `- **Content angle:** ${lead.contentAngle}`,
+    );
+    lines.push(
+      isFr
+        ? `- **Précaution :** ${lead.caveat}`
+        : `- **Caveat:** ${lead.caveat}`,
+    );
     const cites = lead.citations.map((c) => {
-      const tag = c.recordId ? ` [Record #${c.recordId}]` : "";
-      return `[${c.label}](${c.url})${tag}`;
+      const tag = c.recordId
+        ? isFr
+          ? ` [Dossier n° ${c.recordId}]`
+          : ` [Record #${c.recordId}]`
+        : "";
+      return `[${cleanSourceLabel(c.label)}](${c.url})${tag}`;
     });
     if (!lead.citations.some((c) => c.url === csUrl)) {
-      cites.push(`[Canada Spends page](${csUrl})`);
+      cites.push(
+        isFr
+          ? `[Page Canada Spends](${csUrl})`
+          : `[Canada Spends page](${csUrl})`,
+      );
     }
-    lines.push(`- **Sources:** ${cites.join(" · ")}`);
+    lines.push(
+      isFr
+        ? `- **Sources :** ${cites.join(" · ")}`
+        : `- **Sources:** ${cites.join(" · ")}`,
+    );
     lines.push("");
   });
 
@@ -165,16 +251,15 @@ export function LeadsDashboard({
     granular_vendor_concentration: t`Federal vendor concentration`,
   };
 
-  const levelLabels: Record<"all" | JurisdictionLevel, string> = {
+  const levelLabels: Record<LeadLevelFilter, string> = {
     all: t`All`,
     federal: t`Federal`,
     provincial: t`Provincial`,
+    territorial: t`Territorial`,
     municipal: t`Municipal`,
   };
 
-  const [levelFilter, setLevelFilter] = useState<"all" | JurisdictionLevel>(
-    initialLevel,
-  );
+  const [levelFilter, setLevelFilter] = useState<LeadLevelFilter>(initialLevel);
   const [severityFilter, setSeverityFilter] = useState<"all" | AnomalySeverity>(
     initialSeverity,
   );
@@ -207,7 +292,6 @@ export function LeadsDashboard({
     "idle" | "loading" | "loaded" | "error"
   >("idle");
   const [granularNote, setGranularNote] = useState<string | null>(null);
-  const [showApiDrawer, setShowApiDrawer] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
   const allLeads = useMemo(() => {
@@ -232,10 +316,9 @@ export function LeadsDashboard({
     return ALL_CATEGORIES.filter((cat) => present.has(cat));
   }, [allLeads]);
 
-  const filteredLeads = useMemo(() => {
+  const levelAndCategoryLeads = useMemo(() => {
     return allLeads.filter((lead) => {
-      if (levelFilter !== "all" && lead.level !== levelFilter) return false;
-      if (severityFilter !== "all" && lead.severity !== severityFilter) {
+      if (levelFilter !== "all" && getLeadPeerGroup(lead) !== levelFilter) {
         return false;
       }
       if (categoryFilter !== "all" && lead.category !== categoryFilter) {
@@ -243,19 +326,24 @@ export function LeadsDashboard({
       }
       return true;
     });
-  }, [allLeads, levelFilter, severityFilter, categoryFilter]);
+  }, [allLeads, levelFilter, categoryFilter]);
 
   const severityCounts = useMemo(() => {
     let high = 0;
     let medium = 0;
     let low = 0;
-    for (const l of filteredLeads) {
+    for (const l of levelAndCategoryLeads) {
       if (l.severity === "high") high++;
       else if (l.severity === "medium") medium++;
       else low++;
     }
     return { high, medium, low };
-  }, [filteredLeads]);
+  }, [levelAndCategoryLeads]);
+
+  const filteredLeads = useMemo(() => {
+    if (severityFilter === "all") return levelAndCategoryLeads;
+    return levelAndCategoryLeads.filter((l) => l.severity === severityFilter);
+  }, [levelAndCategoryLeads, severityFilter]);
 
   const weeklyDigest = useMemo(
     () =>
@@ -320,7 +408,7 @@ export function LeadsDashboard({
   const handleDownloadMarkdown = () => {
     const brief = buildBriefForExport();
     triggerDownload(
-      buildClientMarkdown(brief, categoryLabels),
+      buildClientMarkdown(brief, categoryLabels, lang, origin),
       "canada-spends-leads.md",
       "text/markdown;charset=utf-8;",
     );
@@ -365,18 +453,18 @@ export function LeadsDashboard({
       l.id,
       l.severity,
       l.score,
-      l.level,
+      getLeadPeerGroup(l),
       l.jurisdictionName,
       l.financialYear,
       l.category,
       l.headline,
       l.metricFormatted,
       l.baselineFormatted ?? "",
-      l.deltaPct ?? "",
+      isRevenueShareCategory(l.category) ? "" : (l.deltaPct ?? ""),
       l.contentAngle,
       l.caveat,
       l.citations[0]?.url ?? "",
-      l.webPath,
+      l.webPath.startsWith("http") ? l.webPath : localizedPath(l.webPath, lang),
     ]);
     const csv = [
       cols.map(escapeCsvCell).join(","),
@@ -405,29 +493,6 @@ export function LeadsDashboard({
     setCategoryFilter("all");
   };
 
-  const apiSnippets = [
-    {
-      key: "anomalies",
-      title: t`Outliers`,
-      code: `curl -s "${origin}/api/v1/anomalies?includeGranular=true&limit=20"`,
-    },
-    {
-      key: "rss",
-      title: "RSS",
-      code: `${origin}/feeds/outliers.xml${lang === "fr" ? "?lang=fr" : ""}`,
-    },
-    {
-      key: "compare",
-      title: t`Budgets`,
-      code: `curl -s "${origin}/api/v1/jurisdictions?level=provincial&latest=true"`,
-    },
-    {
-      key: "mcp",
-      title: "MCP",
-      code: `${origin}/api/mcp`,
-    },
-  ];
-
   const outlineButton =
     "cursor-pointer border-border bg-transparent shadow-none hover:bg-linen-50";
   const filterButton = (active: boolean) =>
@@ -440,113 +505,106 @@ export function LeadsDashboard({
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            size="sm"
-            onClick={handleLoadGranular}
-            disabled={granularStatus === "loading"}
-            className="cursor-pointer"
-          >
-            {granularStatus === "idle" ? (
-              <Plus />
-            ) : (
-              <RefreshCw
-                className={cn(granularStatus === "loading" && "animate-spin")}
-              />
-            )}
-            {granularLeads.length > 0 ? (
-              <Trans>Refresh federal contracts</Trans>
-            ) : (
-              <Trans>Add federal contracts</Trans>
-            )}
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            aria-expanded={showApiDrawer}
-            onClick={() => setShowApiDrawer((prev) => !prev)}
-            className={outlineButton}
-          >
-            API
-            {showApiDrawer ? <ChevronUp /> : <ChevronDown />}
-          </Button>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Download className="size-4 text-charcoal-700" aria-hidden="true" />
-          {[
-            { label: "Markdown", onClick: handleDownloadMarkdown },
-            { label: "CSV", onClick: handleDownloadCsv },
-            { label: "JSON", onClick: handleDownloadJson },
-          ].map(({ label, onClick }) => (
-            <Button
-              key={label}
-              variant="outline"
-              size="sm"
-              aria-label={t`Download ${label}`}
-              onClick={onClick}
-              className={outlineButton}
-            >
-              {label}
-            </Button>
-          ))}
-        </div>
-      </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Button
+          size="sm"
+          onClick={handleLoadGranular}
+          disabled={granularStatus === "loading"}
+          className="cursor-pointer"
+        >
+          {granularStatus === "idle" ? (
+            <Plus />
+          ) : (
+            <RefreshCw
+              className={cn(granularStatus === "loading" && "animate-spin")}
+            />
+          )}
+          {granularLeads.length > 0 ? (
+            <Trans>Refresh federal contracts</Trans>
+          ) : (
+            <Trans>Add federal contracts</Trans>
+          )}
+        </Button>
 
-      <div
-        className="mt-3 flex flex-wrap items-center gap-2"
-        role="group"
-        aria-label={t`Weekly digest`}
-      >
-        <span className="text-[13px] font-medium text-charcoal-700">
-          <Trans>Weekly digest</Trans>
-        </span>
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={weeklyDigest.leads.length === 0}
-          onClick={() => handleCopySnippet("weekly-x", weeklyDigest.xThread)}
-          className={outlineButton}
-        >
-          {copiedKey === "weekly-x" ? (
-            <Check className="text-pine-700" aria-hidden="true" />
-          ) : (
-            <Copy aria-hidden="true" />
-          )}
-          {copiedKey === "weekly-x" ? (
-            <Trans>Copied</Trans>
-          ) : (
-            <Trans>Copy X thread</Trans>
-          )}
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={weeklyDigest.leads.length === 0}
-          onClick={() => handleCopySnippet("weekly-md", weeklyDigest.markdown)}
-          className={outlineButton}
-        >
-          {copiedKey === "weekly-md" ? (
-            <Check className="text-pine-700" aria-hidden="true" />
-          ) : (
-            <Copy aria-hidden="true" />
-          )}
-          {copiedKey === "weekly-md" ? (
-            <Trans>Copied</Trans>
-          ) : (
-            <Trans>Copy newsletter</Trans>
-          )}
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={weeklyDigest.leads.length === 0}
-          onClick={handleDownloadWeeklyDigest}
-          className={outlineButton}
-        >
-          <Download aria-hidden="true" />
-          <Trans>Download .md</Trans>
-        </Button>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="outline" size="sm" className={outlineButton}>
+              {copiedKey ? (
+                <>
+                  <Check className="text-pine-700" aria-hidden="true" />
+                  <Trans>Copied</Trans>
+                </>
+              ) : (
+                <>
+                  <Download aria-hidden="true" />
+                  <Trans>Export</Trans>
+                  <ChevronDown aria-hidden="true" />
+                </>
+              )}
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            align="end"
+            className="w-56 border-border bg-background text-foreground"
+          >
+            <DropdownMenuLabel className="text-xs font-normal text-charcoal-700">
+              <Trans>Data</Trans>
+            </DropdownMenuLabel>
+            <DropdownMenuItem
+              onSelect={handleDownloadMarkdown}
+              className="cursor-pointer"
+            >
+              <Download aria-hidden="true" />
+              <span>Markdown (.md)</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onSelect={handleDownloadCsv}
+              className="cursor-pointer"
+            >
+              <Download aria-hidden="true" />
+              <span>CSV (.csv)</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onSelect={handleDownloadJson}
+              className="cursor-pointer"
+            >
+              <Download aria-hidden="true" />
+              <span>JSON (.json)</span>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuLabel className="text-xs font-normal text-charcoal-700">
+              <Trans>Weekly digest</Trans>
+            </DropdownMenuLabel>
+            <DropdownMenuItem
+              disabled={weeklyDigest.leads.length === 0}
+              onSelect={() =>
+                void handleCopySnippet("weekly-x", weeklyDigest.xThread)
+              }
+              className="cursor-pointer"
+            >
+              <Copy aria-hidden="true" />
+              <Trans>Copy X thread</Trans>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              disabled={weeklyDigest.leads.length === 0}
+              onSelect={() =>
+                void handleCopySnippet("weekly-md", weeklyDigest.markdown)
+              }
+              className="cursor-pointer"
+            >
+              <Copy aria-hidden="true" />
+              <Trans>Copy newsletter</Trans>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              disabled={weeklyDigest.leads.length === 0}
+              onSelect={handleDownloadWeeklyDigest}
+              className="cursor-pointer"
+            >
+              <Download aria-hidden="true" />
+              <Trans>Download .md</Trans>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
       {granularNote && (
@@ -561,52 +619,31 @@ export function LeadsDashboard({
         </p>
       )}
 
-      {showApiDrawer && (
-        <div className="mt-6 grid gap-x-10 gap-y-5 lg:grid-cols-2">
-          {apiSnippets.map((item) => (
-            <div key={item.key} className="min-w-0">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="display text-lg">{item.title}</span>
-                <button
-                  type="button"
-                  onClick={() => handleCopySnippet(item.key, item.code)}
-                  className="inline-flex cursor-pointer items-center gap-1 text-[15px] text-primary hover:underline"
-                >
-                  {copiedKey === item.key ? (
-                    <Check className="size-3.5" />
-                  ) : (
-                    <Copy className="size-3.5" />
-                  )}
-                  {copiedKey === item.key ? (
-                    <Trans>Copied</Trans>
-                  ) : (
-                    <Trans>Copy</Trans>
-                  )}
-                </button>
-              </div>
-              <pre className="mt-1 bg-plate px-4 py-3 text-[13px] leading-5 break-all whitespace-pre-wrap text-linen-100">
-                {item.code}
-              </pre>
-            </div>
+      <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 border-b border-foreground pb-3">
+        <div
+          className="flex flex-wrap gap-x-5 gap-y-1"
+          role="group"
+          aria-label={t`Level`}
+        >
+          {(
+            [
+              "all",
+              "federal",
+              "provincial",
+              "territorial",
+              "municipal",
+            ] as const
+          ).map((lvl) => (
+            <button
+              key={lvl}
+              type="button"
+              aria-pressed={levelFilter === lvl}
+              onClick={() => setLevelFilter(lvl)}
+              className={filterButton(levelFilter === lvl)}
+            >
+              {levelLabels[lvl]}
+            </button>
           ))}
-        </div>
-      )}
-
-      <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-2 border-b border-foreground pb-3">
-        <div className="flex gap-5" role="group" aria-label={t`Level`}>
-          {(["all", "federal", "provincial", "municipal"] as const).map(
-            (lvl) => (
-              <button
-                key={lvl}
-                type="button"
-                aria-pressed={levelFilter === lvl}
-                onClick={() => setLevelFilter(lvl)}
-                className={filterButton(levelFilter === lvl)}
-              >
-                {levelLabels[lvl]}
-              </button>
-            ),
-          )}
         </div>
         <select
           aria-label={t`Severity`}
@@ -709,9 +746,7 @@ function LeadRow({
   isSelected: boolean;
 }) {
   const [copiedXPost, setCopiedXPost] = useState(false);
-  const isShare =
-    lead.category === "deficit_pressure" ||
-    lead.category === "debt_service_burden";
+  const isShare = isRevenueShareCategory(lead.category);
   const figure =
     lead.deltaPct === undefined
       ? lead.metricFormatted

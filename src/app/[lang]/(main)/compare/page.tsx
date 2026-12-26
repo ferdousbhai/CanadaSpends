@@ -36,15 +36,31 @@ export async function generateMetadata({
   const scoped = filterByCompareScope(latest, state.scope);
   const matchA = state.a ? scoped.find((j) => j.id === state.a) : undefined;
   const matchB = state.b ? scoped.find((j) => j.id === state.b) : undefined;
+  const defaultA =
+    state.scope === "municipal"
+      ? (scoped.find((j) => j.slug === "toronto") ?? scoped[0])
+      : scoped[0];
+  const defaultB =
+    state.scope === "municipal"
+      ? (scoped.find((j) => j.slug === "montreal") ?? scoped[1])
+      : scoped[1];
+  const pairA = matchA ?? (state.view === "head2head" ? defaultA : undefined);
+  const pairB =
+    matchB ??
+    (state.view === "head2head"
+      ? defaultB && defaultB.id !== pairA?.id
+        ? defaultB
+        : scoped.find((j) => j.id !== pairA?.id)
+      : undefined);
 
-  const isPair = Boolean(matchA && matchB && state.view !== "rank");
+  const isPair = Boolean(pairA && pairB && state.view !== "rank");
   const title = isPair
-    ? `${translateDataLabel(matchA!.name, lang)} ${lang === "fr" ? "c." : "vs"} ${translateDataLabel(matchB!.name, lang)} | Canada Spends`
+    ? `${translateDataLabel(pairA!.name, lang)} ${lang === "fr" ? "c." : "vs"} ${translateDataLabel(pairB!.name, lang)} | Canada Spends`
     : t`Compare budgets | Canada Spends`;
   const description = isPair
     ? lang === "fr"
-      ? `Budget par personne, dépenses totales et solde : ${translateDataLabel(matchA!.name, lang)} (${matchA!.financialYear}) et ${translateDataLabel(matchB!.name, lang)} (${matchB!.financialYear}).`
-      : `Per-person spending, total budget, and fiscal balance: ${matchA!.name} (${matchA!.financialYear}) vs ${matchB!.name} (${matchB!.financialYear}).`
+      ? `Budget par personne, dépenses totales et solde : ${translateDataLabel(pairA!.name, lang)} (${pairA!.financialYear}) et ${translateDataLabel(pairB!.name, lang)} (${pairB!.financialYear}).`
+      : `Per-person spending, total budget, and fiscal balance: ${pairA!.name} (${pairA!.financialYear}) vs ${pairB!.name} (${pairB!.financialYear}).`
     : t`Provincial, territorial, and city spending, revenue, balance, debt interest and property tax per person, side by side.`;
 
   const ogImageUrl = `${origin}${compareCardImagePath(state, lang)}`;

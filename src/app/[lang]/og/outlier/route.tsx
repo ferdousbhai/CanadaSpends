@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { detectMacroAnomalies } from "@/lib/anomalies/engine";
 import type { AnomalyCategory, SpendingAnomaly } from "@/lib/anomalies/types";
+import { translateDataLabel } from "@/lib/dataLabels";
 import { formatShare } from "@/lib/format";
 import { cleanSourceLabel } from "@/lib/home/budgetView";
 import { buildOgHeaders, loadOgAssets } from "@/lib/og/assets";
@@ -45,6 +46,18 @@ const CATEGORY_LABELS: Record<"en" | "fr", Record<AnomalyCategory, string>> = {
   },
 };
 
+function localizeSourceLabel(raw: string, lang: "en" | "fr"): string {
+  if (lang !== "fr") return raw;
+  return raw
+    .replace(/^Public Accounts of Canada\b/i, "Comptes publics du Canada")
+    .replace(/^Public Accounts\b/i, "Comptes publics")
+    .replace(/^Statistics Canada Table\b/i, "Tableau de Statistique Canada")
+    .replace(
+      /\(Audited Consolidated Financial Statements\)/gi,
+      "(états financiers consolidés vérifiés)",
+    );
+}
+
 function truncate(text: string, max: number): string {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
@@ -78,11 +91,16 @@ export async function GET(
 
   const figure = getHeroFigure(lead, lang);
   const categoryLabel = CATEGORY_LABELS[lang][lead.category] ?? lead.category;
+  const displayJurisdiction = translateDataLabel(lead.jurisdictionName, lang);
   const primarySource = lead.citations[0]
-    ? cleanSourceLabel(lead.citations[0].label)
-    : lang === "fr"
-      ? "Comptes publics officiels"
-      : "Official Public Accounts";
+    ? localizeSourceLabel(cleanSourceLabel(lead.citations[0].label), lang)
+    : lead.level === "municipal"
+      ? lang === "fr"
+        ? "États financiers vérifiés"
+        : "Audited financial statements"
+      : lang === "fr"
+        ? "Comptes publics officiels"
+        : "Official Public Accounts";
 
   const isLowerOutlier =
     (lead.category === "per_capita_peer_outlier" ||
@@ -139,7 +157,7 @@ export async function GET(
                 color: COLORS.ink,
               }}
             >
-              {lead.jurisdictionName}
+              {displayJurisdiction}
             </span>
             <span
               style={{
