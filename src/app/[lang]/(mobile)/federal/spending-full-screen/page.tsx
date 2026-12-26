@@ -140,7 +140,7 @@ export default function SankeyFull() {
               <JurisdictionSankey data={sankeyData} showDepartmentLinks />
             )}
           </NoSSR>
-          <div className="absolute bottom-3 left-6">
+          <div className="px-6 py-2.5 border-t border-linen-100/10">
             <a
               className="text-xs underline text-linen-100/75 hover:text-white"
               href={SOURCE_URLS[selectedYear]}

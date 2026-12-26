@@ -310,6 +310,9 @@
   }
 
   .column.narrow .label {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
     text-align: center;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -319,7 +322,6 @@
     padding: 2px 0;
     transform: rotate(180deg);
     writing-mode: vertical-rl;
-    direction: rtl;
     text-orientation: sideways;
   }
 
@@ -342,13 +344,6 @@
     );
     background-size: 10px 10px;
     font-weight: 500;
-  }
-
-  .column.narrow .label {
-    display: flex;
-    flex-direction: row;
-    flex-flow: row-reverse;
-    gap: 4px;
   }
 
   .column[data-level="0"] .group {
