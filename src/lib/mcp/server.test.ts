@@ -14,6 +14,7 @@ import {
 } from "@/app/api/v1/_shared";
 import { buildLlmsTxt, buildOpenApiSpec } from "@/app/api/v1/_spec";
 import { GET as getAnomaliesRoute } from "@/app/api/v1/anomalies/route";
+import { GET as getBriefingRoute } from "@/app/api/v1/briefing/route";
 import { GET as getCompareRoute } from "@/app/api/v1/compare/route";
 import { GET as getJurisdictionDetailRoute } from "@/app/api/v1/jurisdictions/[level]/[slug]/route";
 import {
@@ -22,6 +23,7 @@ import {
 } from "@/app/api/v1/jurisdictions/route";
 import { GET as getOpenApiRoute } from "@/app/api/v1/openapi.json/route";
 import { GET as getSearchRoute } from "@/app/api/v1/search/route";
+import { GET as getOutliersFeedRoute } from "@/app/feeds/outliers.xml/route";
 import { GET as getLlmsRoute } from "@/app/llms.txt/route";
 import { loadAllJurisdictions } from "@/lib/budgets/loader";
 import {
@@ -1008,5 +1010,193 @@ describe("REST API routes, OpenAPI, llms.txt & CSV helpers", () => {
       matrix: [],
     });
     expect(emptyCompareCsv).toContain("peer_avg_per_capita_spending_cad");
+  });
+
+  it("separates provincial (10) and territorial (3) tiers across compare, jurisdictions, anomalies, briefing, RSS, MCP, OpenAPI, and llms.txt", async () => {
+    // Compare provincial = 10 provinces with valid share links
+    const provCompareRes = await getCompareRoute(
+      makeNextRequest(
+        "https://canadaspends.com/api/v1/compare?level=provincial",
+      ),
+    );
+    expect(provCompareRes.status).toBe(200);
+    const provCompare = (await provCompareRes.json()) as {
+      count: number;
+      shareUrl?: string;
+      cardImageUrl?: string;
+      embedUrl?: string;
+      matrix: Array<{ slug: string; peerGroup: string }>;
+    };
+    expect(provCompare.count).toBe(10);
+    expect(provCompare.matrix.every((m) => m.peerGroup === "provincial")).toBe(
+      true,
+    );
+    expect(provCompare.shareUrl).toContain("/en/compare");
+    expect(provCompare.cardImageUrl).toContain("/en/og/compare");
+    expect(provCompare.embedUrl).toContain("/en/embed/compare");
+
+    // Compare territorial = 3 territories with scope=territorial share links
+    const terrCompareRes = await getCompareRoute(
+      makeNextRequest(
+        "https://canadaspends.com/api/v1/compare?level=territorial",
+      ),
+    );
+    expect(terrCompareRes.status).toBe(200);
+    const terrCompare = (await terrCompareRes.json()) as {
+      count: number;
+      shareUrl?: string;
+      cardImageUrl?: string;
+      embedUrl?: string;
+      matrix: Array<{ slug: string; peerGroup: string }>;
+    };
+    expect(terrCompare.count).toBe(3);
+    expect(terrCompare.matrix.every((m) => m.peerGroup === "territorial")).toBe(
+      true,
+    );
+    expect(terrCompare.shareUrl).toContain("scope=territorial");
+    expect(terrCompare.cardImageUrl).toContain("scope=territorial");
+    expect(terrCompare.embedUrl).toContain("scope=territorial");
+
+    // Jurisdictions list & detail support territorial and stay backwards-compatible on provincial/yukon
+    const terrListRes = await getJurisdictionsRoute(
+      makeNextRequest(
+        "https://canadaspends.com/api/v1/jurisdictions?level=territorial&latest=true",
+      ),
+    );
+    expect(terrListRes.status).toBe(200);
+    const terrList = (await terrListRes.json()) as { count: number };
+    expect(terrList.count).toBe(3);
+
+    const terrDetailRes = await getJurisdictionDetailRoute(
+      makeNextRequest(
+        "https://canadaspends.com/api/v1/jurisdictions/territorial/yukon",
+      ),
+      { params: Promise.resolve({ level: "territorial", slug: "yukon" }) },
+    );
+    expect(terrDetailRes.status).toBe(200);
+
+    const legacyDetailRes = await getJurisdictionDetailRoute(
+      makeNextRequest(
+        "https://canadaspends.com/api/v1/jurisdictions/provincial/yukon",
+      ),
+      { params: Promise.resolve({ level: "provincial", slug: "yukon" }) },
+    );
+    expect(legacyDetailRes.status).toBe(200);
+
+    // Anomalies, briefing, and RSS accept level=territorial; RSS atom:link rel="self" preserves query params
+    const terrAnomRes = await getAnomaliesRoute(
+      makeNextRequest(
+        "https://canadaspends.com/api/v1/anomalies?level=territorial&lang=fr",
+      ),
+    );
+    expect(terrAnomRes.status).toBe(200);
+    const terrAnom = (await terrAnomRes.json()) as {
+      feedUrl: string;
+      jurisdictionsAnalyzed: number;
+    };
+    expect(terrAnom.jurisdictionsAnalyzed).toBe(6);
+    expect(terrAnom.feedUrl).toContain("lang=fr");
+    expect(terrAnom.feedUrl).toContain("level=territorial");
+
+    const terrBriefRes = await getBriefingRoute(
+      makeNextRequest(
+        "https://canadaspends.com/api/v1/briefing?level=territorial&lang=en",
+      ),
+    );
+    expect(terrBriefRes.status).toBe(200);
+
+    const rssRes = await getOutliersFeedRoute(
+      makeNextRequest(
+        "https://canadaspends.com/feeds/outliers.xml?lang=fr&level=territorial&severity=high&limit=5",
+      ),
+    );
+    expect(rssRes.status).toBe(200);
+    const rssXml = await rssRes.text();
+    expect(rssXml).toContain(
+      'href="https://canadaspends.com/feeds/outliers.xml?lang=fr&amp;level=territorial&amp;severity=high&amp;limit=5" rel="self"',
+    );
+
+    // MCP audit_budget_data supports federal and territorial levels
+    const fedAudit = await handleMcpRequest({
+      jsonrpc: "2.0",
+      id: 90,
+      method: "tools/call",
+      params: {
+        name: "audit_budget_data",
+        arguments: { strict: true, level: "federal" },
+      },
+    });
+    const fedAuditData = (
+      fedAudit!.result as {
+        structuredContent: {
+          totalChecked: number;
+          reports: Array<{ id: string }>;
+        };
+      }
+    ).structuredContent;
+    expect(fedAuditData.totalChecked).toBeGreaterThanOrEqual(1);
+    expect(fedAuditData.reports.every((r) => r.id.startsWith("federal/"))).toBe(
+      true,
+    );
+
+    const terrAudit = await handleMcpRequest({
+      jsonrpc: "2.0",
+      id: 91,
+      method: "tools/call",
+      params: {
+        name: "audit_budget_data",
+        arguments: { strict: true, level: "territorial" },
+      },
+    });
+    const terrAuditData = (
+      terrAudit!.result as {
+        structuredContent: { totalChecked: number };
+      }
+    ).structuredContent;
+    expect(terrAuditData.totalChecked).toBe(6);
+
+    // OpenAPI & llms.txt document territorial tier and missing fields/params
+    const spec = buildOpenApiSpec("https://canadaspends.com") as {
+      paths: Record<
+        string,
+        {
+          get: {
+            parameters?: Array<{ name: string }>;
+            responses: Record<string, unknown>;
+          };
+        }
+      >;
+      components: {
+        schemas: Record<string, { properties?: Record<string, unknown> }>;
+      };
+    };
+    expect(spec.paths["/api/v1/compare"].get.responses).toHaveProperty("404");
+    expect(
+      spec.components.schemas.ComparisonResponse.properties,
+    ).toHaveProperty("shareUrl");
+    expect(
+      spec.components.schemas.ComparisonResponse.properties,
+    ).toHaveProperty("cardImageUrl");
+    expect(
+      spec.components.schemas.ComparisonResponse.properties,
+    ).toHaveProperty("embedUrl");
+    expect(
+      spec.paths["/api/v1/anomalies"].get.parameters?.map((p) => p.name),
+    ).toContain("lang");
+    expect(spec.paths["/api/v1/anomalies"].get.responses).toHaveProperty("502");
+    expect(spec.components.schemas.AnomaliesResponse.properties).toHaveProperty(
+      "feedUrl",
+    );
+    expect(
+      spec.paths["/feeds/outliers.xml"].get.parameters?.map((p) => p.name),
+    ).toEqual(expect.arrayContaining(["lang", "level", "severity", "limit"]));
+    expect(spec.paths["/feeds/outliers.xml"].get.responses).toHaveProperty(
+      "400",
+    );
+
+    const llms = buildLlmsTxt("https://canadaspends.com");
+    expect(llms).toContain("### Territorial");
+    expect(llms).toContain("scope=provincial|territorial|municipal");
+    expect(llms).toContain("level=territorial");
   });
 });

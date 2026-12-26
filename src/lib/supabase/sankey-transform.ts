@@ -93,13 +93,15 @@ function getActualValue(item: StatementLineItem, year: number): number {
     return 0;
   }
 
-  // Try the specific year first
+  // Honor the requested year explicitly even when its value is null so
+  // another year's value does not leak into this period.
   const actualKey = `actual_${year}`;
-  if (item.values[actualKey] !== null && item.values[actualKey] !== undefined) {
-    return item.values[actualKey] as number;
+  if (Object.prototype.hasOwnProperty.call(item.values, actualKey)) {
+    const val = item.values[actualKey];
+    return typeof val === "number" && Number.isFinite(val) ? val : 0;
   }
 
-  // Fallback to any actual value
+  // Fallback to any actual value only when the requested year key is absent
   for (const [key, value] of Object.entries(item.values)) {
     if (key.startsWith("actual_") && value !== null && value !== undefined) {
       return value as number;
@@ -115,10 +117,11 @@ function getActualValue(item: StatementLineItem, year: number): number {
  */
 export function statementOfOperationsToSankey(
   data: StatementOfOperations,
+  year?: number,
 ): SankeyData {
-  // Determine the fiscal year from the data
+  // Honor requested year when provided, otherwise pick the first actual period
   const fiscalYear =
-    data.fiscal_periods?.find((p) => !p.is_budget)?.year || 2024;
+    year ?? data.fiscal_periods?.find((p) => !p.is_budget)?.year ?? 2024;
 
   // Helper to check if an item is a deferred revenue entry (accounting adjustment)
   const isDeferredRevenue = (item: StatementLineItem) =>
@@ -270,24 +273,13 @@ export function statementOfOperationsToSankey(
     }))
     .filter(({ amount }) => amount > 0);
 
-  // Build hierarchical tree from items with parent_category relationships
+  // Build hierarchical tree from items with parent_category relationships.
+  // Negative net deferred revenue is already reflected in totalRevenue; do not
+  // push it into expenses (which would distort real audited expense lines).
   const rawSpendingChildren = buildHierarchicalTree(
     positiveExpenseItems,
     "spending",
   );
-
-  // Add net deferred revenue as an outflow if negative (deferring more than recognizing)
-  if (netDeferredRevenue < 0) {
-    rawSpendingChildren.push({
-      id: "spending_deferred_revenue",
-      displayName: "Deferred to Future Years",
-      name: "Deferred to Future Years",
-      amount: Math.abs(netDeferredRevenue),
-    });
-  }
-
-  // Re-sort after adding deferred revenue (largest first)
-  rawSpendingChildren.sort((a, b) => getNodeTotal(b) - getNodeTotal(a));
 
   // Calculate raw sum and scale factor to match stated total
   const rawSpendingSum = sumLeafAmounts(rawSpendingChildren);

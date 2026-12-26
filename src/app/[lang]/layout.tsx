@@ -2,7 +2,6 @@ import { allMessages } from "@/appRouterI18n";
 import { LinguiClientProvider } from "@/components/LinguiClientProvider";
 import { initLingui, PageLangParam } from "@/initLingui";
 import { resolveOriginFromHeaders } from "@/lib/siteUrl";
-import { generateHreflangAlternates } from "@/lib/utils";
 import { locales } from "@/locales";
 import { useLingui } from "@lingui/react/macro";
 import { headers } from "next/headers";
@@ -31,15 +30,6 @@ export async function generateMetadata(
   return {
     title,
     description,
-    alternates: {
-      ...generateHreflangAlternates(lang),
-      types: {
-        "application/rss+xml":
-          lang === "fr"
-            ? `${origin}/feeds/outliers.xml?lang=fr`
-            : `${origin}/feeds/outliers.xml`,
-      },
-    },
     openGraph: {
       title,
       description,
@@ -82,7 +72,7 @@ export async function generateMetadata(
     ],
     manifest: "/site.webmanifest",
     appleWebApp: {
-      title: "CanadaSpends",
+      title: "Canada Spends",
     },
   };
 }
@@ -93,10 +83,24 @@ export default async function RootLayout({
 }: PropsWithChildren<PageLangParam>) {
   const lang = (await params).lang;
   initLingui(lang);
+  const origin = resolveOriginFromHeaders(await headers());
+  const isFr = lang === "fr";
+  const rssHref = isFr
+    ? `${origin}/feeds/outliers.xml?lang=fr`
+    : `${origin}/feeds/outliers.xml`;
+  const rssTitle = isFr
+    ? "Canada Spends : Écarts budgétaires"
+    : "Canada Spends: Spending Outliers";
 
   return (
     <html lang={lang}>
       <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title={rssTitle}
+          href={rssHref}
+        />
         <link
           rel="preload"
           href="/soehne-kraftig.woff2"

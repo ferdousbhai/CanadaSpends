@@ -49,6 +49,6 @@ export async function getClaimsByFirstNation(bcid: string): Promise<Claim[]> {
     return [];
   }
 
-  const data = await response.json();
-  return data || [];
+  const data: unknown = await response.json();
+  return Array.isArray(data) ? (data as Claim[]) : [];
 }

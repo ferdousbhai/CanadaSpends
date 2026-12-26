@@ -1,6 +1,8 @@
 import { JurisdictionPageContent } from "@/components/JurisdictionPageContent";
 import { initLingui } from "@/initLingui";
+import { getJurisdictionByKey } from "@/lib/budgets/loader";
 import { translateDataLabel } from "@/lib/dataLabels";
+import { formatBudgetAmount } from "@/lib/format";
 import {
   getExpandedDepartments,
   getJurisdictionData,
@@ -11,12 +13,74 @@ import { locales } from "@/lib/constants";
 import { budgetCardImagePath } from "@/lib/share";
 import { resolveOriginFromHeaders } from "@/lib/siteUrl";
 import { generateHreflangAlternates } from "@/lib/utils";
-import { useLingui } from "@lingui/react/macro";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 export const dynamicParams = false;
+
+export async function buildMunicipalMetadata(
+  province: string,
+  municipality: string,
+  year: string,
+  lang: string,
+): Promise<Metadata> {
+  initLingui(lang);
+  const isFr = lang === "fr";
+  const jurisdictionSlug = `${province}/${municipality}`;
+  const normalized = getJurisdictionByKey("municipal", jurisdictionSlug, year);
+  let rawName = normalized?.name ?? municipality;
+  if (!normalized) {
+    try {
+      rawName = getJurisdictionData(jurisdictionSlug, year).jurisdiction.name;
+    } catch {
+      // Fallback to slug
+    }
+  }
+  const displayName = translateDataLabel(rawName, lang);
+  const financialYear = normalized?.financialYear ?? year;
+  const origin = resolveOriginFromHeaders(await headers());
+  const title = isFr
+    ? `Dépenses municipales : ${displayName} (${financialYear}) | Canada Spends`
+    : `${displayName} Municipal Spending (${financialYear}) | Canada Spends`;
+
+  let description: string;
+  if (normalized) {
+    const spending = formatBudgetAmount(normalized.spendingBillions, lang);
+    const revenue = formatBudgetAmount(normalized.revenueBillions, lang);
+    description = isFr
+      ? `Budget municipal de ${displayName} (${financialYear}) : ${spending} de dépenses, ${revenue} de revenus, ventilation par service et états financiers audités.`
+      : `${displayName} ${financialYear} city budget breakdown: ${spending} in spending, ${revenue} in revenue, service totals, and audited financial statements.`;
+  } else {
+    description = isFr
+      ? `Ventilation des dépenses municipales, des revenus et des taxes foncières pour ${displayName} (${financialYear}).`
+      : `Breakdown of municipal spending, revenue, and property tax figures for ${displayName} (${financialYear}).`;
+  }
+
+  const ogImage = `${origin}${budgetCardImagePath(`municipal/${province}/${municipality}/${year}`, lang)}`;
+
+  return {
+    title,
+    description,
+    alternates: generateHreflangAlternates(
+      lang,
+      `/municipal/${province}/${municipality}/${year}`,
+    ),
+    openGraph: {
+      title,
+      description,
+      siteName: "Canada Spends",
+      type: "website",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+    },
+  };
+}
 
 export async function generateMetadata({
   params,
@@ -29,39 +93,7 @@ export async function generateMetadata({
   }>;
 }): Promise<Metadata> {
   const { province, municipality, year, lang } = await params;
-  initLingui(lang);
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const { t } = useLingui();
-  let rawName = municipality;
-  try {
-    rawName = getJurisdictionData(`${province}/${municipality}`, year)
-      .jurisdiction.name;
-  } catch {
-    // Fallback to slug
-  }
-  const displayName = translateDataLabel(rawName, lang);
-  const origin = resolveOriginFromHeaders(await headers());
-  const title = t`${displayName} Government Spending | Canada Spends`;
-  const ogImage = `${origin}${budgetCardImagePath(`municipal/${province}/${municipality}/${year}`, lang)}`;
-
-  return {
-    title,
-    alternates: generateHreflangAlternates(
-      lang,
-      `/municipal/${province}/${municipality}/${year}`,
-    ),
-    openGraph: {
-      title,
-      siteName: "Canada Spends",
-      type: "website",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      images: [ogImage],
-    },
-  };
+  return buildMunicipalMetadata(province, municipality, year, lang);
 }
 
 export async function generateStaticParams() {

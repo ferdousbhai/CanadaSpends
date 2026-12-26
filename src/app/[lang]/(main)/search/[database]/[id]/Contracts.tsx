@@ -25,13 +25,17 @@ function InfoHoverCard({ info }: { info: string }) {
   );
 }
 
-const CADDollar = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "CAD",
-});
-
-const formatMoney = (value: number) => {
-  return CADDollar.format(value);
+const formatMoney = (
+  value: number | string | null | undefined,
+  lang = "en",
+) => {
+  if (value === null || value === undefined || value === "") return "—";
+  const num = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(num)) return String(value);
+  return new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", {
+    style: "currency",
+    currency: "CAD",
+  }).format(num);
 };
 
 const fieldMapping = {
@@ -755,13 +759,18 @@ const fieldMapping = {
 
 const BASE = "https://api.canadasbuilding.com/canada-spends";
 
-function jsonFetcher(url: string) {
-  return fetch(url, {
-    cache: "no-store",
-    signal: AbortSignal.timeout(4000),
-  })
-    .then((res) => (res.ok ? res.json() : null))
-    .catch(() => null);
+async function fetchContractRows(url: string): Promise<ContractInfo[] | null> {
+  try {
+    const res = await fetch(url, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return null;
+    const data: unknown = await res.json();
+    return Array.isArray(data) ? (data as ContractInfo[]) : null;
+  } catch {
+    return null;
+  }
 }
 
 type ContractInfo = {
@@ -823,8 +832,8 @@ export async function ContractsOver10k({
   initLingui(lang);
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = useLingui();
-  const url = `${BASE}/contracts-over-10k/${id}.json?_shape=array`;
-  const data = await jsonFetcher(url);
+  const url = `${BASE}/contracts-over-10k/${encodeURIComponent(id)}.json?_shape=array`;
+  const data = await fetchContractRows(url);
   if (!data || data.length === 0) {
     const fallback = await findFederalRecordByKey(database, id);
     if (!fallback) return notFound();
@@ -861,7 +870,7 @@ export async function ContractsOver10k({
       </DetailsPage>
     );
   }
-  const contract = data[0] as ContractInfo;
+  const contract = data[0];
   const isFr = lang === "fr";
   const description = isFr
     ? contract.description_fr || contract.description_en
@@ -892,10 +901,13 @@ export async function ContractsOver10k({
       <Detail label={"rowid"} value={contract.rowid} />
       {Object.entries(fieldMapping).map(
         ([key, { human_name, info, mapping }]) => {
-          // @ts-ignore
-          const mapper = mapping || ((v: any) => v);
-          // @ts-ignore
-          const value = mapper(contract[key as keyof ContractInfo]);
+          const rawValue = contract[key as keyof ContractInfo];
+          const value = mapping
+            ? (mapping as (v: unknown, locale: string) => unknown)(
+                rawValue,
+                lang,
+              )
+            : rawValue;
 
           return (
             <Detail key={key} label={human_name} value={value} info={info} />

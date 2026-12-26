@@ -1,16 +1,14 @@
 import { NextRequest } from "next/server";
-import {
-  getJurisdictionByKey,
-  loadAllJurisdictions,
-} from "@/lib/budgets/loader";
 import { resolveOriginFromRequest } from "@/lib/siteUrl";
 import {
   csvResponse,
   errorResponse,
   getAvailableYearsForJurisdiction,
+  getJurisdictionForApiLevel,
   getJurisdictionSankeyWithFederalFallback,
   jsonEnvelope,
   jurisdictionDetailToCsv,
+  loadJurisdictionsForFilter,
   normalizeSlugParam,
   optionsResponse,
   parseBooleanFlag,
@@ -51,14 +49,14 @@ export async function GET(
   const year = sp.get("year")?.trim() || null;
   const includeSankey = parseBooleanFlag(sp.get("includeSankey"), false);
 
-  const jurisdiction = getJurisdictionByKey(
+  const jurisdiction = getJurisdictionForApiLevel(
     levelParsed.value,
     normalizedSlug,
     year,
   );
 
   if (!jurisdiction) {
-    const availableAtLevel = loadAllJurisdictions({
+    const availableAtLevel = loadJurisdictionsForFilter({
       level: levelParsed.value,
       latestOnly: true,
     }).map((j) =>

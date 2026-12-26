@@ -1,6 +1,8 @@
 import { JurisdictionPageContent } from "@/components/JurisdictionPageContent";
 import { initLingui } from "@/initLingui";
+import { getJurisdictionByKey } from "@/lib/budgets/loader";
 import { translateDataLabel } from "@/lib/dataLabels";
+import { formatBudgetAmount } from "@/lib/format";
 import {
   getExpandedDepartments,
   getJurisdictionData,
@@ -12,38 +14,55 @@ import { provinceNames } from "@/lib/provinceNames";
 import { budgetCardImagePath } from "@/lib/share";
 import { resolveOriginFromHeaders } from "@/lib/siteUrl";
 import { generateHreflangAlternates } from "@/lib/utils";
-import { useLingui } from "@lingui/react/macro";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 export const dynamicParams = false;
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ province: string; year: string; lang: string }>;
-}): Promise<Metadata> {
-  const { province, year, lang } = await params;
+export async function buildProvincialMetadata(
+  province: string,
+  year: string,
+  lang: string,
+): Promise<Metadata> {
   initLingui(lang);
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const { t } = useLingui();
+  const isFr = lang === "fr";
+  const normalized = getJurisdictionByKey("provincial", province, year);
   const displayName = translateDataLabel(
-    provinceNames[province] ?? province,
+    normalized?.name ?? provinceNames[province] ?? province,
     lang,
   );
+  const financialYear = normalized?.financialYear ?? year;
   const origin = resolveOriginFromHeaders(await headers());
-  const title = t`${displayName} Government Spending | Canada Spends`;
+  const title = isFr
+    ? `Dépenses gouvernementales : ${displayName} (${financialYear}) | Canada Spends`
+    : `${displayName} Government Spending (${financialYear}) | Canada Spends`;
+
+  let description: string;
+  if (normalized) {
+    const spending = formatBudgetAmount(normalized.spendingBillions, lang);
+    const revenue = formatBudgetAmount(normalized.revenueBillions, lang);
+    description = isFr
+      ? `Budget de ${displayName} (${financialYear}) : ${spending} de dépenses, ${revenue} de revenus, ventilation par ministère et sources des comptes publics.`
+      : `${displayName} ${financialYear} budget breakdown: ${spending} in spending, ${revenue} in revenue, department totals, and primary Public Accounts sources.`;
+  } else {
+    description = isFr
+      ? `Ventilation des dépenses, des revenus et de la dette publique pour ${displayName} (${financialYear}) selon les comptes publics.`
+      : `Breakdown of government spending, revenue, and debt for ${displayName} (${financialYear}) from official Public Accounts.`;
+  }
+
   const ogImage = `${origin}${budgetCardImagePath(`provincial/${province}/${year}`, lang)}`;
 
   return {
     title,
+    description,
     alternates: generateHreflangAlternates(
       lang,
       `/provincial/${province}/${year}`,
     ),
     openGraph: {
       title,
+      description,
       siteName: "Canada Spends",
       type: "website",
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
@@ -51,9 +70,19 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title,
+      description,
       images: [ogImage],
     },
   };
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ province: string; year: string; lang: string }>;
+}): Promise<Metadata> {
+  const { province, year, lang } = await params;
+  return buildProvincialMetadata(province, year, lang);
 }
 
 export async function generateStaticParams() {
