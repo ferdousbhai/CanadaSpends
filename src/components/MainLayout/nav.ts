@@ -107,10 +107,7 @@ export function useNavigation({
         remuneration,
       ],
     },
-    about: {
-      label: t`About`,
-      links: [link(t`About Us`, "/about")],
-    },
+    about: link(t`About`, "/about"),
     language: {
       code: otherLocale,
       label: otherLocale === "fr" ? "Français" : "English",
