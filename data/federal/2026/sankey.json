@@ -1,0 +1,155 @@
+{
+  "total": 565.728,
+  "spending": 565.728,
+  "revenue": 526.412,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Finance and National Revenue",
+        "amount": 216.754
+      },
+      {
+        "name": "Employment and Workforce Development",
+        "amount": 138.721
+      },
+      {
+        "name": "National Defence",
+        "amount": 39.361
+      },
+      {
+        "name": "Indigenous Services",
+        "amount": 25.745
+      },
+      {
+        "name": "Health",
+        "amount": 15.629
+      },
+      {
+        "name": "Housing, Infrastructure and Communities",
+        "amount": 14.745
+      },
+      {
+        "name": "Public Safety",
+        "amount": 14.632
+      },
+      {
+        "name": "Innovation, Science and Industry",
+        "amount": 11.794
+      },
+      {
+        "name": "Crown-Indigenous Relations and Northern Affairs",
+        "amount": 9.484
+      },
+      {
+        "name": "Global Affairs",
+        "amount": 9.414
+      },
+      {
+        "name": "Public Services and Procurement",
+        "amount": 7.004
+      },
+      {
+        "name": "Energy and Natural Resources",
+        "amount": 6.408
+      },
+      {
+        "name": "Immigration, Refugees and Citizenship",
+        "amount": 6.122
+      },
+      {
+        "name": "Canadian Heritage",
+        "amount": 5.53
+      },
+      {
+        "name": "Treasury Board",
+        "amount": 5.52
+      },
+      {
+        "name": "Transport",
+        "amount": 5.261
+      },
+      {
+        "name": "Environment and Climate Change",
+        "amount": 4.507
+      },
+      {
+        "name": "Agriculture and Agri-Food",
+        "amount": 3.999
+      },
+      {
+        "name": "Fisheries and Oceans",
+        "amount": 3.573
+      },
+      {
+        "name": "Justice",
+        "amount": 2.957
+      },
+      {
+        "name": "Parliament",
+        "amount": 0.982
+      },
+      {
+        "name": "Democratic Institutions",
+        "amount": 0.812
+      },
+      {
+        "name": "Veterans Affairs",
+        "amount": 0.499
+      },
+      {
+        "name": "Privy Council",
+        "amount": 0.402
+      },
+      {
+        "name": "Women, Gender Equality and Youth",
+        "amount": 0.394
+      },
+      {
+        "name": "Office of the Governor General's Secretary",
+        "amount": 0.026
+      },
+      {
+        "name": "Net actuarial losses",
+        "amount": 13.64
+      },
+      {
+        "name": "Provision for valuation and other items",
+        "amount": 1.813
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Individual Income Taxes",
+        "amount": 247.735
+      },
+      {
+        "name": "Corporate Income Taxes",
+        "amount": 104.241
+      },
+      {
+        "name": "Other Non-tax Revenue",
+        "amount": 52.26
+      },
+      {
+        "name": "Goods and Services Tax (GST)",
+        "amount": 51.81
+      },
+      {
+        "name": "Employment Insurance Premiums",
+        "amount": 32.524
+      },
+      {
+        "name": "Other Taxes, Excise & Customs Duties",
+        "amount": 23.345
+      },
+      {
+        "name": "Non-resident Income Taxes",
+        "amount": 14.497
+      }
+    ]
+  }
+}

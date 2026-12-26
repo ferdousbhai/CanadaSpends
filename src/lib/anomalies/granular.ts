@@ -1,3 +1,4 @@
+import { getFederalBudgetSnapshot } from "@/lib/budgets/loader";
 import { BASE_URL } from "@/lib/constants";
 import { formatCompactCurrency } from "@/components/search/insights";
 import { decodeHtmlEntities } from "@/lib/htmlEntities";
@@ -14,7 +15,7 @@ import {
 } from "./types";
 import { sortAnomalies } from "./engine";
 
-const DEFAULT_RECENT_FISCAL_YEARS = ["2024-2025", "2023-2024"];
+const DEFAULT_RECENT_FISCAL_YEARS = ["2025-2026", "2024-2025", "2023-2024"];
 
 const STATUTORY_INTERGOV_RECIPIENT =
   /^(PROVINCE OF|GOVERNMENT OF|TERRITORY OF|NUNAVUT TERRITORY|NORTHWEST TERRITORIES|YUKON TERRITORY|NAMES WITHHELD|EMPLOYMENT INSURANCE OPERATING ACCOUNT)/i;
@@ -177,7 +178,7 @@ export function analyzeGranularRecords(
         severity,
         score,
         level: "federal",
-        jurisdictionId: "federal/canada/2025",
+        jurisdictionId: getFederalBudgetSnapshot().id,
         jurisdictionName: isFr
           ? "Gouvernement du Canada"
           : "Government of Canada",
@@ -305,7 +306,7 @@ export function analyzeGranularRecords(
         severity,
         score,
         level: "federal",
-        jurisdictionId: "federal/canada/2025",
+        jurisdictionId: getFederalBudgetSnapshot().id,
         jurisdictionName: isFr
           ? "Gouvernement du Canada"
           : "Government of Canada",
@@ -391,7 +392,7 @@ export function analyzeGranularRecords(
         severity,
         score,
         level: "federal",
-        jurisdictionId: "federal/canada/2025",
+        jurisdictionId: getFederalBudgetSnapshot().id,
         jurisdictionName: isFr
           ? "Gouvernement du Canada"
           : "Government of Canada",

@@ -168,7 +168,7 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
               name: "year",
               in: "query",
               description:
-                "Optional fiscal year key (e.g. `2025`, `2024`) or label (e.g. `2024-25`). Defaults to latest available.",
+                "Optional fiscal year key (e.g. `2026`, `2025`, `2024`) or label (e.g. `2025-26`). Defaults to latest available.",
               schema: { type: "string" },
             },
             {
@@ -339,7 +339,7 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
               name: "fiscal_year",
               in: "query",
               description:
-                "Federal fiscal year (e.g. `2023-2024` or `2023-24`).",
+                "Federal fiscal year (e.g. `2024-2025` or `2025-26`).",
               schema: { type: "string" },
             },
             {
@@ -1124,6 +1124,7 @@ export function buildLlmsTxt(baseUrl = BASE_URL): string {
   const latest = loadAllJurisdictions({ latestOnly: true });
 
   const federal = all.filter((j) => j.level === "federal");
+  const latestFederalId = federal[0]?.id ?? "federal/canada/2026";
   const uniqueProvinces = latest.filter((j) => j.level === "provincial");
   const uniqueMunicipalities = latest.filter((j) => j.level === "municipal");
 
@@ -1145,7 +1146,7 @@ export function buildLlmsTxt(baseUrl = BASE_URL): string {
   const lines: string[] = [
     "# Canada Spends",
     "",
-    `> Public Canadian government spending data across Public Accounts (${all.length} normalized budget snapshots: ${federal.length} federal, ${uniqueProvinces.length} provinces, ${uniqueMunicipalities.length} cities) plus a searchable database of 2.5M+ federal grant and contract records. Built for journalists, researchers, and AI agents with primary government source citations and CSV/JSON exports.`,
+    `> Public Canadian government spending data across Public Accounts (${all.length} normalized budget snapshots: ${federal.length} federal, ${uniqueProvinces.length} provinces/territories, ${uniqueMunicipalities.length} cities) plus a searchable database of 2.5M+ federal grant and contract records. Built for journalists, researchers, and AI agents with primary government source citations and CSV/JSON exports.`,
     "",
     "All macro budget figures are reported in billions of Canadian dollars (`*Billions`) unless explicitly suffixed `Cad` (whole CAD dollars per capita) or `Pct` (percentages). Granular federal contract/grant search records are reported in whole CAD dollars.",
     "",
@@ -1162,10 +1163,10 @@ export function buildLlmsTxt(baseUrl = BASE_URL): string {
     "",
     "## Embeddable Charts & Social Cards",
     "",
-    `- [Budget PNG Card](${cleanBase}/en/og/budget?id=federal/canada/2025): Dynamic 1200x630 revenue-to-spending river card for any jurisdiction ID (\`/fr/og/budget\` for French; add \`&download=1\` to download).`,
+    `- [Budget PNG Card](${cleanBase}/en/og/budget?id=${latestFederalId}): Dynamic 1200x630 revenue-to-spending river card for any jurisdiction ID (\`/fr/og/budget\` for French; add \`&download=1\` to download).`,
     `- [Outlier PNG Card](${cleanBase}/en/og/outlier): Dynamic 1200x630 publication card for any outlier ID (\`?id=...\`).`,
     `- [Comparison PNG Card](${cleanBase}/en/og/compare?scope=provincial&metric=perCapitaSpendingCad): Ranked bar or head-to-head comparison card (\`?a=...&b=...&view=head2head\`).`,
-    `- [Interactive Embeds](${cleanBase}/en/embed/budget?id=federal/canada/2025): Frameless \`iframe\` charts at \`/{lang}/embed/budget\`, \`/{lang}/embed/compare\`, and \`/{lang}/embed/outlier\` with \`frame-ancestors *\`.`,
+    `- [Interactive Embeds](${cleanBase}/en/embed/budget?id=${latestFederalId}): Frameless \`iframe\` charts at \`/{lang}/embed/budget\`, \`/{lang}/embed/compare\`, and \`/{lang}/embed/outlier\` with \`frame-ancestors *\`.`,
     "",
     "## Model Context Protocol (MCP)",
     "",

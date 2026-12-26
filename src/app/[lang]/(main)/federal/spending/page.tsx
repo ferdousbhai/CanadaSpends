@@ -152,10 +152,13 @@ export function SpendingPageContent({
   const { t, i18n } = useLingui();
   const label = useDataLabels();
   const activeLang = locale ?? i18n.locale;
-  const [selectedYear, setSelectedYear] = useState<"2025" | "2024">("2025");
+  const [selectedYear, setSelectedYear] = useState<"2026" | "2025" | "2024">(
+    "2026",
+  );
 
-  const sankey2025 = useMemo<SankeyData | null>(() => {
-    const raw = getRawJurisdictionSankey("federal", "canada", "2025");
+  const selectedSankey = useMemo<SankeyData | null>(() => {
+    if (selectedYear === "2024") return null;
+    const raw = getRawJurisdictionSankey("federal", "canada", selectedYear);
     if (!raw) return null;
     return {
       total: raw.total,
@@ -172,22 +175,27 @@ export function SpendingPageContent({
         "revenue",
       ),
     };
-  }, [label, t]);
+  }, [label, selectedYear, t]);
 
-  const budgetId =
-    selectedYear === "2025" ? "federal/canada/2025" : "federal/canada/2024";
+  const budgetId = `federal/canada/${selectedYear}`;
   const sourceUrl =
-    selectedYear === "2025"
-      ? "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2025/vol1/s1/aef-fsda-eng.html"
-      : "https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2024.html";
+    selectedYear === "2026"
+      ? "https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2026.html"
+      : selectedYear === "2025"
+        ? "https://www.tpsgc-pwgsc.gc.ca/recgen/cpc-pac/2026/vol1/s2/efc-cfs-eng.html"
+        : "https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2024.html";
   const federalCitationBody =
-    selectedYear === "2025"
+    selectedYear === "2026"
       ? activeLang === "fr"
-        ? `Gouvernement du Canada (2024-25) : 547,30 G$ de dépenses, 510,95 G$ de revenus, déficit de 36,35 G$.\nSource: Comptes publics du Canada 2025: ${sourceUrl}`
-        : `Government of Canada (FY 2024-25): $547.30B spent, $510.95B revenue, $36.35B deficit.\nSource: Public Accounts of Canada 2025: ${sourceUrl}`
-      : activeLang === "fr"
-        ? `Gouvernement du Canada (2023-24) : 521,43 G$ de dépenses, déficit de 61,88 G$.\nSource: Comptes publics du Canada 2024: ${sourceUrl}`
-        : `Government of Canada (FY 2023-24): $521.43B spent, $61.88B deficit.\nSource: Public Accounts of Canada 2024: ${sourceUrl}`;
+        ? `Gouvernement du Canada (2025-26) : 565,73 G$ de dépenses, 526,41 G$ de revenus, déficit de 39,32 G$.\nSource: Comptes publics du Canada 2026: ${sourceUrl}`
+        : `Government of Canada (FY 2025-26): $565.73B spent, $526.41B revenue, $39.32B deficit.\nSource: Public Accounts of Canada 2026: ${sourceUrl}`
+      : selectedYear === "2025"
+        ? activeLang === "fr"
+          ? `Gouvernement du Canada (2024-25) : 547,30 G$ de dépenses, 510,95 G$ de revenus, déficit de 36,35 G$.\nSource: Comptes publics du Canada 2026 (comparatif 2025): ${sourceUrl}`
+          : `Government of Canada (FY 2024-25): $547.30B spent, $510.95B revenue, $36.35B deficit.\nSource: Public Accounts of Canada 2026 (2025 comparative): ${sourceUrl}`
+        : activeLang === "fr"
+          ? `Gouvernement du Canada (2023-24) : 521,43 G$ de dépenses, déficit de 61,88 G$.\nSource: Comptes publics du Canada 2024: ${sourceUrl}`
+          : `Government of Canada (FY 2023-24): $521.43B spent, $61.88B deficit.\nSource: Public Accounts of Canada 2024: ${sourceUrl}`;
 
   return (
     <Page>
@@ -204,6 +212,7 @@ export function SpendingPageContent({
             >
               {(
                 [
+                  { year: "2026", label: "2025-26" },
                   { year: "2025", label: "2024-25" },
                   { year: "2024", label: "2023-24" },
                 ] as const
@@ -240,7 +249,9 @@ export function SpendingPageContent({
         </Section>
         <Section>
           <H2>
-            {selectedYear === "2025" ? (
+            {selectedYear === "2026" ? (
+              <Trans>FY 2025-26 Government Revenue and Spending</Trans>
+            ) : selectedYear === "2025" ? (
               <Trans>FY 2024-25 Government Revenue and Spending</Trans>
             ) : (
               <Trans>FY 2023-24 Government Revenue and Spending</Trans>
@@ -250,8 +261,8 @@ export function SpendingPageContent({
       </PageContent>
       <div className="sankey-chart-container relative overflow-hidden sm:(mr-0 ml-0) md:(min-h-[776px] min-w-[1280px] w-screen -ml-[50vw] -mr-[50vw] left-1/2 right-1/2)">
         <NoSSR>
-          {selectedYear === "2025" && sankey2025 ? (
-            <JurisdictionSankey data={sankey2025} />
+          {selectedSankey ? (
+            <JurisdictionSankey data={selectedSankey} />
           ) : (
             <Sankey />
           )}

@@ -18,9 +18,15 @@ export const FR_DATA_LABELS: Record<string, string> = {
   // Federal inflows & outflows
   "Agriculture and Agri-Food": "Agriculture et Agroalimentaire",
   "Canadian Heritage": "Patrimoine canadien",
+  "Crown-Indigenous Relations and Northern Affairs":
+    "Relations Couronne-Autochtones et Affaires du Nord",
   "Democratic Institutions": "Institutions démocratiques",
   "Employment and Social Development": "Emploi et Développement social",
+  "Employment and Workforce Development":
+    "Emploi et Développement de la main-d'œuvre",
   "Energy and Natural Resources": "Énergie et Ressources naturelles",
+  "Finance and National Revenue": "Finances et Revenu national",
+  "Fisheries and Oceans": "Pêches et Océans",
   "Fisheries, Oceans and the Canadian Coast Guard":
     "Pêches, Océans et Garde côtière canadienne",
   "Global Affairs": "Affaires mondiales",
@@ -29,12 +35,15 @@ export const FR_DATA_LABELS: Record<string, string> = {
     "Logement, Infrastructures et Collectivités",
   "Immigration, Refugees and Citizenship":
     "Immigration, Réfugiés et Citoyenneté",
+  "Indigenous Services": "Services aux Autochtones",
   "Indigenous Services and Crown-Indigenous Relations":
     "Services aux Autochtones et Relations Couronne-Autochtones",
   "Innovation, Science and Industry": "Innovation, Sciences et Industrie",
   "National Defence": "Défense nationale",
   "National Revenue": "Revenu national",
   "Net actuarial losses": "Pertes actuarielles nettes",
+  "Office of the Governor General's Secretary":
+    "Bureau du secrétaire du gouverneur général",
   Parliament: "Parlement",
   "Parks Canada": "Parcs Canada",
   "Pollution Pricing Proceeds": "Produits de la tarification de la pollution",

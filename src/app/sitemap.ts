@@ -31,11 +31,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     addUrl(`/${lang}`, "daily");
     addUrl(`/${lang}/federal/spending`);
     addUrl(`/${lang}/federal/budget`);
+    addUrl(`/${lang}/compare`, "weekly");
+    addUrl(`/${lang}/leads`, "weekly");
+    addUrl(`/${lang}/first-nations`, "monthly");
+    addUrl(`/${lang}/first-nations/remuneration`, "monthly");
     addUrl(`/${lang}/tax-visualizer`);
     addUrl(`/${lang}/tax/simulator`);
     addUrl(`/${lang}/search`);
     addUrl(`/${lang}/about`);
     addUrl(`/${lang}/contact`);
+    addUrl(`/${lang}/whistleblowers`);
     addUrl(`/${lang}/articles`);
 
     // Articles

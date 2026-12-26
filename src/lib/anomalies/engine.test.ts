@@ -222,7 +222,7 @@ describe("detectMacroAnomalies (live repo datasets)", () => {
     expect(
       federalSurges.some(
         (a) =>
-          a.jurisdictionId === "federal/canada/2025" &&
+          a.jurisdictionId === "federal/canada/2026" &&
           a.headline.includes("Treasury Board"),
       ),
     ).toBe(true);

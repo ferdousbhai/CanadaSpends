@@ -2,56 +2,46 @@
 
 _A Build Canada Project_
 
-Canada Spends is making Canada the most transparent country in the world so that our governments can be the most accountable country in the world.
+Canada Spends organizes audited Public Accounts across Canada's federal, provincial, territorial, and city governments alongside 2.5M+ federal contract and grant disclosures so anyone can look up, compare, and cite public spending in minutes.
 
-Canadian governments create and publish so much data but it's often published in ways that are so difficult to understand, process and correlate with other datasets. We're building tools so that you can understand the data in minutes, not hours.
+Live Cloudflare Workers build: **https://canadaspends.ferdousbhai.com**
 
-Canada Spends is building core civic infrastructure to make this easy. We organize public data in ways that you can understand in minutes, not hours.
+## Coverage
 
-## Understanding How Governments work.
+- **28 active budgets (53 audited snapshots, $1.26T+ tracked):**
+  - **Federal:** Government of Canada (`2025-26`, `2024-25`, `2023-24` Public Accounts)
+  - **Provinces & Territories (13/13 with multi-year YoY):** ON, QC, BC, AB, MB, SK, NS, NB, NL, PE, YT, NT, NU
+  - **Cities (14 major cities, 10 with multi-year YoY):** Toronto, Montreal, Calgary, Ottawa, Edmonton, Vancouver, Hamilton, Quebec City, Winnipeg, Halifax, Mississauga, Surrey, Brampton, Gatineau
+- **Searchable disclosures:** 2.5M+ federal grants, contributions, and proactive disclosure contracts (`/search`) plus First Nations financial transparency records (`/first-nations`).
+- **Content & distribution tools:**
+  - Spending outliers radar (`/en/leads`, `/fr/leads`) and side-by-side comparison (`/compare`)
+  - Bilingual weekly X thread and Substack Markdown exporter (`pnpm brief:weekly` and `GET /api/v1/briefing`)
+  - Dynamic 1200x630 PNG social cards (`/en/og/*`), frameless embeds (`/en/embed/*`), and RSS (`/feeds/outliers.xml`)
+  - Open Data REST API (`/api/v1/*`), OpenAPI 3.1 spec (`/api/v1/openapi.json`), `/llms.txt`, and Streamable HTTP MCP server (`/api/mcp`)
 
-We have found that the easiest way to understand what government priorities are is to take a bottom up approach and look at where public funds is actually being spent. There is so much noise in our media environment that it's easy to get a skewed view of what governments are actually doing. It's also easy for politicians to stay silent on spending that is not in the media spotlight given the scale of government operations.
+## Stack
 
-We bring this transparency in two ways:
-
-1. We parse, aggregate and visualize audited financial statements that governments publish so that everyone can
-   understand how their government spends their money and how it changes over time.
-2. We aggregate and normalize government spending databases to make the data fast to search and accessible.
+Built with **Vite 8**, **React 19**, **Tailwind CSS 4**, **Lingui** (complete EN/FR parity), and **vinext** deployed directly to **Cloudflare Workers** (`@cloudflare/vite-plugin` + `@vinext/cloudflare`). Static budget JSONs, MDX articles, and OG assets are bundled at build time via `scripts/generate-statics.ts`.
 
 ## Getting Started
 
-Canada Spends is a NextJS app. To run it, run:
-
-```
+```bash
 pnpm install
-pnpm run dev
+pnpm generate-statics
+pnpm dev
 ```
 
-## Linting
-
-This project uses ESLint with Next.js configuration. Run linting with:
+## Commands
 
 ```bash
-pnpm lint          # Check for linting issues
-pnpm lint:fix      # Auto-fix auto-fixable issues
+pnpm build                              # Bundle static datasets + Vite production build
+pnpm run deploy                         # Build and deploy to Cloudflare Workers
+pnpm test                               # Run Vitest suite
+pnpm lint                               # oxlint (--deny-warnings)
+pnpm lint:prose                         # slop-detector (--max-warnings=0)
+pnpm format                             # Prettier formatting
+pnpm extract                            # Extract Lingui EN/FR .po catalogs
+pnpm audit:budgets --strict --fail-on-warn  # Reconcile all 53 budget snapshots
+pnpm brief:weekly --format newsletter   # Generate weekly newsletter Markdown (or --format x|json)
+pnpm mcp                                # Run local stdio MCP server
 ```
-
-The linting configuration enforces TypeScript best practices, React rules, and Next.js optimizations while keeping most issues as warnings (temporarily) to avoid blocking development.
-
-## Prettier
-
-This project uses [Prettier](https://prettier.io/) for code formatting. To format your code manually, run:
-
-```bash
-pnpm format
-```
-
-## Git Hooks
-
-This project automatically runs linting checks and formatting before each commit using `simple-git-hooks`. This is enabled automatically when you run `pnpm install`. If you need to enable it manually:
-
-```bash
-npx simple-git-hooks
-```
-
-If linting fails, the commit will be blocked.

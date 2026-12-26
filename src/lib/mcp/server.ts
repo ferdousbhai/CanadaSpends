@@ -152,7 +152,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
         year: {
           type: "string",
           description:
-            "Optional fiscal year key (e.g. '2025', '2024') or label (e.g. '2024-25'). Defaults to latest.",
+            "Optional fiscal year key (e.g. '2026', '2025', '2024') or label (e.g. '2025-26'). Defaults to latest.",
         },
         includeDepartments: {
           type: "boolean",
@@ -240,7 +240,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
         },
         fiscalYear: {
           type: "string",
-          description: "Federal fiscal year (e.g. '2023-2024' or '2023-24').",
+          description: "Federal fiscal year (e.g. '2024-2025' or '2025-26').",
         },
         minAmount: {
           type: "number",

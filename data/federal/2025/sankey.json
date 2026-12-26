@@ -6,36 +6,36 @@
     "name": "Spending",
     "children": [
       {
-        "name": "Finance",
-        "amount": 147.112
+        "name": "Finance and National Revenue",
+        "amount": 216.483
       },
       {
-        "name": "Employment and Social Development",
-        "amount": 130.264
-      },
-      {
-        "name": "National Revenue",
-        "amount": 69.371
-      },
-      {
-        "name": "Indigenous Services and Crown-Indigenous Relations",
-        "amount": 39.349
+        "name": "Employment and Workforce Development",
+        "amount": 130.324
       },
       {
         "name": "National Defence",
-        "amount": 36.026
+        "amount": 37.605
+      },
+      {
+        "name": "Indigenous Services",
+        "amount": 26.737
       },
       {
         "name": "Public Safety",
-        "amount": 18.452
+        "amount": 18.787
       },
       {
         "name": "Housing, Infrastructure and Communities",
-        "amount": 14.088
+        "amount": 14.182
       },
       {
         "name": "Health",
         "amount": 14.055
+      },
+      {
+        "name": "Crown-Indigenous Relations and Northern Affairs",
+        "amount": 12.612
       },
       {
         "name": "Treasury Board",
@@ -43,11 +43,11 @@
       },
       {
         "name": "Innovation, Science and Industry",
-        "amount": 10.402676
+        "amount": 11.03
       },
       {
         "name": "Global Affairs",
-        "amount": 9.452
+        "amount": 9.444
       },
       {
         "name": "Immigration, Refugees and Citizenship",
@@ -58,10 +58,6 @@
         "amount": 7.029
       },
       {
-        "name": "Canadian Heritage",
-        "amount": 6.863434
-      },
-      {
         "name": "Energy and Natural Resources",
         "amount": 6.694
       },
@@ -70,51 +66,47 @@
         "amount": 6.006
       },
       {
+        "name": "Canadian Heritage",
+        "amount": 5.711
+      },
+      {
+        "name": "Environment and Climate Change",
+        "amount": 4.414
+      },
+      {
         "name": "Agriculture and Agri-Food",
         "amount": 3.953
       },
       {
-        "name": "Fisheries, Oceans and the Canadian Coast Guard",
-        "amount": 3.699
-      },
-      {
         "name": "Justice",
-        "amount": 2.782
+        "amount": 3.113
       },
       {
-        "name": "Environment and Climate Change",
-        "amount": 2.171027
-      },
-      {
-        "name": "Regional Economic Development Agencies",
-        "amount": 1.473324
+        "name": "Fisheries and Oceans",
+        "amount": 2.12
       },
       {
         "name": "Parliament",
         "amount": 0.954
       },
       {
-        "name": "Parks Canada",
-        "amount": 0.930973
-      },
-      {
         "name": "Veterans Affairs",
         "amount": 0.546
       },
       {
-        "name": "Women, Gender Equality and Youth",
-        "amount": 0.522566
+        "name": "Privy Council",
+        "amount": 0.422
       },
       {
-        "name": "Privy Council",
-        "amount": 0.414
+        "name": "Women, Gender Equality and Youth",
+        "amount": 0.363
       },
       {
         "name": "Democratic Institutions",
-        "amount": 0.304
+        "amount": 0.33
       },
       {
-        "name": "Governor General",
+        "name": "Office of the Governor General's Secretary",
         "amount": 0.029
       },
       {

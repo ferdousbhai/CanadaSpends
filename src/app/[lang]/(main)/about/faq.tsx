@@ -13,7 +13,7 @@ export default function FAQ() {
   const faqs = [
     {
       question: t`What is your methodology?`,
-      answer: t`Canada Spends primarily relies on Public Accounts data from the Office of the Receiver General within Public Services and Procurement Canada. Data for the previous fiscal year is typically released in December of that year, though the release month can vary. For example, complete FY 2024 data covering the period April 1, 2023 - March 31, 2024 was released in December 2024. Public Accounts documents provide the final, consolidated view of total federal government spending for each fiscal year.`,
+      answer: t`Canada Spends relies on audited Public Accounts from the Receiver General for Canada and official financial statements from provinces, territories, and cities. Federal Public Accounts for the prior fiscal year are typically tabled in the fall (for example, FY 2025-26 covering April 1, 2025 to March 31, 2026 was released in November 2026). Every snapshot is checked with an automated reconciliation audit before publishing.`,
     },
     {
       question: t`What data sources were used?`,

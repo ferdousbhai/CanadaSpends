@@ -314,7 +314,7 @@ msgstr "40% federal rate over $500k"
 msgid "50 per page"
 msgstr "50 per page"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:308
+#: src/app/[lang]/(main)/federal/spending/page.tsx:319
 msgid "80% of employees are in permanent roles"
 msgstr "80% of employees are in permanent roles"
 
@@ -485,7 +485,7 @@ msgstr "Adjust for inflation (2025 dollars)"
 msgid "Adjust sliders to see how department spending reductions affect the overall Fall 2025 Budget. The Minister of Finance has asked departments to reduce spending by 7.5% in 2026-27, 10% in 2027-28, and 15% in 2028-29."
 msgstr "Adjust sliders to see how department spending reductions affect the overall Fall 2025 Budget. The Minister of Finance has asked departments to reduce spending by 7.5% in 2026-27, 10% in 2027-28, and 15% in 2028-29."
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:319
+#: src/app/[lang]/(main)/federal/spending/page.tsx:330
 msgid "Age"
 msgstr "Age"
 
@@ -539,7 +539,7 @@ msgstr "All expenses incurred during the fiscal year including program delivery,
 msgid "All government budget data is sourced from official databases, but due to the complexity of these systems, occasional errors may occur despite our best efforts. This page is also based on government memos and leaks, so it is not an official release of the Fall 2025 Budget. We aim to make this information more accessible and accurate, and we welcome feedback. If you notice any issues, please let us know <0>here</0>. We appreciate it and will work to address them promptly."
 msgstr "All government budget data is sourced from official databases, but due to the complexity of these systems, occasional errors may occur despite our best efforts. This page is also based on government memos and leaks, so it is not an official release of the Fall 2025 Budget. We aim to make this information more accessible and accurate, and we welcome feedback. If you notice any issues, please let us know <0>here</0>. We appreciate it and will work to address them promptly."
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:393
+#: src/app/[lang]/(main)/federal/spending/page.tsx:404
 #: src/components/JurisdictionPageContent.tsx:586
 msgid "All government spending data is sourced from official databases, but due to the complexity of these systems, occasional errors may occur despite our best efforts. We aim to make this information more accessible and accurate, and we welcome feedback. If you notice any issues, please let us know <0>here</0>. We appreciate it and will work to address them promptly."
 msgstr "All government spending data is sourced from official databases, but due to the complexity of these systems, occasional errors may occur despite our best efforts. We aim to make this information more accessible and accurate, and we welcome feedback. If you notice any issues, please let us know <0>here</0>. We appreciate it and will work to address them promptly."
@@ -617,7 +617,7 @@ msgstr "Annual interest payments on outstanding debt. This represents the cost o
 msgid "Annual municipal spending per {displayName} resident"
 msgstr "Annual municipal spending per {displayName} resident"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:298
+#: src/app/[lang]/(main)/federal/spending/page.tsx:309
 msgid "Annual payroll"
 msgstr "Annual payroll"
 
@@ -691,7 +691,7 @@ msgstr "As of fiscal year end {fiscalYear}"
 msgid "Assets, liabilities, and net financial position as of the end of fiscal year {fiscalYear}."
 msgstr "Assets, liabilities, and net financial position as of the end of fiscal year {fiscalYear}."
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:290
+#: src/app/[lang]/(main)/federal/spending/page.tsx:301
 msgid "Average annual compensation"
 msgstr "Average annual compensation"
 
@@ -874,13 +874,13 @@ msgstr "Canada Spends is looking to expose fraud, corruption and negligence insi
 msgid "Canada Spends is part of a movement that cares about government effectiveness and we are willing and able to speak up against corruption, fraud, self-dealing and negligence when others will not. When you submit a report, members of our core team will evaluate your submission, validate the authenticity of your documents and either publish the documents in whole or in part as part of a greater investigation."
 msgstr "Canada Spends is part of a movement that cares about government effectiveness and we are willing and able to speak up against corruption, fraud, self-dealing and negligence when others will not. When you submit a report, members of our core team will evaluate your submission, validate the authenticity of your documents and either publish the documents in whole or in part as part of a greater investigation."
 
-#: src/app/[lang]/(main)/about/faq.tsx:16
-msgid "Canada Spends primarily relies on Public Accounts data from the Office of the Receiver General within Public Services and Procurement Canada. Data for the previous fiscal year is typically released in December of that year, though the release month can vary. For example, complete FY 2024 data covering the period April 1, 2023 - March 31, 2024 was released in December 2024. Public Accounts documents provide the final, consolidated view of total federal government spending for each fiscal year."
-msgstr "Canada Spends primarily relies on Public Accounts data from the Office of the Receiver General within Public Services and Procurement Canada. Data for the previous fiscal year is typically released in December of that year, though the release month can vary. For example, complete FY 2024 data covering the period April 1, 2023 - March 31, 2024 was released in December 2024. Public Accounts documents provide the final, consolidated view of total federal government spending for each fiscal year."
-
 #: src/app/[lang]/(main)/whistleblowers/page.tsx:47
 msgid "Canada Spends provides a secure way for sources to submit tips and documents anonymously. Your identity is protected, and all communications are encrypted."
 msgstr "Canada Spends provides a secure way for sources to submit tips and documents anonymously. Your identity is protected, and all communications are encrypted."
+
+#: src/app/[lang]/(main)/about/faq.tsx:16
+msgid "Canada Spends relies on audited Public Accounts from the Receiver General for Canada and official financial statements from provinces, territories, and cities. Federal Public Accounts for the prior fiscal year are typically tabled in the fall (for example, FY 2025-26 covering April 1, 2025 to March 31, 2026 was released in November 2026). Every snapshot is checked with an automated reconciliation audit before publishing."
+msgstr "Canada Spends relies on audited Public Accounts from the Receiver General for Canada and official financial statements from provinces, territories, and cities. Federal Public Accounts for the prior fiscal year are typically tabled in the fall (for example, FY 2025-26 covering April 1, 2025 to March 31, 2026 was released in November 2026). Every snapshot is checked with an automated reconciliation audit before publishing."
 
 #: src/app/[lang]/(main)/about/page.tsx:19
 msgid "Canada Spends turns public accounts, audited city statements and federal contract disclosures into budgets you can search and compare."
@@ -1086,7 +1086,7 @@ msgstr "Compared with its current law for {SCENARIO_YEAR}"
 msgid "Compensation"
 msgstr "Compensation"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:288
+#: src/app/[lang]/(main)/federal/spending/page.tsx:299
 msgid "Compensation per Employee"
 msgstr "Compensation per Employee"
 
@@ -1398,7 +1398,7 @@ msgstr "Department, one-year change"
 msgid "Departments"
 msgstr "Departments"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:344
+#: src/app/[lang]/(main)/federal/spending/page.tsx:355
 msgid "Departments + Agencies"
 msgstr "Departments + Agencies"
 
@@ -1711,7 +1711,7 @@ msgstr "Expenses"
 msgid "Explore Canada's federal budget with interactive visualizations and detailed analysis of government revenue and expenditures."
 msgstr "Explore Canada's federal budget with interactive visualizations and detailed analysis of government revenue and expenditures."
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:365
+#: src/app/[lang]/(main)/federal/spending/page.tsx:376
 msgid "Explore federal employee salary distribution by year and demographic group"
 msgstr "Explore federal employee salary distribution by year and demographic group"
 
@@ -1835,8 +1835,8 @@ msgstr "Federal departments often include multiple agencies and service delivery
 msgid "Federal Fall 2025 Government Budget"
 msgstr "Federal Fall 2025 Government Budget"
 
-#: src/app/[lang]/(main)/federal/spending/layout.tsx:18
-#: src/app/[lang]/(main)/federal/spending/page.tsx:236
+#: src/app/[lang]/(main)/federal/spending/layout.tsx:19
+#: src/app/[lang]/(main)/federal/spending/page.tsx:245
 msgid "Federal Government Spending | Canada Spends"
 msgstr "Federal Government Spending | Canada Spends"
 
@@ -1859,11 +1859,11 @@ msgstr "Federal government spending isolated to FY 2024"
 msgid "Federal income tax"
 msgstr "Federal income tax"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:346
+#: src/app/[lang]/(main)/federal/spending/page.tsx:357
 msgid "Federal organizations"
 msgstr "Federal organizations"
 
-#: src/app/[lang]/(main)/federal/spending/layout.tsx:19
+#: src/app/[lang]/(main)/federal/spending/layout.tsx:20
 msgid "Federal revenue and spending by department and program."
 msgstr "Federal revenue and spending by department and program."
 
@@ -2061,7 +2061,7 @@ msgstr "First Nations Remuneration Overview | Canada Spends"
 msgid "Fiscal arrangements"
 msgstr "Fiscal arrangements"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:202
+#: src/app/[lang]/(main)/federal/spending/page.tsx:210
 msgid "Fiscal year"
 msgstr "Fiscal year"
 
@@ -2142,13 +2142,17 @@ msgstr "Future Force Design"
 msgid "FY"
 msgstr "FY"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:246
+#: src/app/[lang]/(main)/federal/spending/page.tsx:257
 msgid "FY 2023-24 Government Revenue and Spending"
 msgstr "FY 2023-24 Government Revenue and Spending"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:244
+#: src/app/[lang]/(main)/federal/spending/page.tsx:255
 msgid "FY 2024-25 Government Revenue and Spending"
 msgstr "FY 2024-25 Government Revenue and Spending"
+
+#: src/app/[lang]/(main)/federal/spending/page.tsx:253
+msgid "FY 2025-26 Government Revenue and Spending"
+msgstr "FY 2025-26 Government Revenue and Spending"
 
 #: src/app/[lang]/(main)/federal/spending/global-affairs-canada/page.tsx:103
 msgid "GAC accounted for 3.7% of all federal spending in FY 2024."
@@ -2219,7 +2223,7 @@ msgstr "Gottfriedson Band Class Settlement"
 msgid "Government"
 msgstr "Government"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:384
+#: src/app/[lang]/(main)/federal/spending/page.tsx:395
 msgid "Government Departments explained"
 msgstr "Government Departments explained"
 
@@ -2239,7 +2243,7 @@ msgstr "Government of Canada"
 msgid "Government organizations"
 msgstr "Government organizations"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:198
+#: src/app/[lang]/(main)/federal/spending/page.tsx:206
 msgid "Government Spending"
 msgstr "Government Spending"
 
@@ -2251,7 +2255,7 @@ msgstr "Government spending is based on 2023-2024 fiscal spending. Attempts have
 msgid "Government spending is published in separate reports and databases that are hard to read and harder to compare. We put it in one place."
 msgstr "Government spending is published in separate reports and databases that are hard to read and harder to compare. We put it in one place."
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:276
+#: src/app/[lang]/(main)/federal/spending/page.tsx:287
 msgid "Government Workforce"
 msgstr "Government Workforce"
 
@@ -2275,7 +2279,7 @@ msgstr "Group"
 msgid "Head to head"
 msgstr "Head to head"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:280
+#: src/app/[lang]/(main)/federal/spending/page.tsx:291
 msgid "Headcount"
 msgstr "Headcount"
 
@@ -3566,7 +3570,7 @@ msgstr "Payroll Contributions"
 msgid "Payroll Taxes"
 msgstr "Payroll Taxes"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:352
+#: src/app/[lang]/(main)/federal/spending/page.tsx:363
 msgid "PBO"
 msgstr "PBO"
 
@@ -4099,7 +4103,7 @@ msgid "Return on Investments"
 msgstr "Return on Investments"
 
 #: src/app/[lang]/(main)/federal/budget/page.tsx:209
-#: src/app/[lang]/(main)/federal/spending/page.tsx:170
+#: src/app/[lang]/(main)/federal/spending/page.tsx:173
 #: src/components/CompareDashboard.tsx:668
 #: src/components/embed/EmbedBudgetCard.tsx:53
 #: src/components/home/SpendingInstrument.tsx:85
@@ -4128,7 +4132,7 @@ msgstr "Safety"
 msgid "Salaries, honoraria, travel, and other expenses paid to elected officials and senior employees during fiscal year {fiscalYear}."
 msgstr "Salaries, honoraria, travel, and other expenses paid to elected officials and senior employees during fiscal year {fiscalYear}."
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:362
+#: src/app/[lang]/(main)/federal/spending/page.tsx:373
 msgid "Salary Distribution"
 msgstr "Salary Distribution"
 
@@ -4397,18 +4401,18 @@ msgstr "Source"
 msgid "Source PDF"
 msgstr "Source PDF"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:375
+#: src/app/[lang]/(main)/federal/spending/page.tsx:386
 msgid "Source:"
 msgstr "Source:"
 
 #: src/app/[lang]/(main)/federal/budget/page.tsx:296
-#: src/app/[lang]/(main)/federal/spending/page.tsx:390
+#: src/app/[lang]/(main)/federal/spending/page.tsx:401
 #: src/components/first-nations/FirstNationsPageContent.tsx:473
 #: src/components/JurisdictionPageContent.tsx:583
 msgid "Sources"
 msgstr "Sources"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:350
+#: src/app/[lang]/(main)/federal/spending/page.tsx:361
 #: src/components/JurisdictionPageContent.tsx:517
 #: src/components/JurisdictionPageContent.tsx:532
 msgid "Sources:"
@@ -4422,7 +4426,7 @@ msgstr "Space"
 msgid "Speculation does not meet the level of a strong tip."
 msgstr "Speculation does not meet the level of a strong tip."
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:165
+#: src/app/[lang]/(main)/federal/spending/page.tsx:168
 #: src/components/CompareDashboard.tsx:658
 #: src/components/home/BudgetAtlas.tsx:44
 #: src/components/MainLayout/nav.ts:55
@@ -4634,7 +4638,7 @@ msgstr "Territorial Formula Financing"
 msgid "Territories"
 msgstr "Territories"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:322
+#: src/app/[lang]/(main)/federal/spending/page.tsx:333
 msgid "The average employee is 43.3 years old"
 msgstr "The average employee is 43.3 years old"
 
@@ -4930,7 +4934,7 @@ msgstr "Total Federal Tax"
 msgid "Total Financial Assets"
 msgstr "Total Financial Assets"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:282
+#: src/app/[lang]/(main)/federal/spending/page.tsx:293
 msgid "Total full-time equivalents"
 msgstr "Total full-time equivalents"
 
@@ -5016,7 +5020,7 @@ msgstr "Total Tax"
 msgid "Total Taxable Income"
 msgstr "Total Taxable Income"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:296
+#: src/app/[lang]/(main)/federal/spending/page.tsx:307
 msgid "Total Wages"
 msgstr "Total Wages"
 
@@ -5109,8 +5113,8 @@ msgstr "Transportation + Communication"
 msgid "Transportation and Communication"
 msgstr "Transportation and Communication"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:356
-#: src/app/[lang]/(main)/federal/spending/page.tsx:377
+#: src/app/[lang]/(main)/federal/spending/page.tsx:367
+#: src/app/[lang]/(main)/federal/spending/page.tsx:388
 #: src/components/Sankey/index.tsx:346
 msgid "Treasury Board"
 msgstr "Treasury Board"
@@ -5134,7 +5138,7 @@ msgstr "Try the Tax Simulator →"
 msgid "Type"
 msgstr "Type"
 
-#: src/app/[lang]/(main)/federal/spending/page.tsx:305
+#: src/app/[lang]/(main)/federal/spending/page.tsx:316
 msgid "Type of Tenure"
 msgstr "Type of Tenure"
 
@@ -5220,7 +5224,7 @@ msgid "View source data"
 msgstr "View source data"
 
 #: src/app/[lang]/(main)/federal/budget/page.tsx:271
-#: src/app/[lang]/(main)/federal/spending/page.tsx:269
+#: src/app/[lang]/(main)/federal/spending/page.tsx:280
 #: src/components/JurisdictionPageContent.tsx:476
 msgid "View this chart in full screen"
 msgstr "View this chart in full screen"
