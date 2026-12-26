@@ -45,6 +45,7 @@ export type SankeyChartD3Props = {
   difference?: number;
   differenceLabel?: string;
   amountScalingFactor?: number;
+  locale?: string;
   onMouseOver?: (node: any) => void;
   onMouseOut?: (node: any) => void;
 };
@@ -73,6 +74,7 @@ export class SankeyChartD3 {
         difference: 0,
         differenceLabel: "Deficit",
         amountScalingFactor: 1e9,
+        locale: "en",
         onMouseOver: () => {},
         onMouseOut: () => {},
       },
@@ -101,10 +103,12 @@ export class SankeyChartD3 {
       this.transformData();
       this.draw();
       this.drawLinks();
+      this.updateColumnOverflow();
 
       // Handle resize
       const resizeObserver = new ResizeObserver(() => {
         this.drawLinks();
+        this.updateColumnOverflow();
         if (this.highlightedNode) {
           this.highlightNode(this.highlightedNode);
         }
@@ -177,7 +181,8 @@ export class SankeyChartD3 {
       .attr("class", "column")
       .attr("data-level", (d) => d.index)
       .classed("narrow", (d) => d.index === 0)
-      .on("scroll", () => {
+      .on("scroll", (event) => {
+        this.syncColumnOverflow(event.currentTarget as HTMLElement);
         this.drawLinks();
         if (this.highlightedNode) {
           this.highlightNode(this.highlightedNode);
@@ -720,7 +725,28 @@ export class SankeyChartD3 {
     return node;
   }
 
+  syncColumnOverflow(el: HTMLElement | null) {
+    if (!el) return;
+    const hasBottomOverflow =
+      el.scrollHeight > el.clientHeight + 4 &&
+      el.scrollTop + el.clientHeight < el.scrollHeight - 4;
+    el.classList.toggle("has-overflow-bottom", hasBottomOverflow);
+    el.classList.toggle("is-scrollable", el.scrollHeight > el.clientHeight + 4);
+  }
+
+  updateColumnOverflow() {
+    if (!this.sankeyDiv) return;
+    const sync = (el: HTMLElement) => this.syncColumnOverflow(el);
+    this.sankeyDiv.selectAll(".column").each(function () {
+      sync(this as HTMLElement);
+    });
+  }
+
   getNumber(amount: number) {
-    return formatNumber(amount, this.params.amountScalingFactor);
+    return formatNumber(
+      amount,
+      this.params.amountScalingFactor,
+      this.params.locale,
+    );
   }
 }

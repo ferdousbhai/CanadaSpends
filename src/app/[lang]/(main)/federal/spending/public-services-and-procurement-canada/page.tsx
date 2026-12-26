@@ -31,7 +31,10 @@ export async function generateMetadata(
   return {
     title: t`Public Services and Procurement Canada | Canada Spends`,
     description: t`A look at how Public Services and Procurement Canada spends its budget`,
-    alternates: generateHreflangAlternates(lang),
+    alternates: generateHreflangAlternates(
+      lang,
+      "/federal/spending/public-services-and-procurement-canada",
+    ),
   };
 }
 
@@ -91,7 +94,7 @@ export default async function Department(props: PageLangParam) {
           <P>
             <Trans>
               PSPC accounted for 1.6% of all federal spending in FY 2024. 10
-              government departments accounted for 73.2% of federal spending in
+              government departments accounted for 81.0% of federal spending in
               FY 2024
             </Trans>
           </P>
@@ -165,35 +168,6 @@ export default async function Department(props: PageLangParam) {
           <ChartContainer>
             <FederalSpendingByEntity />
           </ChartContainer>
-        </Section>
-
-        <Section>
-          <H2>
-            <Trans>
-              Who Leads Public Services and Procurement Canada (PSPC)?
-            </Trans>
-          </H2>
-          <P>
-            <Trans>
-              Public Services and Procurement Canada (PSPC) is led by the
-              Minister of Government Transformation, Public Services and
-              Procurement, who is appointed by the Governor General on the
-              advice of the Prime Minister and formally sworn into office at
-              Rideau Hall. Upon appointment, the Minister takes the Oath of
-              Office and the Oath of Allegiance, becoming a member of the King's
-              Privy Council for Canada.
-            </Trans>
-          </P>
-          <P>
-            <Trans>
-              The Minister of Public Services and Procurement is one of the
-              cabinet members who serve at the Prime Minister's discretion.
-              Their tenure typically ends when they resign, are replaced, or
-              when a new Prime Minister appoints a new cabinet. Outgoing
-              ministers continue in their roles until their successors are sworn
-              in.
-            </Trans>
-          </P>
         </Section>
 
         <Section>

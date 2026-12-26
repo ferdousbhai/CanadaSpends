@@ -3,7 +3,6 @@ import {
   ExternalLink,
   H1,
   H2,
-  InternalLink,
   P,
   Page,
   PageContent,
@@ -13,7 +12,14 @@ import { JurisdictionSankey } from "@/components/Sankey/JurisdictionSankey";
 import { ShareToolkit } from "@/components/ShareToolkit";
 import { Tooltip } from "@/components/Tooltip";
 import { Jurisdiction, Department } from "@/lib/jurisdictions";
-import { SankeyData } from "@/components/Sankey/SankeyChartD3";
+import type {
+  SankeyData,
+  SankeyNode as D3SankeyNode,
+} from "@/components/Sankey/SankeyChartD3";
+import {
+  isTerritorySlug,
+  STATCAN_POPULATION_FALLBACK,
+} from "@/lib/budgets/schema";
 import { translateDataLabel } from "@/lib/dataLabels";
 import { formatBudgetAmount, formatCount, formatPerPerson } from "@/lib/format";
 import {
@@ -49,6 +55,28 @@ type SankeyNode = {
   children?: SankeyNode[];
 };
 
+function localizeSankeyNode(node: D3SankeyNode, lang: string): D3SankeyNode {
+  const rawName = (node.displayName || node.name || "").trim();
+  let translated = rawName;
+  if (lang === "fr" && rawName) {
+    if (rawName === "Revenue") translated = "Revenus";
+    else if (rawName === "Spending") translated = "Dépenses";
+    else translated = translateDataLabel(rawName, lang);
+  }
+  return {
+    ...node,
+    displayName: translated,
+    ...(node.name ? { name: translated } : {}),
+    ...(node.children
+      ? {
+          children: node.children.map((child) =>
+            localizeSankeyNode(child, lang),
+          ),
+        }
+      : {}),
+  };
+}
+
 interface JurisdictionPageContentProps {
   jurisdiction: Jurisdiction;
   sankey: SankeyData;
@@ -70,6 +98,7 @@ export function JurisdictionPageContent({
   availableYears,
   currentYear,
 }: JurisdictionPageContentProps) {
+  const isFr = lang === "fr";
   const ministriesArray = (jurisdiction as { ministries?: unknown[] })
     .ministries;
   const ministriesCount = Array.isArray(ministriesArray)
@@ -80,20 +109,18 @@ export function JurisdictionPageContent({
   const formatBillions = (value: number) =>
     formatBudgetAmount(value, lang).replace(".00B", "B");
 
-  // Financial position figures (when available on audited statements)
-  const hasDebtData =
-    typeof jurisdiction.netDebt === "number" &&
-    typeof jurisdiction.totalDebt === "number" &&
-    typeof jurisdiction.debtInterest === "number";
-  const netDebtFormatted = hasDebtData
-    ? formatBillions(jurisdiction.netDebt)
-    : null;
-  const totalDebtFormatted = hasDebtData
-    ? formatBillions(jurisdiction.totalDebt)
-    : null;
-  const interestOnDebtFormatted = hasDebtData
-    ? formatBillions(jurisdiction.debtInterest)
-    : null;
+  const netDebtFormatted =
+    typeof jurisdiction.netDebt === "number"
+      ? formatBillions(jurisdiction.netDebt)
+      : null;
+  const totalDebtFormatted =
+    typeof jurisdiction.totalDebt === "number"
+      ? formatBillions(jurisdiction.totalDebt)
+      : null;
+  const interestOnDebtFormatted =
+    typeof jurisdiction.debtInterest === "number"
+      ? formatBillions(jurisdiction.debtInterest)
+      : null;
 
   const sumNode = (node?: SankeyNode): number => {
     if (!node) {
@@ -108,30 +135,55 @@ export function JurisdictionPageContent({
   const totalRevenue = sankey.revenue ?? 0;
   const totalSpending = sankey.spending ?? 0;
   const budgetBalance = totalRevenue - totalSpending;
+  const isMunicipal = basePath.includes("/municipal/");
+  const isTerritory = !isMunicipal && isTerritorySlug(jurisdiction.slug);
+  const fallbackKey = `${isMunicipal ? "municipal" : "provincial"}:${jurisdiction.slug}`;
   const population =
-    (jurisdiction as { population?: number }).population ??
-    (sankey as { population?: number }).population ??
+    (jurisdiction as { population?: number | null }).population ??
+    (sankey as { population?: number | null }).population ??
+    STATCAN_POPULATION_FALLBACK[fallbackKey] ??
     null;
 
   const perCapitaSpending = population
     ? Math.round((totalSpending * 1_000_000_000) / population)
     : null;
 
-  const isMunicipal = basePath.includes("/municipal/");
+  const summaryPropertyTax = (
+    jurisdiction as { propertyTaxRevenue?: number | null }
+  ).propertyTaxRevenue;
   const revenueRoot = sankey.revenue_data as SankeyNode | undefined;
-  const propertyTaxNode = isMunicipal
-    ? revenueRoot?.children?.find(
-        (child) =>
-          child.name === "Property taxes & taxation from other governments" ||
-          child.name === "Property tax and business taxes" ||
-          child.name.toLowerCase().includes("property tax"),
-      )
-    : undefined;
-  const propertyTaxTotal = propertyTaxNode ? sumNode(propertyTaxNode) : null;
+  const propertyTaxNode =
+    isMunicipal &&
+    !(typeof summaryPropertyTax === "number" && summaryPropertyTax > 0)
+      ? revenueRoot?.children?.find((child) => {
+          const lower = child.name.toLowerCase();
+          return (
+            lower.includes("property tax") ||
+            lower.includes("municipal tax") ||
+            lower.includes("taxes collected for municipal") ||
+            lower.includes("taxation")
+          );
+        })
+      : undefined;
+  const propertyTaxTotal = isMunicipal
+    ? typeof summaryPropertyTax === "number" && summaryPropertyTax > 0
+      ? summaryPropertyTax
+      : propertyTaxNode
+        ? sumNode(propertyTaxNode)
+        : null
+    : null;
   const propertyTaxPerCapita =
-    population && propertyTaxTotal !== null
+    population && propertyTaxTotal !== null && propertyTaxTotal > 0
       ? Math.round((propertyTaxTotal * 1_000_000_000) / population)
       : null;
+
+  const localizedSankey: SankeyData = isFr
+    ? {
+        ...sankey,
+        revenue_data: localizeSankeyNode(sankey.revenue_data, lang),
+        spending_data: localizeSankeyNode(sankey.spending_data, lang),
+      }
+    : sankey;
 
   const balanceAmount = formatBillions(Math.abs(budgetBalance));
   const budgetValue =
@@ -141,11 +193,30 @@ export function JurisdictionPageContent({
       <Trans>{balanceAmount} deficit</Trans>
     );
 
+  const debtServiceTooltip = isMunicipal ? (
+    isFr ? (
+      "Paiements d'intérêts annuels sur la dette en cours. Représente le coût du service de la dette municipale."
+    ) : (
+      "Annual interest payments on outstanding debt. Represents the cost of servicing the city's debt obligations."
+    )
+  ) : isTerritory ? (
+    isFr ? (
+      "Paiements d'intérêts annuels sur la dette en cours. Représente le coût du service de la dette du territoire."
+    ) : (
+      "Annual interest payments on outstanding debt. Represents the cost of servicing the territory's debt obligations."
+    )
+  ) : (
+    <Trans>
+      Annual interest payments on outstanding debt. This represents the cost of
+      servicing the province's debt obligations.
+    </Trans>
+  );
+
   const financialStats: {
     key: string;
     title: React.ReactNode;
     value: React.ReactNode;
-    description: React.ReactNode;
+    description?: React.ReactNode;
   }[] = [
     {
       key: "budget-balance",
@@ -165,7 +236,6 @@ export function JurisdictionPageContent({
         </div>
       ),
       value: budgetValue,
-      description: <Trans>Balance for {jurisdiction.financialYear}</Trans>,
     },
     {
       key: "total-revenue",
@@ -185,7 +255,6 @@ export function JurisdictionPageContent({
         </div>
       ),
       value: formatBillions(totalRevenue),
-      description: <Trans>Total revenue in {jurisdiction.financialYear}</Trans>,
     },
     {
       key: "total-spending",
@@ -204,89 +273,67 @@ export function JurisdictionPageContent({
         </div>
       ),
       value: formatBillions(totalSpending),
-      description: (
-        <Trans>Total spending in {jurisdiction.financialYear}</Trans>
-      ),
     },
   ];
 
-  if (
-    hasDebtData &&
-    netDebtFormatted &&
-    totalDebtFormatted &&
-    interestOnDebtFormatted
-  ) {
-    financialStats.push(
-      {
-        key: "net-debt",
-        title: (
-          <div className="flex items-center">
-            <Trans>Net Debt</Trans>
-            <Tooltip
-              text={
-                <Trans>
-                  Net Debt is what remains after subtracting financial assets
-                  (like cash and investments) from the Total Debt. It represents
-                  the debt that isn't immediately covered by liquid assets.
-                </Trans>
-              }
-            >
-              <HelpIcon />
-            </Tooltip>
-          </div>
-        ),
-        value: netDebtFormatted,
-        description: (
-          <Trans>As of fiscal year end {jurisdiction.financialYear}</Trans>
-        ),
-      },
-      {
-        key: "total-debt",
-        title: (
-          <div className="flex items-center">
-            <Trans>Total Debt</Trans>
-            <Tooltip
-              text={
-                <Trans>
-                  Total Debt is the government's complete outstanding debt. This
-                  is the figure on which interest payments are calculated.
-                </Trans>
-              }
-            >
-              <HelpIcon />
-            </Tooltip>
-          </div>
-        ),
-        value: totalDebtFormatted,
-        description: (
-          <Trans>As of fiscal year end {jurisdiction.financialYear}</Trans>
-        ),
-      },
-      {
-        key: "interest",
-        title: (
-          <div className="flex items-center">
-            <Trans>Interest on Debt</Trans>
-            <Tooltip
-              text={
-                <Trans>
-                  Annual interest payments on outstanding debt. This represents
-                  the cost of servicing the province's debt obligations.
-                </Trans>
-              }
-            >
-              <HelpIcon />
-            </Tooltip>
-          </div>
-        ),
-        value: interestOnDebtFormatted,
-        description: (
-          <Trans>
-            Annual interest expense for {jurisdiction.financialYear}
-          </Trans>
-        ),
-      },
-    );
+  if (netDebtFormatted) {
+    financialStats.push({
+      key: "net-debt",
+      title: (
+        <div className="flex items-center">
+          <Trans>Net Debt</Trans>
+          <Tooltip
+            text={
+              <Trans>
+                Net Debt is what remains after subtracting financial assets
+                (like cash and investments) from the Total Debt. It represents
+                the debt that isn't immediately covered by liquid assets.
+              </Trans>
+            }
+          >
+            <HelpIcon />
+          </Tooltip>
+        </div>
+      ),
+      value: netDebtFormatted,
+    });
+  }
+
+  if (totalDebtFormatted) {
+    financialStats.push({
+      key: "total-debt",
+      title: (
+        <div className="flex items-center">
+          <Trans>Total Debt</Trans>
+          <Tooltip
+            text={
+              <Trans>
+                Total Debt is the government's complete outstanding debt. This
+                is the figure on which interest payments are calculated.
+              </Trans>
+            }
+          >
+            <HelpIcon />
+          </Tooltip>
+        </div>
+      ),
+      value: totalDebtFormatted,
+    });
+  }
+
+  if (interestOnDebtFormatted) {
+    financialStats.push({
+      key: "interest",
+      title: (
+        <div className="flex items-center">
+          <Trans>Interest on Debt</Trans>
+          <Tooltip text={debtServiceTooltip}>
+            <HelpIcon />
+          </Tooltip>
+        </div>
+      ),
+      value: interestOnDebtFormatted,
+    });
   }
 
   if (perCapitaSpending !== null) {
@@ -298,10 +345,11 @@ export function JurisdictionPageContent({
           <Tooltip
             text={
               isMunicipal ? (
-                <Trans>
-                  Total spending divided by population. Useful for comparing
-                  municipal efficiency across cities.
-                </Trans>
+                isFr ? (
+                  "Dépenses totales divisées par la population. Les comparaisons entre villes varient selon les services fournis (transport en commun, police, taxes scolaires provinciales)."
+                ) : (
+                  "Total spending divided by population. Direct comparisons vary across cities depending on local service mandates (such as transit, policing, or pass-through school taxes)."
+                )
               ) : (
                 <Trans>
                   Total spending divided by population. Useful for comparing
@@ -318,11 +366,6 @@ export function JurisdictionPageContent({
         <>
           {formatPerPerson(perCapitaSpending, lang)} <Trans>per resident</Trans>
         </>
-      ),
-      description: isMunicipal ? (
-        <Trans>Annual municipal spending per {displayName} resident</Trans>
-      ) : (
-        <Trans>Annual government spending per {displayName} resident</Trans>
       ),
     });
   }
@@ -350,9 +393,6 @@ export function JurisdictionPageContent({
           {formatPerPerson(propertyTaxPerCapita, lang)}{" "}
           <Trans>per resident</Trans>
         </>
-      ),
-      description: (
-        <Trans>Property tax revenue per {displayName} resident</Trans>
       ),
     });
   }
@@ -387,6 +427,12 @@ export function JurisdictionPageContent({
   const yearBasePath = currentYear
     ? basePath.replace(new RegExp(`/${currentYear}$`), "")
     : null;
+  const usesSplitFiscalYear =
+    !isMunicipal || /^\d{4}-\d{2}$/.test(jurisdiction.financialYear);
+  const sankeySourceUrl =
+    jurisdiction.sources && jurisdiction.sources.length > 0
+      ? jurisdiction.sources[0].url
+      : jurisdiction.source;
 
   return (
     <Page>
@@ -398,13 +444,13 @@ export function JurisdictionPageContent({
             </H1>
             {availableYears && availableYears.length > 1 && yearBasePath && (
               <nav
-                aria-label="Fiscal year"
+                aria-label={isFr ? "Exercice financier" : "Fiscal year"}
                 className="flex items-center gap-1.5"
               >
                 {availableYears.map((yr) => {
                   const isActive = yr === currentYear;
                   const fyLabel =
-                    yr.length === 4 && !isMunicipal
+                    yr.length === 4 && usesSplitFiscalYear
                       ? `${Number(yr) - 1}-${yr.slice(2)}`
                       : yr;
                   return (
@@ -445,36 +491,29 @@ export function JurisdictionPageContent({
               {jurisdiction.financialYear}
             </Trans>
           </H2>
-          {["Toronto", "Vancouver"].includes(jurisdiction.name) && (
-            <P>
-              <Trans>Numbers are reported on an accrual basis.</Trans>
-            </P>
-          )}
         </Section>
-        <div className="sankey-chart-container relative overflow-hidden sm:(mr-0 ml-0) md:(min-h-[776px] min-w-[1280px] w-screen -ml-[50vw] -mr-[50vw] left-1/2 right-1/2)">
+        <div className="sankey-chart-container relative overflow-hidden sm:mx-0 md:min-h-[776px] md:min-w-[1280px] md:w-screen md:-ml-[50vw] md:-mr-[50vw] md:left-1/2 md:right-1/2">
           <JurisdictionSankey
-            data={sankey}
+            data={localizedSankey}
             jurisdictionSlug={jurisdiction.slug}
           />
           <div className="absolute bottom-3 left-6">
-            <ExternalLink
-              className="text-xs text-gray-400"
-              href={
-                jurisdiction.sources && jurisdiction.sources.length > 0
-                  ? jurisdiction.sources[0].url
-                  : jurisdiction.source
-              }
+            <a
+              className="text-xs underline text-linen-100/75 hover:text-white"
+              href={sankeySourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <Trans>Source</Trans>
-            </ExternalLink>
+            </a>
           </div>
-          <div className="absolute top-0 left-0 w-[100vw] h-full  backdrop-blur-sm z-10 text-white md:hidden flex items-center justify-center">
-            <ExternalLink
+          <div className="absolute top-0 left-0 w-[100vw] h-full backdrop-blur-sm z-10 text-white md:hidden flex items-center justify-center">
+            <a
               className="rounded-md bg-primary px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-auburn-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               href={localizedPath(fullScreenPath, lang)}
             >
               <Trans>View this chart in full screen</Trans>
-            </ExternalLink>
+            </a>
           </div>
         </div>
         <Section>
@@ -501,14 +540,12 @@ export function JurisdictionPageContent({
               <StatBox
                 title={<Trans>Public Service Employees</Trans>}
                 value={formatCount(jurisdiction.totalEmployees, lang)}
-                description={<Trans>Estimated public service workforce</Trans>}
               />
             )}
 
             <StatBox
               title={<Trans>Ministries + Agencies</Trans>}
               value={formatCount(departments.length || ministriesCount, lang)}
-              description={<Trans>Government organizations</Trans>}
             />
           </div>
           {jurisdiction.sources && jurisdiction.sources.length > 0 ? (
@@ -572,30 +609,12 @@ export function JurisdictionPageContent({
                     }}
                   />
                 ) : (
-                  <Trans>{paragraph}</Trans>
+                  paragraph
                 )}
               </P>
             ))}
           </Section>
         )}
-        <Section>
-          <H2>
-            <Trans>Sources</Trans>
-          </H2>
-          <P>
-            <Trans>
-              All government spending data is sourced from official databases,
-              but due to the complexity of these systems, occasional errors may
-              occur despite our best efforts. We aim to make this information
-              more accessible and accurate, and we welcome feedback. If you
-              notice any issues, please let us know{" "}
-              <InternalLink href="/contact" lang={lang}>
-                here
-              </InternalLink>
-              . We appreciate it and will work to address them promptly.
-            </Trans>
-          </P>
-        </Section>
         {jurisdiction.credits && (
           <Section className="text-center text-sm">
             <hr className="my-8"></hr>
@@ -614,7 +633,7 @@ export function JurisdictionPageContent({
                     }}
                   />
                 ) : (
-                  <Trans>{paragraph}</Trans>
+                  paragraph
                 )}
               </P>
             ))}
@@ -632,11 +651,11 @@ const StatBox = ({
 }: {
   title: React.ReactNode;
   value: React.ReactNode;
-  description: React.ReactNode;
+  description?: React.ReactNode;
 }) => (
   <div className="flex flex-col mr-8 mb-8">
     <div className="text-sm text-gray-600 mb-1">{title}</div>
     <div className="text-3xl font-bold mb-1">{value}</div>
-    <div className="text-sm text-gray-600">{description}</div>
+    {description && <div className="text-sm text-gray-600">{description}</div>}
   </div>
 );

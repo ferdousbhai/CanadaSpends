@@ -2,7 +2,6 @@
 
 import { Trans, useLingui } from "@lingui/react/macro";
 
-import { formatWholeDollars } from "@/lib/format";
 import {
   effectivePlan,
   formatRate,
@@ -15,6 +14,7 @@ import {
 } from "@/lib/tax";
 import { cn } from "@/lib/utils";
 
+import { formatLocaleWholeDollars } from "./chartScale";
 import { planColor } from "./planColors";
 
 interface RateRow {
@@ -53,13 +53,22 @@ function changeClass(current: number, proposed: number) {
   return "";
 }
 
-function RangeLabel({ from, to }: { from: number; to: number | null }) {
+function RangeLabel({
+  from,
+  to,
+  lang,
+}: {
+  from: number;
+  to: number | null;
+  lang: ScenarioLang;
+}) {
   if (to === null) {
-    return <Trans>Over {formatWholeDollars(from)}</Trans>;
+    return <Trans>Over {formatLocaleWholeDollars(from, lang)}</Trans>;
   }
   return (
     <>
-      {formatWholeDollars(from)} – {formatWholeDollars(to)}
+      {formatLocaleWholeDollars(from, lang)} –{" "}
+      {formatLocaleWholeDollars(to, lang)}
     </>
   );
 }
@@ -114,7 +123,7 @@ function LevelChanges({
                 )}
               >
                 <td className="py-1.5 pr-2">
-                  <RangeLabel from={row.from} to={row.to} />
+                  <RangeLabel from={row.from} to={row.to} lang={lang} />
                 </td>
                 <td className="py-1.5 pl-3 text-right">
                   {formatRate(row.current * 100, lang, true)}
@@ -182,8 +191,8 @@ export function PlanChanges({ plans }: { plans: PlanResult[] }) {
             : [
                 {
                   label: t`Basic personal amount`,
-                  current: formatWholeDollars(current),
-                  proposed: formatWholeDollars(proposed),
+                  current: formatLocaleWholeDollars(current, lang),
+                  proposed: formatLocaleWholeDollars(proposed, lang),
                   // A higher BPA means less tax
                   direction: current - proposed,
                 },

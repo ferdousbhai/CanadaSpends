@@ -3,32 +3,21 @@
 import { Fragment, useState } from "react";
 import { Trans } from "@lingui/react/macro";
 import type { Claim } from "@/lib/supabase/claims";
+import { formatFirstNationsCurrency } from "./format";
 
 interface ClaimsTableProps {
   claims: Claim[];
+  lang?: string;
 }
 
-function formatCurrency(value: number): string {
-  const absolute = Math.abs(value);
-  if (absolute >= 1_000_000) {
-    return `$${(value / 1_000_000).toFixed(2)}M`;
-  }
-  if (absolute >= 1_000) {
-    return `$${(value / 1_000).toFixed(0)}K`;
-  }
-  return new Intl.NumberFormat("en-CA", {
-    style: "currency",
-    currency: "CAD",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(value);
-}
-
-function formatDate(dateStr: string | null): string {
+function formatDate(dateStr: string | null, lang: string): string {
   if (!dateStr) return "-";
   const date = new Date(dateStr);
   if (isNaN(date.getTime())) return "-";
-  return date.toLocaleDateString("en-CA", { year: "numeric", month: "short" });
+  return date.toLocaleDateString(lang === "fr" ? "fr-CA" : "en-CA", {
+    year: "numeric",
+    month: "short",
+  });
 }
 
 function getStatusBadgeClasses(processStage: string): string {
@@ -48,7 +37,10 @@ function getStatusBadgeClasses(processStage: string): string {
   return `${baseClasses} bg-gray-100 text-gray-800`;
 }
 
-function getLastKeyDateDetail(claim: Claim): {
+function getLastKeyDateDetail(
+  claim: Claim,
+  lang: string,
+): {
   label: string | null;
   date: string;
 } {
@@ -63,11 +55,11 @@ function getLastKeyDateDetail(claim: Claim): {
   for (const [label, date] of Object.entries(claim.key_dates)) {
     const dateNormalized = new Date(date).getTime();
     if (dateNormalized === lastKeyDateNormalized) {
-      return { label, date: formatDate(date) };
+      return { label, date: formatDate(date, lang) };
     }
   }
 
-  return { label: null, date: formatDate(claim.last_key_date) };
+  return { label: null, date: formatDate(claim.last_key_date, lang) };
 }
 
 const ChevronIcon = ({ expanded }: { expanded: boolean }) => (
@@ -87,7 +79,7 @@ const ChevronIcon = ({ expanded }: { expanded: boolean }) => (
   </svg>
 );
 
-export function ClaimsTable({ claims }: ClaimsTableProps) {
+export function ClaimsTable({ claims, lang = "en" }: ClaimsTableProps) {
   const [expandedRows, setExpandedRows] = useState<Set<number>>(new Set());
 
   // Sort by first_key_date ascending (oldest first)
@@ -152,7 +144,7 @@ export function ClaimsTable({ claims }: ClaimsTableProps) {
         <tbody className="bg-white divide-y divide-gray-200">
           {sortedClaims.map((claim) => {
             const isExpanded = expandedRows.has(claim.id);
-            const lastDetail = getLastKeyDateDetail(claim);
+            const lastDetail = getLastKeyDateDetail(claim, lang);
 
             return (
               <Fragment key={claim.id}>
@@ -196,7 +188,7 @@ export function ClaimsTable({ claims }: ClaimsTableProps) {
                   </td>
                   <td className="px-4 py-4 whitespace-nowrap text-right text-sm text-gray-900 align-top">
                     {claim.total_payments != null && claim.total_payments > 0
-                      ? formatCurrency(claim.total_payments)
+                      ? formatFirstNationsCurrency(claim.total_payments, lang)
                       : "-"}
                   </td>
                 </tr>
@@ -224,7 +216,7 @@ export function ClaimsTable({ claims }: ClaimsTableProps) {
                                       className="text-sm bg-white p-2 rounded border"
                                     >
                                       <div className="text-gray-500">
-                                        {formatDate(date)}
+                                        {formatDate(date, lang)}
                                       </div>
                                       <div className="text-gray-900">
                                         {label}
@@ -244,11 +236,14 @@ export function ClaimsTable({ claims }: ClaimsTableProps) {
                                   <Trans>Settlement Amount</Trans>
                                 </div>
                                 <div className="text-gray-900 font-medium">
-                                  {formatCurrency(claim.settlement_amount)}
+                                  {formatFirstNationsCurrency(
+                                    claim.settlement_amount,
+                                    lang,
+                                  )}
                                 </div>
                                 {claim.settlement_date && (
                                   <div className="text-gray-500 text-xs">
-                                    {formatDate(claim.settlement_date)}
+                                    {formatDate(claim.settlement_date, lang)}
                                   </div>
                                 )}
                               </div>
@@ -260,12 +255,16 @@ export function ClaimsTable({ claims }: ClaimsTableProps) {
                                   <Trans>Tribunal Award</Trans>
                                 </div>
                                 <div className="text-gray-900 font-medium">
-                                  {formatCurrency(claim.tribunal_award)}
+                                  {formatFirstNationsCurrency(
+                                    claim.tribunal_award,
+                                    lang,
+                                  )}
                                 </div>
                                 {claim.tribunal_award_implementation_date && (
                                   <div className="text-gray-500 text-xs">
                                     {formatDate(
                                       claim.tribunal_award_implementation_date,
+                                      lang,
                                     )}
                                   </div>
                                 )}
@@ -300,7 +299,7 @@ export function ClaimsTable({ claims }: ClaimsTableProps) {
               <Trans>Total</Trans>
             </td>
             <td className="px-4 py-3 text-right text-sm font-bold text-gray-900">
-              {formatCurrency(totalPayments)}
+              {formatFirstNationsCurrency(totalPayments, lang)}
             </td>
           </tr>
         </tfoot>

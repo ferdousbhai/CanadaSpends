@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { PageContent, Section } from "@/components/Layout";
-import { formatWholeDollars } from "@/lib/format";
 import {
   compareScenario,
   MAX_SCENARIO_INCOME,
@@ -16,6 +15,7 @@ import {
 } from "@/lib/tax";
 import { localizedPath } from "@/lib/utils";
 
+import { formatLocaleWholeDollars } from "./chartScale";
 import {
   TaxChartSection,
   ResultsFootnote,
@@ -35,8 +35,6 @@ export function TaxPlanView({
   scenario: TaxScenario;
 }) {
   const { t, i18n } = useLingui();
-  // Viewers can see the comparison at their own income. The shared plans
-  // stay the same; only the income changes.
   const [income, setIncome] = useState(sharedScenario.income);
   const scenario = useMemo(
     () => ({ ...sharedScenario, income }),
@@ -48,7 +46,6 @@ export function TaxPlanView({
     [scenario, lang],
   );
 
-  // Keep the URL in step so a refresh, "Edit a copy" or re-share keeps it
   useEffect(() => {
     const query = serializeScenario(scenario).toString();
     const url = `${window.location.pathname}?${query}`;
@@ -66,7 +63,6 @@ export function TaxPlanView({
   return (
     <PageContent>
       <Section>
-        {/* Shared scenarios are user-made: say so before the title */}
         <p className="mb-6 border-l-4 border-border bg-card px-4 py-3 text-sm text-foreground/70">
           <Trans>
             Tax changes entered by a Canada Spends Tax Simulator user. Canada
@@ -77,19 +73,14 @@ export function TaxPlanView({
           {title}
         </h1>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href={`${editorPath}?${query}`}
               className="inline-flex h-[42px] items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
             >
               <Trans>Edit a copy</Trans>
             </a>
-            <a
-              href={editorPath}
-              className="inline-flex h-[42px] items-center justify-center rounded-md border border-border bg-background px-4 text-sm font-medium hover:bg-accent"
-            >
-              <Trans>Build your own</Trans>
-            </a>
+            <ShareActions path={viewPath} query={query} primaryCopy={false} />
           </div>
           <div className="w-full sm:w-56">
             <label
@@ -119,7 +110,7 @@ export function TaxPlanView({
             <>
               <Trans>
                 Showing your income. This comparison was shared at{" "}
-                {formatWholeDollars(sharedScenario.income)}.
+                {formatLocaleWholeDollars(sharedScenario.income, lang)}.
               </Trans>{" "}
               <button
                 type="button"
@@ -150,22 +141,6 @@ export function TaxPlanView({
       </Section>
 
       <Section className="mt-6">
-        <div className="mt-6 bg-card rounded-lg border p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="font-bold text-lg">
-              <Trans>Share this comparison</Trans>
-            </div>
-            <p className="text-sm text-foreground/60">
-              <Trans>Or edit a copy to make your own version.</Trans>
-            </p>
-          </div>
-          <ShareActions
-            path={viewPath}
-            query={query}
-            shareText={t`${title}: see how it would change your taxes`}
-          />
-        </div>
-
         <ResultsFootnote />
       </Section>
     </PageContent>

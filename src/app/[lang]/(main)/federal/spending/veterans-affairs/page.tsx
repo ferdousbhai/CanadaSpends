@@ -32,7 +32,10 @@ export async function generateMetadata(
   return {
     title: t`Veterans Affairs Canada | Canada Spends`,
     description: t`A look at how Veterans Affairs Canada spends its budget`,
-    alternates: generateHreflangAlternates(lang),
+    alternates: generateHreflangAlternates(
+      lang,
+      "/federal/spending/veterans-affairs",
+    ),
   };
 }
 
@@ -91,7 +94,7 @@ export default async function Department(props: PageLangParam) {
           <H3>
             <Trans>
               VAC accounted for 1.2% of all federal spending in FY 2024. 10
-              government departments accounted for 73.2% of federal spending in
+              government departments accounted for 81.0% of federal spending in
               FY 2024
             </Trans>
           </H3>
@@ -105,16 +108,15 @@ export default async function Department(props: PageLangParam) {
             <Trans>
               Federal spending may shift over time due to population growth,
               changes in policy and programs, and emerging problems to address.
-              Since 1995, overall federal spending has risen 77%, while VAC
+              Since 1995, overall federal spending has risen 74.9%, while VAC
               spending has increased 51%.
             </Trans>
           </P>
           <P>
             <Trans>
-              The department's spending has grown less than overall spending,
-              which means that the department's share of the federal budget has
-              increased. In FY 2024, VAC accounted for 1.1% of all federal
-              spending, about the same share as in 1995.
+              Because the department's spending grew more slowly than overall
+              federal spending, VAC's share of the federal budget has decreased.
+              In FY 2024, VAC accounted for 1.2% of all federal spending.
             </Trans>
           </P>
           <P>
@@ -130,8 +132,8 @@ export default async function Department(props: PageLangParam) {
           <P>
             <Trans>
               VAC's expenditures also grew slightly during this period,
-              increasing from approximately $5.5B​ in 2019 when adjusted for
-              inflation to $6.3B in 2024.
+              increasing from approximately $5.5B in 2019 (adjusted for
+              inflation) to $6.1B in 2024.
             </Trans>
           </P>
         </Section>
@@ -160,38 +162,6 @@ export default async function Department(props: PageLangParam) {
           <ChartContainer>
             <FederalSpendingByEntity />
           </ChartContainer>
-        </Section>
-
-        <Section>
-          <H2>
-            <Trans>Who Leads Veterans Affairs Canada (VAC)?</Trans>
-          </H2>
-          <P>
-            <Trans>
-              Veterans Affairs Canada (VAC) is led by the Minister of Veterans
-              Affairs, who is appointed by the Governor General on the advice of
-              the Prime Minister and formally sworn into office at Rideau Hall.
-              Upon appointment, the Minister takes the Oath of Office and the
-              Oath of Allegiance, becoming a member of the King's Privy Council
-              for Canada.
-            </Trans>
-          </P>
-          <P>
-            <Trans>
-              The Minister of Veterans Affairs is one of the cabinet members who
-              serve at the Prime Minister's discretion. Their tenure typically
-              ends when they resign, are replaced, or when a new Prime Minister
-              appoints a new cabinet. Outgoing ministers continue in their roles
-              until their successors are sworn in.
-            </Trans>
-          </P>
-          <P>
-            <Trans>
-              The Minister is responsible for overseeing benefits and services
-              for veterans, ensuring their well-being, and leading national
-              remembrance initiatives.
-            </Trans>
-          </P>
         </Section>
 
         <Section>

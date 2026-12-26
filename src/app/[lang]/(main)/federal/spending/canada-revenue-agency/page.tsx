@@ -2,7 +2,6 @@ import { DepartmentList } from "@/components/DepartmentList";
 import { DepartmentSpendingChart } from "@/components/DepartmentSpendingChart";
 import {
   ChartContainer,
-  ExternalLink,
   H1,
   H2,
   H3,
@@ -33,7 +32,10 @@ export async function generateMetadata(
   return {
     title: t`Canada Revenue Agency | Canada Spends`,
     description: t`A look at how the Canada Revenue Agency spends its budget`,
-    alternates: generateHreflangAlternates(lang),
+    alternates: generateHreflangAlternates(
+      lang,
+      "/federal/spending/canada-revenue-agency",
+    ),
   };
 }
 
@@ -101,7 +103,7 @@ export default async function Department(props: PageLangParam) {
 
           <H3>
             <Trans>
-              10 government departments accounted for 73.2% of federal spending
+              10 government departments accounted for 81.0% of federal spending
               in FY 2024.
             </Trans>
           </H3>
@@ -202,36 +204,6 @@ export default async function Department(props: PageLangParam) {
               <MiniSankey />
             </NoSSR>
           </ChartContainer>
-        </Section>
-
-        <Section>
-          <H2>
-            <Trans>Who leads the Canada Revenue Agency?</Trans>
-          </H2>
-          <P>
-            <Trans>
-              The Canada Revenue Agency is overseen by the{" "}
-              <ExternalLink href="https://www.canada.ca/en/government/ministers/francois-philippe-champagne.html">
-                Minister of National Revenue
-              </ExternalLink>
-              , who is responsible for ensuring tax fairness and benefit program
-              integrity but does not have direct authority over tax law
-              interpretations.
-            </Trans>
-          </P>
-          <P>
-            <Trans>
-              These Ministers are some of the{" "}
-              <ExternalLink href="https://www.pm.gc.ca/en/cabinet">
-                cabinet members
-              </ExternalLink>{" "}
-              who serve at the Prime Minister's discretion. Their tenure
-              typically ends when they resign, are replaced, or when a new Prime
-              Minister takes office and appoints a new cabinet. Outgoing
-              ministers remain in their roles until their successors are sworn
-              in.
-            </Trans>
-          </P>
         </Section>
 
         <Section>

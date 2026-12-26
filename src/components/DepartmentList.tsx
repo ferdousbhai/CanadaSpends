@@ -2,8 +2,9 @@
 
 import { InternalLink } from "@/components/Layout";
 import { useDepartments } from "@/hooks/useDepartments";
+import { translateDataLabel } from "@/lib/dataLabels";
 import { Department, Jurisdiction } from "@/lib/jurisdictions";
-import { Trans, useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react/macro";
 
 interface DepartmentProps {
   name: string;
@@ -37,7 +38,7 @@ export const DepartmentList = (props: { current?: string }) => {
   return (
     <div className="text-gray-600 leading-relaxed mb-4">
       {BrowsableDepartment.filter((d) => {
-        return d.name !== props.current || d.slug !== props.current;
+        return d.name !== props.current && d.slug !== props.current;
       }).map((department) => (
         <DepartmentItem key={department.slug} {...department} />
       ))}
@@ -65,7 +66,7 @@ const JurisdictionDepartmentItem = ({
   return (
     <div className="py-3 border-b border-gray-200">
       <InternalLink href={href} className="font-medium text-gray-600">
-        <Trans>{department.name}</Trans>
+        {translateDataLabel(department.name, lang)}
       </InternalLink>
     </div>
   );
@@ -80,7 +81,12 @@ export const JurisdictionDepartmentList = (props: {
 }) => {
   const BrowsableDepartment = props.departments
     .filter((d) => !!d.slug && !!d.name)
-    .sort((a, b) => (a.name ?? "").localeCompare(b.name ?? ""));
+    .sort((a, b) =>
+      translateDataLabel(a.name ?? "", props.lang).localeCompare(
+        translateDataLabel(b.name ?? "", props.lang),
+        props.lang === "fr" ? "fr-CA" : "en-CA",
+      ),
+    );
 
   return (
     <div className="text-gray-600 leading-relaxed mb-4">

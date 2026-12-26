@@ -3,10 +3,12 @@
 import { Trans } from "@lingui/react/macro";
 import { Tooltip } from "@/components/Tooltip";
 import type { StatementOfFinancialPosition } from "@/lib/supabase/types";
+import { formatFirstNationsCurrency } from "./format";
 
 interface FinancialPositionStatsProps {
   data: StatementOfFinancialPosition;
   fiscalYear: string;
+  lang?: string;
 }
 
 const HelpIcon = () => (
@@ -28,22 +30,6 @@ const HelpIcon = () => (
   </svg>
 );
 
-function formatCurrency(value: number): string {
-  const absolute = Math.abs(value);
-  if (absolute >= 1_000_000) {
-    return `$${(value / 1_000_000).toFixed(2)}M`;
-  }
-  if (absolute >= 1_000) {
-    return `$${(value / 1_000).toFixed(0)}K`;
-  }
-  return new Intl.NumberFormat("en-CA", {
-    style: "currency",
-    currency: "CAD",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(value);
-}
-
 /**
  * Get the value for a specific year from line item values
  */
@@ -51,24 +37,20 @@ function getValue(
   values: Record<string, number | null | undefined> | null | undefined,
   year: number,
 ): number {
-  // Handle null/undefined values object
   if (!values) {
     return 0;
   }
 
-  // Try to find the value for the specific year
   const yearKey = String(year);
   if (values[yearKey] !== null && values[yearKey] !== undefined) {
     return values[yearKey] as number;
   }
 
-  // Also try actual_YYYY format
   const actualKey = `actual_${year}`;
   if (values[actualKey] !== null && values[actualKey] !== undefined) {
     return values[actualKey] as number;
   }
 
-  // Fallback to most recent value
   for (const [key, value] of Object.entries(values)) {
     if (
       value !== null &&
@@ -90,24 +72,24 @@ const StatBox = ({
 }: {
   title: React.ReactNode;
   value: React.ReactNode;
-  description: React.ReactNode;
+  description?: React.ReactNode;
 }) => (
   <div className="flex flex-col mr-8 mb-8">
     <div className="text-sm text-gray-600 mb-1">{title}</div>
     <div className="text-3xl font-bold mb-1">{value}</div>
-    <div className="text-sm text-gray-600">{description}</div>
+    {description && <div className="text-sm text-gray-600">{description}</div>}
   </div>
 );
 
 export function FinancialPositionStats({
   data,
   fiscalYear,
+  lang = "en",
 }: FinancialPositionStatsProps) {
-  // Extract the year from the fiscal year string (e.g., "2023-24" -> 2024)
+  const isFr = lang === "fr";
   const year = parseInt(fiscalYear.split("-").pop() || fiscalYear, 10);
   const fullYear = year < 100 ? 2000 + year : year;
 
-  // Find key totals from line items
   const findLineItem = (
     predicate: (item: (typeof data.line_items)[0]) => boolean,
   ) => {
@@ -157,7 +139,6 @@ export function FinancialPositionStats({
     key: string;
     title: React.ReactNode;
     value: React.ReactNode;
-    description: React.ReactNode;
   }[] = [];
 
   if (totalFinancialAssets) {
@@ -178,8 +159,10 @@ export function FinancialPositionStats({
           </Tooltip>
         </div>
       ),
-      value: formatCurrency(getValue(totalFinancialAssets.values, fullYear)),
-      description: <Trans>As of fiscal year end {fiscalYear}</Trans>,
+      value: formatFirstNationsCurrency(
+        getValue(totalFinancialAssets.values, fullYear),
+        lang,
+      ),
     });
   }
 
@@ -201,8 +184,10 @@ export function FinancialPositionStats({
           </Tooltip>
         </div>
       ),
-      value: formatCurrency(getValue(totalLiabilities.values, fullYear)),
-      description: <Trans>As of fiscal year end {fiscalYear}</Trans>,
+      value: formatFirstNationsCurrency(
+        getValue(totalLiabilities.values, fullYear),
+        lang,
+      ),
     });
   }
 
@@ -227,9 +212,10 @@ export function FinancialPositionStats({
       ),
       value:
         netDebtValue < 0
-          ? `${formatCurrency(Math.abs(netDebtValue))} (surplus)`
-          : formatCurrency(netDebtValue),
-      description: <Trans>Financial liabilities less financial assets</Trans>,
+          ? isFr
+            ? `${formatFirstNationsCurrency(Math.abs(netDebtValue), lang)} (actifs financiers nets)`
+            : `${formatFirstNationsCurrency(Math.abs(netDebtValue), lang)} (net financial assets)`
+          : formatFirstNationsCurrency(netDebtValue, lang),
     });
   }
 
@@ -251,8 +237,10 @@ export function FinancialPositionStats({
           </Tooltip>
         </div>
       ),
-      value: formatCurrency(getValue(totalNonFinancialAssets.values, fullYear)),
-      description: <Trans>As of fiscal year end {fiscalYear}</Trans>,
+      value: formatFirstNationsCurrency(
+        getValue(totalNonFinancialAssets.values, fullYear),
+        lang,
+      ),
     });
   }
 
@@ -274,8 +262,10 @@ export function FinancialPositionStats({
           </Tooltip>
         </div>
       ),
-      value: formatCurrency(getValue(netAssets.values, fullYear)),
-      description: <Trans>Total net assets</Trans>,
+      value: formatFirstNationsCurrency(
+        getValue(netAssets.values, fullYear),
+        lang,
+      ),
     });
   }
 
@@ -297,8 +287,10 @@ export function FinancialPositionStats({
           </Tooltip>
         </div>
       ),
-      value: formatCurrency(getValue(tangibleCapitalAssets.values, fullYear)),
-      description: <Trans>As of fiscal year end {fiscalYear}</Trans>,
+      value: formatFirstNationsCurrency(
+        getValue(tangibleCapitalAssets.values, fullYear),
+        lang,
+      ),
     });
   }
 
@@ -319,8 +311,10 @@ export function FinancialPositionStats({
           </Tooltip>
         </div>
       ),
-      value: formatCurrency(getValue(accumulatedSurplus.values, fullYear)),
-      description: <Trans>Total accumulated surplus</Trans>,
+      value: formatFirstNationsCurrency(
+        getValue(accumulatedSurplus.values, fullYear),
+        lang,
+      ),
     });
   }
 
@@ -335,12 +329,7 @@ export function FinancialPositionStats({
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {stats.map((stat) => (
-        <StatBox
-          key={stat.key}
-          title={stat.title}
-          value={stat.value}
-          description={stat.description}
-        />
+        <StatBox key={stat.key} title={stat.title} value={stat.value} />
       ))}
     </div>
   );

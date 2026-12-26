@@ -1,8 +1,13 @@
 import { redirect, notFound } from "next/navigation";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { initLingui } from "@/initLingui";
-import { getFirstNationById, getAllFirstNations } from "@/lib/supabase";
+import {
+  getFirstNationById,
+  getAllFirstNations,
+  type FirstNationInfo,
+} from "@/lib/supabase";
 import { locales, BASE_URL } from "@/lib/constants";
+import { translateDataLabel } from "@/lib/dataLabels";
 import {
   H1,
   Intro,
@@ -16,6 +21,22 @@ import { Metadata } from "next";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
+
+const PROVINCE_NAMES: Record<string, string> = {
+  AB: "Alberta",
+  BC: "British Columbia",
+  MB: "Manitoba",
+  NB: "New Brunswick",
+  NL: "Newfoundland and Labrador",
+  NS: "Nova Scotia",
+  NT: "Northwest Territories",
+  NU: "Nunavut",
+  ON: "Ontario",
+  PE: "Prince Edward Island",
+  QC: "Quebec",
+  SK: "Saskatchewan",
+  YT: "Yukon",
+};
 
 export async function generateStaticParams() {
   try {
@@ -43,7 +64,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang, bcid } = await params;
 
-  const firstNation = await getFirstNationById(bcid);
+  let firstNation: FirstNationInfo | null = null;
+  try {
+    firstNation = await getFirstNationById(bcid);
+  } catch (error) {
+    console.warn(
+      `[first-nations/${bcid}] Failed to fetch metadata (Supabase unreachable):`,
+      error instanceof Error ? error.message : String(error),
+    );
+    return {};
+  }
 
   if (!firstNation) {
     return {};
@@ -55,31 +85,43 @@ export async function generateMetadata({
   const { t } = useLingui();
 
   const latestYear = firstNation.availableYears[0];
+  const alternates = latestYear
+    ? generateHreflangAlternates(lang, "/first-nations/[bcid]/[year]", {
+        bcid,
+        year: latestYear,
+      })
+    : generateHreflangAlternates(lang, "/first-nations/[bcid]", { bcid });
 
-  // If First Nation has data, set canonical to latest year
-  const canonical = latestYear
-    ? `${BASE_URL}/${lang}/first-nations/${bcid}/${latestYear}`
-    : `${BASE_URL}/${lang}/first-nations/${bcid}`;
-
-  const provinceSuffix = firstNation.province
-    ? `, ${firstNation.province}`
-    : "";
+  const provinceDisplay = firstNation.province
+    ? translateDataLabel(
+        PROVINCE_NAMES[firstNation.province.toUpperCase()] ||
+          firstNation.province,
+        lang,
+      )
+    : null;
+  const provinceSuffix = provinceDisplay ? `, ${provinceDisplay}` : "";
   const title = `${firstNation.name}${provinceSuffix} | ${t`First Nations`} | Canada Spends`;
   const description = latestYear
     ? t`View financial data for ${firstNation.name}${provinceSuffix} from the First Nations Financial Transparency Act annual reports.`
     : t`${firstNation.name}${provinceSuffix} - No financial data is currently available under the First Nations Financial Transparency Act.`;
+  const ogImage = `${BASE_URL}/${lang === "fr" ? "fr" : "en"}/og/budget`;
 
   return {
     title,
     description,
-    alternates: {
-      ...generateHreflangAlternates(lang, "/first-nations/[bcid]", { bcid }),
-      canonical,
-    },
+    alternates,
     openGraph: {
       title,
       description,
+      siteName: "Canada Spends",
       type: "website",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
     },
   };
 }
@@ -90,8 +132,52 @@ export default async function FirstNationOverviewPage({
   params: Promise<{ lang: string; bcid: string }>;
 }) {
   const { lang, bcid } = await params;
+  const isFr = lang === "fr";
 
-  const firstNation = await getFirstNationById(bcid);
+  let firstNation: FirstNationInfo | null = null;
+  let dataUnavailable = false;
+  try {
+    firstNation = await getFirstNationById(bcid);
+  } catch (error) {
+    dataUnavailable = true;
+    console.warn(
+      `[first-nations/${bcid}] Failed to fetch First Nation (Supabase unreachable):`,
+      error instanceof Error ? error.message : String(error),
+    );
+  }
+
+  if (dataUnavailable) {
+    initLingui(lang);
+    return (
+      <Page>
+        <PageContent>
+          <Section>
+            <H1>
+              <Trans>First Nations Financial Data</Trans>
+            </H1>
+            <div
+              role="status"
+              className="mt-6 border border-border bg-card rounded-lg p-6 text-center"
+            >
+              <p className="text-foreground font-medium">
+                {isFr
+                  ? "Les données financières des Premières Nations sont temporairement indisponibles."
+                  : "First Nations financial data is temporarily unavailable."}
+              </p>
+              <p className="text-sm text-foreground/60 mt-1 mb-4">
+                {isFr
+                  ? "La base de données source n'a pas pu être jointe. Veuillez réessayer sous peu."
+                  : "The upstream database could not be reached. Please try again shortly."}
+              </p>
+              <InternalLink href="/first-nations" lang={lang}>
+                <Trans>Browse all First Nations</Trans>
+              </InternalLink>
+            </div>
+          </Section>
+        </PageContent>
+      </Page>
+    );
+  }
 
   if (!firstNation) {
     notFound();
@@ -99,13 +185,19 @@ export default async function FirstNationOverviewPage({
 
   const latestYear = firstNation.availableYears[0];
 
-  // If First Nation has data, redirect to latest year
   if (latestYear) {
     redirect(`/${lang}/first-nations/${bcid}/${latestYear}`);
   }
 
-  // Otherwise show a "no data" page
   initLingui(lang);
+
+  const provinceDisplay = firstNation.province
+    ? translateDataLabel(
+        PROVINCE_NAMES[firstNation.province.toUpperCase()] ||
+          firstNation.province,
+        lang,
+      )
+    : null;
 
   return (
     <Page>
@@ -113,10 +205,13 @@ export default async function FirstNationOverviewPage({
         <Section>
           <H1>{firstNation.name}</H1>
           <Intro>
-            <Trans>
-              {firstNation.name} is a First Nation
-              {firstNation.province ? ` in ${firstNation.province}` : ""}.
-            </Trans>
+            {isFr
+              ? provinceDisplay
+                ? `${firstNation.name} est une Première Nation (${provinceDisplay}).`
+                : `${firstNation.name} est une Première Nation.`
+              : provinceDisplay
+                ? `${firstNation.name} is a First Nation in ${provinceDisplay}.`
+                : `${firstNation.name} is a First Nation.`}
           </Intro>
         </Section>
         <Section>

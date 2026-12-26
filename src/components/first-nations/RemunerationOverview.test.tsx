@@ -35,6 +35,10 @@ import {
   RemunerationOverview,
   filterAndSortRemunerationSummaries,
 } from "./RemunerationOverview";
+import {
+  formatFirstNationsCurrency,
+  formatFirstNationsWholeDollars,
+} from "./format";
 import { paginateItems } from "./pagination";
 
 const PROVINCES = [
@@ -121,13 +125,11 @@ describe("RemunerationOverview", () => {
     const linkMatches = html.match(/<a /g) ?? [];
     expect(linkMatches).toHaveLength(REMUNERATION_PAGE_SIZE * 2);
 
-    // Pagination + Show more controls reflect full 8,400-row dataset
+    // Single numbered pagination control reflects full 8,400-row dataset (no duplicate Show more)
     expect(html).toContain("8400 First Nations with remuneration data");
     expect(html).toContain('aria-label="Pagination"');
     expect(html).toContain(`1–${REMUNERATION_PAGE_SIZE} of 8400`);
-    expect(html).toContain(
-      `Show more (${8400 - REMUNERATION_PAGE_SIZE} remaining)`,
-    );
+    expect(html).not.toContain("Show more");
 
     // SVG sprite IDs are URL-fragment safe (alphanumeric/hyphen/underscore only)
     const symbolIds = Array.from(
@@ -208,5 +210,30 @@ describe("RemunerationOverview", () => {
     );
     expect(lastPage.items).toHaveLength(REMUNERATION_PAGE_SIZE);
     expect(lastPage.endIndex).toBe(8400);
+  });
+
+  it("formats negative First Nations currency values with minus before dollar symbol and respects fr-CA", () => {
+    expect(formatFirstNationsCurrency(-5_000_000, "en")).toBe("-$5.00M");
+    expect(formatFirstNationsCurrency(-120_000, "en")).toBe("-$120K");
+    expect(formatFirstNationsCurrency(-450, "en")).toBe("-$450");
+    expect(formatFirstNationsCurrency(-5_000_000, "fr")).toBe("-5,00\u00a0M$");
+    expect(formatFirstNationsCurrency(-120_000, "fr")).toBe("-120\u00a0k$");
+    expect(formatFirstNationsWholeDollars(-12_500, "en")).toBe("-$12,500");
+    expect(formatFirstNationsWholeDollars(-12_500, "fr")).toBe(
+      "-12\u00a0500\u00a0$",
+    );
+  });
+
+  it("renders a data-unavailable notice when upstream fetch fails", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(RemunerationOverview, {
+        summaries: [],
+        lang: "fr",
+        dataUnavailable: true,
+      }),
+    );
+
+    expect(html).toContain("temporairement indisponibles");
+    expect(html).not.toContain("0 First Nations");
   });
 });

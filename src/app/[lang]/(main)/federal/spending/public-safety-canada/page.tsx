@@ -2,7 +2,6 @@ import { DepartmentList } from "@/components/DepartmentList";
 import { DepartmentSpendingChart } from "@/components/DepartmentSpendingChart";
 import {
   ChartContainer,
-  ExternalLink,
   H1,
   H2,
   H3,
@@ -33,7 +32,10 @@ export async function generateMetadata(
   return {
     title: t`Public Safety Canada | Canada Spends`,
     description: t`A look at how Public Safety Canada spends its budget`,
-    alternates: generateHreflangAlternates(lang),
+    alternates: generateHreflangAlternates(
+      lang,
+      "/federal/spending/public-safety-canada",
+    ),
   };
 }
 
@@ -95,7 +97,7 @@ export default async function Department(props: PageLangParam) {
 
           <H3>
             <Trans>
-              10 government departments accounted for 73.2% of federal spending
+              10 government departments accounted for 81.0% of federal spending
               in FY 2024.
             </Trans>
           </H3>
@@ -153,37 +155,6 @@ export default async function Department(props: PageLangParam) {
               <MiniSankey />
             </NoSSR>
           </ChartContainer>
-        </Section>
-
-        <Section>
-          <H2>
-            <Trans>Who leads Public Safety Canada?</Trans>
-          </H2>
-          <P>
-            <Trans>
-              The Department is led by the{" "}
-              <ExternalLink href="https://www.canada.ca/en/government/ministers/david-mcguinty.html">
-                Minister of Public Safety
-              </ExternalLink>
-              , who is appointed by the Governor General on the advice of the
-              Prime Minister and then formally sworn into office at Rideau Hall.
-              They take the Oath of Office and the Oath of Allegiance and become
-              a member of the King's Privy Council for Canada.
-            </Trans>
-          </P>
-          <P>
-            <Trans>
-              These Ministers are some of the{" "}
-              <ExternalLink href="https://www.pm.gc.ca/en/cabinet">
-                cabinet members
-              </ExternalLink>{" "}
-              who serve at the Prime Minister's discretion. Their tenure
-              typically ends when they resign, are replaced, or when a new Prime
-              Minister takes office and appoints a new cabinet. Outgoing
-              ministers remain in their roles until their successors are sworn
-              in.
-            </Trans>
-          </P>
         </Section>
 
         <Section>

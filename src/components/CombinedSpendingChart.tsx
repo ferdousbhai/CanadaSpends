@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { formatCurrency } from "@/lib/format";
+import { useLingui } from "@lingui/react/macro";
+import { translateDataLabel } from "@/lib/dataLabels";
+import { formatShare } from "@/lib/format";
+
 export interface CombinedSpendingItem {
   name: string;
   federalAmount: number;
@@ -16,13 +19,72 @@ interface CombinedSpendingChartProps {
   totalAmount: number;
 }
 
+const SPENDING_CATEGORY_FR: Record<string, string> = {
+  Health: "Santé",
+  "Retirement Benefits": "Prestations de retraite",
+  "Children, Community and Social Services":
+    "Services à l'enfance, communautaires et sociaux",
+  "Transfer to Ontario": "Transfert à l'Ontario",
+  "Transfer to Alberta": "Transfert à l'Alberta",
+  "Transfers to Other Provinces": "Transferts aux autres provinces",
+  "Interest on Debt": "Intérêts sur la dette",
+  "Indigenous Priorities": "Priorités autochtones",
+  Defence: "Défense",
+  "Public Safety": "Sécurité publique",
+  "International Affairs": "Affaires internationales",
+  "Standard of Living": "Niveau de vie et soutiens aux ménages",
+  "Standard of Living, including training, carbon tax rebate, and other supports":
+    "Niveau de vie, formation, remise carbone et autres soutiens",
+  "Innovation and Research": "Innovation et recherche",
+  Infrastructure: "Infrastructures",
+  Transportation: "Transports",
+  "Natural Resources": "Ressources naturelles",
+  "Fisheries and Agriculture": "Pêches et agriculture",
+  Environment: "Environnement",
+  "K-12 Education": "Éducation primaire et secondaire",
+  "Colleges and Universities": "Collèges et universités",
+  Energy: "Énergie",
+  "Attorney and Solicitor General": "Procureur général et Solliciteur général",
+  "Long-Term Care": "Soins de longue durée",
+  Finance: "Finances",
+  "Tourism, Culture, and Sport": "Tourisme, culture et sport",
+  "Municipal Affairs and Housing": "Affaires municipales et logement",
+  "Labour and Skills Development": "Travail et développement des compétences",
+  "Treasury Board Secretariat": "Secrétariat du Conseil du Trésor",
+  "Economic Development and Trade": "Développement économique et commerce",
+  "Forestry and Parks": "Forêts et parcs",
+  Other: "Autres",
+};
+
+function formatLocalizedCurrency(
+  amount: number,
+  locale: string,
+  decimals: number,
+): string {
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "CAD",
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(amount);
+}
+
 export function CombinedSpendingChart({
   data,
   title,
   totalAmount,
 }: CombinedSpendingChartProps) {
-  const maxAmount = Math.max(...data.map((item) => item.totalAmount));
+  const { i18n } = useLingui();
+  const lang = i18n.locale === "fr" ? "fr" : "en";
+  const isFr = lang === "fr";
+  const intlLocale = isFr ? "fr-CA" : "en-CA";
+  const maxAmount = Math.max(...data.map((item) => item.totalAmount), 1);
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
+
+  const labelFor = (name: string) => {
+    if (!isFr) return name;
+    return SPENDING_CATEGORY_FR[name] ?? translateDataLabel(name, "fr");
+  };
 
   return (
     <div className="bg-card p-6 rounded-lg shadow-sm border">
@@ -35,13 +97,13 @@ export function CombinedSpendingChart({
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded-sm bg-chart-1" />
           <span className="text-sm font-medium text-foreground/70">
-            Federal
+            {isFr ? "Fédéral" : "Federal"}
           </span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded-sm bg-chart-3" />
           <span className="text-sm font-medium text-foreground/70">
-            Provincial
+            {isFr ? "Provincial" : "Provincial"}
           </span>
         </div>
       </div>
@@ -64,10 +126,15 @@ export function CombinedSpendingChart({
               {/* Category name and amount row */}
               <div className="flex justify-between items-center">
                 <div className="text-sm font-medium text-gray-900 flex-1 pr-4">
-                  {item.name}
+                  {labelFor(item.name)}
                 </div>
                 <div className="text-sm font-semibold text-gray-900 whitespace-nowrap">
-                  {item.formattedTotal} ({percentageOfTotalTax.toFixed(1)}%)
+                  {formatLocalizedCurrency(
+                    Math.round(item.totalAmount),
+                    intlLocale,
+                    0,
+                  )}{" "}
+                  ({formatShare(percentageOfTotalTax, lang)})
                 </div>
               </div>
 
@@ -110,7 +177,12 @@ export function CombinedSpendingChart({
                         <div className="flex items-center gap-2">
                           <div className="w-3 h-3 rounded-sm bg-chart-1" />
                           <span>
-                            Federal: {formatCurrency(item.federalAmount)}
+                            {isFr ? "Fédéral :" : "Federal:"}{" "}
+                            {formatLocalizedCurrency(
+                              item.federalAmount,
+                              intlLocale,
+                              2,
+                            )}
                           </span>
                         </div>
                       )}
@@ -118,7 +190,12 @@ export function CombinedSpendingChart({
                         <div className="flex items-center gap-2">
                           <div className="w-3 h-3 rounded-sm bg-chart-3" />
                           <span>
-                            Provincial: {formatCurrency(item.provincialAmount)}
+                            {isFr ? "Provincial :" : "Provincial:"}{" "}
+                            {formatLocalizedCurrency(
+                              item.provincialAmount,
+                              intlLocale,
+                              2,
+                            )}
                           </span>
                         </div>
                       )}
@@ -133,14 +210,16 @@ export function CombinedSpendingChart({
         })}
       </div>
 
-      {totalAmount && (
+      {totalAmount > 0 && (
         <div className="mt-6 pt-4 border-t border-border">
           <div className="flex justify-between items-center">
             <div className="text-base font-semibold text-foreground">
-              Your total tax contribution:
+              {isFr
+                ? "Total des impôts et cotisations salariales :"
+                : "Total tax & payroll contributions:"}
             </div>
             <div className="text-base font-bold text-foreground">
-              {formatCurrency(totalAmount)}
+              {formatLocalizedCurrency(totalAmount, intlLocale, 2)}
             </div>
           </div>
         </div>

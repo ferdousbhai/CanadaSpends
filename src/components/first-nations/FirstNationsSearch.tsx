@@ -6,6 +6,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { Search } from "lucide-react";
 import { translateDataLabel } from "@/lib/dataLabels";
 import type { FirstNationInfo } from "@/lib/supabase/types";
+import { formatFirstNationsCount } from "./format";
 import { PaginationControls, paginateItems, useIsMobile } from "./pagination";
 
 export const FIRST_NATIONS_PAGE_SIZE = 50;
@@ -29,17 +30,23 @@ const PROVINCE_NAMES: Record<string, string> = {
 interface FirstNationsSearchProps {
   firstNations: FirstNationInfo[];
   lang: string;
+  dataUnavailable?: boolean;
 }
 
 const DataIndicator = ({
   hasFS,
   hasR,
   href,
+  lang,
 }: {
   hasFS: boolean;
   hasR: boolean;
   href: string;
+  lang: string;
 }) => {
+  const isFr = lang === "fr";
+  const fsTitle = isFr ? "États financiers" : "Financial Statements";
+  const rTitle = isFr ? "Rémunération" : "Remuneration";
   const fsClasses = `inline-flex items-center justify-center w-6 h-6 text-xs font-medium select-none ${
     hasFS
       ? "bg-auburn-700 text-white hover:bg-auburn-800"
@@ -54,24 +61,20 @@ const DataIndicator = ({
   return (
     <div className="flex gap-1 justify-center">
       {hasFS ? (
-        <Link href={href} className={fsClasses} title="Financial Statements">
+        <Link href={href} className={fsClasses} title={fsTitle}>
           FS
         </Link>
       ) : (
-        <span className={fsClasses} title="Financial Statements">
+        <span className={fsClasses} title={fsTitle}>
           FS
         </span>
       )}
       {hasR ? (
-        <Link
-          href={`${href}#remuneration`}
-          className={rClasses}
-          title="Remuneration"
-        >
+        <Link href={`${href}#remuneration`} className={rClasses} title={rTitle}>
           R
         </Link>
       ) : (
-        <span className={rClasses} title="Remuneration">
+        <span className={rClasses} title={rTitle}>
           R
         </span>
       )}
@@ -136,14 +139,15 @@ export function filterAndSortFirstNations(
 export function FirstNationsSearch({
   firstNations,
   lang,
+  dataUnavailable = false,
 }: FirstNationsSearchProps) {
   const { t } = useLingui();
+  const isFr = lang === "fr";
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedYear, setSelectedYear] = useState<string>("");
   const [selectedProvince, setSelectedProvince] = useState<string>("");
   const [sortBy, setSortBy] = useState<SortOption>("alphabetical");
   const [currentPage, setCurrentPage] = useState(1);
-  const [showAll, setShowAll] = useState(false);
 
   const isMobile = useIsMobile();
 
@@ -186,15 +190,8 @@ export function FirstNationsSearch({
     endIndex,
   } = useMemo(
     () =>
-      paginateItems(
-        filteredFirstNations,
-        currentPage,
-        FIRST_NATIONS_PAGE_SIZE,
-        {
-          showAll,
-        },
-      ),
-    [filteredFirstNations, currentPage, showAll],
+      paginateItems(filteredFirstNations, currentPage, FIRST_NATIONS_PAGE_SIZE),
+    [filteredFirstNations, currentPage],
   );
 
   // Years to display in columns (filtered if a year is selected)
@@ -218,29 +215,24 @@ export function FirstNationsSearch({
   const handleSearchChange = (value: string) => {
     setSearchQuery(value);
     setCurrentPage(1);
-    setShowAll(false);
   };
 
   const handleProvinceChange = (value: string) => {
     setSelectedProvince(value);
     setCurrentPage(1);
-    setShowAll(false);
   };
 
   const handleYearChange = (value: string) => {
     setSelectedYear(value);
     setCurrentPage(1);
-    setShowAll(false);
   };
 
   const handleSortChange = (value: SortOption) => {
     setSortBy(value);
     setCurrentPage(1);
-    setShowAll(false);
   };
 
   const handlePageChange = (nextPage: number) => {
-    setShowAll(false);
     setCurrentPage(nextPage);
     resultsTopRef.current?.scrollIntoView({
       behavior: "smooth",
@@ -248,14 +240,25 @@ export function FirstNationsSearch({
     });
   };
 
-  const handleToggleShowAll = () => {
-    setShowAll((prev) => {
-      if (prev) {
-        setCurrentPage(1);
-      }
-      return !prev;
-    });
-  };
+  if (dataUnavailable && firstNations.length === 0) {
+    return (
+      <div
+        role="status"
+        className="border border-border bg-card rounded-lg p-6 text-center"
+      >
+        <p className="text-foreground font-medium">
+          {isFr
+            ? "Les données financières des Premières Nations sont temporairement indisponibles."
+            : "First Nations financial data is temporarily unavailable."}
+        </p>
+        <p className="text-sm text-foreground/60 mt-1">
+          {isFr
+            ? "La base de données source n'a pas pu être jointe. Veuillez réessayer sous peu."
+            : "The upstream database could not be reached. Please try again shortly."}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div ref={resultsTopRef}>
@@ -298,7 +301,7 @@ export function FirstNationsSearch({
             <option value="">{t`All years`}</option>
             {availableYears.map((year) => (
               <option key={year} value={year}>
-                {formatFiscalYear(year)}
+                {formatFiscalYear(year, lang)}
               </option>
             ))}
           </select>
@@ -429,8 +432,6 @@ export function FirstNationsSearch({
             endIndex={endIndex}
             pageSize={FIRST_NATIONS_PAGE_SIZE}
             onPageChange={handlePageChange}
-            showAll={showAll}
-            onToggleShowAll={handleToggleShowAll}
           />
         </>
       )}
@@ -447,23 +448,26 @@ export const FirstNationCard = memo(function FirstNationCard({
   lang: string;
   displayYears: string[];
 }) {
+  const isFr = lang === "fr";
   const populationText =
     firstNation.populationOnReserve !== undefined && firstNation.populationYear
-      ? `${firstNation.populationYear} On-Reserve Population: ${firstNation.populationOnReserve.toLocaleString()}`
+      ? isFr
+        ? `Population dans la réserve (${firstNation.populationYear}) : ${formatFirstNationsCount(firstNation.populationOnReserve, lang)}`
+        : `${firstNation.populationYear} On-Reserve Population: ${formatFirstNationsCount(firstNation.populationOnReserve, lang)}`
       : null;
 
-  // Get years with data for this First Nation
   const yearsWithData = displayYears.filter((year) =>
     firstNation.availableYears.includes(year),
   );
 
-  // Generate message for sub-band or self-governed status
   const renderStatusMessage = () => {
     if (firstNation.isSubBand) {
       if (firstNation.parentBandBcid && firstNation.parentBandName) {
         return (
           <p className="text-sm text-gray-500 italic mt-2">
-            Reports financial statements under{" "}
+            {isFr
+              ? "Déclare ses états financiers sous "
+              : "Reports financial statements under "}
             <Link
               href={`/${lang}/first-nations/${firstNation.parentBandBcid}`}
               className="text-auburn-700 hover:text-auburn-900 hover:underline not-italic"
@@ -475,16 +479,18 @@ export const FirstNationCard = memo(function FirstNationCard({
       }
       return (
         <p className="text-sm text-gray-500 italic mt-2">
-          Reports financial statements under a different band
+          {isFr
+            ? "Déclare ses états financiers sous une autre bande"
+            : "Reports financial statements under a different band"}
         </p>
       );
     }
     if (firstNation.isSelfGoverned) {
       return (
         <p className="text-sm text-gray-500 italic mt-2">
-          Self-governing under{" "}
-          {firstNation.membershipAuthority || "their membership authority"} -
-          exempt from FNFTA
+          {isFr
+            ? `Autonome en vertu de ${firstNation.membershipAuthority || "son autorité d'appartenance"} — exemptée de la LTFPP`
+            : `Self-governing under ${firstNation.membershipAuthority || "their membership authority"} - exempt from FNFTA`}
         </p>
       );
     }
@@ -519,7 +525,9 @@ export const FirstNationCard = memo(function FirstNationCard({
 
       {yearsWithData.length > 0 && (
         <div className="mt-3">
-          <p className="text-xs text-gray-500 mb-2">Available Data:</p>
+          <p className="text-xs text-gray-500 mb-2">
+            {isFr ? "Données disponibles :" : "Available Data:"}
+          </p>
           <div className="flex flex-wrap gap-2">
             {yearsWithData.map((year) => {
               const chunkTypes = firstNation.availableChunkTypes[year] || [];
@@ -537,7 +545,12 @@ export const FirstNationCard = memo(function FirstNationCard({
                   <span className="text-xs font-medium text-gray-700">
                     {formatFiscalYearShort(year)}
                   </span>
-                  <DataIndicator hasFS={hasFS} hasR={hasR} href={href} />
+                  <DataIndicator
+                    hasFS={hasFS}
+                    hasR={hasR}
+                    href={href}
+                    lang={lang}
+                  />
                 </div>
               );
             })}
@@ -559,30 +572,33 @@ export const FirstNationRow = memo(function FirstNationRow({
   lang: string;
   displayYears: string[];
 }) {
+  const isFr = lang === "fr";
   const populationText =
     firstNation.populationOnReserve !== undefined && firstNation.populationYear
-      ? `${firstNation.populationYear} On-Reserve Population: ${firstNation.populationOnReserve.toLocaleString()}`
+      ? isFr
+        ? `Population dans la réserve (${firstNation.populationYear}) : ${formatFirstNationsCount(firstNation.populationOnReserve, lang)}`
+        : `${firstNation.populationYear} On-Reserve Population: ${formatFirstNationsCount(firstNation.populationOnReserve, lang)}`
       : null;
 
-  // Find the index of the last year with data
   const lastYearWithDataIndex = displayYears.reduce((lastIdx, year, idx) => {
     const hasData = firstNation.availableYears.includes(year);
     return hasData ? idx : lastIdx;
   }, -1);
 
-  // Determine if we need a merged cell and how many columns it spans
   const needsMergedCell =
     (firstNation.isSubBand || firstNation.isSelfGoverned) &&
     lastYearWithDataIndex < displayYears.length - 1;
   const mergedColSpan = displayYears.length - lastYearWithDataIndex - 1;
 
-  // Generate the message content for merged cell
   const renderMergedMessage = () => {
     if (firstNation.isSubBand) {
       if (firstNation.parentBandBcid && firstNation.parentBandName) {
         return (
           <>
-            {firstNation.name} reports their financial statements under{" "}
+            {firstNation.name}{" "}
+            {isFr
+              ? "déclare ses états financiers sous "
+              : "reports their financial statements under "}
             <Link
               href={`/${lang}/first-nations/${firstNation.parentBandBcid}`}
               className="text-auburn-700 hover:text-auburn-900 hover:underline not-italic"
@@ -592,9 +608,13 @@ export const FirstNationRow = memo(function FirstNationRow({
           </>
         );
       }
-      return `${firstNation.name} reports their financial statements under a different band`;
+      return isFr
+        ? `${firstNation.name} déclare ses états financiers sous une autre bande`
+        : `${firstNation.name} reports their financial statements under a different band`;
     }
-    return `${firstNation.name} is a self governing first nation under ${firstNation.membershipAuthority || "their membership authority"} and is exempt from the FNFTA`;
+    return isFr
+      ? `${firstNation.name} est une Première Nation autonome en vertu de ${firstNation.membershipAuthority || "son autorité d'appartenance"} et est exemptée de la LTFPP`
+      : `${firstNation.name} is a self governing first nation under ${firstNation.membershipAuthority || "their membership authority"} and is exempt from the FNFTA`;
   };
 
   return (
@@ -615,7 +635,6 @@ export const FirstNationRow = memo(function FirstNationRow({
       <td className="sticky left-[250px] z-20 bg-white px-4 py-3 text-sm text-gray-600 border-r border-gray-200 w-[60px] group-hover:bg-gray-50 shadow-[inset_1px_0_0_0_rgb(229,231,235)]">
         {firstNation.province || "-"}
       </td>
-      {/* Render year cells up to and including lastYearWithDataIndex */}
       {displayYears.slice(0, lastYearWithDataIndex + 1).map((year) => {
         const chunkTypes = firstNation.availableChunkTypes[year] || [];
         const hasFS =
@@ -626,11 +645,10 @@ export const FirstNationRow = memo(function FirstNationRow({
 
         return (
           <td key={year} className="px-3 py-3 text-center">
-            <DataIndicator hasFS={hasFS} hasR={hasR} href={href} />
+            <DataIndicator hasFS={hasFS} hasR={hasR} href={href} lang={lang} />
           </td>
         );
       })}
-      {/* Render merged cell for remaining years if sub-band or self-governed */}
       {needsMergedCell && (
         <td
           colSpan={mergedColSpan}
@@ -639,7 +657,6 @@ export const FirstNationRow = memo(function FirstNationRow({
           {renderMergedMessage()}
         </td>
       )}
-      {/* If not sub-band/self-governed, render remaining year cells normally */}
       {!needsMergedCell &&
         displayYears.slice(lastYearWithDataIndex + 1).map((year) => {
           const chunkTypes = firstNation.availableChunkTypes[year] || [];
@@ -651,7 +668,12 @@ export const FirstNationRow = memo(function FirstNationRow({
 
           return (
             <td key={year} className="px-3 py-3 text-center">
-              <DataIndicator hasFS={hasFS} hasR={hasR} href={href} />
+              <DataIndicator
+                hasFS={hasFS}
+                hasR={hasR}
+                href={href}
+                lang={lang}
+              />
             </td>
           );
         })}
@@ -659,8 +681,12 @@ export const FirstNationRow = memo(function FirstNationRow({
   );
 });
 
-function formatFiscalYear(year: string | undefined): string {
-  if (!year) return "N/A";
+function formatFiscalYear(
+  year: string | undefined,
+  lang: string = "en",
+): string {
+  const prefix = lang === "fr" ? "AF" : "FY";
+  if (!year) return lang === "fr" ? "S.O." : "N/A";
   if (year.includes("-")) {
     const date = new Date(year);
     const endYear = date.getFullYear();
@@ -668,14 +694,14 @@ function formatFiscalYear(year: string | undefined): string {
 
     if (month <= 2) {
       const startYear = endYear - 1;
-      return `FY ${startYear}-${String(endYear).slice(-2)}`;
+      return `${prefix} ${startYear}-${String(endYear).slice(-2)}`;
     } else {
       const nextYear = endYear + 1;
-      return `FY ${endYear}-${String(nextYear).slice(-2)}`;
+      return `${prefix} ${endYear}-${String(nextYear).slice(-2)}`;
     }
   }
 
-  return `FY ${year}`;
+  return `${prefix} ${year}`;
 }
 
 function formatFiscalYearShort(year: string | undefined): string {

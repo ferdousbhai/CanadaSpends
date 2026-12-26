@@ -13,16 +13,10 @@ import "./search.css";
 import TypesenseInstantSearchAdapter from "typesense-instantsearch-adapter";
 import { useMemo, useState, useCallback } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Share, X, Linkedin, Facebook, Copy } from "lucide-react";
+import { Copy } from "lucide-react";
 import { formatCount } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/dropdown-menu";
 import { RefinementListCombobox } from "./RefinementListCombobox";
 import { DownloadResultsButton } from "./DownloadResultsButton";
 import { HitCard } from "./HitCard";
@@ -137,32 +131,6 @@ function SearchControls() {
     }
     return window.location.href;
   }, [searchInstance, uiState]);
-
-  const shareOnPlatform = useCallback(
-    (platform: "x" | "facebook" | "linkedin") => {
-      const url = getCurrentUrl();
-      let shareUrl = "";
-      const text = encodeURIComponent(
-        t`Check out these Canadian government spending results:`,
-      );
-
-      switch (platform) {
-        case "x":
-          shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${text}`;
-          break;
-        case "facebook":
-          shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-          break;
-        case "linkedin":
-          shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
-          break;
-      }
-      if (shareUrl) {
-        window.open(shareUrl, "_blank", "noopener,noreferrer");
-      }
-    },
-    [getCurrentUrl, i18n],
-  );
 
   const handleCopyLink = useCallback(() => {
     const url = getCurrentUrl();
@@ -335,44 +303,15 @@ function SearchControls() {
                     <DownloadResultsButton />
                   )}
 
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="outline" size="sm" className="h-9">
-                        <Share className="h-4 w-4 mr-2" />
-                        <span className="hidden sm:inline">
-                          <Trans>Share</Trans>
-                        </span>
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem onClick={() => shareOnPlatform("x")}>
-                        <X className="mr-2 h-4 w-4" />
-                        <span>
-                          <Trans>Share on X</Trans>
-                        </span>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => shareOnPlatform("facebook")}
-                      >
-                        <Facebook className="mr-2 h-4 w-4" />
-                        <span>
-                          <Trans>Share on Facebook</Trans>
-                        </span>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => shareOnPlatform("linkedin")}
-                      >
-                        <Linkedin className="mr-2 h-4 w-4" />
-                        <span>
-                          <Trans>Share on LinkedIn</Trans>
-                        </span>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem onClick={handleCopyLink}>
-                        <Copy className="mr-2 h-4 w-4" />
-                        <span>{copyLabel}</span>
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="h-9"
+                    onClick={handleCopyLink}
+                  >
+                    <Copy className="h-4 w-4 mr-2" />
+                    <span>{copyLabel}</span>
+                  </Button>
 
                   <div className="border-l border-charcoal-200 pl-2 ml-2 h-6 hidden sm:block"></div>
 
@@ -454,7 +393,7 @@ function SearchControls() {
                 Try{" "}
                 <a
                   className="text-primary underline underline-offset-4"
-                  href="?records%5Bquery%5D=Management%20Consulting&records%5BrefinementList%5D%5Bfiscal_year%5D%5B0%5D=2024-2025&records%5BrefinementList%5D%5Bfiscal_year%5D%5B1%5D=2020-2021&records%5BrefinementList%5D%5Bfiscal_year%5D%5B2%5D=2023-2024&records%5BrefinementList%5D%5Bfiscal_year%5D%5B3%5D=2021-2022&records%5BrefinementList%5D%5Bfiscal_year%5D%5B4%5D=2022-2023"
+                  href="?records%5Bquery%5D=Management%20Consulting&records%5BrefinementList%5D%5Bfiscal_year%5D%5B0%5D=2025-2026&records%5BrefinementList%5D%5Bfiscal_year%5D%5B1%5D=2024-2025&records%5BrefinementList%5D%5Bfiscal_year%5D%5B2%5D=2023-2024&records%5BrefinementList%5D%5Bfiscal_year%5D%5B3%5D=2022-2023&records%5BrefinementList%5D%5Bfiscal_year%5D%5B4%5D=2021-2022&records%5BrefinementList%5D%5Bfiscal_year%5D%5B5%5D=2020-2021"
                 >
                   management consulting since 2020
                 </a>{" "}

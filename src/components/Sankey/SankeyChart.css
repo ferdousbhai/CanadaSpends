@@ -168,6 +168,35 @@
     scrollbar-width: none;
   }
 
+  .column.is-scrollable {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(246, 235, 227, 0.28) transparent;
+  }
+
+  .column.is-scrollable::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .column.is-scrollable::-webkit-scrollbar-thumb {
+    background-color: rgba(246, 235, 227, 0.28);
+    border-radius: 2px;
+  }
+
+  .column.has-overflow-bottom {
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 calc(100% - 44px),
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 calc(100% - 44px),
+      transparent 100%
+    );
+  }
+
   .column.narrow {
     width: 36px;
     flex: 0 0 auto;

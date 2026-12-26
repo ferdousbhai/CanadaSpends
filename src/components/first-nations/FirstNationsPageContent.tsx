@@ -17,14 +17,14 @@ import { ClaimsTable } from "./ClaimsTable";
 import { FinancialPositionStats } from "./FinancialPositionStats";
 import { FirstNationsNotes } from "./FirstNationsNotes";
 import { FirstNationsYearSelector } from "./FirstNationsYearSelector";
-// TODO: Re-enable when @buildcanada/charts library is fixed
-// import { PopulationCharts } from "./PopulationCharts";
+import { formatFirstNationsCount, formatFirstNationsCurrency } from "./format";
 import { RemunerationTable } from "./RemunerationTable";
 import {
   FullReportLink,
   SourceDocumentIcon,
   SourceDocumentViewer,
 } from "./SourceDocumentViewer";
+import { translateDataLabel } from "@/lib/dataLabels";
 import {
   statementOfOperationsToSankey,
   extractOperationsSummary,
@@ -112,25 +112,10 @@ const PROVINCE_NAMES: Record<string, string> = {
   YT: "Yukon",
 };
 
-function getProvinceName(code?: string): string {
+function getProvinceName(code: string | undefined, lang: string): string {
   if (!code) return "Canada";
-  return PROVINCE_NAMES[code.toUpperCase()] || code;
-}
-
-function formatCurrency(value: number): string {
-  const absolute = Math.abs(value);
-  if (absolute >= 1_000_000) {
-    return `$${(value / 1_000_000).toFixed(2)}M`;
-  }
-  if (absolute >= 1_000) {
-    return `$${(value / 1_000).toFixed(0)}K`;
-  }
-  return new Intl.NumberFormat("en-CA", {
-    style: "currency",
-    currency: "CAD",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(value);
+  const english = PROVINCE_NAMES[code.toUpperCase()] || code;
+  return translateDataLabel(english, lang);
 }
 
 function buildSourceDocumentUrl(
@@ -148,12 +133,12 @@ const StatBox = ({
 }: {
   title: React.ReactNode;
   value: React.ReactNode;
-  description: React.ReactNode;
+  description?: React.ReactNode;
 }) => (
   <div className="flex flex-col mr-8 mb-8">
     <div className="text-sm text-gray-600 mb-1">{title}</div>
     <div className="text-3xl font-bold mb-1">{value}</div>
-    <div className="text-sm text-gray-600">{description}</div>
+    {description && <div className="text-sm text-gray-600">{description}</div>}
   </div>
 );
 
@@ -167,14 +152,13 @@ export function FirstNationsPageContent({
   claims,
   lang,
 }: FirstNationsPageContentProps) {
+  const isFr = lang === "fr";
   const fiscalYear = formatFiscalYear(year);
 
-  // State for PDF viewer toggles
   const [showOperationsPdf, setShowOperationsPdf] = useState(false);
   const [showPositionPdf, setShowPositionPdf] = useState(false);
   const [showRemunerationPdf, setShowRemunerationPdf] = useState(false);
 
-  // Build source URLs
   const operationsSourceUrl = statementOfOperations?.extraction_metadata
     ?.source_file
     ? `https://cdn.canadaspends.com/${statementOfOperations.extraction_metadata.source_file}`
@@ -189,17 +173,14 @@ export function FirstNationsPageContent({
     "remuneration",
   );
 
-  // Generate sankey data if we have statement of operations
   const sankeyData: SankeyData | null = statementOfOperations
     ? statementOfOperationsToSankey(statementOfOperations)
     : null;
 
-  // Build financial summary stats from statement of operations
   const financialStats: {
     key: string;
     title: React.ReactNode;
     value: React.ReactNode;
-    description: React.ReactNode;
   }[] = [];
 
   if (statementOfOperations) {
@@ -210,8 +191,12 @@ export function FirstNationsPageContent({
 
     const surplusLabel =
       summary.surplusDeficit >= 0
-        ? `${formatCurrency(summary.surplusDeficit)} surplus`
-        : `${formatCurrency(Math.abs(summary.surplusDeficit))} deficit`;
+        ? isFr
+          ? `${formatFirstNationsCurrency(summary.surplusDeficit, lang)} (excédent)`
+          : `${formatFirstNationsCurrency(summary.surplusDeficit, lang)} surplus`
+        : isFr
+          ? `${formatFirstNationsCurrency(Math.abs(summary.surplusDeficit), lang)} (déficit)`
+          : `${formatFirstNationsCurrency(Math.abs(summary.surplusDeficit), lang)} deficit`;
 
     financialStats.push(
       {
@@ -232,7 +217,6 @@ export function FirstNationsPageContent({
           </div>
         ),
         value: surplusLabel,
-        description: <Trans>Balance for FY {fiscalYear}</Trans>,
       },
       {
         key: "total-revenue",
@@ -251,8 +235,7 @@ export function FirstNationsPageContent({
             </Tooltip>
           </div>
         ),
-        value: formatCurrency(summary.totalRevenue),
-        description: <Trans>Total revenue in FY {fiscalYear}</Trans>,
+        value: formatFirstNationsCurrency(summary.totalRevenue, lang),
       },
       {
         key: "total-expenses",
@@ -271,35 +254,86 @@ export function FirstNationsPageContent({
             </Tooltip>
           </div>
         ),
-        value: formatCurrency(summary.totalExpenses),
-        description: <Trans>Total expenses in FY {fiscalYear}</Trans>,
+        value: formatFirstNationsCurrency(summary.totalExpenses, lang),
       },
     );
   }
+
+  const provinceDisplay = getProvinceName(firstNation.province, lang);
+  const operationsDocLabel = isFr
+    ? "État des résultats"
+    : "Statement of Operations";
+  const positionDocLabel = isFr
+    ? "État de la situation financière"
+    : "Statement of Financial Position";
+  const remunerationDocLabel = isFr
+    ? "Annexe de la rémunération"
+    : "Remuneration Schedule";
 
   return (
     <Page>
       <PageContent>
         <Section>
-          <H1>{firstNation.name}</H1>
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <H1>{firstNation.name}</H1>
+            <FirstNationsYearSelector
+              bcid={firstNation.bcid}
+              currentYear={year}
+              availableYears={firstNation.availableYears}
+              lang={lang}
+            />
+          </div>
           <Intro>
-            <Trans>
-              Financial data for {firstNation.name} for fiscal year {fiscalYear}
-              . {firstNation.name} is a First Nation in{" "}
-              {getProvinceName(firstNation.province)}
-              {firstNation.populationRegistered != null &&
-                firstNation.populationOnReserve != null && (
-                  <>
-                    {" "}
-                    with a registered population of{" "}
-                    {firstNation.populationRegistered.toLocaleString()} and an
-                    on-reserve population of{" "}
-                    {firstNation.populationOnReserve.toLocaleString()}
-                  </>
-                )}
-              . Information is extracted from publicly available annual reports
-              published under the First Nations Financial Transparency Act.
-            </Trans>
+            {isFr ? (
+              <>
+                Données financières de {firstNation.name} ({provinceDisplay})
+                pour l&apos;exercice {fiscalYear}
+                {firstNation.populationRegistered != null &&
+                  firstNation.populationOnReserve != null && (
+                    <>
+                      {" "}
+                      — population inscrite de{" "}
+                      {formatFirstNationsCount(
+                        firstNation.populationRegistered,
+                        lang,
+                      )}{" "}
+                      et population dans la réserve de{" "}
+                      {formatFirstNationsCount(
+                        firstNation.populationOnReserve,
+                        lang,
+                      )}
+                    </>
+                  )}
+                . Les renseignements proviennent des rapports annuels publiés en
+                vertu de la Loi sur la transparence financière des Premières
+                Nations.
+              </>
+            ) : (
+              <>
+                Financial data for {firstNation.name} for fiscal year{" "}
+                {fiscalYear}. {firstNation.name} is a First Nation in{" "}
+                {provinceDisplay}
+                {firstNation.populationRegistered != null &&
+                  firstNation.populationOnReserve != null && (
+                    <>
+                      {" "}
+                      with a registered population of{" "}
+                      {formatFirstNationsCount(
+                        firstNation.populationRegistered,
+                        lang,
+                      )}{" "}
+                      and an on-reserve population of{" "}
+                      {formatFirstNationsCount(
+                        firstNation.populationOnReserve,
+                        lang,
+                      )}
+                    </>
+                  )}
+                . Information is extracted from publicly available annual
+                reports published under the First Nations Financial Transparency
+                Act.
+              </>
+            )}
           </Intro>
         </Section>
 
@@ -312,7 +346,7 @@ export function FirstNationsPageContent({
                   <Trans>Revenue and Expenses FY {fiscalYear}</Trans>
                   <SourceDocumentIcon
                     sourceUrl={operationsSourceUrl}
-                    documentType="Statement of Operations"
+                    documentType={operationsDocLabel}
                     isOpen={showOperationsPdf}
                     onToggle={() => setShowOperationsPdf(!showOperationsPdf)}
                   />
@@ -326,11 +360,11 @@ export function FirstNationsPageContent({
               </P>
               <SourceDocumentViewer
                 sourceUrl={operationsSourceUrl}
-                documentType="Statement of Operations"
+                documentType={operationsDocLabel}
                 isOpen={showOperationsPdf}
               />
             </Section>
-            <div className="sankey-chart-container relative overflow-hidden sm:(mr-0 ml-0) md:(min-h-[776px] min-w-[1280px] w-screen -ml-[50vw] -mr-[50vw] left-1/2 right-1/2)">
+            <div className="sankey-chart-container relative overflow-hidden sm:mx-0 md:min-h-[776px] md:min-w-[1280px] md:w-screen md:-ml-[50vw] md:-mr-[50vw] md:left-1/2 md:right-1/2">
               <JurisdictionSankey data={sankeyData} amountScalingFactor={1} />
             </div>
           </>
@@ -344,12 +378,7 @@ export function FirstNationsPageContent({
             </H2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {financialStats.map((stat) => (
-                <StatBox
-                  key={stat.key}
-                  title={stat.title}
-                  value={stat.value}
-                  description={stat.description}
-                />
+                <StatBox key={stat.key} title={stat.title} value={stat.value} />
               ))}
             </div>
           </Section>
@@ -363,7 +392,7 @@ export function FirstNationsPageContent({
                 <Trans>Statement of Financial Position</Trans>
                 <SourceDocumentIcon
                   sourceUrl={positionSourceUrl}
-                  documentType="Statement of Financial Position"
+                  documentType={positionDocLabel}
                   isOpen={showPositionPdf}
                   onToggle={() => setShowPositionPdf(!showPositionPdf)}
                 />
@@ -377,12 +406,13 @@ export function FirstNationsPageContent({
             </P>
             <SourceDocumentViewer
               sourceUrl={positionSourceUrl}
-              documentType="Statement of Financial Position"
+              documentType={positionDocLabel}
               isOpen={showPositionPdf}
             />
             <FinancialPositionStats
               data={statementOfFinancialPosition}
               fiscalYear={fiscalYear}
+              lang={lang}
             />
           </Section>
         )}
@@ -398,7 +428,9 @@ export function FirstNationsPageContent({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-gray-500 hover:text-gray-700"
-                  title="View data source"
+                  title={
+                    isFr ? "Voir la source des données" : "View data source"
+                  }
                 >
                   <ExternalLinkIcon />
                 </a>
@@ -409,7 +441,7 @@ export function FirstNationsPageContent({
                 Historical and ongoing land claims involving {firstNation.name}.
               </Trans>
             </P>
-            <ClaimsTable claims={claims} />
+            <ClaimsTable claims={claims} lang={lang} />
           </Section>
         )}
 
@@ -423,7 +455,7 @@ export function FirstNationsPageContent({
                   <Trans>Remuneration and Expenses</Trans>
                   <SourceDocumentIcon
                     sourceUrl={remunerationSourceUrl}
-                    documentType="Remuneration Schedule"
+                    documentType={remunerationDocLabel}
                     isOpen={showRemunerationPdf}
                     onToggle={() =>
                       setShowRemunerationPdf(!showRemunerationPdf)
@@ -440,10 +472,10 @@ export function FirstNationsPageContent({
               </P>
               <SourceDocumentViewer
                 sourceUrl={remunerationSourceUrl}
-                documentType="Remuneration Schedule"
+                documentType={remunerationDocLabel}
                 isOpen={showRemunerationPdf}
               />
-              <RemunerationTable data={remuneration} />
+              <RemunerationTable data={remuneration} lang={lang} />
             </Section>
           )}
 
@@ -456,16 +488,6 @@ export function FirstNationsPageContent({
             <FirstNationsNotes data={notes} />
           </Section>
         )}
-
-        {/* Year Selector */}
-        <Section>
-          <FirstNationsYearSelector
-            bcid={firstNation.bcid}
-            currentYear={year}
-            availableYears={firstNation.availableYears}
-            lang={lang}
-          />
-        </Section>
 
         {/* Sources */}
         <Section>

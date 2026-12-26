@@ -6,7 +6,7 @@ import {
   FirstNationsSearch,
 } from "@/components/first-nations";
 import { getAllFirstNations, type FirstNationInfo } from "@/lib/supabase";
-import { locales } from "@/lib/constants";
+import { BASE_URL, locales } from "@/lib/constants";
 import { generateHreflangAlternates } from "@/lib/utils";
 import { Metadata } from "next";
 
@@ -27,15 +27,26 @@ export async function generateMetadata({
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = useLingui();
+  const title = t`First Nations Financial Data | Canada Spends`;
+  const description = t`Explore financial data from First Nations across Canada. View statements of operations, financial positions, and remuneration from annual reports published under the First Nations Financial Transparency Act (FNFTA).`;
+  const ogImage = `${BASE_URL}/${lang === "fr" ? "fr" : "en"}/og/budget`;
 
   return {
-    title: t`First Nations Financial Data | Canada Spends`,
-    description: t`Explore financial data from First Nations across Canada. View statements of operations, financial positions, and remuneration from annual reports published under the First Nations Financial Transparency Act (FNFTA).`,
+    title,
+    description,
     alternates: generateHreflangAlternates(lang, "/first-nations"),
     openGraph: {
-      title: t`First Nations Financial Data | Canada Spends`,
-      description: t`Explore financial data from First Nations across Canada under the First Nations Financial Transparency Act.`,
+      title,
+      description,
+      siteName: "Canada Spends",
       type: "website",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
     },
   };
 }
@@ -49,9 +60,11 @@ export default async function FirstNationsIndexPage({
   initLingui(lang);
 
   let firstNations: FirstNationInfo[] = [];
+  let dataUnavailable = false;
   try {
     firstNations = await getAllFirstNations();
   } catch (error) {
+    dataUnavailable = true;
     console.warn(
       "[first-nations] Failed to fetch First Nations index (Supabase unreachable):",
       error instanceof Error ? error.message : String(error),
@@ -75,10 +88,14 @@ export default async function FirstNationsIndexPage({
           </Intro>
         </Section>
         <Section>
-          <FirstNationsFAQ />
+          <FirstNationsSearch
+            firstNations={firstNations}
+            lang={lang}
+            dataUnavailable={dataUnavailable}
+          />
         </Section>
         <Section>
-          <FirstNationsSearch firstNations={firstNations} lang={lang} />
+          <FirstNationsFAQ />
         </Section>
       </PageContent>
     </Page>

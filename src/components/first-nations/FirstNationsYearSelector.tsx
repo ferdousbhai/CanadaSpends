@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Trans } from "@lingui/react/macro";
 
 interface FirstNationsYearSelectorProps {
   bcid: string;
@@ -21,51 +20,50 @@ export function FirstNationsYearSelector({
   }
 
   return (
-    <div className="mt-8 pt-8 border-t border-gray-200">
-      <h3 className="text-lg font-medium text-gray-900 mb-4">
-        <Trans>View Other Fiscal Years</Trans>
-      </h3>
-      <div className="flex flex-wrap gap-2">
-        {availableYears.map((year) => {
-          const isCurrentYear = year === currentYear;
-          return (
-            <Link
-              key={year}
-              href={`/${lang}/first-nations/${bcid}/${year}`}
-              className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                isCurrentYear
-                  ? "bg-primary text-white cursor-default"
-                  : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              }`}
-              aria-current={isCurrentYear ? "page" : undefined}
-            >
-              {formatFiscalYear(year)}
-            </Link>
-          );
-        })}
-      </div>
-    </div>
+    <nav
+      aria-label={lang === "fr" ? "Exercice financier" : "Fiscal year"}
+      className="flex flex-wrap items-center gap-1.5"
+    >
+      {availableYears.map((year) => {
+        const isCurrentYear = year === currentYear;
+        return (
+          <Link
+            key={year}
+            href={`/${lang}/first-nations/${bcid}/${year}`}
+            className={
+              isCurrentYear
+                ? "border border-foreground bg-foreground px-3 py-1 font-mono text-sm text-linen-50"
+                : "border border-border px-3 py-1 font-mono text-sm text-charcoal-800 hover:border-foreground hover:bg-linen-50"
+            }
+            aria-current={isCurrentYear ? "page" : undefined}
+          >
+            {formatFiscalYearLabel(year)}
+          </Link>
+        );
+      })}
+    </nav>
   );
 }
 
-function formatFiscalYear(year: string): string {
-  // If year is in format "2024-03-31", show "FY 2023-24"
-  // If year is just "2024", show "FY 2024"
+function formatFiscalYearLabel(year: string): string {
   if (year.includes("-")) {
     const date = new Date(year);
     const endYear = date.getFullYear();
-    const month = date.getMonth(); // 0-indexed
+    const month = date.getMonth();
 
-    // If fiscal year ends in early months (Jan-Mar), it's for the previous calendar year
     if (month <= 2) {
-      // January = 0, February = 1, March = 2
       const startYear = endYear - 1;
-      return `FY ${startYear}-${String(endYear).slice(-2)}`;
+      return `${startYear}-${String(endYear).slice(-2)}`;
     } else {
       const nextYear = endYear + 1;
-      return `FY ${endYear}-${String(nextYear).slice(-2)}`;
+      return `${endYear}-${String(nextYear).slice(-2)}`;
     }
   }
 
-  return `FY ${year}`;
+  const yearNum = parseInt(year, 10);
+  if (!isNaN(yearNum) && year.length === 4) {
+    return `${yearNum - 1}-${year.slice(-2)}`;
+  }
+
+  return year;
 }
