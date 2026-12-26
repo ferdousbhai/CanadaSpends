@@ -1,0 +1,93 @@
+{
+  "name": "Brampton",
+  "financialYear": "2024",
+  "source": "https://www.brampton.ca/EN/City-Hall/Annual-Report/Documents/2024_Annual_Report.pdf",
+  "sources": [
+    {
+      "label": "The Corporation of the City of Brampton - 2024 Annual Report (with Audited Consolidated Financial Statements and Five-Year Review)",
+      "url": "https://www.brampton.ca/EN/City-Hall/Annual-Report/Documents/2024_Annual_Report.pdf",
+      "scope": "Consolidated Statement of Financial Position (p. 24), Statement of Operations (p. 25), Notes 5-7, 12, 18, 20 (pp. 33-42), Five-Year Review Summary (pp. 51-55)"
+    }
+  ],
+  "totalProvincialSpending": 1.06887,
+  "totalProvincialSpendingFormatted": "$1.07B",
+  "totalEmployees": null,
+  "netDebt": -0.194042,
+  "totalDebt": 0.111625,
+  "debtInterest": 0.007077,
+  "population": 708210,
+  "budgetBalance": 0.113559,
+  "budgetBalanceFormatted": "$113.6M",
+  "perCapitaSpending": 1509,
+  "propertyTaxRevenue": 0.578273,
+  "propertyTaxRevenueFormatted": "$578.3M",
+  "propertyTaxPerCapita": 817,
+  "ministries": [
+    {
+      "name": "Transportation services",
+      "slug": "transportation-services",
+      "totalSpending": 0.458002,
+      "totalSpendingFormatted": "$458M",
+      "percentage": 42.8492,
+      "percentageFormatted": "42.8%"
+    },
+    {
+      "name": "Recreation and cultural services",
+      "slug": "recreation-and-cultural-services",
+      "totalSpending": 0.263043,
+      "totalSpendingFormatted": "$263M",
+      "percentage": 24.6094,
+      "percentageFormatted": "24.6%"
+    },
+    {
+      "name": "Protection to persons and property",
+      "slug": "protection-to-persons-and-property",
+      "totalSpending": 0.168481,
+      "totalSpendingFormatted": "$168.5M",
+      "percentage": 15.7625,
+      "percentageFormatted": "15.8%"
+    },
+    {
+      "name": "General government",
+      "slug": "general-government",
+      "totalSpending": 0.102119,
+      "totalSpendingFormatted": "$102.1M",
+      "percentage": 9.5539,
+      "percentageFormatted": "9.6%"
+    },
+    {
+      "name": "Planning and development services",
+      "slug": "planning-and-development-services",
+      "totalSpending": 0.038862,
+      "totalSpendingFormatted": "$38.9M",
+      "percentage": 3.6358,
+      "percentageFormatted": "3.6%"
+    },
+    {
+      "name": "Environmental services",
+      "slug": "environmental-services",
+      "totalSpending": 0.031877,
+      "totalSpendingFormatted": "$31.9M",
+      "percentage": 2.9823,
+      "percentageFormatted": "3.0%"
+    },
+    {
+      "name": "Social and family services",
+      "slug": "social-and-family-services",
+      "totalSpending": 0.005606,
+      "totalSpendingFormatted": "$5.6M",
+      "percentage": 0.5245,
+      "percentageFormatted": "0.5%"
+    },
+    {
+      "name": "Health services",
+      "slug": "health-services",
+      "totalSpending": 0.00088,
+      "totalSpendingFormatted": "$0.9M",
+      "percentage": 0.0823,
+      "percentageFormatted": "0.1%"
+    }
+  ],
+  "methodology": "Figures are sourced from the City of Brampton's 2024 Annual Report (Consolidated Statement of Financial Position, p. 24; Statement of Operations and Accumulated Surplus, p. 25; Notes 5-7, 12, 18, and 20, pp. 33-42; and Five-Year Review Summary, pp. 51-55), audited by KPMG LLP with an unmodified opinion (June 25, 2025). As a lower-tier municipality in the Region of Peel, Brampton excludes regional services such as policing, paramedics, water, wastewater, waste management, and social housing; property taxation ($578.3M) excludes $542.6M transferred to the Region of Peel and $295.9M to school boards (p. 53). Health services ($0.9M) covers municipal cemeteries. Brampton held $194.0M in Net Financial Assets at year-end (reported as netDebt of -$194.0M), with $111.6M in total long-term debt ($73.6M capital lease obligation in Note 5 plus $38.1M net debentures in Note 6) and $7.1M in combined debt interest ($5.7M capital lease plus $1.4M debenture interest). Population (708,210, Municipal estimate based on Census) is taken from the Five-Year Review Summary (p. 51), matching the report's per-capita ratios; the report also notes Statistics Canada's 2024 estimate of 791,486 (p. 6). Employee headcount is not disclosed in the report.",
+  "generatedAt": "2026-12-26T01:55:00Z"
+}

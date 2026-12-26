@@ -33,17 +33,26 @@
     "data/municipal/alberta/calgary/2023/summary.json": "2026-12-26T01:33:37.430Z",
     "data/municipal/alberta/edmonton/2024/summary.json": "2026-12-25T12:54:05.949Z",
     "data/municipal/alberta/edmonton/2023/summary.json": "2026-12-26T01:33:37.430Z",
+    "data/municipal/british-columbia/surrey/2024/summary.json": "2026-12-26T05:13:56.431Z",
+    "data/municipal/british-columbia/surrey/2023/summary.json": "2026-12-26T05:13:56.431Z",
     "data/municipal/british-columbia/vancouver/2024/summary.json": "2026-12-25T12:54:05.949Z",
     "data/municipal/manitoba/winnipeg/2024/summary.json": "2026-12-25T12:54:05.424Z",
     "data/municipal/manitoba/winnipeg/2023/summary.json": "2026-12-26T01:33:37.431Z",
     "data/municipal/nova-scotia/halifax/2025/summary.json": "2026-12-26T01:33:37.430Z",
     "data/municipal/nova-scotia/halifax/2024/summary.json": "2026-12-25T12:54:05.424Z",
+    "data/municipal/ontario/brampton/2024/summary.json": "2026-12-26T05:13:56.424Z",
+    "data/municipal/ontario/brampton/2023/summary.json": "2026-12-26T05:13:56.424Z",
+    "data/municipal/ontario/hamilton/2023/summary.json": "2026-12-26T05:13:56.424Z",
+    "data/municipal/ontario/mississauga/2024/summary.json": "2026-12-26T05:13:56.424Z",
+    "data/municipal/ontario/mississauga/2023/summary.json": "2026-12-26T05:13:56.424Z",
     "data/municipal/ontario/ottawa/2024/summary.json": "2026-12-25T12:54:05.426Z",
     "data/municipal/ontario/ottawa/2023/summary.json": "2026-12-26T01:33:37.431Z",
     "data/municipal/ontario/toronto/2024/summary.json": "2026-12-23T14:47:37.266Z",
     "data/municipal/quebec/gatineau/2024/summary.json": "2026-12-25T15:21:29.467Z",
     "data/municipal/quebec/gatineau/2023/summary.json": "2026-12-26T01:33:37.431Z",
     "data/municipal/quebec/montreal/2024/summary.json": "2026-12-25T12:54:05.427Z",
+    "data/municipal/quebec/quebec-city/2024/summary.json": "2026-12-26T05:13:56.432Z",
+    "data/municipal/quebec/quebec-city/2023/summary.json": "2026-12-26T05:13:56.432Z",
     "articles/en/understanding-federal-budget-2025/metadata.json": "2026-12-23T14:47:37.246Z",
     "articles/fr/understanding-federal-budget-2025/metadata.json": "2026-12-23T14:47:37.246Z"
   },
@@ -164,6 +173,14 @@
         }
       },
       "british-columbia": {
+        "surrey": {
+          "name": "Surrey",
+          "years": ["2024", "2023"],
+          "departmentsByYear": {
+            "2023": [],
+            "2024": []
+          }
+        },
         "vancouver": {
           "name": "Vancouver",
           "years": ["2024"],
@@ -193,6 +210,29 @@
         }
       },
       "ontario": {
+        "brampton": {
+          "name": "Brampton",
+          "years": ["2024", "2023"],
+          "departmentsByYear": {
+            "2023": [],
+            "2024": []
+          }
+        },
+        "hamilton": {
+          "name": "Hamilton",
+          "years": ["2023"],
+          "departmentsByYear": {
+            "2023": []
+          }
+        },
+        "mississauga": {
+          "name": "Mississauga",
+          "years": ["2024", "2023"],
+          "departmentsByYear": {
+            "2023": [],
+            "2024": []
+          }
+        },
         "ottawa": {
           "name": "Ottawa",
           "years": ["2024", "2023"],
@@ -222,6 +262,14 @@
           "name": "Montreal",
           "years": ["2024"],
           "departmentsByYear": {
+            "2024": []
+          }
+        },
+        "quebec-city": {
+          "name": "Quebec City",
+          "years": ["2024", "2023"],
+          "departmentsByYear": {
+            "2023": [],
             "2024": []
           }
         }

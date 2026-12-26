@@ -157,7 +157,12 @@ export const STATCAN_POPULATION_FALLBACK: Record<string, number> = {
   "municipal:edmonton": 1_151_635,
   "municipal:ottawa": 1_120_000,
   "municipal:winnipeg": 834_678,
+  "municipal:mississauga": 796_000,
+  "municipal:brampton": 708_210,
   "municipal:vancouver": 663_000,
+  "municipal:surrey": 623_984,
+  "municipal:hamilton": 597_655,
+  "municipal:quebec-city": 587_959,
   "municipal:halifax": 503_000,
   "municipal:gatineau": 303_611,
 };

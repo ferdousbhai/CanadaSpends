@@ -1,0 +1,92 @@
+{
+  "total": 1.134145,
+  "spending": 0.989773,
+  "revenue": 1.134145,
+  "population": 685360,
+  "budget_balance": 0.144372,
+  "per_capita_spending": 1444,
+  "property_tax_revenue": 0.545717,
+  "property_tax_per_capita": 796,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Transportation services",
+        "amount": 0.438312
+      },
+      {
+        "name": "Recreation and cultural services",
+        "amount": 0.22704
+      },
+      {
+        "name": "Protection to persons and property",
+        "amount": 0.146089
+      },
+      {
+        "name": "General government",
+        "amount": 0.106342
+      },
+      {
+        "name": "Planning and development services",
+        "amount": 0.036314
+      },
+      {
+        "name": "Environmental services",
+        "amount": 0.030754
+      },
+      {
+        "name": "Social and family services",
+        "amount": 0.004129
+      },
+      {
+        "name": "Health services",
+        "amount": 0.000793
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Property taxes",
+        "amount": 0.545717
+      },
+      {
+        "name": "Development levies earned and other restricted capital contributions",
+        "amount": 0.222858
+      },
+      {
+        "name": "User charges",
+        "amount": 0.214825
+      },
+      {
+        "name": "Developer contributed tangible capital assets",
+        "amount": 0.045975
+      },
+      {
+        "name": "Penalties, fines and interest",
+        "amount": 0.03618
+      },
+      {
+        "name": "Government transfers",
+        "amount": 0.029461
+      },
+      {
+        "name": "Interest earned on reserves",
+        "amount": 0.016868
+      },
+      {
+        "name": "Other revenue",
+        "amount": 0.016051
+      },
+      {
+        "name": "Taxation from other governments",
+        "amount": 0.004336
+      },
+      {
+        "name": "Investment income",
+        "amount": 0.001874
+      }
+    ]
+  }
+}

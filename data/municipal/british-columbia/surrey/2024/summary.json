@@ -1,0 +1,146 @@
+{
+  "name": "Surrey",
+  "financialYear": "2024",
+  "source": "https://flipbook-surrey-ca.cld.bz/City-of-Surrey-s-2024-Annual-Financial-Report",
+  "sources": [
+    {
+      "label": "City of Surrey - 2024 Annual Financial Report (Audited Consolidated Financial Statements)",
+      "url": "https://flipbook-surrey-ca.cld.bz/City-of-Surrey-s-2024-Annual-Financial-Report",
+      "scope": "Surrey at a Glance (p. v), Report from the General Manager, Finance (pp. 38-41), Independent Auditor's Report (pp. 44-45), Note 9 Deferred DCCs (p. 64), Note 18 Taxation Revenue (p. 74), Statistical Review (pp. 102, 104, 108, 113-116)"
+    },
+    {
+      "label": "City of Surrey - Official Website",
+      "url": "https://www.surrey.ca",
+      "scope": "Official municipal website"
+    }
+  ],
+  "totalProvincialSpending": 1.136335,
+  "totalProvincialSpendingFormatted": "$1.14B",
+  "totalEmployees": 3254,
+  "netDebt": -1.019806,
+  "totalDebt": 0.295608,
+  "debtInterest": 0.01085,
+  "population": 623984,
+  "budgetBalance": 0.60028,
+  "budgetBalanceFormatted": "$600.3M",
+  "perCapitaSpending": 1821,
+  "propertyTaxRevenue": 0.648447,
+  "propertyTaxRevenueFormatted": "$648.4M",
+  "propertyTaxPerCapita": 1039,
+  "ministries": [
+    {
+      "name": "Police services",
+      "slug": "police-services",
+      "totalSpending": 0.27911,
+      "totalSpendingFormatted": "$279.1M",
+      "percentage": 24.5623,
+      "percentageFormatted": "24.6%"
+    },
+    {
+      "name": "General government",
+      "slug": "general-government",
+      "totalSpending": 0.154882,
+      "totalSpendingFormatted": "$154.9M",
+      "percentage": 13.63,
+      "percentageFormatted": "13.6%"
+    },
+    {
+      "name": "Parks, recreation and culture",
+      "slug": "parks-recreation-and-culture",
+      "totalSpending": 0.147593,
+      "totalSpendingFormatted": "$147.6M",
+      "percentage": 12.9885,
+      "percentageFormatted": "13.0%"
+    },
+    {
+      "name": "Roads and traffic safety",
+      "slug": "roads-and-traffic-safety",
+      "totalSpending": 0.111853,
+      "totalSpendingFormatted": "$111.9M",
+      "percentage": 9.8433,
+      "percentageFormatted": "9.8%"
+    },
+    {
+      "name": "Sewer",
+      "slug": "sewer",
+      "totalSpending": 0.097519,
+      "totalSpendingFormatted": "$97.5M",
+      "percentage": 8.5819,
+      "percentageFormatted": "8.6%"
+    },
+    {
+      "name": "Water",
+      "slug": "water",
+      "totalSpending": 0.092812,
+      "totalSpendingFormatted": "$92.8M",
+      "percentage": 8.1677,
+      "percentageFormatted": "8.2%"
+    },
+    {
+      "name": "Fire services",
+      "slug": "fire-services",
+      "totalSpending": 0.090037,
+      "totalSpendingFormatted": "$90M",
+      "percentage": 7.9235,
+      "percentageFormatted": "7.9%"
+    },
+    {
+      "name": "Solid waste",
+      "slug": "solid-waste",
+      "totalSpending": 0.047294,
+      "totalSpendingFormatted": "$47.3M",
+      "percentage": 4.162,
+      "percentageFormatted": "4.2%"
+    },
+    {
+      "name": "Drainage",
+      "slug": "drainage",
+      "totalSpending": 0.037812,
+      "totalSpendingFormatted": "$37.8M",
+      "percentage": 3.3275,
+      "percentageFormatted": "3.3%"
+    },
+    {
+      "name": "Planning and development",
+      "slug": "planning-and-development",
+      "totalSpending": 0.030148,
+      "totalSpendingFormatted": "$30.1M",
+      "percentage": 2.6531,
+      "percentageFormatted": "2.7%"
+    },
+    {
+      "name": "Library services",
+      "slug": "library-services",
+      "totalSpending": 0.026106,
+      "totalSpendingFormatted": "$26.1M",
+      "percentage": 2.2974,
+      "percentageFormatted": "2.3%"
+    },
+    {
+      "name": "Engineering",
+      "slug": "engineering",
+      "totalSpending": 0.01115,
+      "totalSpendingFormatted": "$11.2M",
+      "percentage": 0.9812,
+      "percentageFormatted": "1.0%"
+    },
+    {
+      "name": "Surrey City Energy",
+      "slug": "surrey-city-energy",
+      "totalSpending": 0.007557,
+      "totalSpendingFormatted": "$7.6M",
+      "percentage": 0.665,
+      "percentageFormatted": "0.7%"
+    },
+    {
+      "name": "Parking",
+      "slug": "parking",
+      "totalSpending": 0.002462,
+      "totalSpendingFormatted": "$2.5M",
+      "percentage": 0.2167,
+      "percentageFormatted": "0.2%"
+    }
+  ],
+  "methodology": "Data comes from the City of Surrey's audited 2024 Annual Financial Report (Surrey at a Glance, p. v; Report from the General Manager, Finance, pp. 38-41; Note 9, p. 64; Note 18, p. 74; and Statistical Review, pp. 102, 104, 108, 113-116), audited by BDO Canada LLP with an unmodified opinion under Canadian PSAS (May 13, 2025). Consolidated results cover the City of Surrey, Surrey Police Service, Surrey Public Library, Surrey Homelessness and Housing Society, and Surrey City Development Corporation. All values are converted from CAD thousands to CAD billions with 0.00% reconciliation drift. Taxation revenue ($648.4M, Note 18) combines property taxes ($516.0M), drainage parcel taxes ($98.9M), grants-in-lieu ($33.2M), and other taxes ($0.4M), net of $617.7M collected and remitted for Province of BC school taxes, TransLink, Metro Vancouver, and BC Assessment. Surrey held $1.020B in Net Financial Assets at year-end (represented as negative net debt of -$1.020B), with $295.6M in consolidated debt (p. 113) and $10.9M in debt interest (p. 115). Population (623,984, pp. v, 102, 104) and FTEs (3,254, p. 108) come from the report.",
+  "generatedAt": "2026-12-26T05:15:00Z"
+}

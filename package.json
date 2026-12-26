@@ -19,6 +19,7 @@
     "audit:budgets": "tsx scripts/ingest/audit.ts",
     "ingest:budget": "tsx scripts/ingest/build-jurisdiction.ts",
     "leads": "tsx scripts/anomalies/report.ts",
+    "brief:weekly": "tsx scripts/anomalies/weekly-brief.ts",
     "mcp": "tsx scripts/mcp-server.ts"
   },
   "dependencies": {

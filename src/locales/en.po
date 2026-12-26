@@ -62,12 +62,12 @@ msgid "{0} audited Public Accounts"
 msgstr "{0} audited Public Accounts"
 
 #. placeholder {0}: perPerson(flow.perPersonCad)
-#: src/components/home/SpendingInstrument.tsx:439
+#: src/components/home/SpendingInstrument.tsx:435
 msgid "{0} each"
 msgstr "{0} each"
 
 #. placeholder {0}: liveGranular.length
-#: src/components/LeadsDashboard.tsx:284
+#: src/components/LeadsDashboard.tsx:295
 msgid "{0} federal contracts and grants added."
 msgstr "{0} federal contracts and grants added."
 
@@ -100,7 +100,7 @@ msgstr "{0} min read"
 
 #. placeholder {0}: filteredLeads.length
 #. placeholder {1}: allLeads.length
-#: src/components/LeadsDashboard.tsx:585
+#: src/components/LeadsDashboard.tsx:660
 msgid "{0} of {1}"
 msgstr "{0} of {1}"
 
@@ -117,7 +117,7 @@ msgstr "{0} of federal income tax"
 
 #. placeholder {0}: flow.foldedCount
 #: src/components/embed/EmbedBudgetCard.tsx:39
-#: src/components/home/SpendingInstrument.tsx:69
+#: src/components/home/SpendingInstrument.tsx:65
 msgid "{0} others, net"
 msgstr "{0} others, net"
 
@@ -189,7 +189,7 @@ msgstr "{displayName} Government Workforce"
 msgid "{displayName}'s Revenue and Spending in Financial Year {0}"
 msgstr "{displayName}'s Revenue and Spending in Financial Year {0}"
 
-#: src/components/home/SpendingInstrument.tsx:76
+#: src/components/home/SpendingInstrument.tsx:72
 msgid "{name} spending, {year}"
 msgstr "{name} spending, {year}"
 
@@ -259,7 +259,7 @@ msgstr "+{extraCount} more"
 
 #. placeholder {0}: money(combined)
 #. placeholder {1}: budgets.length
-#: src/components/home/SpendingInstrument.tsx:295
+#: src/components/home/SpendingInstrument.tsx:291
 msgid "<0>{0}</0> across {1} budgets"
 msgstr "<0>{0}</0> across {1} budgets"
 
@@ -271,11 +271,11 @@ msgstr "<0>Minister of Foreign Affairs</0>: Responsible for diplomacy, internati
 msgid "<0>Minister of International Trade</0>: Oversees Canada's trade negotiations, export promotion, and economic policy engagement."
 msgstr "<0>Minister of International Trade</0>: Oversees Canada's trade negotiations, export promotion, and economic policy engagement."
 
-#: src/components/home/SpendingInstrument.tsx:472
+#: src/components/home/SpendingInstrument.tsx:468
 msgid "<0>Search {records} <1>federal </1>contracts and grants</0>"
 msgstr "<0>Search {records} <1>federal </1>contracts and grants</0>"
 
-#: src/components/home/SpendingInstrument.tsx:465
+#: src/components/home/SpendingInstrument.tsx:461
 msgid "<0>Search <1>federal </1>contracts and grants</0>"
 msgstr "<0>Search <1>federal </1>contracts and grants</0>"
 
@@ -390,7 +390,7 @@ msgstr "a performance ranking"
 msgid "A significant portion of GAC's budget supports Canada's international development assistance, with key programs focused on climate adaptation, gender equality, and health initiatives in developing nations. The department also facilitates economic diplomacy and trade agreements that benefit Canadian businesses and secure investment opportunities abroad."
 msgstr "A significant portion of GAC's budget supports Canada's international development assistance, with key programs focused on climate adaptation, gender equality, and health initiatives in developing nations. The department also facilitates economic diplomacy and trade agreements that benefit Canadian businesses and secure investment opportunities abroad."
 
-#: src/components/MainLayout/nav.ts:100
+#: src/components/MainLayout/nav.ts:115
 msgid "About"
 msgstr "About"
 
@@ -403,7 +403,7 @@ msgid "About GlobaLeaks"
 msgstr "About GlobaLeaks"
 
 #: src/components/MainLayout/Footer.tsx:27
-#: src/components/MainLayout/nav.ts:102
+#: src/components/MainLayout/nav.ts:117
 msgid "About Us"
 msgstr "About Us"
 
@@ -465,7 +465,7 @@ msgstr "Action"
 msgid "Add bracket"
 msgstr "Add bracket"
 
-#: src/components/LeadsDashboard.tsx:442
+#: src/components/LeadsDashboard.tsx:461
 msgid "Add federal contracts"
 msgstr "Add federal contracts"
 
@@ -514,7 +514,7 @@ msgid "Alberta STP"
 msgstr "Alberta STP"
 
 #: src/components/home/BudgetAtlas.tsx:38
-#: src/components/LeadsDashboard.tsx:168
+#: src/components/LeadsDashboard.tsx:169
 msgid "All"
 msgstr "All"
 
@@ -625,11 +625,11 @@ msgstr "Annual payroll"
 msgid "Another province's current law"
 msgstr "Another province's current law"
 
-#: src/components/LeadsDashboard.tsx:557
+#: src/components/LeadsDashboard.tsx:632
 msgid "Any kind"
 msgstr "Any kind"
 
-#: src/components/LeadsDashboard.tsx:544
+#: src/components/LeadsDashboard.tsx:619
 msgid "Any severity"
 msgstr "Any severity"
 
@@ -715,7 +715,7 @@ msgstr "Back to Results"
 #: src/components/CompareDashboard.tsx:909
 #: src/components/embed/EmbedBudgetCard.tsx:55
 #: src/components/home/BudgetAtlas.tsx:46
-#: src/components/home/SpendingInstrument.tsx:91
+#: src/components/home/SpendingInstrument.tsx:87
 msgid "Balance"
 msgstr "Balance"
 
@@ -788,7 +788,7 @@ msgstr "British Columbia STP"
 msgid "Browse all First Nations"
 msgstr "Browse all First Nations"
 
-#: src/components/MainLayout/nav.ts:51
+#: src/components/MainLayout/nav.ts:56
 msgid "Budget 2025"
 msgstr "Budget 2025"
 
@@ -800,7 +800,7 @@ msgstr "Budget Impact"
 msgid "Budget Statistics (Projected FY 2025)"
 msgstr "Budget Statistics (Projected FY 2025)"
 
-#: src/components/LeadsDashboard.tsx:402
+#: src/components/LeadsDashboard.tsx:421
 #: src/components/MainLayout/_components/DesktopNav.tsx:88
 msgid "Budgets"
 msgstr "Budgets"
@@ -979,9 +979,9 @@ msgstr "Cite"
 #: src/components/CompareDashboard.tsx:318
 #: src/components/CompareDashboard.tsx:457
 #: src/components/home/BudgetAtlas.tsx:41
-#: src/components/home/SpendingInstrument.tsx:177
-#: src/components/home/SpendingInstrument.tsx:270
-#: src/components/MainLayout/nav.ts:61
+#: src/components/home/SpendingInstrument.tsx:185
+#: src/components/home/SpendingInstrument.tsx:266
+#: src/components/MainLayout/nav.ts:76
 msgid "Cities"
 msgstr "Cities"
 
@@ -1046,7 +1046,7 @@ msgid "Community Safety"
 msgstr "Community Safety"
 
 #: src/components/MainLayout/Footer.tsx:17
-#: src/components/MainLayout/nav.ts:79
+#: src/components/MainLayout/nav.ts:94
 msgid "Compare"
 msgstr "Compare"
 
@@ -1103,13 +1103,13 @@ msgstr "Connect from a public network like a coffee shop or library, not your ho
 #: src/app/[lang]/(main)/contact/page.tsx:23
 #: src/app/[lang]/(main)/contact/page.tsx:38
 #: src/components/MainLayout/Footer.tsx:28
-#: src/components/MainLayout/nav.ts:103
+#: src/components/MainLayout/nav.ts:118
 msgid "Contact"
 msgstr "Contact"
 
 #: src/app/[lang]/(main)/search/page.tsx:34
 #: src/components/MainLayout/Footer.tsx:19
-#: src/components/MainLayout/nav.ts:81
+#: src/components/MainLayout/nav.ts:96
 msgid "Contracts and grants"
 msgstr "Contracts and grants"
 
@@ -1131,7 +1131,10 @@ msgid "Contributors / Supporters"
 msgstr "Contributors / Supporters"
 
 #: src/components/CompareDashboard.tsx:480
-#: src/components/LeadsDashboard.tsx:506
+#: src/components/LeadsDashboard.tsx:517
+#: src/components/LeadsDashboard.tsx:535
+#: src/components/LeadsDashboard.tsx:581
+#: src/components/LeadsDashboard.tsx:822
 #: src/components/ShareToolkit.tsx:99
 #: src/components/ShareToolkit.tsx:127
 #: src/components/ShareToolkit.tsx:158
@@ -1142,7 +1145,7 @@ msgstr "Copied"
 msgid "Copied!"
 msgstr "Copied!"
 
-#: src/components/LeadsDashboard.tsx:508
+#: src/components/LeadsDashboard.tsx:583
 msgid "Copy"
 msgstr "Copy"
 
@@ -1166,6 +1169,14 @@ msgstr "Copy link"
 #: src/components/Search.tsx:217
 msgid "Copy Link"
 msgstr "Copy Link"
+
+#: src/components/LeadsDashboard.tsx:537
+msgid "Copy newsletter"
+msgstr "Copy newsletter"
+
+#: src/components/LeadsDashboard.tsx:519
+msgid "Copy X thread"
+msgstr "Copy X thread"
 
 #: src/components/Sankey/BudgetSankey.tsx:487
 msgid "Corporate Income Tax"
@@ -1260,12 +1271,12 @@ msgstr "Customs Import Duties"
 msgid "Cut the 2nd federal bracket by 3 pts"
 msgstr "Cut the 2nd federal bracket by 3 pts"
 
-#: src/components/LeadsDashboard.tsx:162
+#: src/components/LeadsDashboard.tsx:163
 msgid "Data check"
 msgstr "Data check"
 
 #. placeholder {0}: auditLeads.length
-#: src/components/LeadsDashboard.tsx:581
+#: src/components/LeadsDashboard.tsx:656
 msgid "Data checks ({0})"
 msgstr "Data checks ({0})"
 
@@ -1292,7 +1303,7 @@ msgstr "Data updated March 21, 2025"
 #: src/app/[lang]/(embed)/embed/compare/page.tsx:110
 #: src/components/CompareDashboard.tsx:702
 #: src/components/home/BudgetAtlas.tsx:47
-#: src/components/LeadsDashboard.tsx:159
+#: src/components/LeadsDashboard.tsx:160
 msgid "Debt interest"
 msgstr "Debt interest"
 
@@ -1332,8 +1343,8 @@ msgstr "Defence Team"
 
 #: src/app/[lang]/(main)/federal/budget/page.tsx:243
 #: src/components/embed/EmbedBudgetCard.tsx:37
-#: src/components/home/SpendingInstrument.tsx:67
-#: src/components/LeadsDashboard.tsx:160
+#: src/components/home/SpendingInstrument.tsx:63
+#: src/components/LeadsDashboard.tsx:161
 msgid "Deficit"
 msgstr "Deficit"
 
@@ -1379,7 +1390,7 @@ msgstr "Department Spending"
 msgid "Department Spending Reductions"
 msgstr "Department Spending Reductions"
 
-#: src/components/LeadsDashboard.tsx:157
+#: src/components/LeadsDashboard.tsx:158
 msgid "Department, one-year change"
 msgstr "Department, one-year change"
 
@@ -1436,7 +1447,11 @@ msgstr "Do not discuss your submission with anyone or search for related topics 
 msgid "Does this tool interpret spending data?"
 msgstr "Does this tool interpret spending data?"
 
-#: src/components/LeadsDashboard.tsx:467
+#: src/components/LeadsDashboard.tsx:548
+msgid "Download .md"
+msgstr "Download .md"
+
+#: src/components/LeadsDashboard.tsx:486
 msgid "Download {label}"
 msgstr "Download {label}"
 
@@ -1752,11 +1767,11 @@ msgstr "Featured Articles"
 
 #: src/components/CompareDashboard.tsx:526
 #: src/components/home/BudgetAtlas.tsx:39
-#: src/components/home/SpendingInstrument.tsx:228
+#: src/components/home/SpendingInstrument.tsx:224
 #: src/components/JurisdictionComparisonChart.tsx:146
 #: src/components/JurisdictionComparisonChart.tsx:269
-#: src/components/LeadsDashboard.tsx:169
-#: src/components/MainLayout/nav.ts:48
+#: src/components/LeadsDashboard.tsx:170
+#: src/components/MainLayout/nav.ts:53
 msgid "Federal"
 msgstr "Federal"
 
@@ -1768,7 +1783,7 @@ msgstr "Federal and provincial income tax on the next dollar of employment incom
 msgid "Federal Budget 2025 | Canada Spends"
 msgstr "Federal Budget 2025 | Canada Spends"
 
-#: src/components/LeadsDashboard.tsx:290
+#: src/components/LeadsDashboard.tsx:301
 msgid "Federal contracts and grants could not be loaded. Try again in a minute."
 msgstr "Federal contracts and grants could not be loaded. Try again in a minute."
 
@@ -1921,7 +1936,7 @@ msgstr "Federal Taxes"
 msgid "Federal Transfer"
 msgstr "Federal Transfer"
 
-#: src/components/LeadsDashboard.tsx:164
+#: src/components/LeadsDashboard.tsx:165
 msgid "Federal vendor concentration"
 msgstr "Federal vendor concentration"
 
@@ -2004,7 +2019,7 @@ msgstr "First Nation"
 
 #: src/app/[lang]/(main)/first-nations/[bcid]/page.tsx:67
 #: src/app/[lang]/(main)/page.tsx:63
-#: src/components/MainLayout/nav.ts:90
+#: src/components/MainLayout/nav.ts:105
 msgid "First Nations"
 msgstr "First Nations"
 
@@ -2107,11 +2122,11 @@ msgid "From public accounts, annual financial reports and open databases publish
 msgstr "From public accounts, annual financial reports and open databases published by the federal, provincial and city governments."
 
 #: src/components/CompareDashboard.tsx:1014
-#: src/components/LeadsDashboard.tsx:700
+#: src/components/LeadsDashboard.tsx:792
 msgid "Full budget"
 msgstr "Full budget"
 
-#: src/components/LeadsDashboard.tsx:698
+#: src/components/LeadsDashboard.tsx:790
 msgid "Full record"
 msgstr "Full record"
 
@@ -2199,8 +2214,8 @@ msgid "Gottfriedson Band Class Settlement"
 msgstr "Gottfriedson Band Class Settlement"
 
 #: src/components/home/BudgetAtlas.tsx:136
-#: src/components/home/SpendingInstrument.tsx:157
-#: src/components/home/SpendingInstrument.tsx:222
+#: src/components/home/SpendingInstrument.tsx:153
+#: src/components/home/SpendingInstrument.tsx:218
 msgid "Government"
 msgstr "Government"
 
@@ -2343,7 +2358,7 @@ msgid "Hide details"
 msgstr "Hide details"
 
 #. placeholder {0}: severityCounts.high
-#: src/components/LeadsDashboard.tsx:545
+#: src/components/LeadsDashboard.tsx:620
 msgid "High ({0})"
 msgstr "High ({0})"
 
@@ -2759,7 +2774,7 @@ msgstr "Key Dates"
 msgid "Keywords"
 msgstr "Keywords"
 
-#: src/components/LeadsDashboard.tsx:550
+#: src/components/LeadsDashboard.tsx:625
 msgid "Kind"
 msgstr "Kind"
 
@@ -2775,7 +2790,7 @@ msgstr "Land Claims"
 msgid "Land, buildings, equipment, vehicles, and infrastructure owned by the First Nation."
 msgstr "Land, buildings, equipment, vehicles, and infrastructure owned by the First Nation."
 
-#: src/components/LeadsDashboard.tsx:163
+#: src/components/LeadsDashboard.tsx:164
 msgid "Large federal award"
 msgstr "Large federal award"
 
@@ -2791,7 +2806,7 @@ msgstr "Latest Budget News & Impact"
 msgid "Learn more about the technology at <0>globaleaks.org</0>."
 msgstr "Learn more about the technology at <0>globaleaks.org</0>."
 
-#: src/components/LeadsDashboard.tsx:521
+#: src/components/LeadsDashboard.tsx:596
 msgid "Level"
 msgstr "Level"
 
@@ -2810,7 +2825,7 @@ msgid "Location"
 msgstr "Location"
 
 #. placeholder {0}: severityCounts.low
-#: src/components/LeadsDashboard.tsx:547
+#: src/components/LeadsDashboard.tsx:622
 msgid "Low ({0})"
 msgstr "Low ({0})"
 
@@ -2890,7 +2905,7 @@ msgid "Median {medianLabel}"
 msgstr "Median {medianLabel}"
 
 #. placeholder {0}: severityCounts.medium
-#: src/components/LeadsDashboard.tsx:546
+#: src/components/LeadsDashboard.tsx:621
 msgid "Medium ({0})"
 msgstr "Medium ({0})"
 
@@ -2943,7 +2958,7 @@ msgstr "Most federal spending can be categorized as direct or indirect."
 msgid "Most federal spending can be categorized as direct or indirect. Direct spending refers to money the federal government spends on budget items such as federal programs, employee salaries, and debt interest. Indirect spending refers to federal transfers to other levels of government."
 msgstr "Most federal spending can be categorized as direct or indirect. Direct spending refers to money the federal government spends on budget items such as federal programs, employee salaries, and debt interest. Indirect spending refers to federal transfers to other levels of government."
 
-#: src/components/LeadsDashboard.tsx:171
+#: src/components/LeadsDashboard.tsx:172
 msgid "Municipal"
 msgstr "Municipal"
 
@@ -3086,7 +3101,7 @@ msgstr "No content available."
 msgid "No data available"
 msgstr "No data available"
 
-#: src/components/LeadsDashboard.tsx:285
+#: src/components/LeadsDashboard.tsx:296
 msgid "No federal contracts or grants stand out right now."
 msgstr "No federal contracts or grants stand out right now."
 
@@ -3117,7 +3132,7 @@ msgstr "No individual entries available."
 msgid "No notes available."
 msgstr "No notes available."
 
-#: src/components/LeadsDashboard.tsx:594
+#: src/components/LeadsDashboard.tsx:669
 msgid "No outliers match these filters."
 msgstr "No outliers match these filters."
 
@@ -3516,9 +3531,9 @@ msgstr "Out of Court Settlement"
 
 #: src/app/[lang]/(main)/leads/page.tsx:112
 #: src/app/[lang]/(main)/page.tsx:114
-#: src/components/LeadsDashboard.tsx:392
+#: src/components/LeadsDashboard.tsx:411
 #: src/components/MainLayout/Footer.tsx:18
-#: src/components/MainLayout/nav.ts:80
+#: src/components/MainLayout/nav.ts:95
 msgid "Outliers"
 msgstr "Outliers"
 
@@ -3531,7 +3546,7 @@ msgstr "Outliers | Canada Spends"
 msgid "Over {0}"
 msgstr "Over {0}"
 
-#: src/components/MainLayout/nav.ts:72
+#: src/components/MainLayout/nav.ts:87
 msgid "Overview"
 msgstr "Overview"
 
@@ -3563,8 +3578,8 @@ msgstr "Per Capita Spending"
 #: src/components/embed/EmbedBudgetCard.tsx:50
 #: src/components/embed/EmbedBudgetCard.tsx:60
 #: src/components/home/BudgetAtlas.tsx:45
-#: src/components/home/SpendingInstrument.tsx:86
-#: src/components/home/SpendingInstrument.tsx:96
+#: src/components/home/SpendingInstrument.tsx:82
+#: src/components/home/SpendingInstrument.tsx:92
 msgid "Per person"
 msgstr "Per person"
 
@@ -3707,7 +3722,7 @@ msgstr "Program Name"
 msgid "Program Type"
 msgstr "Program Type"
 
-#: src/components/LeadsDashboard.tsx:664
+#: src/components/LeadsDashboard.tsx:756
 msgid "Programs may have moved between ministries."
 msgstr "Programs may have moved between ministries."
 
@@ -3732,7 +3747,7 @@ msgstr "Property Tax Per Capita"
 #: src/components/CompareDashboard.tsx:260
 #: src/components/CompareDashboard.tsx:725
 #: src/components/CompareDashboard.tsx:985
-#: src/components/LeadsDashboard.tsx:161
+#: src/components/LeadsDashboard.tsx:162
 msgid "Property tax per person"
 msgstr "Property tax per person"
 
@@ -3765,8 +3780,8 @@ msgstr "Province/Territory"
 #: src/components/CompareDashboard.tsx:317
 #: src/components/CompareDashboard.tsx:318
 #: src/components/CompareDashboard.tsx:443
-#: src/components/home/SpendingInstrument.tsx:241
-#: src/components/MainLayout/nav.ts:55
+#: src/components/home/SpendingInstrument.tsx:237
+#: src/components/MainLayout/nav.ts:60
 msgid "Provinces"
 msgstr "Provinces"
 
@@ -3776,7 +3791,7 @@ msgstr "Provinces & Territories"
 
 #: src/components/JurisdictionComparisonChart.tsx:152
 #: src/components/JurisdictionComparisonChart.tsx:276
-#: src/components/LeadsDashboard.tsx:170
+#: src/components/LeadsDashboard.tsx:171
 msgid "Provincial"
 msgstr "Provincial"
 
@@ -3956,7 +3971,7 @@ msgstr "Records come from government disclosures, which can be incomplete or wro
 msgid "Reference"
 msgstr "Reference"
 
-#: src/components/LeadsDashboard.tsx:440
+#: src/components/LeadsDashboard.tsx:459
 msgid "Refresh federal contracts"
 msgstr "Refresh federal contracts"
 
@@ -3993,7 +4008,7 @@ msgstr "Remove from comparison"
 
 #: src/components/first-nations/FirstNationsSearch.tsx:350
 #: src/components/first-nations/RemunerationTable.tsx:240
-#: src/components/MainLayout/nav.ts:73
+#: src/components/MainLayout/nav.ts:88
 msgid "Remuneration"
 msgstr "Remuneration"
 
@@ -4054,7 +4069,7 @@ msgstr "Research Subject"
 msgid "Reset"
 msgstr "Reset"
 
-#: src/components/LeadsDashboard.tsx:602
+#: src/components/LeadsDashboard.tsx:677
 msgid "Reset filters"
 msgstr "Reset filters"
 
@@ -4087,7 +4102,7 @@ msgstr "Return on Investments"
 #: src/app/[lang]/(main)/federal/spending/page.tsx:170
 #: src/components/CompareDashboard.tsx:668
 #: src/components/embed/EmbedBudgetCard.tsx:53
-#: src/components/home/SpendingInstrument.tsx:89
+#: src/components/home/SpendingInstrument.tsx:85
 #: src/components/Sankey/BudgetSankey.tsx:456
 #: src/components/Sankey/index.tsx:700
 msgid "Revenue"
@@ -4154,7 +4169,7 @@ msgstr "Save your receipt code securely. You will need it to check for responses
 msgid "Scrap surtax & health premium"
 msgstr "Scrap surtax & health premium"
 
-#: src/components/home/SpendingInstrument.tsx:484
+#: src/components/home/SpendingInstrument.tsx:480
 msgid "Search"
 msgstr "Search"
 
@@ -4230,7 +4245,7 @@ msgstr "Settlement Amount"
 msgid "Settlement Assistance"
 msgstr "Settlement Assistance"
 
-#: src/components/LeadsDashboard.tsx:537
+#: src/components/LeadsDashboard.tsx:612
 msgid "Severity"
 msgstr "Severity"
 
@@ -4240,12 +4255,12 @@ msgid "Share"
 msgstr "Share"
 
 #: src/components/embed/EmbedBudgetCard.tsx:47
-#: src/components/home/SpendingInstrument.tsx:83
+#: src/components/home/SpendingInstrument.tsx:79
 msgid "Share of revenue"
 msgstr "Share of revenue"
 
 #: src/components/embed/EmbedBudgetCard.tsx:47
-#: src/components/home/SpendingInstrument.tsx:83
+#: src/components/home/SpendingInstrument.tsx:79
 msgid "Share of spending"
 msgstr "Share of spending"
 
@@ -4410,7 +4425,7 @@ msgstr "Speculation does not meet the level of a strong tip."
 #: src/app/[lang]/(main)/federal/spending/page.tsx:165
 #: src/components/CompareDashboard.tsx:658
 #: src/components/home/BudgetAtlas.tsx:44
-#: src/components/MainLayout/nav.ts:50
+#: src/components/MainLayout/nav.ts:55
 #: src/components/Sankey/BudgetSankey.tsx:344
 #: src/components/Sankey/index.tsx:18
 msgid "Spending"
@@ -4421,7 +4436,7 @@ msgstr "Spending"
 #: src/components/CompareDashboard.tsx:248
 #: src/components/CompareDashboard.tsx:257
 #: src/components/CompareDashboard.tsx:940
-#: src/components/LeadsDashboard.tsx:158
+#: src/components/LeadsDashboard.tsx:159
 msgid "Spending per person"
 msgstr "Spending per person"
 
@@ -4517,7 +4532,7 @@ msgid "Support for Veterans"
 msgstr "Support for Veterans"
 
 #: src/components/embed/EmbedBudgetCard.tsx:38
-#: src/components/home/SpendingInstrument.tsx:68
+#: src/components/home/SpendingInstrument.tsx:64
 msgid "Surplus"
 msgstr "Surplus"
 
@@ -4569,7 +4584,7 @@ msgid "Tax Details for {provinceName} ({0})"
 msgstr "Tax Details for {provinceName} ({0})"
 
 #: src/app/[lang]/(main)/page.tsx:58
-#: src/components/MainLayout/nav.ts:86
+#: src/components/MainLayout/nav.ts:101
 msgid "Tax simulator"
 msgstr "Tax simulator"
 
@@ -4580,7 +4595,7 @@ msgid "Tax Simulator"
 msgstr "Tax Simulator"
 
 #: src/app/[lang]/(main)/page.tsx:53
-#: src/components/MainLayout/nav.ts:85
+#: src/components/MainLayout/nav.ts:100
 msgid "Tax visualizer"
 msgstr "Tax visualizer"
 
@@ -4601,7 +4616,7 @@ msgstr "Tax Year"
 msgid "Taxable income"
 msgstr "Taxable income"
 
-#: src/components/MainLayout/nav.ts:83
+#: src/components/MainLayout/nav.ts:98
 msgid "Taxes"
 msgstr "Taxes"
 
@@ -4613,8 +4628,9 @@ msgstr "Term"
 msgid "Territorial Formula Financing"
 msgstr "Territorial Formula Financing"
 
-#: src/components/home/SpendingInstrument.tsx:193
-#: src/components/home/SpendingInstrument.tsx:255
+#: src/components/home/SpendingInstrument.tsx:170
+#: src/components/home/SpendingInstrument.tsx:251
+#: src/components/MainLayout/nav.ts:68
 msgid "Territories"
 msgstr "Territories"
 
@@ -4988,7 +5004,7 @@ msgid "Total spending in {0}"
 msgstr "Total spending in {0}"
 
 #: src/components/home/HomeFindings.tsx:57
-#: src/components/LeadsDashboard.tsx:156
+#: src/components/LeadsDashboard.tsx:157
 msgid "Total spending, one-year change"
 msgstr "Total spending, one-year change"
 
@@ -5313,6 +5329,11 @@ msgstr "We welcome passionate individuals who want to help make a difference. Wh
 msgid "Weather Services"
 msgstr "Weather Services"
 
+#: src/components/LeadsDashboard.tsx:499
+#: src/components/LeadsDashboard.tsx:502
+msgid "Weekly digest"
+msgstr "Weekly digest"
+
 #: src/components/Sankey/index.tsx:122
 msgid "Western + Northern Economic Development"
 msgstr "Western + Northern Economic Development"
@@ -5376,7 +5397,7 @@ msgstr "While not in the top 10 departments by spend, ISED accounted for 2% of a
 
 #: src/app/[lang]/(main)/whistleblowers/page.tsx:44
 #: src/components/MainLayout/Footer.tsx:29
-#: src/components/MainLayout/nav.ts:104
+#: src/components/MainLayout/nav.ts:119
 msgid "Whistleblowers"
 msgstr "Whistleblowers"
 
@@ -5459,6 +5480,10 @@ msgstr "Why include First Nations funding in Canada Spends?"
 #: src/app/[lang]/(main)/whistleblowers/page.tsx:57
 msgid "Why Submit a Tip?"
 msgstr "Why Submit a Tip?"
+
+#: src/components/LeadsDashboard.tsx:822
+msgid "X post"
+msgstr "X post"
 
 #: src/app/[lang]/(main)/federal/spending/SalaryDistributionChart.tsx:80
 #: src/components/CompareDashboard.tsx:650

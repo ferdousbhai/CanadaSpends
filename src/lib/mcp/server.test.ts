@@ -636,6 +636,7 @@ describe("MCP resources/list & resources/read", () => {
         "/api/v1/compare",
         "/api/v1/search",
         "/api/v1/anomalies",
+        "/api/v1/briefing",
         "/api/v1/openapi.json",
         "/api/mcp",
         "/llms.txt",
@@ -655,6 +656,7 @@ describe("MCP resources/list & resources/read", () => {
     ).contents[0];
     expect(lContents.mimeType).toBe("text/plain");
     expect(lContents.text).toContain("# Canada Spends");
+    expect(lContents.text).toContain("/api/v1/briefing");
     expect(lContents.text).toContain("/api/v1/openapi.json");
     expect(lContents.text).toContain("/api/mcp");
   });

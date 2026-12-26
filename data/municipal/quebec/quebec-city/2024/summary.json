@@ -1,0 +1,103 @@
+{
+  "name": "Quebec City",
+  "financialYear": "2024",
+  "source": "https://www.ville.quebec.qc.ca/publications/docs_ville/Rapport_financier_2024.pdf",
+  "sources": [
+    {
+      "label": "Ville de Québec - Rapport financier 2024 (Audited Consolidated Financial Statements)",
+      "url": "https://www.ville.quebec.qc.ca/publications/docs_ville/Rapport_financier_2024.pdf",
+      "scope": "Independent Auditors' Report (pp. 25-27), Consolidated Statement of Operations (p. 29), Consolidated Statement of Financial Position (p. 30), Note 12 Long-Term Debt (p. 48), Expenses by Object (p. 67), Consolidated Revenue and Expense Analysis (pp. 115-130)"
+    },
+    {
+      "label": "Ville de Québec - Financial Reports Portal",
+      "url": "https://www.ville.quebec.qc.ca/apropos/profil-financier/rapport-financier.aspx",
+      "scope": "Official municipal financial reports portal"
+    },
+    {
+      "label": "Institut de la statistique du Québec - Municipal Population Estimates (July 1, 2024)",
+      "url": "https://statistique.quebec.ca/en/produit/tableau/total-population-of-municipalities-of-25000-and-over",
+      "scope": "Official July 1, 2024 population estimate for Ville de Québec (587,959)"
+    }
+  ],
+  "totalProvincialSpending": 2.107478001,
+  "totalProvincialSpendingFormatted": "$2.11B",
+  "totalEmployees": null,
+  "netDebt": 1.356730609,
+  "totalDebt": 2.407186338,
+  "debtInterest": 0.077366091,
+  "population": 587959,
+  "budgetBalance": 0.342002744,
+  "budgetBalanceFormatted": "$342M",
+  "perCapitaSpending": 3584,
+  "propertyTaxRevenue": 1.103867658,
+  "propertyTaxRevenueFormatted": "$1.10B",
+  "propertyTaxPerCapita": 1877,
+  "ministries": [
+    {
+      "name": "Transportation",
+      "slug": "transportation",
+      "totalSpending": 0.655346497,
+      "totalSpendingFormatted": "$655.3M",
+      "percentage": 31.0962,
+      "percentageFormatted": "31.1%"
+    },
+    {
+      "name": "Environmental health",
+      "slug": "environmental-health",
+      "totalSpending": 0.386988585,
+      "totalSpendingFormatted": "$387M",
+      "percentage": 18.3626,
+      "percentageFormatted": "18.4%"
+    },
+    {
+      "name": "Public safety",
+      "slug": "public-safety",
+      "totalSpending": 0.298017574,
+      "totalSpendingFormatted": "$298M",
+      "percentage": 14.141,
+      "percentageFormatted": "14.1%"
+    },
+    {
+      "name": "Recreation and culture",
+      "slug": "recreation-and-culture",
+      "totalSpending": 0.251037511,
+      "totalSpendingFormatted": "$251M",
+      "percentage": 11.9118,
+      "percentageFormatted": "11.9%"
+    },
+    {
+      "name": "Planning, urbanism and development",
+      "slug": "planning-urbanism-and-development",
+      "totalSpending": 0.186946342,
+      "totalSpendingFormatted": "$186.9M",
+      "percentage": 8.8706,
+      "percentageFormatted": "8.9%"
+    },
+    {
+      "name": "General administration",
+      "slug": "general-administration",
+      "totalSpending": 0.154553161,
+      "totalSpendingFormatted": "$154.6M",
+      "percentage": 7.3336,
+      "percentageFormatted": "7.3%"
+    },
+    {
+      "name": "Financing costs",
+      "slug": "financing-costs",
+      "totalSpending": 0.09152824,
+      "totalSpendingFormatted": "$91.5M",
+      "percentage": 4.343,
+      "percentageFormatted": "4.3%"
+    },
+    {
+      "name": "Health and well-being",
+      "slug": "health-and-well-being",
+      "totalSpending": 0.083060091,
+      "totalSpendingFormatted": "$83.1M",
+      "percentage": 3.9412,
+      "percentageFormatted": "3.9%"
+    }
+  ],
+  "methodology": "Data comes from Ville de Québec's audited Rapport financier 2024 (Consolidated Statement of Operations, p. 29; Consolidated Statement of Financial Position, p. 30; Note 12, p. 48; Expenses by Object, p. 67; and Consolidated Revenue and Expense Analysis, pp. 115-130), jointly audited by the Auditor General of Ville de Québec and Mallette S.E.N.C.R.L. with an unmodified opinion (April 25, 2025). Consolidated figures cover the Municipal Administration (local and urban agglomeration powers) plus controlled entities Réseau de transport de la Capitale (RTC) and Société municipale d'habitation Champlain (SOMHAC). All figures are converted from exact CAD dollars to CAD billions with 0.00% reconciliation drift. Property tax revenue ($1.104B) reflects property-value taxes (Sur la valeur foncière, p. 115), excluding $191.3M in water, sewer, waste, and 9-1-1 taxes levied on other bases ($1.295B total taxes). Total debt ($2.407B) is consolidated long-term debt (p. 30, excluding $145.8M in temporary loans); debt interest ($77.4M) covers interest ($73.9M) and other charges ($3.5M) on long-term debt (p. 67; total financing costs are $91.5M). Population (587,959) is the Institut de la statistique du Québec July 1, 2024 municipal estimate; consolidated employee headcount is not reported in the audited statements.",
+  "generatedAt": "2026-12-26T05:15:00Z"
+}

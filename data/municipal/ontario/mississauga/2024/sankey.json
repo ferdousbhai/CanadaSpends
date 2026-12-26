@@ -1,0 +1,150 @@
+{
+  "total": 1.974204,
+  "spending": 1.143201,
+  "revenue": 1.974204,
+  "population": 796000,
+  "budget_balance": 0.831003,
+  "per_capita_spending": 1436,
+  "property_tax_revenue": 0.689931,
+  "property_tax_per_capita": 867,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Transportation services",
+        "amount": 0.44277
+      },
+      {
+        "name": "General government services",
+        "amount": 0.22694
+      },
+      {
+        "name": "Recreation and cultural services",
+        "amount": 0.22575
+      },
+      {
+        "name": "Protection services",
+        "amount": 0.170811
+      },
+      {
+        "name": "Planning and development services",
+        "amount": 0.049394
+      },
+      {
+        "name": "Environmental services",
+        "amount": 0.026249
+      },
+      {
+        "name": "Health services",
+        "amount": 0.00091
+      },
+      {
+        "name": "Social and family services",
+        "amount": 0.000377
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Property taxes",
+        "amount": 0.689931
+      },
+      {
+        "name": "Contributed and assumed assets",
+        "amount": 0.584165
+      },
+      {
+        "name": "User charges",
+        "children": [
+          {
+            "name": "User charges → Transportation services",
+            "amount": 0.139305
+          },
+          {
+            "name": "User charges → Recreation and cultural services",
+            "amount": 0.063859
+          },
+          {
+            "name": "User charges → Environmental services",
+            "amount": 0.0486
+          },
+          {
+            "name": "User charges → Protection services",
+            "amount": 0.027723
+          },
+          {
+            "name": "User charges → General government services",
+            "amount": 0.004621
+          },
+          {
+            "name": "User charges → Planning and development services",
+            "amount": 0.001293
+          },
+          {
+            "name": "User charges → Social and family services",
+            "amount": 0.000121
+          },
+          {
+            "name": "User charges → Health services",
+            "amount": 0.000088
+          }
+        ]
+      },
+      {
+        "name": "Development and other contributions applied",
+        "amount": 0.209188
+      },
+      {
+        "name": "Recoveries from third parties",
+        "amount": 0.045093
+      },
+      {
+        "name": "City's share of net income in Enersource Corporation",
+        "amount": 0.042549
+      },
+      {
+        "name": "Investment income",
+        "amount": 0.04066
+      },
+      {
+        "name": "Payments in lieu of taxes",
+        "amount": 0.030809
+      },
+      {
+        "name": "Municipal Accommodation Tax",
+        "amount": 0.023163
+      },
+      {
+        "name": "Penalties and interest on taxes",
+        "amount": 0.018687
+      },
+      {
+        "name": "Funding transfers from other governments",
+        "children": [
+          {
+            "name": "Funding transfers from other governments → Provincial grants",
+            "amount": 0.001958
+          },
+          {
+            "name": "Funding transfers from other governments → Federal grants",
+            "amount": 0.000352
+          },
+          {
+            "name": "Funding transfers from other governments → Other grants",
+            "amount": 0.000311
+          },
+          {
+            "name": "Funding transfers from other governments → BIA grants",
+            "amount": 0.000218
+          }
+        ]
+      },
+      {
+        "name": "Other revenue",
+        "amount": 0.00151
+      }
+    ]
+  }
+}

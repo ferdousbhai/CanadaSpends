@@ -1,0 +1,185 @@
+{
+  "total": 1.736615,
+  "spending": 1.136335,
+  "revenue": 1.736615,
+  "population": 623984,
+  "budget_balance": 0.60028,
+  "per_capita_spending": 1821,
+  "property_tax_revenue": 0.648447,
+  "property_tax_per_capita": 1039,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Police services",
+        "amount": 0.27911
+      },
+      {
+        "name": "General government",
+        "amount": 0.154882
+      },
+      {
+        "name": "Parks, recreation and culture",
+        "amount": 0.147593
+      },
+      {
+        "name": "Roads and traffic safety",
+        "amount": 0.111853
+      },
+      {
+        "name": "Sewer",
+        "amount": 0.097519
+      },
+      {
+        "name": "Water",
+        "amount": 0.092812
+      },
+      {
+        "name": "Fire services",
+        "amount": 0.090037
+      },
+      {
+        "name": "Solid waste",
+        "amount": 0.047294
+      },
+      {
+        "name": "Drainage",
+        "amount": 0.037812
+      },
+      {
+        "name": "Planning and development",
+        "amount": 0.030148
+      },
+      {
+        "name": "Library services",
+        "amount": 0.026106
+      },
+      {
+        "name": "Engineering",
+        "amount": 0.01115
+      },
+      {
+        "name": "Surrey City Energy",
+        "amount": 0.007557
+      },
+      {
+        "name": "Parking",
+        "amount": 0.002462
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Taxation revenue",
+        "children": [
+          {
+            "name": "Property taxes",
+            "amount": 0.51596
+          },
+          {
+            "name": "Drainage parcel taxes",
+            "amount": 0.098933
+          },
+          {
+            "name": "Grants-in-lieu of taxes",
+            "amount": 0.033172
+          },
+          {
+            "name": "Other taxation",
+            "amount": 0.000382
+          }
+        ]
+      },
+      {
+        "name": "Sales of goods and services",
+        "children": [
+          {
+            "name": "Utility rates and fees",
+            "amount": 0.253922
+          },
+          {
+            "name": "Other sales of goods and services",
+            "amount": 0.085687
+          },
+          {
+            "name": "Recreation and culture",
+            "amount": 0.030955
+          },
+          {
+            "name": "Application fees",
+            "amount": 0.002434
+          }
+        ]
+      },
+      {
+        "name": "Developer contributions",
+        "amount": 0.266473
+      },
+      {
+        "name": "Transfers from other governments",
+        "children": [
+          {
+            "name": "Provincial government and other",
+            "amount": 0.088847
+          },
+          {
+            "name": "Federal government",
+            "amount": 0.05264
+          }
+        ]
+      },
+      {
+        "name": "Investment income",
+        "amount": 0.111917
+      },
+      {
+        "name": "Development cost charges",
+        "children": [
+          {
+            "name": "Parkland and park development",
+            "amount": 0.041224
+          },
+          {
+            "name": "Arterial and collector roads",
+            "amount": 0.039283
+          },
+          {
+            "name": "Water, sewer and drainage",
+            "amount": 0.019248
+          },
+          {
+            "name": "Area specific",
+            "amount": 0.00702
+          }
+        ]
+      },
+      {
+        "name": "Other revenue",
+        "children": [
+          {
+            "name": "Licenses and permits",
+            "amount": 0.046494
+          },
+          {
+            "name": "Leases and rentals",
+            "amount": 0.019127
+          },
+          {
+            "name": "Penalties and interest on taxes",
+            "amount": 0.01357
+          },
+          {
+            "name": "Miscellaneous",
+            "amount": 0.006987
+          },
+          {
+            "name": "Gain on sale of assets",
+            "amount": 0.00234
+          }
+        ]
+      }
+    ]
+  }
+}

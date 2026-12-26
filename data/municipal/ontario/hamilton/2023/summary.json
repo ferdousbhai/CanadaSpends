@@ -1,0 +1,106 @@
+{
+  "name": "Hamilton",
+  "financialYear": "2023",
+  "source": "https://www.hamilton.ca/sites/default/files/2026-10/2023-City-of-Hamilton-Financial-Statements.pdf",
+  "sources": [
+    {
+      "label": "City of Hamilton - 2023 Financial Report (with Audited Consolidated Financial Statements and Five-Year Statistical Review)",
+      "url": "https://www.hamilton.ca/sites/default/files/2026-10/2023-City-of-Hamilton-Financial-Statements.pdf",
+      "scope": "Five-Year Financial and Statistical Review (pp. 1-1 to 1-5), Statement of Financial Position (pp. 2-5 to 2-6), Statement of Operations (pp. 2-7 to 2-8), Notes 5, 8-9, 14-15 (pp. 2-26 to 2-45), 2023 Business Segments (pp. 2-64 to 2-65)"
+    },
+    {
+      "label": "City of Hamilton - Financial Results Portal",
+      "url": "https://www.hamilton.ca/city-council/city-administration/financial-results",
+      "scope": "Official municipal financial statements portal (2023 is the latest audited report published by the City)"
+    }
+  ],
+  "totalProvincialSpending": 2.224481,
+  "totalProvincialSpendingFormatted": "$2.22B",
+  "totalEmployees": 7463,
+  "netDebt": -0.093328,
+  "totalDebt": 0.309304,
+  "debtInterest": 0.008605,
+  "population": 597655,
+  "budgetBalance": 0.239671,
+  "budgetBalanceFormatted": "$239.7M",
+  "perCapitaSpending": 3722,
+  "propertyTaxRevenue": 1.106872,
+  "propertyTaxRevenueFormatted": "$1.11B",
+  "propertyTaxPerCapita": 1852,
+  "ministries": [
+    {
+      "name": "Social and family services",
+      "slug": "social-and-family-services",
+      "totalSpending": 0.438985,
+      "totalSpendingFormatted": "$439M",
+      "percentage": 19.7343,
+      "percentageFormatted": "19.7%"
+    },
+    {
+      "name": "Transportation services",
+      "slug": "transportation-services",
+      "totalSpending": 0.415469,
+      "totalSpendingFormatted": "$415.5M",
+      "percentage": 18.6771,
+      "percentageFormatted": "18.7%"
+    },
+    {
+      "name": "Protection services",
+      "slug": "protection-services",
+      "totalSpending": 0.384828,
+      "totalSpendingFormatted": "$384.8M",
+      "percentage": 17.2997,
+      "percentageFormatted": "17.3%"
+    },
+    {
+      "name": "Environmental services",
+      "slug": "environmental-services",
+      "totalSpending": 0.315499,
+      "totalSpendingFormatted": "$315.5M",
+      "percentage": 14.183,
+      "percentageFormatted": "14.2%"
+    },
+    {
+      "name": "Recreation and cultural services",
+      "slug": "recreation-and-cultural-services",
+      "totalSpending": 0.211867,
+      "totalSpendingFormatted": "$211.9M",
+      "percentage": 9.5243,
+      "percentageFormatted": "9.5%"
+    },
+    {
+      "name": "Health services",
+      "slug": "health-services",
+      "totalSpending": 0.155851,
+      "totalSpendingFormatted": "$155.9M",
+      "percentage": 7.0062,
+      "percentageFormatted": "7.0%"
+    },
+    {
+      "name": "Social housing",
+      "slug": "social-housing",
+      "totalSpending": 0.125494,
+      "totalSpendingFormatted": "$125.5M",
+      "percentage": 5.6415,
+      "percentageFormatted": "5.6%"
+    },
+    {
+      "name": "General government",
+      "slug": "general-government",
+      "totalSpending": 0.101261,
+      "totalSpendingFormatted": "$101.3M",
+      "percentage": 4.5521,
+      "percentageFormatted": "4.6%"
+    },
+    {
+      "name": "Planning and development",
+      "slug": "planning-and-development",
+      "totalSpending": 0.075227,
+      "totalSpendingFormatted": "$75.2M",
+      "percentage": 3.3818,
+      "percentageFormatted": "3.4%"
+    }
+  ],
+  "methodology": "Figures are sourced from the City of Hamilton's 2023 Financial Report (Five-Year Financial and Statistical Review, pp. 1-1 to 1-5; Consolidated Statement of Financial Position, pp. 2-5 to 2-6; Statement of Operations and Accumulated Surplus, pp. 2-7 to 2-8; Notes 5, 8-9, 14, and 15, pp. 2-26 to 2-45; and 2023 Schedule of Operations for Business Segments, pp. 2-64 to 2-65), audited by KPMG LLP with an unmodified opinion (July 7, 2026). The 2023 statements are the latest audited financial statements published by the City of Hamilton following reporting delays after the February 2024 cyberattack. As a single-tier municipality, Hamilton funds policing, paramedics, public health, water, wastewater, waste management, social assistance, and social housing directly. Net taxes available for municipal purposes ($1.107B, Note 14) comprise $1.291B in real property taxes plus $18.7M in payments in lieu of taxes less $203.2M collected for school boards. Hamilton held $93.3M in Net Financial Assets at year-end (reported as netDebt of -$93.3M), with $309.3M in total long-term liabilities ($265.8M municipal operations including $3.5M leased assets plus $43.5M CityHousing Hamilton mortgages) and $8.6M in long-term debt interest (Notes 8 and 9). Population (597,655) and continuous full-time employees (7,463) are from p. 1-5.",
+  "generatedAt": "2026-12-26T01:55:00Z"
+}

@@ -521,6 +521,80 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
           },
         },
       },
+      "/api/v1/briefing": {
+        get: {
+          operationId: "getWeeklyBriefing",
+          summary:
+            "Get bilingual weekly story-lead digest (JSON, newsletter Markdown, or X thread)",
+          description:
+            "Builds a deterministic weekly briefing of top source-cited spending outliers across Canadian government levels, excluding reorganization artifacts and pass-through city distortions. Supports Substack-ready Markdown (`format=newsletter`), numbered X threads (`format=x`), and structured JSON (`format=json`) in English or French.",
+          tags: ["Anomalies"],
+          parameters: [
+            {
+              name: "format",
+              in: "query",
+              description: "Output format (`json`, `newsletter`, or `x`).",
+              schema: {
+                type: "string",
+                enum: ["json", "newsletter", "x"],
+                default: "json",
+              },
+            },
+            {
+              name: "lang",
+              in: "query",
+              description: "Output language (`en` or `fr`).",
+              schema: {
+                type: "string",
+                enum: ["en", "fr"],
+                default: "en",
+              },
+            },
+            {
+              name: "level",
+              in: "query",
+              description: "Optional government level filter.",
+              schema: { type: "string", enum: [...VALID_LEVELS] },
+            },
+            {
+              name: "limit",
+              in: "query",
+              description: "Maximum number of leads to include (1 to 25).",
+              schema: {
+                type: "integer",
+                minimum: 1,
+                maximum: 25,
+                default: 7,
+              },
+            },
+          ],
+          responses: {
+            "200": {
+              description:
+                "Weekly story-lead digest in JSON, newsletter Markdown, or plain-text X thread.",
+              content: {
+                "application/json": {
+                  schema: { $ref: "#/components/schemas/BriefingResponse" },
+                },
+                "text/markdown": {
+                  schema: { type: "string" },
+                },
+                "text/plain": {
+                  schema: { type: "string" },
+                },
+              },
+            },
+            "400": {
+              description: "Invalid query parameter.",
+              content: {
+                "application/json": {
+                  schema: { $ref: "#/components/schemas/ErrorResponse" },
+                },
+              },
+            },
+          },
+        },
+      },
       "/api/v1/openapi.json": {
         get: {
           operationId: "getOpenApiSpec",
@@ -953,6 +1027,50 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
             },
           },
         },
+        BriefingResponse: {
+          type: "object",
+          required: [
+            "source",
+            "generatedAt",
+            "count",
+            "title",
+            "lang",
+            "origin",
+            "posts",
+            "xThread",
+            "markdown",
+            "leads",
+          ],
+          properties: {
+            source: { type: "string" },
+            generatedAt: { type: "string", format: "date-time" },
+            count: { type: "integer" },
+            title: { type: "string" },
+            lang: { type: "string", enum: ["en", "fr"] },
+            origin: { type: "string", format: "uri" },
+            filters: { type: "object" },
+            posts: {
+              type: "array",
+              items: { type: "string" },
+            },
+            xThread: { type: "string" },
+            markdown: { type: "string" },
+            leads: {
+              type: "array",
+              items: {
+                allOf: [
+                  { $ref: "#/components/schemas/SpendingAnomaly" },
+                  {
+                    type: "object",
+                    properties: {
+                      xPost: { type: "string" },
+                    },
+                  },
+                ],
+              },
+            },
+          },
+        },
         JsonRpcRequest: {
           type: "object",
           required: ["jsonrpc", "method"],
@@ -1039,6 +1157,7 @@ export function buildLlmsTxt(baseUrl = BASE_URL): string {
     `- [Compare Jurisdictions](${cleanBase}/api/v1/compare?level=provincial): Side-by-side matrix by \`ids\` (e.g. \`provincial/ontario/2025,provincial/alberta/2025\`) or \`level\` + \`year\`, with per-capita figures, debt-interest share, property tax per capita, and peer averages/medians (\`format=json|csv\`).`,
     `- [Search Federal Spending (2.5M+ Records)](${cleanBase}/api/v1/search?q=*&sort=amount_desc): Search live federal grants and proactive disclosure contracts by \`q\`, \`payer\`, \`recipient\`, \`award_type\`, \`fiscal_year\`, \`min_amount\`, \`sort\`, \`page\`, \`per_page\`, and \`format=json|csv\`.`,
     `- [Spending Anomalies & Story Leads](${cleanBase}/api/v1/anomalies): Deterministic, source-cited year-over-year surges, per-capita outliers, debt-service flags, and optional granular federal award leads (\`includeGranular=true\`, \`format=json|csv|markdown\`). Each lead includes \`shareUrl\`, \`cardImageUrl\` (1200x630 PNG), and \`embedUrl\`.`,
+    `- [Weekly Briefing Digest](${cleanBase}/api/v1/briefing): Deterministic bilingual weekly story-lead digest (\`format=json|newsletter|x\`, \`lang=en|fr\`, \`level\`, \`limit\`) returning Substack-ready Markdown with 1200x630 PNG cards, numbered X threads, or structured JSON.`,
     `- [Outliers RSS Feed](${cleanBase}/feeds/outliers.xml): RSS 2.0 feed of spending outliers with 1200x630 PNG card enclosures (\`?lang=fr\` for French; filter by \`level\`, \`severity\`, \`limit\`).`,
     "",
     "## Embeddable Charts & Social Cards",

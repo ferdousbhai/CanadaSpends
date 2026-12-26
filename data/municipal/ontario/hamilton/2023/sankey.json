@@ -1,0 +1,174 @@
+{
+  "total": 2.464152,
+  "spending": 2.224481,
+  "revenue": 2.464152,
+  "population": 597655,
+  "budget_balance": 0.239671,
+  "per_capita_spending": 3722,
+  "property_tax_revenue": 1.106872,
+  "property_tax_per_capita": 1852,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Social and family services",
+        "amount": 0.438985
+      },
+      {
+        "name": "Transportation services",
+        "amount": 0.415469
+      },
+      {
+        "name": "Protection services",
+        "amount": 0.384828
+      },
+      {
+        "name": "Environmental services",
+        "amount": 0.315499
+      },
+      {
+        "name": "Recreation and cultural services",
+        "amount": 0.211867
+      },
+      {
+        "name": "Health services",
+        "amount": 0.155851
+      },
+      {
+        "name": "Social housing",
+        "amount": 0.125494
+      },
+      {
+        "name": "General government",
+        "amount": 0.101261
+      },
+      {
+        "name": "Planning and development",
+        "amount": 0.075227
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Property taxes (net of education taxes)",
+        "amount": 1.106872
+      },
+      {
+        "name": "Government grants and contributions",
+        "children": [
+          {
+            "name": "Government grants and contributions → Social assistance",
+            "amount": 0.164564
+          },
+          {
+            "name": "Government grants and contributions → Child care",
+            "amount": 0.14344
+          },
+          {
+            "name": "Government grants and contributions → Infrastructure",
+            "amount": 0.097619
+          },
+          {
+            "name": "Government grants and contributions → Public health",
+            "amount": 0.050468
+          },
+          {
+            "name": "Government grants and contributions → Ambulance services",
+            "amount": 0.039176
+          },
+          {
+            "name": "Government grants and contributions → Long-term care homes",
+            "amount": 0.034156
+          },
+          {
+            "name": "Government grants and contributions → Housing",
+            "amount": 0.032793
+          },
+          {
+            "name": "Government grants and contributions → Federal and provincial gas tax",
+            "amount": 0.030536
+          },
+          {
+            "name": "Government grants and contributions → Waste diversion",
+            "amount": 0.007898
+          },
+          {
+            "name": "Government grants and contributions → Other grants",
+            "amount": 0.006737
+          },
+          {
+            "name": "Government grants and contributions → Policing",
+            "amount": 0.005046
+          },
+          {
+            "name": "Government grants and contributions → Court security",
+            "amount": 0.004966
+          }
+        ]
+      },
+      {
+        "name": "User charges, licences and fines",
+        "children": [
+          {
+            "name": "User charges, licences and fines → Environmental services",
+            "amount": 0.285536
+          },
+          {
+            "name": "User charges, licences and fines → Transportation services",
+            "amount": 0.061728
+          },
+          {
+            "name": "User charges, licences and fines → Recreation and cultural services",
+            "amount": 0.026216
+          },
+          {
+            "name": "User charges, licences and fines → Social and family services",
+            "amount": 0.016263
+          },
+          {
+            "name": "User charges, licences and fines → Planning and development",
+            "amount": 0.014922
+          },
+          {
+            "name": "User charges, licences and fines → Protection services",
+            "amount": 0.00808
+          },
+          {
+            "name": "User charges, licences and fines → General government",
+            "amount": 0.006102
+          },
+          {
+            "name": "User charges, licences and fines → Health services",
+            "amount": 0.005448
+          },
+          {
+            "name": "User charges, licences and fines → Social housing",
+            "amount": 0.000462
+          }
+        ]
+      },
+      {
+        "name": "Rents and other",
+        "amount": 0.142838
+      },
+      {
+        "name": "Investment and dividend income",
+        "amount": 0.07099
+      },
+      {
+        "name": "Developer contributions earned",
+        "amount": 0.067147
+      },
+      {
+        "name": "Net income from Government Business Enterprises",
+        "amount": 0.020424
+      },
+      {
+        "name": "Donated tangible capital assets",
+        "amount": 0.013725
+      }
+    ]
+  }
+}

@@ -1,0 +1,592 @@
+{
+  "total": 2.449480745,
+  "spending": 2.107478001,
+  "revenue": 2.449480745,
+  "population": 587959,
+  "budget_balance": 0.342002744,
+  "per_capita_spending": 3584,
+  "property_tax_revenue": 1.103867658,
+  "property_tax_per_capita": 1877,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Transportation",
+        "children": [
+          {
+            "name": "Public transit",
+            "amount": 0.342947092
+          },
+          {
+            "name": "Road network",
+            "children": [
+              {
+                "name": "Municipal roads",
+                "amount": 0.1526007
+              },
+              {
+                "name": "Snow removal",
+                "amount": 0.108102452
+              },
+              {
+                "name": "Traffic and parking",
+                "amount": 0.027369707
+              },
+              {
+                "name": "Street lighting",
+                "amount": 0.016230699
+              }
+            ]
+          },
+          {
+            "name": "Other transportation",
+            "amount": 0.008095847
+          }
+        ]
+      },
+      {
+        "name": "Environmental health",
+        "children": [
+          {
+            "name": "Water and sewer",
+            "children": [
+              {
+                "name": "Drinking water distribution network",
+                "amount": 0.090543946
+              },
+              {
+                "name": "Sewer networks",
+                "amount": 0.05616845
+              },
+              {
+                "name": "Water supply and treatment",
+                "amount": 0.036634551
+              },
+              {
+                "name": "Wastewater treatment",
+                "amount": 0.024994331
+              }
+            ]
+          },
+          {
+            "name": "Residual materials",
+            "children": [
+              {
+                "name": "Domestic waste - disposal",
+                "amount": 0.055068621
+              },
+              {
+                "name": "Domestic waste - collection and transport",
+                "amount": 0.03068373
+              },
+              {
+                "name": "Recyclable materials - collection and transport",
+                "amount": 0.015987863
+              },
+              {
+                "name": "Organic materials - treatment",
+                "amount": 0.015382452
+              },
+              {
+                "name": "Dry materials",
+                "amount": 0.014709021
+              },
+              {
+                "name": "Recyclable materials - sorting and conditioning",
+                "amount": 0.013768324
+              },
+              {
+                "name": "Organic materials - collection and transport",
+                "amount": 0.007475955
+              },
+              {
+                "name": "Waste management plan and other",
+                "amount": 0.002530652
+              }
+            ]
+          },
+          {
+            "name": "Environmental protection and watercourses",
+            "children": [
+              {
+                "name": "Environmental protection",
+                "amount": 0.01451422
+              },
+              {
+                "name": "Other environmental health",
+                "amount": 0.004785526
+              },
+              {
+                "name": "Watercourses",
+                "amount": 0.003740943
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Public safety",
+        "children": [
+          {
+            "name": "Police",
+            "amount": 0.191292295
+          },
+          {
+            "name": "Fire safety",
+            "amount": 0.093309819
+          },
+          {
+            "name": "Other public safety",
+            "amount": 0.009867029
+          },
+          {
+            "name": "Civil security",
+            "amount": 0.003548431
+          }
+        ]
+      },
+      {
+        "name": "Recreation and culture",
+        "children": [
+          {
+            "name": "Recreational activities",
+            "children": [
+              {
+                "name": "Parks and playgrounds",
+                "amount": 0.063283018
+              },
+              {
+                "name": "Community centers",
+                "amount": 0.036527662
+              },
+              {
+                "name": "Ice rinks",
+                "amount": 0.036213696
+              },
+              {
+                "name": "Other recreation",
+                "amount": 0.021516624
+              },
+              {
+                "name": "Pools, beaches and marinas",
+                "amount": 0.017856247
+              },
+              {
+                "name": "Exhibitions and fairs",
+                "amount": 0.016177216
+              }
+            ]
+          },
+          {
+            "name": "Cultural activities",
+            "children": [
+              {
+                "name": "Other culture",
+                "amount": 0.025061807
+              },
+              {
+                "name": "Libraries",
+                "amount": 0.023531206
+              },
+              {
+                "name": "Cultural community centers",
+                "amount": 0.006317931
+              },
+              {
+                "name": "Museums and heritage resources",
+                "amount": 0.004552104
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Planning, urbanism and development",
+        "children": [
+          {
+            "name": "Economic promotion and development",
+            "children": [
+              {
+                "name": "Tourism",
+                "amount": 0.051275786
+              },
+              {
+                "name": "Industries and commerce",
+                "amount": 0.034515229
+              },
+              {
+                "name": "Other promotion and development",
+                "amount": 0.001523983
+              }
+            ]
+          },
+          {
+            "name": "Planning, urbanism and zoning",
+            "amount": 0.05714605
+          },
+          {
+            "name": "Urban renovation",
+            "children": [
+              {
+                "name": "Other properties",
+                "amount": 0.014971823
+              },
+              {
+                "name": "Heritage properties",
+                "amount": 0.012756483
+              }
+            ]
+          },
+          {
+            "name": "Other planning and urbanism",
+            "amount": 0.014756988
+          }
+        ]
+      },
+      {
+        "name": "General administration",
+        "children": [
+          {
+            "name": "Financial and administrative management",
+            "amount": 0.04186753
+          },
+          {
+            "name": "Other general administration",
+            "amount": 0.041858258
+          },
+          {
+            "name": "Clerk and law enforcement",
+            "amount": 0.027445053
+          },
+          {
+            "name": "Human resources management",
+            "amount": 0.02089872
+          },
+          {
+            "name": "Assessment",
+            "amount": 0.013190589
+          },
+          {
+            "name": "Council",
+            "amount": 0.009293011
+          }
+        ]
+      },
+      {
+        "name": "Financing costs",
+        "children": [
+          {
+            "name": "Long-term debt interest",
+            "amount": 0.073879411
+          },
+          {
+            "name": "Future employee benefits financing",
+            "amount": 0.0094378
+          },
+          {
+            "name": "Other financing costs",
+            "amount": 0.004724349
+          },
+          {
+            "name": "Other long-term debt costs",
+            "amount": 0.00348668
+          }
+        ]
+      },
+      {
+        "name": "Health and well-being",
+        "children": [
+          {
+            "name": "Other housing",
+            "amount": 0.039387806
+          },
+          {
+            "name": "Social housing",
+            "amount": 0.033646461
+          },
+          {
+            "name": "Other health and well-being",
+            "amount": 0.010025824
+          }
+        ]
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Taxes",
+        "children": [
+          {
+            "name": "On property value (property taxes)",
+            "children": [
+              {
+                "name": "General property tax",
+                "amount": 1.048256954
+              },
+              {
+                "name": "Sector taxes - Operating activities",
+                "amount": 0.035055804
+              },
+              {
+                "name": "Debt service",
+                "amount": 0.020455321
+              },
+              {
+                "name": "Sector taxes - Debt service",
+                "amount": 9.9579e-5
+              }
+            ]
+          },
+          {
+            "name": "On another basis",
+            "children": [
+              {
+                "name": "Residual materials",
+                "amount": 0.076847882
+              },
+              {
+                "name": "Sewer",
+                "amount": 0.057384802
+              },
+              {
+                "name": "Water",
+                "amount": 0.050722686
+              },
+              {
+                "name": "Emergency centers 9-1-1",
+                "amount": 0.003785414
+              },
+              {
+                "name": "Other user-based taxes",
+                "amount": 0.002600205
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Transfers",
+        "children": [
+          {
+            "name": "Capital transfers",
+            "children": [
+              {
+                "name": "Public transit",
+                "amount": 0.127156012
+              },
+              {
+                "name": "Environmental health (water, sewer, waste and environment)",
+                "amount": 0.075854422
+              },
+              {
+                "name": "Planning, urbanism and development",
+                "amount": 0.018954273
+              },
+              {
+                "name": "Road network",
+                "amount": 0.010358471
+              },
+              {
+                "name": "Recreation and culture",
+                "amount": 0.005854639
+              },
+              {
+                "name": "General administration and public safety",
+                "amount": 4.14e-7
+              }
+            ]
+          },
+          {
+            "name": "Operating transfers",
+            "children": [
+              {
+                "name": "Public transit",
+                "amount": 0.080073159
+              },
+              {
+                "name": "Health and well-being (housing and other)",
+                "amount": 0.048748138
+              },
+              {
+                "name": "Planning, urbanism and development",
+                "amount": 0.043788084
+              },
+              {
+                "name": "Environmental health",
+                "amount": 0.024626808
+              },
+              {
+                "name": "Recreation and culture",
+                "amount": 0.017755127
+              },
+              {
+                "name": "General administration",
+                "amount": 0.009892272
+              },
+              {
+                "name": "Public safety",
+                "amount": 0.001392269
+              },
+              {
+                "name": "Road network and other transportation",
+                "amount": 0.00113663
+              }
+            ]
+          },
+          {
+            "name": "Statutory transfers",
+            "children": [
+              {
+                "name": "Regions and Rurality Fund and other statutory transfers",
+                "amount": 0.030426858
+              },
+              {
+                "name": "Share of one-point growth in QST",
+                "amount": 0.028418885
+              },
+              {
+                "name": "Recyclable materials selective collection compensation",
+                "amount": 0.022038898
+              },
+              {
+                "name": "Motorist contributions for public transit",
+                "amount": 0.011467611
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Services rendered",
+        "children": [
+          {
+            "name": "Public transit fares and services",
+            "amount": 0.079713558
+          },
+          {
+            "name": "Environmental health services",
+            "amount": 0.026613023
+          },
+          {
+            "name": "Recreation and culture services",
+            "amount": 0.024021394
+          },
+          {
+            "name": "Road network and other transportation services",
+            "amount": 0.01637425
+          },
+          {
+            "name": "Public safety services",
+            "amount": 0.015823153
+          },
+          {
+            "name": "General administration services",
+            "amount": 0.013819388
+          },
+          {
+            "name": "Health and well-being (social housing)",
+            "amount": 0.008220283
+          },
+          {
+            "name": "Planning, urbanism and development services",
+            "amount": 0.003575304
+          }
+        ]
+      },
+      {
+        "name": "Payments in lieu of taxes",
+        "children": [
+          {
+            "name": "Government of Québec and its enterprises",
+            "children": [
+              {
+                "name": "SQI buildings",
+                "amount": 0.030847699
+              },
+              {
+                "name": "Health and social services",
+                "amount": 0.029276439
+              },
+              {
+                "name": "CEGEPs and universities",
+                "amount": 0.025100111
+              },
+              {
+                "name": "Primary and secondary schools",
+                "amount": 0.018998588
+              },
+              {
+                "name": "Provincial buildings and establishments",
+                "amount": 0.003108608
+              }
+            ]
+          },
+          {
+            "name": "Government of Canada and its enterprises",
+            "amount": 0.022607241
+          },
+          {
+            "name": "Municipal organizations and other",
+            "amount": 0.002763474
+          }
+        ]
+      },
+      {
+        "name": "Imposition of fees",
+        "children": [
+          {
+            "name": "Real estate transfer duties",
+            "amount": 0.085607078
+          },
+          {
+            "name": "Licenses and permits",
+            "amount": 0.011257803
+          },
+          {
+            "name": "Quarry and sandpit duties",
+            "amount": 0.002933523
+          }
+        ]
+      },
+      {
+        "name": "Quota shares (agglomeration)",
+        "amount": 0.047353223
+      },
+      {
+        "name": "Portfolio investment income",
+        "amount": 0.046927316
+      },
+      {
+        "name": "Other revenues",
+        "children": [
+          {
+            "name": "Other miscellaneous revenues",
+            "amount": 0.01508372
+          },
+          {
+            "name": "Proceeds from disposal of properties for resale",
+            "amount": 0.012785154
+          },
+          {
+            "name": "Developer contributions",
+            "amount": 0.008712842
+          },
+          {
+            "name": "Gain on disposal of tangible assets and investments",
+            "amount": 0.001569775
+          }
+        ]
+      },
+      {
+        "name": "Other interest income",
+        "amount": 0.023941951
+      },
+      {
+        "name": "Fines and penalties",
+        "amount": 0.01929423
+      }
+    ]
+  }
+}

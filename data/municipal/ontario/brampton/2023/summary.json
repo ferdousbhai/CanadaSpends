@@ -1,0 +1,93 @@
+{
+  "name": "Brampton",
+  "financialYear": "2023",
+  "source": "https://www.brampton.ca/EN/City-Hall/Annual-Report/Documents/2024_Annual_Report.pdf",
+  "sources": [
+    {
+      "label": "The Corporation of the City of Brampton - 2024 Annual Report (with Audited Consolidated Financial Statements and Five-Year Review)",
+      "url": "https://www.brampton.ca/EN/City-Hall/Annual-Report/Documents/2024_Annual_Report.pdf",
+      "scope": "Consolidated Statement of Financial Position (p. 24), Statement of Operations (p. 25), Notes 5-7, 12, 18, 20 (pp. 33-42), Five-Year Review Summary (pp. 51-55)"
+    }
+  ],
+  "totalProvincialSpending": 0.989773,
+  "totalProvincialSpendingFormatted": "$989.8M",
+  "totalEmployees": null,
+  "netDebt": -0.280027,
+  "totalDebt": 0.115765,
+  "debtInterest": 0.007271,
+  "population": 685360,
+  "budgetBalance": 0.144372,
+  "budgetBalanceFormatted": "$144.4M",
+  "perCapitaSpending": 1444,
+  "propertyTaxRevenue": 0.545717,
+  "propertyTaxRevenueFormatted": "$545.7M",
+  "propertyTaxPerCapita": 796,
+  "ministries": [
+    {
+      "name": "Transportation services",
+      "slug": "transportation-services",
+      "totalSpending": 0.438312,
+      "totalSpendingFormatted": "$438.3M",
+      "percentage": 44.2841,
+      "percentageFormatted": "44.3%"
+    },
+    {
+      "name": "Recreation and cultural services",
+      "slug": "recreation-and-cultural-services",
+      "totalSpending": 0.22704,
+      "totalSpendingFormatted": "$227M",
+      "percentage": 22.9386,
+      "percentageFormatted": "22.9%"
+    },
+    {
+      "name": "Protection to persons and property",
+      "slug": "protection-to-persons-and-property",
+      "totalSpending": 0.146089,
+      "totalSpendingFormatted": "$146.1M",
+      "percentage": 14.7598,
+      "percentageFormatted": "14.8%"
+    },
+    {
+      "name": "General government",
+      "slug": "general-government",
+      "totalSpending": 0.106342,
+      "totalSpendingFormatted": "$106.3M",
+      "percentage": 10.7441,
+      "percentageFormatted": "10.7%"
+    },
+    {
+      "name": "Planning and development services",
+      "slug": "planning-and-development-services",
+      "totalSpending": 0.036314,
+      "totalSpendingFormatted": "$36.3M",
+      "percentage": 3.6689,
+      "percentageFormatted": "3.7%"
+    },
+    {
+      "name": "Environmental services",
+      "slug": "environmental-services",
+      "totalSpending": 0.030754,
+      "totalSpendingFormatted": "$30.8M",
+      "percentage": 3.1072,
+      "percentageFormatted": "3.1%"
+    },
+    {
+      "name": "Social and family services",
+      "slug": "social-and-family-services",
+      "totalSpending": 0.004129,
+      "totalSpendingFormatted": "$4.1M",
+      "percentage": 0.4172,
+      "percentageFormatted": "0.4%"
+    },
+    {
+      "name": "Health services",
+      "slug": "health-services",
+      "totalSpending": 0.000793,
+      "totalSpendingFormatted": "$0.8M",
+      "percentage": 0.0801,
+      "percentageFormatted": "0.1%"
+    }
+  ],
+  "methodology": "Audited comparative 2023 figures from the City of Brampton's 2024 Annual Report (Consolidated Statement of Financial Position, p. 24; Statement of Operations and Accumulated Surplus, p. 25; Notes 5 and 6, pp. 33-34; and Five-Year Review Summary, pp. 51-55), audited by KPMG LLP (June 25, 2025), aligned 1:1 with Brampton 2024. Property taxation ($545.7M) excludes $487.8M transferred to the Region of Peel and $295.3M to school boards (p. 53). Brampton held $280.0M in Net Financial Assets at year-end (reported as netDebt of -$280.0M), with $115.8M in total long-term debt ($76.2M capital lease obligation plus $39.5M net debentures) and $7.3M in combined debt interest. Population (685,360) is from the Five-Year Review Summary (p. 51).",
+  "generatedAt": "2026-12-26T01:55:00Z"
+}

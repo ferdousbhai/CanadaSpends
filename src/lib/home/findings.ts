@@ -9,6 +9,19 @@ import type { AnomalyCategory, SpendingAnomaly } from "@/lib/anomalies/types";
 export const PASS_THROUGH_TAX_CITIES = ["vancouver", "edmonton", "halifax"];
 
 /**
+ * Lower-tier municipalities in a two-tier regional government (Region of Peel)
+ * whose statements exclude regional taxes and services (policing, paramedics,
+ * water, wastewater, waste, social housing), making per-person comparisons
+ * against single-tier cities unlike for like.
+ */
+export const LOWER_TIER_CITIES = ["mississauga", "brampton"];
+
+const NON_COMPARABLE_PEER_CITIES = [
+  ...PASS_THROUGH_TAX_CITIES,
+  ...LOWER_TIER_CITIES,
+];
+
+/**
  * The engine's own caveat: swings this large usually mean programs moved
  * between ministries.
  */
@@ -36,7 +49,7 @@ function isComparable(anomaly: SpendingAnomaly): boolean {
       return !isLikelyReorganization(anomaly);
     case "per_capita_peer_outlier":
     case "property_tax_outlier":
-      return !PASS_THROUGH_TAX_CITIES.some((slug) =>
+      return !NON_COMPARABLE_PEER_CITIES.some((slug) =>
         anomaly.jurisdictionId.includes(`/${slug}/`),
       );
     default:

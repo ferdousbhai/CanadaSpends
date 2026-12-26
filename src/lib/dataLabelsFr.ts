@@ -12,6 +12,7 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Nova Scotia": "Nouvelle-Écosse",
   "Prince Edward Island": "Île-du-Prince-Édouard",
   Quebec: "Québec",
+  "Quebec City": "Ville de Québec",
   Montreal: "Montréal",
 
   // Federal inflows & outflows
@@ -567,12 +568,62 @@ export const FR_DATA_LABELS: Record<string, string> = {
   "Taxes on Specific Services": "Taxes sur des services déterminés",
 
   // Municipal revenue labels
+  "Bylaw fines": "Amendes liées aux règlements municipaux",
+  "City's share of net income in Enersource Corporation":
+    "Quote-part du bénéfice net dans Enersource Corporation",
+  "Contributed and assumed assets": "Actifs reçus en apport et pris en charge",
   "Developer and customer contributions - operating":
     "Contributions des promoteurs et clients (fonctionnement)",
+  "Developer contributed tangible capital assets":
+    "Immobilisations corporelles cédées par des promoteurs",
+  "Developer contributions": "Contributions des promoteurs",
+  "Developer contributions earned": "Contributions des promoteurs acquises",
+  "Development and other contributions applied":
+    "Contributions d'aménagement et autres contributions appliquées",
+  "Development cost charges": "Frais d'aménagement",
   "Development levies": "Droits d'aménagement",
+  "Development levies earned and other restricted capital contributions":
+    "Redevances d'aménagement acquises et autres apports affectés aux immobilisations",
+  "Donated tangible capital assets":
+    "Immobilisations corporelles reçues en don",
+  "Funding transfers from other governments":
+    "Transferts de financement d'autres gouvernements",
+  "Gain on acquisition": "Gain sur acquisition",
+  "Gain on sale of tangible capital assets and real property":
+    "Gain sur cession d'immobilisations corporelles et de biens immobiliers",
+  "Government grants and contributions":
+    "Subventions et contributions gouvernementales",
   "Grant in lieu of tax from Halifax Regional Water Commission":
     "Subvention tenant lieu d'impôt (Halifax Water)",
+  "Interest earned on reserves": "Intérêts gagnés sur les réserves",
+  "Investment and dividend income": "Revenus de placements et de dividendes",
   "Miscellaneous revenue & gain on sale": "Revenus divers et gain sur cession",
+  "Municipal Accommodation Tax": "Taxe municipale sur l'hébergement",
+  "Net income from Government Business Enterprises":
+    "Bénéfice net des entreprises publiques",
+  "Penalties and interest on taxes": "Pénalités et intérêts sur les taxes",
+  "Recoveries from third parties": "Recouvrements auprès de tiers",
+  "Rental, lease and other": "Location, baux et autres revenus",
+  "Rents and other": "Loyers et autres revenus",
+  "Taxation from other governments": "Imposition d'autres gouvernements",
+  "Taxation revenue": "Revenus fiscaux",
+  "Transfers from other governments": "Transferts d'autres gouvernements",
+  "User charges, licences and fines": "Frais d'utilisation, permis et amendes",
+
+  // Municipal spending labels
+  Drainage: "Drainage",
+  Engineering: "Génie",
+  "Fire services": "Services d'incendie",
+  "Library services": "Services de bibliothèque",
+  Parking: "Stationnement",
+  "Parks, recreation and culture": "Parcs, loisirs et culture",
+  "Police services": "Services de police",
+  "Protection services": "Services de protection",
+  "Roads and traffic safety": "Voirie et sécurité routière",
+  Sewer: "Égouts",
+  "Solid waste": "Matières résiduelles",
+  "Surrey City Energy": "Surrey City Energy",
+  Water: "Eau",
 };
 
 /**

@@ -1,0 +1,185 @@
+{
+  "total": 1.65055,
+  "spending": 1.026368,
+  "revenue": 1.65055,
+  "population": 611211,
+  "budget_balance": 0.624182,
+  "per_capita_spending": 1679,
+  "property_tax_revenue": 0.600073,
+  "property_tax_per_capita": 982,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Police services",
+        "amount": 0.249745
+      },
+      {
+        "name": "Parks, recreation and culture",
+        "amount": 0.14008
+      },
+      {
+        "name": "General government",
+        "amount": 0.115014
+      },
+      {
+        "name": "Roads and traffic safety",
+        "amount": 0.096066
+      },
+      {
+        "name": "Water",
+        "amount": 0.088886
+      },
+      {
+        "name": "Sewer",
+        "amount": 0.087065
+      },
+      {
+        "name": "Fire services",
+        "amount": 0.082568
+      },
+      {
+        "name": "Solid waste",
+        "amount": 0.04394
+      },
+      {
+        "name": "Drainage",
+        "amount": 0.037411
+      },
+      {
+        "name": "Planning and development",
+        "amount": 0.035731
+      },
+      {
+        "name": "Library services",
+        "amount": 0.025583
+      },
+      {
+        "name": "Engineering",
+        "amount": 0.01614
+      },
+      {
+        "name": "Surrey City Energy",
+        "amount": 0.005908
+      },
+      {
+        "name": "Parking",
+        "amount": 0.002231
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Taxation revenue",
+        "children": [
+          {
+            "name": "Property taxes",
+            "amount": 0.477058
+          },
+          {
+            "name": "Drainage parcel taxes",
+            "amount": 0.096557
+          },
+          {
+            "name": "Grants-in-lieu of taxes",
+            "amount": 0.026113
+          },
+          {
+            "name": "Other taxation",
+            "amount": 0.000345
+          }
+        ]
+      },
+      {
+        "name": "Sales of goods and services",
+        "children": [
+          {
+            "name": "Utility rates and fees",
+            "amount": 0.231624
+          },
+          {
+            "name": "Other sales of goods and services",
+            "amount": 0.074709
+          },
+          {
+            "name": "Recreation and culture",
+            "amount": 0.028785
+          },
+          {
+            "name": "Application fees",
+            "amount": 0.00602
+          }
+        ]
+      },
+      {
+        "name": "Developer contributions",
+        "amount": 0.273323
+      },
+      {
+        "name": "Transfers from other governments",
+        "children": [
+          {
+            "name": "Provincial government and other",
+            "amount": 0.158546
+          },
+          {
+            "name": "Federal government",
+            "amount": 0.041558
+          }
+        ]
+      },
+      {
+        "name": "Other revenue",
+        "children": [
+          {
+            "name": "Licenses and permits",
+            "amount": 0.047925
+          },
+          {
+            "name": "Leases and rentals",
+            "amount": 0.017894
+          },
+          {
+            "name": "Penalties and interest on taxes",
+            "amount": 0.010089
+          },
+          {
+            "name": "Gain on sale of assets",
+            "amount": 0.006906
+          },
+          {
+            "name": "Miscellaneous",
+            "amount": 0.005294
+          }
+        ]
+      },
+      {
+        "name": "Investment income",
+        "amount": 0.085179
+      },
+      {
+        "name": "Development cost charges",
+        "children": [
+          {
+            "name": "Arterial and collector roads",
+            "amount": 0.030083
+          },
+          {
+            "name": "Water, sewer and drainage",
+            "amount": 0.019611
+          },
+          {
+            "name": "Parkland and park development",
+            "amount": 0.010002
+          },
+          {
+            "name": "Area specific",
+            "amount": 0.002929
+          }
+        ]
+      }
+    ]
+  }
+}

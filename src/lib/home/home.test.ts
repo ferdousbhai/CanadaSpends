@@ -8,7 +8,11 @@ import {
   formatShare,
 } from "@/lib/format";
 import { foldCategories, toBudgetViews } from "./budgetView";
-import { PASS_THROUGH_TAX_CITIES, selectHomeFindings } from "./findings";
+import {
+  LOWER_TIER_CITIES,
+  PASS_THROUGH_TAX_CITIES,
+  selectHomeFindings,
+} from "./findings";
 import { layoutRiver, linesPath, ribbonPath } from "./river";
 
 const jurisdictions = loadAllJurisdictions({ latestOnly: true });
@@ -121,9 +125,14 @@ describe("home findings", () => {
       if (f.category === "yoy_department_surge") {
         expect(Math.abs(f.deltaPct ?? 0)).toBeLessThan(75);
       }
-      if (f.category === "per_capita_peer_outlier") {
+      if (
+        f.category === "per_capita_peer_outlier" ||
+        f.category === "property_tax_outlier"
+      ) {
         expect(
-          PASS_THROUGH_TAX_CITIES.some((c) => f.jurisdictionId.includes(c)),
+          [...PASS_THROUGH_TAX_CITIES, ...LOWER_TIER_CITIES].some((c) =>
+            f.jurisdictionId.includes(c),
+          ),
         ).toBe(false);
       }
     }

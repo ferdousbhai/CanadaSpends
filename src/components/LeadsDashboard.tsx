@@ -15,6 +15,7 @@ import {
   RefreshCw,
 } from "lucide-react";
 import { ShareToolkit } from "@/components/ShareToolkit";
+import { buildWeeklyDigest, formatXPost } from "@/lib/anomalies/briefings";
 import {
   AnomalyCategory,
   AnomalySeverity,
@@ -256,6 +257,16 @@ export function LeadsDashboard({
     return { high, medium, low };
   }, [filteredLeads]);
 
+  const weeklyDigest = useMemo(
+    () =>
+      buildWeeklyDigest(filteredLeads, {
+        lang,
+        origin,
+        generatedAt,
+      }),
+    [filteredLeads, lang, origin, generatedAt],
+  );
+
   const handleLoadGranular = async () => {
     setGranularStatus("loading");
     setGranularNote(null);
@@ -311,6 +322,14 @@ export function LeadsDashboard({
     triggerDownload(
       buildClientMarkdown(brief, categoryLabels),
       "canada-spends-leads.md",
+      "text/markdown;charset=utf-8;",
+    );
+  };
+
+  const handleDownloadWeeklyDigest = () => {
+    triggerDownload(
+      weeklyDigest.markdown,
+      `canada-spends-weekly-${weeklyDigest.lang}.md`,
       "text/markdown;charset=utf-8;",
     );
   };
@@ -474,6 +493,62 @@ export function LeadsDashboard({
         </div>
       </div>
 
+      <div
+        className="mt-3 flex flex-wrap items-center gap-2"
+        role="group"
+        aria-label={t`Weekly digest`}
+      >
+        <span className="text-[13px] font-medium text-charcoal-700">
+          <Trans>Weekly digest</Trans>
+        </span>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={weeklyDigest.leads.length === 0}
+          onClick={() => handleCopySnippet("weekly-x", weeklyDigest.xThread)}
+          className={outlineButton}
+        >
+          {copiedKey === "weekly-x" ? (
+            <Check className="text-pine-700" aria-hidden="true" />
+          ) : (
+            <Copy aria-hidden="true" />
+          )}
+          {copiedKey === "weekly-x" ? (
+            <Trans>Copied</Trans>
+          ) : (
+            <Trans>Copy X thread</Trans>
+          )}
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={weeklyDigest.leads.length === 0}
+          onClick={() => handleCopySnippet("weekly-md", weeklyDigest.markdown)}
+          className={outlineButton}
+        >
+          {copiedKey === "weekly-md" ? (
+            <Check className="text-pine-700" aria-hidden="true" />
+          ) : (
+            <Copy aria-hidden="true" />
+          )}
+          {copiedKey === "weekly-md" ? (
+            <Trans>Copied</Trans>
+          ) : (
+            <Trans>Copy newsletter</Trans>
+          )}
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={weeklyDigest.leads.length === 0}
+          onClick={handleDownloadWeeklyDigest}
+          className={outlineButton}
+        >
+          <Download aria-hidden="true" />
+          <Trans>Download .md</Trans>
+        </Button>
+      </div>
+
       {granularNote && (
         <p
           role="status"
@@ -609,6 +684,7 @@ export function LeadsDashboard({
               key={lead.id}
               lead={lead}
               lang={lang}
+              origin={origin}
               categoryLabel={categoryLabels[lead.category] ?? lead.category}
               isSelected={initialSelectedId === lead.id}
             />
@@ -622,14 +698,17 @@ export function LeadsDashboard({
 function LeadRow({
   lead,
   lang,
+  origin,
   categoryLabel,
   isSelected,
 }: {
   lead: SpendingAnomaly;
   lang: string;
+  origin: string;
   categoryLabel: string;
   isSelected: boolean;
 }) {
+  const [copiedXPost, setCopiedXPost] = useState(false);
   const isShare =
     lead.category === "deficit_pressure" ||
     lead.category === "debt_service_burden";
@@ -641,6 +720,19 @@ function LeadRow({
         : formatShare(lead.deltaPct, lang, { signed: true });
   const isMacro = !isGranularCategory(lead.category);
   const citationBody = formatOutlierCitation(lead, "");
+
+  const handleCopyXPost = async () => {
+    try {
+      await navigator.clipboard.writeText(formatXPost(lead, { lang, origin }));
+      setCopiedXPost(true);
+      setTimeout(() => setCopiedXPost(false), 1800);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
+
+  const compactActionButton =
+    "inline-flex cursor-pointer items-center gap-1.5 border border-border bg-transparent px-2.5 py-1 text-[13px] text-charcoal-800 transition-colors hover:border-foreground hover:bg-linen-50 hover:text-foreground";
 
   return (
     <li
@@ -703,18 +795,33 @@ function LeadRow({
               </Link>
             )}
           </div>
-          {isMacro && (
-            <ShareToolkit
-              className="pt-2"
-              compact
-              sharePath={outlierSharePath(lead.id, lang)}
-              pngPath={outlierCardImagePath(lead.id, lang, { download: true })}
-              embedPath={outlierEmbedPath(lead.id, lang)}
-              embedTitle={`${lead.headline} | Canada Spends`}
-              embedHeight={340}
-              citationBody={citationBody}
-            />
-          )}
+          <div className="flex flex-wrap items-start gap-2 pt-2">
+            {isMacro && (
+              <ShareToolkit
+                compact
+                sharePath={outlierSharePath(lead.id, lang)}
+                pngPath={outlierCardImagePath(lead.id, lang, {
+                  download: true,
+                })}
+                embedPath={outlierEmbedPath(lead.id, lang)}
+                embedTitle={`${lead.headline} | Canada Spends`}
+                embedHeight={340}
+                citationBody={citationBody}
+              />
+            )}
+            <button
+              type="button"
+              onClick={handleCopyXPost}
+              className={compactActionButton}
+            >
+              {copiedXPost ? (
+                <Check className="size-3.5 text-pine-700" aria-hidden="true" />
+              ) : (
+                <Copy className="size-3.5" aria-hidden="true" />
+              )}
+              {copiedXPost ? <Trans>Copied</Trans> : <Trans>X post</Trans>}
+            </button>
+          </div>
         </div>
       </details>
     </li>

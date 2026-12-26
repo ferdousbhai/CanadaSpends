@@ -17,6 +17,18 @@ import {
 export * from "./types";
 export { detectMacroAnomalies, detectMacroAnomaliesFromData };
 export { detectGranularAnomalies, analyzeGranularRecords };
+export {
+  DEFAULT_WEEKLY_DIGEST_LIMIT,
+  X_POST_MAX_LENGTH,
+  buildWeeklyDigest,
+  formatNewsletterMarkdown,
+  formatXPost,
+  formatXThread,
+  joinXThread,
+  selectWeeklyDigestLeads,
+  type BriefingOptions,
+  type WeeklyDigest,
+} from "./briefings";
 
 export interface GenerateContentBriefsOptions {
   includeGranular?: boolean;

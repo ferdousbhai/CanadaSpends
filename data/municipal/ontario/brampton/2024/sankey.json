@@ -1,0 +1,163 @@
+{
+  "total": 1.182429,
+  "spending": 1.06887,
+  "revenue": 1.182429,
+  "population": 708210,
+  "budget_balance": 0.113559,
+  "per_capita_spending": 1509,
+  "property_tax_revenue": 0.578273,
+  "property_tax_per_capita": 817,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Transportation services",
+        "amount": 0.458002
+      },
+      {
+        "name": "Recreation and cultural services",
+        "amount": 0.263043
+      },
+      {
+        "name": "Protection to persons and property",
+        "amount": 0.168481
+      },
+      {
+        "name": "General government",
+        "amount": 0.102119
+      },
+      {
+        "name": "Planning and development services",
+        "amount": 0.038862
+      },
+      {
+        "name": "Environmental services",
+        "amount": 0.031877
+      },
+      {
+        "name": "Social and family services",
+        "amount": 0.005606
+      },
+      {
+        "name": "Health services",
+        "amount": 0.00088
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Property taxes",
+        "amount": 0.578273
+      },
+      {
+        "name": "User charges",
+        "children": [
+          {
+            "name": "User charges → Transportation services",
+            "amount": 0.128346
+          },
+          {
+            "name": "User charges → Recreation and cultural services",
+            "amount": 0.04232
+          },
+          {
+            "name": "User charges → General government",
+            "amount": 0.035402
+          },
+          {
+            "name": "User charges → Protection to persons and property",
+            "amount": 0.02221
+          },
+          {
+            "name": "User charges → Planning and development services",
+            "amount": 0.015303
+          },
+          {
+            "name": "User charges → Health, social and family services",
+            "amount": 0.000555
+          }
+        ]
+      },
+      {
+        "name": "Development levies earned and other restricted capital contributions",
+        "children": [
+          {
+            "name": "Development levies earned and other restricted capital contributions → Developers",
+            "amount": 0.09858
+          },
+          {
+            "name": "Development levies earned and other restricted capital contributions → Other obligatory reserves",
+            "amount": 0.027672
+          },
+          {
+            "name": "Development levies earned and other restricted capital contributions → Canada Community Building Fund",
+            "amount": 0.020853
+          },
+          {
+            "name": "Development levies earned and other restricted capital contributions → Provincial gas tax",
+            "amount": 0.016907
+          }
+        ]
+      },
+      {
+        "name": "Developer contributed tangible capital assets",
+        "amount": 0.080555
+      },
+      {
+        "name": "Penalties, fines and interest",
+        "amount": 0.043196
+      },
+      {
+        "name": "Government transfers",
+        "children": [
+          {
+            "name": "Government transfers → General government",
+            "amount": 0.015515
+          },
+          {
+            "name": "Government transfers → Planning and development services",
+            "amount": 0.003255
+          },
+          {
+            "name": "Government transfers → Protection to persons and property",
+            "amount": 0.002752
+          },
+          {
+            "name": "Government transfers → Recreation and cultural services",
+            "amount": 0.002091
+          },
+          {
+            "name": "Government transfers → Transportation services",
+            "amount": 0.000334
+          },
+          {
+            "name": "Government transfers → Health, social and family services",
+            "amount": 0.00011
+          }
+        ]
+      },
+      {
+        "name": "Interest earned on reserves",
+        "amount": 0.017789
+      },
+      {
+        "name": "Gain on acquisition",
+        "amount": 0.011088
+      },
+      {
+        "name": "Other revenue",
+        "amount": 0.009062
+      },
+      {
+        "name": "Taxation from other governments",
+        "amount": 0.005667
+      },
+      {
+        "name": "Investment income",
+        "amount": 0.004594
+      }
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "name": "Quebec City",
+  "financialYear": "2023",
+  "source": "https://www.ville.quebec.qc.ca/publications/docs_ville/Rapport_financier_2024.pdf",
+  "sources": [
+    {
+      "label": "Ville de Québec - Rapport financier 2024 (Audited 2023 Comparative Figures)",
+      "url": "https://www.ville.quebec.qc.ca/publications/docs_ville/Rapport_financier_2024.pdf",
+      "scope": "Comparative 2023 column in Consolidated Statement of Operations (p. 29), Consolidated Statement of Financial Position (p. 30), Note 12 (p. 48), Expenses by Object (p. 67), and Consolidated Revenue and Expense Analysis (pp. 115-130)"
+    },
+    {
+      "label": "Ville de Québec - Financial Reports Portal",
+      "url": "https://www.ville.quebec.qc.ca/apropos/profil-financier/rapport-financier.aspx",
+      "scope": "Official municipal financial reports portal"
+    },
+    {
+      "label": "Institut de la statistique du Québec - Municipal Population Estimates (July 1, 2023)",
+      "url": "https://statistique.quebec.ca/en/produit/tableau/total-population-of-municipalities-of-25000-and-over",
+      "scope": "Official July 1, 2023 population estimate for Ville de Québec (573,545)"
+    }
+  ],
+  "totalProvincialSpending": 1.925612063,
+  "totalProvincialSpendingFormatted": "$1.93B",
+  "totalEmployees": null,
+  "netDebt": 1.361562489,
+  "totalDebt": 2.400650697,
+  "debtInterest": 0.06875222,
+  "population": 573545,
+  "budgetBalance": 0.335249314,
+  "budgetBalanceFormatted": "$335.2M",
+  "perCapitaSpending": 3357,
+  "propertyTaxRevenue": 1.070487621,
+  "propertyTaxRevenueFormatted": "$1.07B",
+  "propertyTaxPerCapita": 1866,
+  "ministries": [
+    {
+      "name": "Transportation",
+      "slug": "transportation",
+      "totalSpending": 0.615263603,
+      "totalSpendingFormatted": "$615.3M",
+      "percentage": 31.9516,
+      "percentageFormatted": "32.0%"
+    },
+    {
+      "name": "Environmental health",
+      "slug": "environmental-health",
+      "totalSpending": 0.339119255,
+      "totalSpendingFormatted": "$339.1M",
+      "percentage": 17.611,
+      "percentageFormatted": "17.6%"
+    },
+    {
+      "name": "Public safety",
+      "slug": "public-safety",
+      "totalSpending": 0.269991732,
+      "totalSpendingFormatted": "$270M",
+      "percentage": 14.0211,
+      "percentageFormatted": "14.0%"
+    },
+    {
+      "name": "Recreation and culture",
+      "slug": "recreation-and-culture",
+      "totalSpending": 0.23176462,
+      "totalSpendingFormatted": "$231.8M",
+      "percentage": 12.0359,
+      "percentageFormatted": "12.0%"
+    },
+    {
+      "name": "Planning, urbanism and development",
+      "slug": "planning-urbanism-and-development",
+      "totalSpending": 0.163328098,
+      "totalSpendingFormatted": "$163.3M",
+      "percentage": 8.4819,
+      "percentageFormatted": "8.5%"
+    },
+    {
+      "name": "General administration",
+      "slug": "general-administration",
+      "totalSpending": 0.140463029,
+      "totalSpendingFormatted": "$140.5M",
+      "percentage": 7.2945,
+      "percentageFormatted": "7.3%"
+    },
+    {
+      "name": "Health and well-being",
+      "slug": "health-and-well-being",
+      "totalSpending": 0.086087772,
+      "totalSpendingFormatted": "$86.1M",
+      "percentage": 4.4707,
+      "percentageFormatted": "4.5%"
+    },
+    {
+      "name": "Financing costs",
+      "slug": "financing-costs",
+      "totalSpending": 0.079593954,
+      "totalSpendingFormatted": "$79.6M",
+      "percentage": 4.1334,
+      "percentageFormatted": "4.1%"
+    }
+  ],
+  "methodology": "Audited 2023 comparative figures from Ville de Québec's Rapport financier 2024 (Consolidated Statement of Operations, p. 29; Consolidated Statement of Financial Position, p. 30; Note 12, p. 48; Expenses by Object, p. 67; and Consolidated Revenue and Expense Analysis, pp. 115-130), aligned 1:1 with the 2024 consolidated scope (Municipal Administration, RTC, and SOMHAC). Property tax revenue ($1.070B) reflects property-value taxes (Sur la valeur foncière, p. 115), excluding $167.8M in user-based taxes ($1.238B total taxes). Total debt ($2.401B) is consolidated long-term debt (excluding $53.5M in temporary loans); debt interest ($68.8M) covers interest ($65.3M) and other charges ($3.5M) on long-term debt (p. 67; total financing costs are $79.6M). Population (573,545) is the Institut de la statistique du Québec July 1, 2023 municipal estimate.",
+  "generatedAt": "2026-12-26T05:15:00Z"
+}

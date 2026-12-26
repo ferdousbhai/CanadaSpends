@@ -1,0 +1,100 @@
+{
+  "total": 1.389843,
+  "spending": 1.082735,
+  "revenue": 1.389843,
+  "population": 810000,
+  "budget_balance": 0.307108,
+  "per_capita_spending": 1337,
+  "property_tax_revenue": 0.639813,
+  "property_tax_per_capita": 790,
+  "spending_data": {
+    "name": "Spending",
+    "children": [
+      {
+        "name": "Transportation services",
+        "amount": 0.421694
+      },
+      {
+        "name": "Recreation and cultural services",
+        "amount": 0.219601
+      },
+      {
+        "name": "General government services",
+        "amount": 0.202606
+      },
+      {
+        "name": "Protection services",
+        "amount": 0.164383
+      },
+      {
+        "name": "Planning and development services",
+        "amount": 0.048276
+      },
+      {
+        "name": "Environmental services",
+        "amount": 0.024983
+      },
+      {
+        "name": "Health services",
+        "amount": 0.000833
+      },
+      {
+        "name": "Social and family services",
+        "amount": 0.000359
+      }
+    ]
+  },
+  "revenue_data": {
+    "name": "Revenue",
+    "children": [
+      {
+        "name": "Property taxes",
+        "amount": 0.639813
+      },
+      {
+        "name": "User charges",
+        "amount": 0.260313
+      },
+      {
+        "name": "Recoveries from third parties",
+        "amount": 0.161883
+      },
+      {
+        "name": "Development and other contributions applied",
+        "amount": 0.138026
+      },
+      {
+        "name": "Contributed and assumed assets",
+        "amount": 0.060379
+      },
+      {
+        "name": "Investment income",
+        "amount": 0.039755
+      },
+      {
+        "name": "City's share of net income in Enersource Corporation",
+        "amount": 0.036153
+      },
+      {
+        "name": "Penalties and interest on taxes",
+        "amount": 0.017152
+      },
+      {
+        "name": "Municipal Accommodation Tax",
+        "amount": 0.016195
+      },
+      {
+        "name": "Payments in lieu of taxes",
+        "amount": 0.015295
+      },
+      {
+        "name": "Funding transfers from other governments",
+        "amount": 0.003868
+      },
+      {
+        "name": "Other revenue",
+        "amount": 0.001011
+      }
+    ]
+  }
+}

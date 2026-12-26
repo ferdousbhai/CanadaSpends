@@ -134,7 +134,7 @@ export function SpendingInstrument({
       aria-pressed={b.id === budget.id}
       onClick={() => selectBudget(b.id)}
       className={cn(
-        "cursor-pointer border-b-2 pb-1 text-left text-[13.5px] transition-colors",
+        "cursor-pointer border-b-2 pb-1 text-left text-[13.5px] whitespace-nowrap transition-colors",
         b.id === budget.id
           ? "border-auburn-600 text-white"
           : "border-transparent text-linen-100/60 hover:text-white",
@@ -151,47 +151,47 @@ export function SpendingInstrument({
         <div
           role="group"
           aria-label={t`Government`}
-          className="hidden flex-col gap-y-2 border-b border-linen-100/12 pt-5 pb-2.5 xl:flex"
+          className="hidden grid-cols-[minmax(5.25rem,max-content)_1px_minmax(0,1fr)] items-baseline gap-x-3.5 gap-y-1.5 border-b border-linen-100/12 pt-5 pb-2.5 xl:grid"
         >
-          <div className="flex flex-wrap items-baseline justify-start gap-x-3.5 gap-y-1.5">
-            {federal.map((b) =>
-              renderBudgetButton(b, "min-w-[3.75rem] text-linen-100/75"),
-            )}
-            {provinces.length > 0 && (
-              <span
-                aria-hidden="true"
-                className="h-3.5 w-px self-center bg-linen-100/20"
-              />
-            )}
+          <div className="min-w-[5.25rem]">
+            {federal.map((b) => renderBudgetButton(b, "text-linen-100/75"))}
+          </div>
+          <span
+            aria-hidden="true"
+            className="mt-[3px] h-3.5 w-px self-start bg-linen-100/20"
+          />
+          <div className="flex flex-wrap items-baseline justify-start gap-x-3 gap-y-1">
             {provinces.map((b) => renderBudgetButton(b))}
           </div>
-          {(cities.length > 0 || territories.length > 0) && (
-            <div className="flex flex-wrap items-baseline justify-start gap-x-3.5 gap-y-1.5">
-              {cities.length > 0 && (
-                <>
-                  <span className="min-w-[3.75rem] text-[11px] font-medium tracking-[0.12em] text-linen-100/45 uppercase">
-                    <Trans>Cities</Trans>
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="h-3.5 w-px self-center bg-linen-100/20"
-                  />
-                  {cities.map((b) => renderBudgetButton(b))}
-                </>
-              )}
-              {territories.length > 0 && (
-                <>
-                  <span
-                    aria-hidden="true"
-                    className="ml-2 h-3.5 w-px self-center bg-linen-100/20"
-                  />
-                  <span className="text-[11px] font-medium tracking-[0.12em] text-linen-100/45 uppercase">
-                    <Trans>Territories</Trans>
-                  </span>
-                  {territories.map((b) => renderBudgetButton(b))}
-                </>
-              )}
-            </div>
+
+          {territories.length > 0 && (
+            <>
+              <span className="min-w-[5.25rem] text-[11px] font-medium tracking-[0.12em] text-linen-100/45 uppercase">
+                <Trans>Territories</Trans>
+              </span>
+              <span
+                aria-hidden="true"
+                className="mt-[3px] h-3.5 w-px self-start bg-linen-100/20"
+              />
+              <div className="flex flex-wrap items-baseline justify-start gap-x-3 gap-y-1">
+                {territories.map((b) => renderBudgetButton(b))}
+              </div>
+            </>
+          )}
+
+          {cities.length > 0 && (
+            <>
+              <span className="min-w-[5.25rem] text-[11px] font-medium tracking-[0.12em] text-linen-100/45 uppercase">
+                <Trans>Cities</Trans>
+              </span>
+              <span
+                aria-hidden="true"
+                className="mt-[3px] h-3.5 w-px self-start bg-linen-100/20"
+              />
+              <div className="flex flex-wrap items-baseline justify-start gap-x-2.5 gap-y-1">
+                {cities.map((b) => renderBudgetButton(b, "text-[13px]"))}
+              </div>
+            </>
           )}
         </div>
 
