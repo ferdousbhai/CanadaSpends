@@ -9,14 +9,12 @@ import {
   ExternalLink,
   H1,
   H2,
-  InternalLink,
   P,
   Page,
   PageContent,
   Section,
 } from "@/components/Layout";
 import NoSSR from "@/components/NoSSR";
-import { Sankey } from "@/components/Sankey";
 import { JurisdictionSankey } from "@/components/Sankey/JurisdictionSankey";
 import type { SankeyData, SankeyNode } from "@/components/Sankey/SankeyChartD3";
 import { ShareToolkit } from "@/components/ShareToolkit";
@@ -50,14 +48,11 @@ const StatBox = ({
     <div className="text-sm text-gray-600 mb-1">{title}</div>
     <div className="text-3xl font-bold mb-1">{value}</div>
     <div className="text-sm text-gray-600">{description}</div>
-    {growthPercentage && (
-      <div
-        className={`text-xs font-medium ${growthPercentage > 0 ? "text-green-600" : "text-red-600"}`}
-      >
-        <Trans>
-          {formatShare(growthPercentage, lang, { signed: true })} over the last
-          5 years
-        </Trans>
+    {growthPercentage !== undefined && (
+      <div className="text-xs font-medium text-charcoal-600">
+        {lang === "fr"
+          ? `${formatShare(growthPercentage, lang, { signed: true })} sur 4 ans (2019–2023)`
+          : `${formatShare(growthPercentage, lang, { signed: true })} over 4 years (2019–2023)`}
       </div>
     )}
   </div>
@@ -120,7 +115,6 @@ const calculateGrowthPercentage = (dataType: string) => {
 
 type SpendingPageContentProps = {
   fullScreenPath: string;
-  contactPath: string;
   locale?: string;
 };
 
@@ -146,12 +140,12 @@ function toLocalizedSankeyNode(
 
 export function SpendingPageContent({
   fullScreenPath,
-  contactPath,
   locale,
 }: SpendingPageContentProps) {
   const { t, i18n } = useLingui();
   const label = useDataLabels();
   const activeLang = locale ?? i18n.locale;
+  const isFr = activeLang === "fr";
   const [selectedYear, setSelectedYear] = useState<"2026" | "2025" | "2024">(
     "2026",
   );
@@ -163,8 +157,22 @@ export function SpendingPageContent({
     }
   }, []);
 
+  const handleSelectYear = (year: "2026" | "2025" | "2024") => {
+    setSelectedYear(year);
+    const params = new URLSearchParams(window.location.search);
+    if (year === "2026") {
+      params.delete("year");
+    } else {
+      params.set("year", year);
+    }
+    const qs = params.toString();
+    const nextUrl = qs
+      ? `${window.location.pathname}?${qs}`
+      : window.location.pathname;
+    window.history.replaceState(null, "", nextUrl);
+  };
+
   const selectedSankey = useMemo<SankeyData | null>(() => {
-    if (selectedYear === "2024") return null;
     const raw = getRawJurisdictionSankey("federal", "canada", selectedYear);
     if (!raw) return null;
     return {
@@ -185,6 +193,14 @@ export function SpendingPageContent({
   }, [label, selectedYear, t]);
 
   const budgetId = `federal/canada/${selectedYear}`;
+  const sharePath =
+    selectedYear === "2026"
+      ? localizedPath("/federal/spending", activeLang)
+      : `${localizedPath("/federal/spending", activeLang)}?year=${selectedYear}`;
+  const fullScreenHref =
+    selectedYear === "2026"
+      ? localizedPath(fullScreenPath, activeLang)
+      : `${localizedPath(fullScreenPath, activeLang)}?year=${selectedYear}`;
   const sourceUrl =
     selectedYear === "2026"
       ? "https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2026.html"
@@ -193,16 +209,16 @@ export function SpendingPageContent({
         : "https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts/2024.html";
   const federalCitationBody =
     selectedYear === "2026"
-      ? activeLang === "fr"
-        ? `Gouvernement du Canada (2025-26) : 565,73 G$ de dépenses, 526,41 G$ de revenus, déficit de 39,32 G$.\nSource: Comptes publics du Canada 2026: ${sourceUrl}`
+      ? isFr
+        ? `Gouvernement du Canada (2025-26) : 565,73 G$ de dépenses, 526,41 G$ de revenus, déficit de 39,32 G$.\nSource : Comptes publics du Canada 2026 : ${sourceUrl}`
         : `Government of Canada (FY 2025-26): $565.73B spent, $526.41B revenue, $39.32B deficit.\nSource: Public Accounts of Canada 2026: ${sourceUrl}`
       : selectedYear === "2025"
-        ? activeLang === "fr"
-          ? `Gouvernement du Canada (2024-25) : 547,30 G$ de dépenses, 510,95 G$ de revenus, déficit de 36,35 G$.\nSource: Comptes publics du Canada 2026 (comparatif 2025): ${sourceUrl}`
+        ? isFr
+          ? `Gouvernement du Canada (2024-25) : 547,30 G$ de dépenses, 510,95 G$ de revenus, déficit de 36,35 G$.\nSource : Comptes publics du Canada 2026 (comparatif 2025) : ${sourceUrl}`
           : `Government of Canada (FY 2024-25): $547.30B spent, $510.95B revenue, $36.35B deficit.\nSource: Public Accounts of Canada 2026 (2025 comparative): ${sourceUrl}`
-        : activeLang === "fr"
-          ? `Gouvernement du Canada (2023-24) : 521,43 G$ de dépenses, déficit de 61,88 G$.\nSource: Comptes publics du Canada 2024: ${sourceUrl}`
-          : `Government of Canada (FY 2023-24): $521.43B spent, $61.88B deficit.\nSource: Public Accounts of Canada 2024: ${sourceUrl}`;
+        : isFr
+          ? `Gouvernement du Canada (2023-24) : 521,43 G$ de dépenses, 459,55 G$ de revenus, déficit de 61,88 G$.\nSource : Comptes publics du Canada 2024 : ${sourceUrl}`
+          : `Government of Canada (FY 2023-24): $521.43B spent, $459.55B revenue, $61.88B deficit.\nSource: Public Accounts of Canada 2024: ${sourceUrl}`;
 
   return (
     <Page>
@@ -228,7 +244,7 @@ export function SpendingPageContent({
                   key={item.year}
                   type="button"
                   aria-pressed={selectedYear === item.year}
-                  onClick={() => setSelectedYear(item.year)}
+                  onClick={() => handleSelectYear(item.year)}
                   className={cn(
                     "cursor-pointer rounded px-2.5 py-1 font-medium transition-colors",
                     selectedYear === item.year
@@ -244,7 +260,7 @@ export function SpendingPageContent({
           <ShareToolkit
             className="mt-4"
             compact
-            sharePath={localizedPath("/federal/spending", activeLang)}
+            sharePath={sharePath}
             pngPath={budgetCardImagePath(budgetId, activeLang, {
               download: true,
             })}
@@ -266,26 +282,29 @@ export function SpendingPageContent({
           </H2>
         </Section>
       </PageContent>
-      <div className="sankey-chart-container relative overflow-hidden sm:(mr-0 ml-0) md:(min-h-[776px] min-w-[1280px] w-screen -ml-[50vw] -mr-[50vw] left-1/2 right-1/2)">
+      <div className="sankey-chart-container relative overflow-hidden sm:mx-0 md:min-h-[776px] md:min-w-[1280px] md:w-screen md:-ml-[50vw] md:-mr-[50vw] md:left-1/2 md:right-1/2">
         <NoSSR>
-          {selectedSankey ? (
-            <JurisdictionSankey data={selectedSankey} />
-          ) : (
-            <Sankey />
+          {selectedSankey && (
+            <JurisdictionSankey data={selectedSankey} showDepartmentLinks />
           )}
         </NoSSR>
         <div className="absolute bottom-3 left-6">
-          <ExternalLink className="text-xs text-gray-400" href={sourceUrl}>
+          <a
+            className="text-xs underline text-linen-100/75 hover:text-white"
+            href={sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Source
-          </ExternalLink>
+          </a>
         </div>
-        <div className="absolute top-0 left-0 w-[100vw] h-full  backdrop-blur-sm z-10 text-white md:hidden flex items-center justify-center">
-          <ExternalLink
+        <div className="absolute top-0 left-0 w-[100vw] h-full backdrop-blur-sm z-10 text-white md:hidden flex items-center justify-center">
+          <a
             className="rounded-md bg-primary px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-auburn-900 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-primary"
-            href={localizedPath(fullScreenPath, i18n.locale)}
+            href={fullScreenHref}
           >
             <Trans>View this chart in full screen</Trans>
-          </ExternalLink>
+          </a>
         </div>
       </div>
       <PageContent>
@@ -296,26 +315,26 @@ export function SpendingPageContent({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <StatBox
               title={t`Headcount`}
-              value={formatCount(441000, i18n.locale)}
+              value={formatCount(441000, activeLang)}
               description={t`Total full-time equivalents`}
               growthPercentage={calculateGrowthPercentage("headcount")}
-              lang={i18n.locale}
+              lang={activeLang}
             />
 
             <StatBox
               title={t`Compensation per Employee`}
-              value={formatPerPerson(136345, i18n.locale)}
+              value={formatPerPerson(136345, activeLang)}
               description={t`Average annual compensation`}
               growthPercentage={calculateGrowthPercentage("compensation")}
-              lang={i18n.locale}
+              lang={activeLang}
             />
 
             <StatBox
               title={t`Total Wages`}
-              value={formatBudgetAmount(65.3, i18n.locale)}
+              value={formatBudgetAmount(65.3, activeLang)}
               description={t`Annual payroll`}
               growthPercentage={calculateGrowthPercentage("wages")}
-              lang={i18n.locale}
+              lang={activeLang}
             />
 
             <div>
@@ -323,7 +342,9 @@ export function SpendingPageContent({
                 <Trans>Type of Tenure</Trans>
               </h3>
               <p className="text-sm text-gray-600">
-                <Trans>80% of employees are in permanent roles</Trans>
+                {isFr
+                  ? "81,6 % des employés occupent un poste permanent"
+                  : "81.6% of employees are in permanent roles"}
               </p>
               <div className="mt-4">
                 <NoSSR>
@@ -349,7 +370,7 @@ export function SpendingPageContent({
                     categories={["Count"]}
                     showGridLines={false}
                     valueFormatter={(value) =>
-                      Intl.NumberFormat("en-US", {
+                      Intl.NumberFormat(isFr ? "fr-CA" : "en-CA", {
                         notation: "compact",
                       }).format(Number(value))
                     }
@@ -362,7 +383,7 @@ export function SpendingPageContent({
               title={t`Departments + Agencies`}
               value="94"
               description={t`Federal organizations`}
-              lang={i18n.locale}
+              lang={activeLang}
             />
             <P className="text-sm">
               <Trans>Sources:</Trans>{" "}
@@ -376,15 +397,9 @@ export function SpendingPageContent({
             </P>
 
             <div className="md:col-span-3">
-              <h3 className="font-medium mb-2">
+              <h3 className="font-medium mb-4">
                 <Trans>Salary Distribution</Trans>
               </h3>
-              <p className="text-sm text-gray-600 mb-4">
-                <Trans>
-                  Explore federal employee salary distribution by year and
-                  demographic group
-                </Trans>
-              </p>
               <NoSSR>
                 <SalaryDistributionChart />
               </NoSSR>
@@ -403,34 +418,11 @@ export function SpendingPageContent({
           </H2>
           <DepartmentList />
         </Section>
-        <Section>
-          <H2>
-            <Trans>Sources</Trans>
-          </H2>
-          <P>
-            <Trans>
-              All government spending data is sourced from official databases,
-              but due to the complexity of these systems, occasional errors may
-              occur despite our best efforts. We aim to make this information
-              more accessible and accurate, and we welcome feedback. If you
-              notice any issues, please let us know{" "}
-              <InternalLink href={contactPath} lang={locale ?? i18n.locale}>
-                here
-              </InternalLink>
-              . We appreciate it and will work to address them promptly.
-            </Trans>
-          </P>
-        </Section>
       </PageContent>
     </Page>
   );
 }
 
 export default function Spending() {
-  return (
-    <SpendingPageContent
-      fullScreenPath="/federal/spending-full-screen"
-      contactPath="/contact"
-    />
-  );
+  return <SpendingPageContent fullScreenPath="/federal/spending-full-screen" />;
 }

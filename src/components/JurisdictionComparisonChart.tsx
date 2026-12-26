@@ -1,26 +1,29 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 
+import { isTerritorySlug } from "@/lib/budgets/schema";
+import { formatShare } from "@/lib/format";
 import {
   calculateDetailedTax,
   getSupportedProvinces,
+  inProvince,
+  provinceName as localProvinceName,
   SupportedYear,
+  toScenarioLang,
 } from "@/lib/tax";
 
-// Format currency without decimal points
-function formatCurrencyNoDecimals(amount: number): string {
-  return new Intl.NumberFormat("en-CA", {
+function formatCurrencyNoDecimals(amount: number, lang: string): string {
+  return new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", {
     style: "currency",
     currency: "CAD",
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
-  }).format(amount);
+  }).format(Math.round(amount));
 }
 
-// Province display names
-const PROVINCE_NAMES: Record<string, string> = {
+const PROVINCE_ABBR_EN: Record<string, string> = {
   alberta: "AB",
   "british-columbia": "BC",
   manitoba: "MB",
@@ -36,26 +39,27 @@ const PROVINCE_NAMES: Record<string, string> = {
   yukon: "YT",
 };
 
-const PROVINCE_FULL_NAMES: Record<string, string> = {
-  alberta: "Alberta",
-  "british-columbia": "British Columbia",
-  manitoba: "Manitoba",
-  "new-brunswick": "New Brunswick",
-  "newfoundland-and-labrador": "Newfoundland and Labrador",
-  "northwest-territories": "Northwest Territories",
-  "nova-scotia": "Nova Scotia",
-  nunavut: "Nunavut",
-  ontario: "Ontario",
-  "prince-edward-island": "Prince Edward Island",
-  quebec: "Quebec",
-  saskatchewan: "Saskatchewan",
-  yukon: "Yukon",
+const PROVINCE_ABBR_FR: Record<string, string> = {
+  alberta: "AB",
+  "british-columbia": "C.-B.",
+  manitoba: "MB",
+  "new-brunswick": "N.-B.",
+  "newfoundland-and-labrador": "T.-N.-L.",
+  "northwest-territories": "T.N.-O.",
+  "nova-scotia": "N.-É.",
+  nunavut: "NU",
+  ontario: "ON",
+  "prince-edward-island": "Î.-P.-É.",
+  quebec: "QC",
+  saskatchewan: "SK",
+  yukon: "YT",
 };
 
 interface JurisdictionData {
   province: string;
   provinceName: string;
   provinceAbbr: string;
+  isTerritory: boolean;
   federalTax: number;
   provincialTax: number;
   totalTax: number;
@@ -73,11 +77,15 @@ export function JurisdictionComparisonChart({
   year,
   selectedProvince,
 }: JurisdictionComparisonChartProps) {
+  const { i18n } = useLingui();
+  const lang = toScenarioLang(i18n.locale);
+  const isFr = lang === "fr";
   const [hoveredProvince, setHoveredProvince] = useState<string | null>(null);
 
-  // Calculate taxes for all provinces
+  // Calculate taxes for all provinces and territories
   const jurisdictionData = useMemo(() => {
     const provinces = getSupportedProvinces(year);
+    const abbrMap = isFr ? PROVINCE_ABBR_FR : PROVINCE_ABBR_EN;
     const data: JurisdictionData[] = [];
 
     for (const province of provinces) {
@@ -85,8 +93,9 @@ export function JurisdictionComparisonChart({
       if (calculation) {
         data.push({
           province,
-          provinceName: PROVINCE_FULL_NAMES[province] || province,
-          provinceAbbr: PROVINCE_NAMES[province] || province,
+          provinceName: localProvinceName(province, lang),
+          provinceAbbr: abbrMap[province] || province,
+          isTerritory: isTerritorySlug(province),
           federalTax: calculation.federalTax,
           provincialTax: calculation.provincialTax,
           totalTax: calculation.totalTax,
@@ -97,13 +106,12 @@ export function JurisdictionComparisonChart({
 
     // Sort by total tax (lowest to highest)
     return data.sort((a, b) => a.totalTax - b.totalTax);
-  }, [income, year]);
+  }, [income, year, lang, isFr]);
 
-  // Find the position of the selected province's total tax for the reference line
+  // Find the position of the selected jurisdiction's total tax for the reference line
   const selectedProvinceData = jurisdictionData.find(
     (d) => d.province === selectedProvince,
   );
-  // Use income as the reference width - bars show tax as proportion of income
   const selectedTaxPosition = selectedProvinceData
     ? (selectedProvinceData.totalTax / income) * 100
     : 0;
@@ -112,24 +120,17 @@ export function JurisdictionComparisonChart({
     return null;
   }
 
-  const selectedProvinceName = selectedProvinceData
-    ? PROVINCE_FULL_NAMES[selectedProvinceData.province] ||
-      selectedProvinceData.province
-    : "";
+  const selectedProvinceName = selectedProvinceData?.provinceName ?? "";
+  const formattedIncome = formatCurrencyNoDecimals(income, lang);
+  const selectedRank =
+    jurisdictionData.findIndex((d) => d.province === selectedProvince) + 1;
 
   return (
     <div className="bg-card p-6 rounded-lg shadow-sm border">
       <h3 className="text-lg font-semibold text-foreground mb-2">
-        <Trans>
-          Tax Comparison Across Provinces at{" "}
-          {new Intl.NumberFormat("en-CA", {
-            style: "currency",
-            currency: "CAD",
-            minimumFractionDigits: 0,
-            maximumFractionDigits: 0,
-          }).format(income)}{" "}
-          Income
-        </Trans>
+        {isFr
+          ? `Comparaison des impôts et cotisations au Canada pour un revenu de ${formattedIncome}`
+          : `Tax & Payroll Comparison Across Canada at ${formattedIncome} Income`}
       </h3>
       <p className="text-sm text-foreground/60 mb-6">
         <Trans>
@@ -139,7 +140,7 @@ export function JurisdictionComparisonChart({
       </p>
 
       {/* Legend */}
-      <div className="flex items-center gap-6 mb-6">
+      <div className="flex flex-wrap items-center gap-6 mb-6">
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded-sm bg-chart-1" />
           <span className="text-sm font-medium text-foreground/70">
@@ -149,7 +150,7 @@ export function JurisdictionComparisonChart({
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded-sm bg-chart-3" />
           <span className="text-sm font-medium text-foreground/70">
-            <Trans>Provincial</Trans>
+            {isFr ? "Provincial / territorial" : "Provincial / Territorial"}
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -169,7 +170,7 @@ export function JurisdictionComparisonChart({
             return (
               <div
                 key={item.province}
-                className={`h-7 flex items-center justify-end w-8 text-sm font-medium ${
+                className={`h-7 flex items-center justify-end min-w-10 text-sm font-medium ${
                   isSelected ? "text-primary font-bold" : "text-foreground/70"
                 }`}
               >
@@ -189,7 +190,10 @@ export function JurisdictionComparisonChart({
               transform: "translateX(-50%)",
             }}
           >
-            {formatCurrencyNoDecimals(selectedProvinceData?.totalTax ?? 0)}
+            {formatCurrencyNoDecimals(
+              selectedProvinceData?.totalTax ?? 0,
+              lang,
+            )}
           </div>
 
           {/* Reference line */}
@@ -243,7 +247,7 @@ export function JurisdictionComparisonChart({
                       />
                     )}
 
-                    {/* Provincial portion */}
+                    {/* Provincial/Territorial portion */}
                     {item.provincialTax > 0 && (
                       <div
                         className="h-5 absolute top-0 bg-chart-3"
@@ -266,22 +270,31 @@ export function JurisdictionComparisonChart({
                           <div className="flex items-center gap-2">
                             <div className="w-3 h-3 rounded-sm bg-chart-1" />
                             <span>
-                              <Trans>Federal</Trans>:{" "}
-                              {formatCurrencyNoDecimals(item.federalTax)}
+                              {isFr ? "Fédéral :" : "Federal:"}{" "}
+                              {formatCurrencyNoDecimals(item.federalTax, lang)}
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
                             <div className="w-3 h-3 rounded-sm bg-chart-3" />
                             <span>
-                              <Trans>Provincial</Trans>:{" "}
-                              {formatCurrencyNoDecimals(item.provincialTax)}
+                              {item.isTerritory
+                                ? isFr
+                                  ? "Territorial :"
+                                  : "Territorial:"
+                                : isFr
+                                  ? "Provincial :"
+                                  : "Provincial:"}{" "}
+                              {formatCurrencyNoDecimals(
+                                item.provincialTax,
+                                lang,
+                              )}
                             </span>
                           </div>
                           <div className="border-t border-card/20 pt-1 mt-1">
                             <span className="font-semibold">
-                              <Trans>Total</Trans>:{" "}
-                              {formatCurrencyNoDecimals(item.totalTax)} (
-                              {item.effectiveRate.toFixed(1)}%)
+                              {isFr ? "Total :" : "Total:"}{" "}
+                              {formatCurrencyNoDecimals(item.totalTax, lang)} (
+                              {formatShare(item.effectiveRate, lang)})
                             </span>
                           </div>
                         </div>
@@ -302,13 +315,13 @@ export function JurisdictionComparisonChart({
             return (
               <div
                 key={item.province}
-                className={`h-7 flex items-center w-20 text-sm text-right justify-end ${
+                className={`h-7 flex items-center min-w-20 text-sm text-right justify-end ${
                   isSelected
                     ? "text-primary font-bold"
                     : "text-foreground/70 font-medium"
                 }`}
               >
-                {formatCurrencyNoDecimals(item.totalTax)}
+                {formatCurrencyNoDecimals(item.totalTax, lang)}
               </div>
             );
           })}
@@ -320,26 +333,56 @@ export function JurisdictionComparisonChart({
         <div className="mt-6 pt-4 border-t border-border">
           <div className="flex flex-wrap justify-between items-center gap-4 text-sm">
             <div className="text-foreground/70">
-              <Trans>
-                In {selectedProvinceData.provinceName}, you pay{" "}
-                <span className="font-semibold text-foreground">
-                  {formatCurrencyNoDecimals(selectedProvinceData.totalTax)}
-                </span>{" "}
-                in total tax ({selectedProvinceData.effectiveRate.toFixed(1)}%
-                effective rate)
-              </Trans>
+              {isFr ? (
+                <>
+                  {inProvince(selectedProvinceData.province, "fr").replace(
+                    /^./,
+                    (c) => c.toUpperCase(),
+                  )}
+                  , vous payez{" "}
+                  <span className="font-semibold text-foreground">
+                    {formatCurrencyNoDecimals(
+                      selectedProvinceData.totalTax,
+                      lang,
+                    )}
+                  </span>{" "}
+                  en impôts et cotisations (taux effectif de{" "}
+                  {formatShare(selectedProvinceData.effectiveRate, lang)})
+                </>
+              ) : (
+                <>
+                  In {selectedProvinceData.provinceName}, you pay{" "}
+                  <span className="font-semibold text-foreground">
+                    {formatCurrencyNoDecimals(
+                      selectedProvinceData.totalTax,
+                      lang,
+                    )}
+                  </span>{" "}
+                  in total tax &amp; payroll contributions (
+                  {formatShare(selectedProvinceData.effectiveRate, lang)}{" "}
+                  effective rate)
+                </>
+              )}
             </div>
             <div className="text-foreground/70">
-              <Trans>
-                Ranked{" "}
-                <span className="font-semibold text-foreground">
-                  #
-                  {jurisdictionData.findIndex(
-                    (d) => d.province === selectedProvince,
-                  ) + 1}
-                </span>{" "}
-                of {jurisdictionData.length} lowest tax
-              </Trans>
+              {isFr ? (
+                <>
+                  Classé{" "}
+                  <span className="font-semibold text-foreground">
+                    {selectedRank}
+                    {selectedRank === 1 ? "er" : "e"}
+                  </span>{" "}
+                  sur {jurisdictionData.length} (du moins élevé au plus élevé)
+                </>
+              ) : (
+                <>
+                  Ranked{" "}
+                  <span className="font-semibold text-foreground">
+                    #{selectedRank}
+                  </span>{" "}
+                  of {jurisdictionData.length} lowest
+                </>
+              )}
             </div>
           </div>
         </div>

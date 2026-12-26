@@ -15,7 +15,7 @@ export async function generateMetadata(
   return {
     title: t`Tax Visualizer | Canada Spends`,
     description: t`See how your taxes are spent across federal and provincial programs. Interactive calculator for Canadian taxpayers.`,
-    alternates: generateHreflangAlternates(lang),
+    alternates: generateHreflangAlternates(lang, "/tax-visualizer"),
   };
 }
 

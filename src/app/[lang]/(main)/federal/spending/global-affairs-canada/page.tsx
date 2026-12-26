@@ -2,7 +2,6 @@ import { DepartmentList } from "@/components/DepartmentList";
 import { DepartmentSpendingChart } from "@/components/DepartmentSpendingChart";
 import {
   ChartContainer,
-  ExternalLink,
   H1,
   H2,
   H3,
@@ -35,7 +34,10 @@ export async function generateMetadata(
   return {
     title: t`Global Affairs Canada | Canada Spends`,
     description: t`A look at how the Global Affairs Canada spends its budget`,
-    alternates: generateHreflangAlternates(lang),
+    alternates: generateHreflangAlternates(
+      lang,
+      "/federal/spending/global-affairs-canada",
+    ),
   };
 }
 
@@ -107,7 +109,7 @@ export default async function Department(props: PageLangParam) {
 
           <H3>
             <Trans>
-              10 government departments accounted for 73.2% of federal spending
+              10 government departments accounted for 81.0% of federal spending
               in FY 2024.
             </Trans>
           </H3>
@@ -217,59 +219,6 @@ export default async function Department(props: PageLangParam) {
             </H3>
             <FederalSpendingByEntity />
           </ChartContainer>
-        </Section>
-
-        <Section>
-          <H2>
-            <Trans>Who leads Global Affairs Canada?</Trans>
-          </H2>
-          <P>
-            <Trans>
-              Global Affairs Canada is led by two ministers appointed by the
-              Prime Minister and formally sworn into office at Rideau Hall. The
-              department's leadership includes:
-            </Trans>
-          </P>
-          <UL>
-            <li>
-              <Trans>
-                <ExternalLink href="https://www.pm.gc.ca/en/cabinet/honourable-melanie-joly">
-                  Minister of Foreign Affairs
-                </ExternalLink>
-                : Responsible for diplomacy, international security,
-                international development assistance, and global partnerships.
-              </Trans>
-            </li>
-            <li>
-              <Trans>
-                <ExternalLink href="https://www.pm.gc.ca/en/cabinet/honourable-dominic-leblanc">
-                  Minister of International Trade
-                </ExternalLink>
-                : Oversees Canada's trade negotiations, export promotion, and
-                economic policy engagement.
-              </Trans>
-            </li>
-          </UL>
-          <P>
-            <Trans>
-              The ministers work alongside the Deputy Minister of Foreign
-              Affairs and the Deputy Minister of International Trade, who manage
-              the department's operational and policy frameworks.
-            </Trans>
-          </P>
-          <P>
-            <Trans>
-              These Ministers are some of the{" "}
-              <ExternalLink href="https://www.pm.gc.ca/en/cabinet">
-                cabinet members
-              </ExternalLink>{" "}
-              who serve at the Prime Minister's discretion. Their tenure
-              typically ends when they resign, are replaced, or when a new Prime
-              Minister takes office and appoints a new cabinet. Outgoing
-              ministers remain in their roles until their successors are sworn
-              in.
-            </Trans>
-          </P>
         </Section>
 
         <Section>

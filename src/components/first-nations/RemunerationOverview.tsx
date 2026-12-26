@@ -23,6 +23,7 @@ import type {
   BandRemunerationSummary,
   RemunerationEntryRow,
 } from "@/lib/supabase/remuneration";
+import { formatFirstNationsCount, formatFirstNationsCurrency } from "./format";
 import { PaginationControls, paginateItems, useIsMobile } from "./pagination";
 
 export const REMUNERATION_PAGE_SIZE = 25;
@@ -47,28 +48,17 @@ const SUPABASE_BASE_URL = "https://api.buildcanada.com/rest/v1";
 const SUPABASE_API_KEY = "sb_publishable_nDRd3MFmMdzRsDfAkDPc3g_xWbSiV19";
 const CDN_BASE_URL = "https://cdn.canadaspends.com";
 
-const CURRENCY_FORMATTER = new Intl.NumberFormat("en-CA", {
-  style: "currency",
-  currency: "CAD",
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 0,
-});
-
-function formatCurrency(value: number | null | undefined): string {
+function formatCurrency(
+  value: number | null | undefined,
+  lang: string,
+): string {
   if (value === undefined || value === null) return "-";
-  const absolute = Math.abs(value);
-  if (absolute >= 1_000_000) {
-    return `$${(value / 1_000_000).toFixed(2)}M`;
-  }
-  if (absolute >= 1_000) {
-    return `$${(value / 1_000).toFixed(0)}K`;
-  }
-  return CURRENCY_FORMATTER.format(value);
+  return formatFirstNationsCurrency(value, lang);
 }
 
-function formatNumber(value: number | null | undefined): string {
+function formatNumber(value: number | null | undefined, lang: string): string {
   if (value === undefined || value === null) return "-";
-  return value.toLocaleString("en-CA");
+  return formatFirstNationsCount(value, lang);
 }
 
 export type SortKey =
@@ -233,13 +223,16 @@ function RowIconSprite({ chevronRightId, fileTextId }: RowIconIds) {
 interface RemunerationOverviewProps {
   summaries: BandRemunerationSummary[];
   lang: string;
+  dataUnavailable?: boolean;
 }
 
 export function RemunerationOverview({
   summaries,
   lang,
+  dataUnavailable = false,
 }: RemunerationOverviewProps) {
   const { t } = useLingui();
+  const isFr = lang === "fr";
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [selectedProvince, setSelectedProvince] = useState("");
@@ -247,7 +240,6 @@ export function RemunerationOverview({
   const [sortKey, setSortKey] = useState<SortKey>("total_remuneration");
   const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
   const [currentPage, setCurrentPage] = useState(1);
-  const [extraRows, setExtraRows] = useState(0);
 
   const isMobile = useIsMobile();
   const rawSpriteId = useId();
@@ -269,7 +261,6 @@ export function RemunerationOverview({
     debounceRef.current = setTimeout(() => {
       setDebouncedSearch(searchQuery);
       setCurrentPage(1);
-      setExtraRows(0);
     }, 300);
     return () => {
       if (debounceRef.current) {
@@ -299,13 +290,11 @@ export function RemunerationOverview({
   const handleProvinceChange = (value: string) => {
     setSelectedProvince(value);
     setCurrentPage(1);
-    setExtraRows(0);
   };
 
   const handleYearChange = (value: string) => {
     setSelectedYear(value);
     setCurrentPage(1);
-    setExtraRows(0);
   };
 
   const handleSort = useCallback(
@@ -314,7 +303,6 @@ export function RemunerationOverview({
         setSortDirection((d) => (d === "asc" ? "desc" : "asc"));
       } else {
         setSortKey(key);
-        // Default to desc for numeric columns, asc for text
         setSortDirection(
           key === "band_name" || key === "province" || key === "chief_name"
             ? "asc"
@@ -322,14 +310,12 @@ export function RemunerationOverview({
         );
       }
       setCurrentPage(1);
-      setExtraRows(0);
     },
     [sortKey],
   );
 
   const handlePageChange = (nextPage: number) => {
     setCurrentPage(nextPage);
-    setExtraRows(0);
     resultsTopRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "nearest",
@@ -355,7 +341,6 @@ export function RemunerationOverview({
     ],
   );
 
-  // Paginated results - only render what's visible on the active page
   const {
     items: visibleResults,
     currentPage: safePage,
@@ -363,12 +348,29 @@ export function RemunerationOverview({
     startIndex,
     endIndex,
   } = useMemo(
-    () =>
-      paginateItems(filtered, currentPage, REMUNERATION_PAGE_SIZE, {
-        extraItems: extraRows,
-      }),
-    [filtered, currentPage, extraRows],
+    () => paginateItems(filtered, currentPage, REMUNERATION_PAGE_SIZE),
+    [filtered, currentPage],
   );
+
+  if (dataUnavailable && summaries.length === 0) {
+    return (
+      <div
+        role="status"
+        className="border border-border bg-card rounded-lg p-6 text-center"
+      >
+        <p className="text-foreground font-medium">
+          {isFr
+            ? "Les données de rémunération des Premières Nations sont temporairement indisponibles."
+            : "First Nations remuneration data is temporarily unavailable."}
+        </p>
+        <p className="text-sm text-foreground/60 mt-1">
+          {isFr
+            ? "La base de données source n'a pas pu être jointe. Veuillez réessayer sous peu."
+            : "The upstream database could not be reached. Please try again shortly."}
+        </p>
+      </div>
+    );
+  }
 
   const thClass =
     "px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:text-gray-700 select-none whitespace-nowrap";
@@ -413,7 +415,7 @@ export function RemunerationOverview({
             <option value="">{t`All years`}</option>
             {availableYears.map((y) => (
               <option key={y} value={String(y)}>
-                FY {y}
+                {isFr ? `AF ${y}` : `FY ${y}`}
               </option>
             ))}
           </select>
@@ -615,21 +617,6 @@ export function RemunerationOverview({
             endIndex={endIndex}
             pageSize={REMUNERATION_PAGE_SIZE}
             onPageChange={handlePageChange}
-            extraAction={
-              filtered.length - endIndex > 0 ? (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setExtraRows((prev) => prev + REMUNERATION_PAGE_SIZE)
-                  }
-                  className="px-4 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium border border-gray-300 transition-colors"
-                >
-                  <Trans>
-                    Show more ({filtered.length - endIndex} remaining)
-                  </Trans>
-                </button>
-              ) : null
-            }
           />
         </>
       )}
@@ -677,6 +664,7 @@ export const BandCard = memo(function BandCard({
     }
   }, [expanded, entries, band.bcid, band.fiscal_year_end]);
 
+  const isFr = lang === "fr";
   return (
     <div className="bg-white border border-gray-200 p-4 shadow-sm">
       <div className="flex justify-between items-start mb-2">
@@ -688,12 +676,20 @@ export const BandCard = memo(function BandCard({
             {band.band_name}
           </Link>
           <span className="text-xs text-gray-500 block">
-            FY {band.fiscal_year_end}
-            {band.chief_name && <> &middot; Chief: {band.chief_name}</>}
+            {isFr ? `AF ${band.fiscal_year_end}` : `FY ${band.fiscal_year_end}`}
+            {band.chief_name && (
+              <>
+                {" "}
+                &middot; {isFr ? "Chef :" : "Chief:"} {band.chief_name}
+              </>
+            )}
           </span>
         </div>
         <span className="text-sm text-gray-600 ml-2 flex-shrink-0">
-          {PROVINCE_NAMES[band.province] || band.province}
+          {translateDataLabel(
+            PROVINCE_NAMES[band.province] || band.province,
+            lang,
+          )}
         </span>
       </div>
 
@@ -702,14 +698,14 @@ export const BandCard = memo(function BandCard({
           <span className="text-gray-500 text-xs">
             <Trans>Total Pop.</Trans>
           </span>
-          <p className="font-medium">{formatNumber(band.pop_total)}</p>
+          <p className="font-medium">{formatNumber(band.pop_total, lang)}</p>
         </div>
         <div>
           <span className="text-gray-500 text-xs">
             <Trans>On-Reserve Pop.</Trans>
           </span>
           <p className="font-medium">
-            {formatNumber(band.pop_on_reserve_total)}
+            {formatNumber(band.pop_on_reserve_total, lang)}
           </p>
         </div>
         <div>
@@ -717,21 +713,23 @@ export const BandCard = memo(function BandCard({
             <Trans>Compensation</Trans>
           </span>
           <p className="font-medium">
-            {formatCurrency(band.total_compensation)}
+            {formatCurrency(band.total_compensation, lang)}
           </p>
         </div>
         <div>
           <span className="text-gray-500 text-xs">
             <Trans>Expenses</Trans>
           </span>
-          <p className="font-medium">{formatCurrency(band.total_expenses)}</p>
+          <p className="font-medium">
+            {formatCurrency(band.total_expenses, lang)}
+          </p>
         </div>
         <div>
           <span className="text-gray-500 text-xs">
             <Trans>Total Remuneration</Trans>
           </span>
           <p className="font-medium">
-            {formatCurrency(band.total_remuneration)}
+            {formatCurrency(band.total_remuneration, lang)}
           </p>
         </div>
       </div>
@@ -796,16 +794,17 @@ export const BandCard = memo(function BandCard({
                       <p className="text-xs text-gray-500">{entry.position}</p>
                     </div>
                     <p className="font-medium">
-                      {formatCurrency(entry.row_total)}
+                      {formatCurrency(entry.row_total, lang)}
                     </p>
                   </div>
                   <div className="grid grid-cols-3 gap-2 mt-2 text-xs text-gray-600">
                     <div>
                       <Trans>Compensation</Trans>:{" "}
-                      {formatCurrency(entry.compensation)}
+                      {formatCurrency(entry.compensation, lang)}
                     </div>
                     <div>
-                      <Trans>Expenses</Trans>: {formatCurrency(entry.expenses)}
+                      <Trans>Expenses</Trans>:{" "}
+                      {formatCurrency(entry.expenses, lang)}
                     </div>
                     {entry.months_in_office !== null && (
                       <div>
@@ -899,10 +898,10 @@ export const ExpandableRow = memo(function ExpandableRow({
           {band.fiscal_year_end}
         </td>
         <td className="px-4 py-3 text-sm text-gray-900 text-right">
-          {formatNumber(band.pop_total)}
+          {formatNumber(band.pop_total, lang)}
         </td>
         <td className="px-4 py-3 text-sm text-gray-900 text-right">
-          {formatNumber(band.pop_on_reserve_total)}
+          {formatNumber(band.pop_on_reserve_total, lang)}
         </td>
         <td className="px-4 py-3 text-sm text-gray-600">
           {band.chief_name || "-"}
@@ -911,13 +910,13 @@ export const ExpandableRow = memo(function ExpandableRow({
           {band.officials_count}
         </td>
         <td className="px-4 py-3 text-sm text-gray-900 text-right">
-          {formatCurrency(band.total_compensation)}
+          {formatCurrency(band.total_compensation, lang)}
         </td>
         <td className="px-4 py-3 text-sm text-gray-900 text-right">
-          {formatCurrency(band.total_expenses)}
+          {formatCurrency(band.total_expenses, lang)}
         </td>
         <td className="px-4 py-3 text-sm font-medium text-gray-900 text-right">
-          {formatCurrency(band.total_remuneration)}
+          {formatCurrency(band.total_remuneration, lang)}
         </td>
         <td className="px-4 py-3 text-sm text-center">
           {band.source_pdf_r2_path ? (
@@ -927,8 +926,10 @@ export const ExpandableRow = memo(function ExpandableRow({
               rel="noopener noreferrer"
               className="inline-flex items-center text-auburn-700 hover:text-auburn-900"
               onClick={(e) => e.stopPropagation()}
-              title="View source PDF"
-              aria-label="View source PDF"
+              title={lang === "fr" ? "Voir le PDF source" : "View source PDF"}
+              aria-label={
+                lang === "fr" ? "Voir le PDF source" : "View source PDF"
+              }
             >
               <svg className="w-4 h-4" aria-hidden="true">
                 <use href={`#${iconIds.fileTextId}`} />
@@ -981,13 +982,13 @@ export const ExpandableRow = memo(function ExpandableRow({
                           {entry.position}
                         </td>
                         <td className="px-3 py-2 text-sm text-gray-900 text-right">
-                          {formatCurrency(entry.compensation)}
+                          {formatCurrency(entry.compensation, lang)}
                         </td>
                         <td className="px-3 py-2 text-sm text-gray-900 text-right">
-                          {formatCurrency(entry.expenses)}
+                          {formatCurrency(entry.expenses, lang)}
                         </td>
                         <td className="px-3 py-2 text-sm font-medium text-gray-900 text-right">
-                          {formatCurrency(entry.row_total)}
+                          {formatCurrency(entry.row_total, lang)}
                         </td>
                         <td className="px-3 py-2 text-sm text-gray-900 text-right">
                           {entry.months_in_office !== null

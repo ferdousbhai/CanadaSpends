@@ -6,7 +6,7 @@ import {
   getBandRemunerationSummary,
   type BandRemunerationSummary,
 } from "@/lib/supabase";
-import { locales } from "@/lib/constants";
+import { BASE_URL, locales } from "@/lib/constants";
 import { generateHreflangAlternates } from "@/lib/utils";
 import { Metadata } from "next";
 
@@ -27,15 +27,29 @@ export async function generateMetadata({
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const { t } = useLingui();
+  const title = t`First Nations Remuneration Overview | Canada Spends`;
+  const description =
+    lang === "fr"
+      ? "Comparez la rémunération des dirigeants des Premières Nations : rémunération totale, dépenses et entrées individuelles tirées des rapports annuels."
+      : "Compare remuneration data across First Nations. View total compensation, expenses, and individual official entries from annual reports.";
+  const ogImage = `${BASE_URL}/${lang === "fr" ? "fr" : "en"}/og/budget`;
 
   return {
-    title: t`First Nations Remuneration Overview | Canada Spends`,
-    description: t`Compare remuneration data across First Nations. View total compensation, per-capita spending, and individual official entries from annual reports.`,
+    title,
+    description,
     alternates: generateHreflangAlternates(lang, "/first-nations/remuneration"),
     openGraph: {
-      title: t`First Nations Remuneration Overview | Canada Spends`,
-      description: t`Compare remuneration data across First Nations from annual reports published under the FNFTA.`,
+      title,
+      description,
+      siteName: "Canada Spends",
       type: "website",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
     },
   };
 }
@@ -49,9 +63,11 @@ export default async function RemunerationPage({
   initLingui(lang);
 
   let summaries: BandRemunerationSummary[] = [];
+  let dataUnavailable = false;
   try {
     summaries = await getBandRemunerationSummary();
   } catch (error) {
+    dataUnavailable = true;
     console.warn(
       "[first-nations/remuneration] Failed to fetch remuneration summary (Supabase unreachable):",
       error instanceof Error ? error.message : String(error),
@@ -75,7 +91,11 @@ export default async function RemunerationPage({
           </Intro>
         </Section>
         <Section>
-          <RemunerationOverview summaries={summaries} lang={lang} />
+          <RemunerationOverview
+            summaries={summaries}
+            lang={lang}
+            dataUnavailable={dataUnavailable}
+          />
         </Section>
       </PageContent>
     </Page>

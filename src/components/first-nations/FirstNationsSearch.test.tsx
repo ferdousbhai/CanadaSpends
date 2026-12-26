@@ -161,12 +161,26 @@ describe("FirstNationsSearch", () => {
     // Band 51 is excluded from page 1 SSR HTML
     expect(optimizedHtml).not.toContain("Synthetic First Nation 0051");
 
-    // Pagination controls & counts are present
+    // Pagination controls & counts are present (single pagination control, no duplicate Show all)
     expect(optimizedHtml).toContain("600 First Nations with financial data");
     expect(optimizedHtml).toContain('aria-label="Pagination"');
     expect(optimizedHtml).toContain("1–50 of 600");
     expect(optimizedHtml).toContain('aria-current="page"');
-    expect(optimizedHtml).toContain("Show all (600)");
+    expect(optimizedHtml).not.toContain("Show all (600)");
+  });
+
+  it("renders a data-unavailable notice instead of empty search when upstream fetch fails", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(FirstNationsSearch, {
+        firstNations: [],
+        lang: "en",
+        dataUnavailable: true,
+      }),
+    );
+
+    expect(html).toContain("temporarily unavailable");
+    expect(html).not.toContain("0 First Nations with financial data");
+    expect(html).not.toContain("No First Nations found matching your search.");
   });
 
   it("hides pagination when dataset fits on a single page", () => {

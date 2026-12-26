@@ -3,20 +3,29 @@
 import { useMemo, useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 
-import { formatWholeDollars } from "@/lib/format";
-import { formatRate, RateCurvePoint, toScenarioLang } from "@/lib/tax";
+import {
+  formatRate,
+  RateCurvePoint,
+  type ScenarioLang,
+  toScenarioLang,
+} from "@/lib/tax";
 
-import { formatDollarTick, niceRange, niceTicks } from "./chartScale";
+import {
+  formatDollarTick,
+  formatLocaleWholeDollars,
+  niceRange,
+  niceTicks,
+} from "./chartScale";
 import { planColor } from "./planColors";
 
 const WIDTH = 760;
-const MARGIN = { top: 16, right: 16, bottom: 36, left: 64 };
+const MARGIN = { top: 16, right: 16, bottom: 36, left: 68 };
 const PLOT_W = WIDTH - MARGIN.left - MARGIN.right;
 const HEIGHTS = { total: 320, difference: 220, marginal: 320 };
 
-function signed(amount: number) {
+function signed(amount: number, lang: ScenarioLang) {
   const rounded = Math.round(amount);
-  return `${rounded >= 0 ? "+" : "−"}${formatWholeDollars(Math.abs(rounded))}`;
+  return `${rounded >= 0 ? "+" : "−"}${formatLocaleWholeDollars(Math.abs(rounded), lang)}`;
 }
 
 interface TaxPaidChartProps {
@@ -59,7 +68,7 @@ export function TaxPaidChart({
         ? p.rates[s]
         : p.taxes[s] - p.taxes[0];
   const formatTick = (v: number) =>
-    mode === "marginal" ? formatRate(v, lang, true) : formatDollarTick(v);
+    mode === "marginal" ? formatRate(v, lang, true) : formatDollarTick(v, lang);
 
   const { x, y, yTicks, xTicks, paths } = useMemo(() => {
     const values = points.flatMap((p) =>
@@ -145,6 +154,8 @@ export function TaxPaidChart({
               Federal and provincial income tax on the next dollar of employment
               income. Excludes CPP/QPP, EI and QPIP contributions.
             </Trans>
+          ) : lang === "fr" ? (
+            `Selon le revenu d'emploi. Au-dessus de 0\u00a0$ signifie payer plus que ${labels[0]}; en dessous, payer moins.`
           ) : (
             <Trans>
               By employment income. Above $0 means paying more than {labels[0]};
@@ -227,7 +238,7 @@ export function TaxPaidChart({
               }
               className="fill-foreground/50 text-[14px] font-mono"
             >
-              {formatDollarTick(tick)}
+              {formatDollarTick(tick, lang)}
             </text>
           ))}
 
@@ -299,7 +310,9 @@ export function TaxPaidChart({
             }
           >
             <div className="font-semibold mb-1">
-              <Trans>Income {formatWholeDollars(hovered.income)}</Trans>
+              <Trans>
+                Income {formatLocaleWholeDollars(hovered.income, lang)}
+              </Trans>
             </div>
             {labels.map((label, s) => (
               <div key={s} className="flex justify-between gap-4">
@@ -316,13 +329,13 @@ export function TaxPaidChart({
                   </span>
                 ) : (
                   <span className="tabular-nums">
-                    {formatWholeDollars(hovered.taxes[s])}
+                    {formatLocaleWholeDollars(hovered.taxes[s], lang)}
                     <span className="text-foreground/50 ml-1">
                       {formatRate(hovered.rates[s], lang)}
                     </span>
                     {s > 0 && (
                       <span className="text-foreground/50 ml-1">
-                        ({signed(hovered.taxes[s] - hovered.taxes[0])})
+                        ({signed(hovered.taxes[s] - hovered.taxes[0], lang)})
                       </span>
                     )}
                   </span>

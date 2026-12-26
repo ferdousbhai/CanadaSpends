@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { Trans, useLingui } from "@lingui/react/macro";
 
 import { H1, PageContent, Section } from "@/components/Layout";
-import { formatWholeDollars } from "@/lib/format";
 import {
   compareScenario,
   createDefaultScenario,
@@ -24,9 +23,7 @@ import {
   PROVINCE_NAMES,
   provinceName as localProvinceName,
   toScenarioLang,
-  PROVINCE_TO_CODE,
   rateToPercent,
-  SCENARIO_YEAR,
   scenarioTitle,
   serializeScenario,
   type TaxBracket,
@@ -36,6 +33,7 @@ import {
 } from "@/lib/tax";
 import { cn, localizedPath } from "@/lib/utils";
 
+import { formatLocaleWholeDollars } from "./chartScale";
 import {
   TaxChartSection,
   ResultsFootnote,
@@ -44,7 +42,6 @@ import {
 } from "./ComparisonResults";
 import { inputClass, NumberField } from "./NumberField";
 import { planColor } from "./planColors";
-import { socialImagePath } from "./socialImage";
 
 // Province options as [slug, localized name], sorted by name
 function useProvinceOptions(): Array<[string, string]> {
@@ -88,7 +85,8 @@ function BracketEditor({
   onReset,
   children,
 }: BracketEditorProps) {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
+  const lang = toScenarioLang(i18n.locale);
 
   const update = (index: number, patch: Partial<TaxBracket>) => {
     onBracketsChange(
@@ -202,7 +200,9 @@ function BracketEditor({
           <Trans>Basic personal amount</Trans>
           {bpa !== baselineBpa && (
             <span className="block text-xs text-foreground/50">
-              <Trans>Currently {formatWholeDollars(baselineBpa)}</Trans>
+              <Trans>
+                Currently {formatLocaleWholeDollars(baselineBpa, lang)}
+              </Trans>
             </span>
           )}
         </label>
@@ -489,7 +489,13 @@ function PlanCard({
                   <Toggle
                     checked={plan.removeSurtax}
                     onChange={(removeSurtax) => set({ removeSurtax })}
-                    label={t`Eliminate the ${config.provincial.surtax.name}`}
+                    label={
+                      lang === "fr"
+                        ? config.provincial.surtax.name === "Ontario Surtax"
+                          ? "Éliminer la surtaxe de l'Ontario"
+                          : `Éliminer la surtaxe provinciale`
+                        : `Eliminate the ${config.provincial.surtax.name}`
+                    }
                   />
                 )}
                 {config.provincial.healthPremium && (
@@ -498,7 +504,14 @@ function PlanCard({
                     onChange={(removeHealthPremium) =>
                       set({ removeHealthPremium })
                     }
-                    label={t`Eliminate the ${config.provincial.healthPremium.name}`}
+                    label={
+                      lang === "fr"
+                        ? config.provincial.healthPremium.name ===
+                          "Ontario Health Premium"
+                          ? "Éliminer la contribution-santé de l'Ontario"
+                          : "Éliminer la contribution-santé"
+                        : `Eliminate the ${config.provincial.healthPremium.name}`
+                    }
                   />
                 )}
               </div>
@@ -603,18 +616,10 @@ function AddComparison({
 }
 
 function SharePanel({ scenario }: { scenario: TaxScenario }) {
-  const { t, i18n } = useLingui();
+  const { i18n } = useLingui();
+  const lang = toScenarioLang(i18n.locale);
   const query = serializeScenario(scenario).toString();
-  // Debounce the preview image so it doesn't re-render on every keystroke
-  const [previewQuery, setPreviewQuery] = useState(query);
-  useEffect(() => {
-    const id = setTimeout(() => setPreviewQuery(query), 600);
-    return () => clearTimeout(id);
-  }, [query]);
-
   const viewPath = localizedPath("/tax/simulator/view", i18n.locale);
-  const title = scenarioTitle(scenario, toScenarioLang(i18n.locale));
-  const shareText = t`${title}: see how it would change your taxes`;
 
   return (
     <div className="bg-card rounded-lg border p-5">
@@ -632,25 +637,11 @@ function SharePanel({ scenario }: { scenario: TaxScenario }) {
         </a>
       </div>
       <p className="text-sm text-foreground/60 mt-1 mb-4">
-        <Trans>
-          The link opens a read-only page with this comparison. Everything is
-          stored in the link itself.
-        </Trans>
+        {lang === "fr"
+          ? "Le lien ouvre une page en lecture seule avec cette comparaison."
+          : "The link opens a read-only page with this comparison."}
       </p>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={socialImagePath(previewQuery, i18n.locale)}
-        alt={t`Social preview of this comparison`}
-        width={1200}
-        height={630}
-        className="w-full h-auto rounded-md border border-border bg-linen-100"
-      />
-      <ShareActions
-        className="mt-4"
-        path={viewPath}
-        query={query}
-        shareText={shareText}
-      />
+      <ShareActions path={viewPath} query={query} />
     </div>
   );
 }
@@ -740,16 +731,7 @@ export function TaxSimulator() {
   return (
     <PageContent>
       <Section>
-        <a
-          href={localizedPath(
-            `/tax-visualizer?income=${scenario.income}&province=${PROVINCE_TO_CODE[reference.province]}&year=${SCENARIO_YEAR}`,
-            i18n.locale,
-          )}
-          className="text-sm text-foreground/60 hover:text-foreground"
-        >
-          ← <Trans>Tax Visualizer</Trans>
-        </a>
-        <div className="mt-4 mb-8 max-w-3xl">
+        <div className="mb-8 max-w-3xl">
           <H1>{t`Tax Simulator`}</H1>
           <p className="text-lg text-foreground/60 mt-4">
             {t`Simulate changes to a province's tax rules, compare them with current law and other provinces, and share the result.`}
@@ -779,11 +761,6 @@ export function TaxSimulator() {
                     </option>
                   ))}
                 </select>
-                <p className="text-xs text-foreground/50 mt-1">
-                  <Trans>
-                    Compared with its current law for {SCENARIO_YEAR}
-                  </Trans>
-                </p>
               </div>
               <div>
                 <label

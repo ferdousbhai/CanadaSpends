@@ -4,28 +4,29 @@ import { useEffect, useMemo, useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { toast } from "sonner";
 
-import { formatWholeDollars } from "@/lib/format";
 import {
   buildRateCurve,
   chartMaxIncome,
+  formatRate,
   marginalChartMaxIncome,
   provinceName as localProvinceName,
-  formatDecimal,
   inProvince,
   SCENARIO_TEXT,
   toScenarioLang,
   type ScenarioComparison,
+  type ScenarioLang,
 } from "@/lib/tax";
 import { cn } from "@/lib/utils";
 
+import { formatLocaleWholeDollars } from "./chartScale";
 import { planColor } from "./planColors";
 import { socialImagePath, warmSocialImage } from "./socialImage";
 import { TaxPaidChart } from "./TaxPaidChart";
 
-export function signedDollars(amount: number) {
+export function signedDollars(amount: number, lang: ScenarioLang = "en") {
   const rounded = Math.round(amount);
-  if (rounded === 0) return formatWholeDollars(0);
-  return `${rounded > 0 ? "+" : "−"}${formatWholeDollars(Math.abs(rounded))}`;
+  if (rounded === 0) return formatLocaleWholeDollars(0, lang);
+  return `${rounded > 0 ? "+" : "−"}${formatLocaleWholeDollars(Math.abs(rounded), lang)}`;
 }
 
 export function deltaClass(amount: number) {
@@ -90,21 +91,20 @@ export function ResultsSummary({
   const { plans, reference } = comparison;
   const { i18n } = useLingui();
   const lang = toScenarioLang(i18n.locale);
-  // Same lead-in as the social preview: "A person earning $X in <province>
-  // would pay…", followed by each plan's total
   const provinces = new Set(plans.map((p) => p.plan.province));
   const where =
     provinces.size === 1 ? inProvince(plans[0].plan.province, lang) : "";
   return (
     <div className="@container">
       <p className="text-lg text-foreground/70 mb-3">
-        {SCENARIO_TEXT[lang].wouldPay(formatWholeDollars(income), where)}
+        {SCENARIO_TEXT[lang].wouldPay(
+          formatLocaleWholeDollars(income, lang),
+          where,
+        )}
       </p>
       <div
         className={cn(
           "grid gap-3",
-          // Sized by the container (the editor's results column is narrower
-          // than the view page) so amounts never overflow their cards
           plans.length === 2 && "grid-cols-2",
           plans.length === 3 && "grid-cols-2 @2xl:grid-cols-3",
           plans.length === 4 && "grid-cols-2 @3xl:grid-cols-4",
@@ -125,12 +125,12 @@ export function ResultsSummary({
               changed={changedFlags[i]}
             />
             <div className="text-2xl font-bold font-display tabular-nums whitespace-nowrap mt-2">
-              {formatWholeDollars(p.result.totalTax)}
+              {formatLocaleWholeDollars(p.result.totalTax, lang)}
             </div>
             <div className="text-xs text-foreground/60">
-              <Trans>
-                {formatDecimal(p.result.marginalTaxRate, lang)}% marginal
-              </Trans>
+              {lang === "fr"
+                ? `${formatRate(p.result.marginalTaxRate, lang)} marginal`
+                : `${formatRate(p.result.marginalTaxRate, lang)} marginal`}
             </div>
             {i > 0 && (
               <div
@@ -143,7 +143,7 @@ export function ResultsSummary({
                   <Trans>Same as {reference.label}</Trans>
                 ) : (
                   <Trans>
-                    {signedDollars(p.difference)}{" "}
+                    {signedDollars(p.difference, lang)}{" "}
                     <span className="font-normal">vs {reference.label}</span>
                   </Trans>
                 )}
@@ -163,12 +163,13 @@ export function TaxChartSection({
   comparison: ScenarioComparison;
   income: number;
 }) {
+  const { i18n } = useLingui();
+  const lang = toScenarioLang(i18n.locale);
   const maxIncome = chartMaxIncome(income);
   const curve = useMemo(
     () => buildRateCurve(comparison, maxIncome, 100),
     [comparison, maxIncome],
   );
-  // Marginal rates change in steps, so sample them more finely
   const marginalMaxIncome = marginalChartMaxIncome(comparison, income);
   const marginalCurve = useMemo(
     () => buildRateCurve(comparison, marginalMaxIncome, 500),
@@ -176,8 +177,6 @@ export function TaxChartSection({
   );
   return (
     <div>
-      {/* The difference from the reference first: plans that differ by a
-          few thousand dollars are hard to tell apart on the total chart */}
       {comparison.plans.length > 1 && (
         <div className="mb-6">
           <TaxPaidChart
@@ -199,7 +198,7 @@ export function TaxChartSection({
       <p className="text-xs text-foreground/50 mt-2">
         <Trans>
           The dotted line marks the selected income of{" "}
-          {formatWholeDollars(income)}.
+          {formatLocaleWholeDollars(income, lang)}.
         </Trans>
       </p>
     </div>
@@ -232,24 +231,20 @@ export function ResultsFootnote() {
 export function ShareActions({
   path,
   query,
-  shareText,
   className,
+  primaryCopy = true,
 }: {
   path: string;
   query: string;
-  shareText: string;
   className?: string;
+  primaryCopy?: boolean;
 }) {
   const { t, i18n } = useLingui();
   const [origin, setOrigin] = useState("https://canadaspends.com");
-  const [canNativeShare, setCanNativeShare] = useState(false);
   useEffect(() => {
     setOrigin(window.location.origin);
-    setCanNativeShare(typeof navigator.share === "function");
   }, []);
 
-  // Warm the social image cache once the scenario settles, so the image is
-  // ready by the time someone shares the link.
   useEffect(() => {
     const id = setTimeout(() => warmSocialImage(query, i18n.locale), 1000);
     return () => clearTimeout(id);
@@ -257,8 +252,6 @@ export function ShareActions({
   const warm = () => warmSocialImage(query, i18n.locale);
 
   const shareUrl = `${origin}${path}?${query}`;
-  const encodedUrl = encodeURIComponent(shareUrl);
-  const encodedText = encodeURIComponent(shareText);
 
   const copy = async () => {
     warm();
@@ -270,16 +263,7 @@ export function ShareActions({
     }
   };
 
-  const nativeShare = async () => {
-    warm();
-    try {
-      await navigator.share({ title: shareText, url: shareUrl });
-    } catch {
-      // User cancelled
-    }
-  };
-
-  const buttonClass =
+  const secondaryClass =
     "inline-flex items-center justify-center rounded-md border border-border bg-background px-3 py-2 text-sm font-medium hover:bg-accent";
 
   return (
@@ -287,44 +271,16 @@ export function ShareActions({
       <button
         type="button"
         onClick={copy}
-        className="inline-flex items-center justify-center rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+        className={
+          primaryCopy
+            ? "inline-flex items-center justify-center rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+            : secondaryClass
+        }
       >
         <Trans>Copy link</Trans>
       </button>
-      {canNativeShare && (
-        <button type="button" onClick={nativeShare} className={buttonClass}>
-          <Trans>Share…</Trans>
-        </button>
-      )}
       <a
-        onClick={warm}
-        className={buttonClass}
-        target="_blank"
-        rel="noopener noreferrer"
-        href={`https://x.com/intent/post?text=${encodedText}&url=${encodedUrl}`}
-      >
-        X
-      </a>
-      <a
-        onClick={warm}
-        className={buttonClass}
-        target="_blank"
-        rel="noopener noreferrer"
-        href={`https://bsky.app/intent/compose?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`}
-      >
-        Bluesky
-      </a>
-      <a
-        onClick={warm}
-        className={buttonClass}
-        target="_blank"
-        rel="noopener noreferrer"
-        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
-      >
-        LinkedIn
-      </a>
-      <a
-        className={buttonClass}
+        className={secondaryClass}
         href={socialImagePath(query, i18n.locale)}
         download="tax-plan.png"
       >

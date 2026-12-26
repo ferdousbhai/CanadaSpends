@@ -16,6 +16,7 @@ export function SankeyChartSingle(props: SankeyChartSingleProps) {
     totalAmount,
     height = 760,
     amountScalingFactor = 1e9,
+    locale = "en",
     onMouseOver = () => {},
     onMouseOut = () => {},
   } = props;
@@ -35,14 +36,14 @@ export function SankeyChartSingle(props: SankeyChartSingleProps) {
         difference,
         differenceLabel,
         amountScalingFactor,
+        locale,
         colors,
         onMouseOver,
         onMouseOut,
       });
     },
-    // No need to add other dependencies because the chart is only rendered once
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data],
+    [data, locale, differenceLabel],
   );
 
   return <div id={id} className="chart" ref={chartRef}></div>;

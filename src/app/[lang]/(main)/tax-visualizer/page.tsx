@@ -8,8 +8,9 @@ import { CombinedSpendingChart } from "@/components/CombinedSpendingChart";
 import { JurisdictionComparisonChart } from "@/components/JurisdictionComparisonChart";
 import { H1, H2, PageContent, Section } from "@/components/Layout";
 import { StatCard } from "@/components/StatCard";
+import { isTerritorySlug } from "@/lib/budgets/schema";
+import { formatShare } from "@/lib/format";
 import { calculatePersonalTaxBreakdown } from "@/lib/personalTaxBreakdown";
-import { formatCurrency, formatWholeDollars } from "@/lib/format";
 import {
   calculateDetailedTax,
   type CreditLine,
@@ -21,17 +22,75 @@ import {
   getSupportedYears,
   getTaxConfig,
   PROVINCE_NAMES,
+  provinceName as localProvinceName,
   PROVINCE_TO_CODE,
+  type ScenarioLang,
   SupportedYear,
   type TaxBracket,
   TaxYearProvinceConfig,
+  toScenarioLang,
 } from "@/lib/tax";
-import { localizedPath } from "@/lib/utils";
 
-// Provinces sorted alphabetically for dropdown
-const PROVINCES_SORTED = Object.entries(PROVINCE_NAMES).sort((a, b) =>
-  a[1].localeCompare(b[1]),
-);
+function fmtCurrency(amount: number, lang: ScenarioLang): string {
+  return new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", {
+    style: "currency",
+    currency: "CAD",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
+function fmtWhole(amount: number, lang: ScenarioLang): string {
+  return new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", {
+    style: "currency",
+    currency: "CAD",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(Math.round(amount));
+}
+
+function fmtPercent(rate: number, lang: ScenarioLang): string {
+  const pct = rate * 100;
+  const digits = pct % 1 === 0 ? 0 : 2;
+  const formatted = new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(pct);
+  return lang === "fr" ? `${formatted}\u00a0%` : `${formatted}%`;
+}
+
+const TAX_NAME_FR: Record<string, string> = {
+  "Federal Income Tax": "Impôt fédéral sur le revenu",
+  "Ontario Surtax": "Surtaxe de l'Ontario",
+  "Ontario Health Premium": "Contribution-santé de l'Ontario",
+  "Quebec Abatement": "Abattement du Québec",
+  "Canada Pension Plan": "Régime de pensions du Canada",
+  "CPP Second Additional": "Deuxième cotisation supplémentaire au RPC",
+  "Québec Pension Plan": "Régime de rentes du Québec",
+  "QPP Second Additional": "Deuxième cotisation supplémentaire au RRQ",
+  "Employment Insurance": "Assurance-emploi",
+  "Employment Insurance (Quebec)": "Assurance-emploi (Québec)",
+  "Québec Parental Insurance Plan": "Régime québécois d'assurance parentale",
+  CPP: "RPC",
+  CPP2: "RPC2",
+  QPP: "RRQ",
+  QPP2: "RRQ2",
+  EI: "AE",
+  QPIP: "RQAP",
+};
+
+function localizeTaxName(
+  name: string,
+  lang: ScenarioLang,
+  provinceSlug?: string,
+): string {
+  if (lang !== "fr") return name;
+  if (TAX_NAME_FR[name]) return TAX_NAME_FR[name];
+  if (provinceSlug && name.endsWith(" Income Tax")) {
+    return `Impôt sur le revenu — ${localProvinceName(provinceSlug, "fr")}`;
+  }
+  return name;
+}
 
 interface TaxCalculatorFormProps {
   income: number;
@@ -40,6 +99,7 @@ interface TaxCalculatorFormProps {
   setProvince: (province: string) => void;
   year: SupportedYear;
   setYear: (year: SupportedYear) => void;
+  lang: ScenarioLang;
 }
 
 function TaxCalculatorForm({
@@ -49,9 +109,18 @@ function TaxCalculatorForm({
   setProvince,
   year,
   setYear,
+  lang,
 }: TaxCalculatorFormProps) {
   const { t } = useLingui();
+  const isFr = lang === "fr";
   const supportedYears = getSupportedYears();
+  const provinceOptions = useMemo(
+    () =>
+      Object.keys(PROVINCE_NAMES)
+        .map((slug): [string, string] => [slug, localProvinceName(slug, lang)])
+        .sort((a, b) => a[1].localeCompare(b[1], isFr ? "fr-CA" : "en-CA")),
+    [lang, isFr],
+  );
 
   return (
     <div className="bg-card p-6 rounded-lg shadow-sm border">
@@ -68,15 +137,17 @@ function TaxCalculatorForm({
           <input
             type="text"
             id="income"
-            value={income ? income.toLocaleString() : ""}
+            value={
+              income ? income.toLocaleString(isFr ? "fr-CA" : "en-CA") : ""
+            }
             onChange={(e) => {
-              const value = e.target.value.replace(/,/g, "");
+              const value = e.target.value.replace(/[\s,\u00a0\u202f]/g, "");
               const numericValue = Number(value);
               if (!isNaN(numericValue) || value === "") {
                 setIncome(numericValue);
               }
             }}
-            placeholder={t`100,000`}
+            placeholder={isFr ? "100\u00a0000" : "100,000"}
             className="w-full bg-transparent px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
           />
         </div>
@@ -94,7 +165,7 @@ function TaxCalculatorForm({
             onChange={(e) => setProvince(e.target.value)}
             className="w-full px-3 py-2 border border-border bg-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
           >
-            {PROVINCES_SORTED.map(([value, label]) => (
+            {provinceOptions.map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
               </option>
@@ -128,49 +199,64 @@ function TaxCalculatorForm({
 }
 
 interface TaxSummaryProps {
-  taxCalculation: ReturnType<typeof calculateDetailedTax>;
+  taxCalculation: DetailedTaxCalculation;
+  province: string;
+  lang: ScenarioLang;
 }
 
-function TaxSummary({ taxCalculation }: TaxSummaryProps) {
-  const { t } = useLingui();
+function TaxSummary({ taxCalculation, province, lang }: TaxSummaryProps) {
+  const isFr = lang === "fr";
+  const isTerritory = isTerritorySlug(province);
+
+  const regionalTitle = isTerritory
+    ? isFr
+      ? "Impôt territorial"
+      : "Territorial Tax"
+    : province === "quebec"
+      ? isFr
+        ? "Impôt et cotisations (Québec)"
+        : "Quebec Tax & Payroll"
+      : province === "ontario"
+        ? isFr
+          ? "Impôt provincial et contribution-santé"
+          : "Provincial Tax & Premium"
+        : isFr
+          ? "Impôt provincial"
+          : "Provincial Tax";
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
       <StatCard
-        title={t`Federal Tax`}
-        value={formatCurrency(taxCalculation.federalTax)}
-        subtitle={t`Estimated income tax paid to federal government`}
+        title={isFr ? "Impôt et cotisations fédéraux" : "Federal Tax & Payroll"}
+        value={fmtCurrency(taxCalculation.federalTax, lang)}
+        subtitle={null}
       />
       <StatCard
-        title={t`Provincial Tax`}
-        value={formatCurrency(taxCalculation.provincialTax)}
-        subtitle={t`Estimated income tax paid to provincial government`}
+        title={regionalTitle}
+        value={fmtCurrency(taxCalculation.provincialTax, lang)}
+        subtitle={null}
       />
       <StatCard
-        title={t`Total Tax`}
-        value={formatCurrency(taxCalculation.totalTax)}
-        subtitle={t`Estimated combined tax`}
+        title={
+          isFr
+            ? "Total des impôts et cotisations"
+            : "Total Tax & Payroll Contributions"
+        }
+        value={fmtCurrency(taxCalculation.totalTax, lang)}
+        subtitle={null}
       />
       <StatCard
-        title={t`Effective Rate`}
-        value={`${taxCalculation.effectiveTaxRate.toFixed(1)}%`}
-        subtitle={t`Effective tax rate`}
+        title={isFr ? "Taux effectif" : "Effective Rate"}
+        value={formatShare(taxCalculation.effectiveTaxRate, lang)}
+        subtitle={null}
       />
     </div>
   );
 }
 
-// Helper to format percentage
-function formatPercent(rate: number): string {
-  return `${(rate * 100).toFixed((rate * 100) % 1 === 0 ? 0 : 2)}%`;
-}
-
-// Income tax brackets section: tax by bracket on taxable income, less the
-// non-refundable credits the calculator applied
-// Credit and reduction names come from the calculator in English; label
-// them by their stable ids so every language gets a translated name.
-function useTaxLabels() {
+function useTaxLabels(lang: ScenarioLang) {
   const { t } = useLingui();
+  const isFr = lang === "fr";
   const credits: Record<CreditLine["id"], string> = {
     basicPersonalAmount: t`Basic personal amount credit`,
     payrollContributions: t`CPP/QPP and EI contributions credit`,
@@ -189,7 +275,7 @@ function useTaxLabels() {
   return {
     credit: (credit: CreditLine) => credits[credit.id] ?? credit.name,
     reduction: (reduction: TaxReductionLine) =>
-      reductions[reduction.id] ?? reduction.name,
+      reductions[reduction.id] ?? (isFr ? lowIncome : reduction.name),
     workersDeduction: t`Deduction for workers`,
   };
 }
@@ -200,14 +286,17 @@ function IncomeTaxBracketsSection({
   taxableIncome,
   credits,
   tax,
+  lang,
 }: {
   title: string;
   brackets: TaxBracket[];
   taxableIncome: number;
   credits: CreditLine[];
   tax: number;
+  lang: ScenarioLang;
 }) {
-  const labels = useTaxLabels();
+  const isFr = lang === "fr";
+  const labels = useTaxLabels(lang);
   const breakdown = getBracketTaxBreakdown(taxableIncome, brackets);
   const creditRate = brackets[0]?.rate ?? 0;
 
@@ -223,7 +312,7 @@ function IncomeTaxBracketsSection({
             <th className="pb-2 font-medium text-sm text-muted-foreground text-right w-20">
               <Trans>Rate</Trans>
             </th>
-            <th className="pb-2 font-medium text-sm text-muted-foreground text-right w-20">
+            <th className="pb-2 font-medium text-sm text-muted-foreground text-right w-24">
               <Trans>Tax</Trans>
             </th>
           </tr>
@@ -236,16 +325,20 @@ function IncomeTaxBracketsSection({
             >
               <td className="py-1">
                 {item.bracket.max === null
-                  ? `More than ${formatWholeDollars(item.bracket.min)}`
+                  ? isFr
+                    ? `Plus de ${fmtWhole(item.bracket.min, lang)}`
+                    : `More than ${fmtWhole(item.bracket.min, lang)}`
                   : index === 0
-                    ? `First ${formatWholeDollars(item.bracket.max)}`
-                    : `${formatWholeDollars(item.bracket.min)} - ${formatWholeDollars(item.bracket.max)}`}
+                    ? isFr
+                      ? `Premiers ${fmtWhole(item.bracket.max, lang)}`
+                      : `First ${fmtWhole(item.bracket.max, lang)}`
+                    : `${fmtWhole(item.bracket.min, lang)} – ${fmtWhole(item.bracket.max, lang)}`}
               </td>
               <td className="py-1 text-right">
-                {formatPercent(item.bracket.rate)}
+                {fmtPercent(item.bracket.rate, lang)}
               </td>
               <td className="py-1 text-right font-medium">
-                {formatWholeDollars(item.taxAmount)}
+                {fmtWhole(item.taxAmount, lang)}
               </td>
             </tr>
           ))}
@@ -255,13 +348,11 @@ function IncomeTaxBracketsSection({
               className={index === 0 ? "border-t border-border" : ""}
             >
               <td className="py-1 text-muted-foreground text-xs" colSpan={2}>
-                <Trans>
-                  {labels.credit(credit)} ({formatWholeDollars(credit.amount)} ×{" "}
-                  {formatPercent(creditRate)})
-                </Trans>
+                {labels.credit(credit)} ({fmtWhole(credit.amount, lang)} ×{" "}
+                {fmtPercent(creditRate, lang)})
               </td>
               <td className="py-1 text-right font-medium text-red-600">
-                -{formatWholeDollars(credit.value)}
+                -{fmtWhole(credit.value, lang)}
               </td>
             </tr>
           ))}
@@ -269,7 +360,7 @@ function IncomeTaxBracketsSection({
             <td className="py-1" colSpan={2}>
               <Trans>Total</Trans>
             </td>
-            <td className="py-1 text-right">{formatWholeDollars(tax)}</td>
+            <td className="py-1 text-right">{fmtWhole(tax, lang)}</td>
           </tr>
         </tbody>
       </table>
@@ -290,31 +381,41 @@ interface TaxableIncomeBreakdown {
   deductionItems: DeductionItem[];
 }
 
-// The line 22215 CPP/QPP first additional contribution deduction, from the
-// calculator. It reduces taxable income for both federal and provincial
-// brackets, so it's shown on both cards.
 function getTaxableIncomeBreakdown(
   calculation: DetailedTaxCalculation,
   config: TaxYearProvinceConfig,
+  lang: ScenarioLang,
 ): TaxableIncomeBreakdown {
+  const isFr = lang === "fr";
   const pensionConfig =
     config.provincial.pensionPlanOverride ?? config.federal.cpp;
   const pensionAdditionalConfig =
     config.provincial.pensionPlanAdditionalOverride ?? config.federal.cpp2;
   const enhancedPortion = calculation.cppQppEnhancedPortion;
   const pensionAdditionalAmount = calculation.cpp2Contribution;
+  const pensionShort = localizeTaxName(pensionConfig.shortName, lang);
+  const pensionAddShort = localizeTaxName(
+    pensionAdditionalConfig.shortName,
+    lang,
+  );
 
   const deductionItems: DeductionItem[] = [];
   if (enhancedPortion > 0 && pensionConfig.baseRate !== undefined) {
     deductionItems.push({
-      label: `${pensionConfig.shortName} first additional portion (line 22215)`,
-      sublabel: `${formatPercent(pensionConfig.rate - pensionConfig.baseRate)} of pensionable earnings`,
+      label: isFr
+        ? `Première cotisation supplémentaire au ${pensionShort} (ligne 22215)`
+        : `${pensionShort} first additional portion (line 22215)`,
+      sublabel: isFr
+        ? `${fmtPercent(pensionConfig.rate - pensionConfig.baseRate, lang)} des gains ouvrant droit à pension`
+        : `${fmtPercent(pensionConfig.rate - pensionConfig.baseRate, lang)} of pensionable earnings`,
       amount: enhancedPortion,
     });
   }
   if (pensionAdditionalAmount > 0) {
     deductionItems.push({
-      label: `${pensionAdditionalConfig.shortName} (line 22215, fully deductible)`,
+      label: isFr
+        ? `${pensionAddShort} (ligne 22215, entièrement déductible)`
+        : `${pensionAddShort} (line 22215, fully deductible)`,
       amount: pensionAdditionalAmount,
     });
   }
@@ -327,15 +428,14 @@ function getTaxableIncomeBreakdown(
   };
 }
 
-// Taxable income section: shows gross income reduced by the line 22215
-// CPP/QPP first additional contribution deduction. The deduction detail is hidden
-// behind an expandable `<details>` so it doesn't read as a reduction in
-// total tax owing.
 function TaxableIncomeSection({
   breakdown,
+  lang,
 }: {
   breakdown: TaxableIncomeBreakdown;
+  lang: ScenarioLang;
 }) {
+  const isFr = lang === "fr";
   const {
     grossIncome: income,
     taxableIncome,
@@ -351,17 +451,15 @@ function TaxableIncomeSection({
           <Trans>Total Taxable Income</Trans>
         </h4>
         <span className="font-semibold text-base">
-          {formatWholeDollars(taxableIncome)}
+          {fmtWhole(taxableIncome, lang)}
         </span>
       </div>
       {hasDeduction && (
         <details className="mt-2 group">
           <summary className="cursor-pointer text-xs text-muted-foreground hover:text-foreground select-none">
-            <Trans>
-              {formatWholeDollars(income)} gross income less{" "}
-              {formatWholeDollars(deductionTotal)} CPP/QPP enhanced deduction
-              (line 22215)
-            </Trans>
+            {isFr
+              ? `${fmtWhole(income, lang)} de revenu brut moins ${fmtWhole(deductionTotal, lang)} de déduction supplémentaire du RPC/RRQ (ligne 22215)`
+              : `${fmtWhole(income, lang)} gross income less ${fmtWhole(deductionTotal, lang)} CPP/QPP additional deduction (line 22215)`}
           </summary>
           <table className="w-full text-left text-sm mt-2">
             <tbody>
@@ -369,8 +467,8 @@ function TaxableIncomeSection({
                 <td className="py-1 text-muted-foreground">
                   <Trans>Gross employment income</Trans>
                 </td>
-                <td className="py-1 text-right font-medium w-24">
-                  {formatWholeDollars(income)}
+                <td className="py-1 text-right font-medium w-28">
+                  {fmtWhole(income, lang)}
                 </td>
               </tr>
               {deductionItems.map((item, index) => (
@@ -383,8 +481,8 @@ function TaxableIncomeSection({
                       </div>
                     )}
                   </td>
-                  <td className="py-1 text-right font-medium align-top w-24 text-red-600">
-                    -{formatWholeDollars(item.amount)}
+                  <td className="py-1 text-right font-medium align-top w-28 text-red-600">
+                    -{fmtWhole(item.amount, lang)}
                   </td>
                 </tr>
               ))}
@@ -392,8 +490,8 @@ function TaxableIncomeSection({
                 <td className="py-1">
                   <Trans>Taxable income</Trans>
                 </td>
-                <td className="py-1 text-right w-24">
-                  {formatWholeDollars(taxableIncome)}
+                <td className="py-1 text-right w-28">
+                  {fmtWhole(taxableIncome, lang)}
                 </td>
               </tr>
             </tbody>
@@ -404,12 +502,12 @@ function TaxableIncomeSection({
   );
 }
 
-// Federal Tax Card - all federal taxes in one card
 interface FederalTaxCardProps {
   config: TaxYearProvinceConfig["federal"];
   provincialConfig: TaxYearProvinceConfig["provincial"];
   taxableBreakdown: TaxableIncomeBreakdown;
   calculation: DetailedTaxCalculation;
+  lang: ScenarioLang;
 }
 
 function FederalTaxCard({
@@ -417,10 +515,9 @@ function FederalTaxCard({
   provincialConfig,
   taxableBreakdown,
   calculation,
+  lang,
 }: FederalTaxCardProps) {
-  // Every amount comes from the calculator; the card only displays it.
-  // CPP/CPP2 are federal unless the province runs its own plan (Quebec QPP,
-  // shown on the provincial card).
+  const isFr = lang === "fr";
   const eiConfig = provincialConfig.eiOverride ?? config.ei;
   const hasProvincialPension = !!provincialConfig.pensionPlanOverride;
   const cppAmount = hasProvincialPension ? 0 : calculation.cppContribution;
@@ -428,8 +525,6 @@ function FederalTaxCard({
   const eiAmount = calculation.eiContribution;
   const payrollTotal = cppAmount + cpp2Amount + eiAmount;
 
-  // Federal income tax comes from the calculator: brackets on taxable income
-  // (after the line 22215 deduction), less non-refundable credits.
   const { taxableIncome } = taxableBreakdown;
   const incomeTaxAmount = calculation.federalIncomeTax;
 
@@ -442,42 +537,38 @@ function FederalTaxCard({
     <div className="bg-card rounded-lg shadow-sm border p-6 flex flex-col">
       <div className="flex-grow">
         <h3 className="font-bold text-lg mb-4">
-          <Trans>Federal Taxes</Trans>
+          {isFr ? "Impôt et cotisations fédéraux" : "Federal Tax & Payroll"}
         </h3>
 
-        {/* Taxable Income (with line 22215 deduction details collapsed) */}
-        <TaxableIncomeSection breakdown={taxableBreakdown} />
+        <TaxableIncomeSection breakdown={taxableBreakdown} lang={lang} />
 
-        {/* Income Tax Brackets (applied to taxable income) */}
         <IncomeTaxBracketsSection
-          title={config.incomeTax.name}
+          title={localizeTaxName(config.incomeTax.name, lang)}
           brackets={config.incomeTax.brackets}
           taxableIncome={taxableIncome}
           credits={calculation.federalCredits}
           tax={incomeTaxAmount}
+          lang={lang}
         />
 
-        {/* Federal Abatement (if applicable) */}
         {federalAbatementConfig && federalAbatementAmount > 0 && (
           <div className="mt-6 pt-4 border-t border-border">
             <h4 className="font-semibold text-base mb-2">
-              {federalAbatementConfig.name}
+              {localizeTaxName(federalAbatementConfig.name, lang)}
             </h4>
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">
-                <Trans>
-                  {formatPercent(federalAbatementConfig.rate)} of federal income
-                  tax
-                </Trans>
+                {isFr
+                  ? `${fmtPercent(federalAbatementConfig.rate, lang)} de l'impôt fédéral sur le revenu`
+                  : `${fmtPercent(federalAbatementConfig.rate, lang)} of federal income tax`}
               </span>
               <span className="font-medium text-red-600">
-                -{formatWholeDollars(federalAbatementAmount)}
+                -{fmtWhole(federalAbatementAmount, lang)}
               </span>
             </div>
           </div>
         )}
 
-        {/* Payroll Contributions */}
         <div className="mt-6 pt-4 border-t border-border">
           <h4 className="font-semibold text-base mb-3">
             <Trans>Payroll Contributions</Trans>
@@ -488,57 +579,58 @@ function FederalTaxCard({
                 <>
                   <tr>
                     <td className="py-1 text-muted-foreground">
-                      <div>{config.cpp.shortName}</div>
+                      <div>{localizeTaxName(config.cpp.shortName, lang)}</div>
                       <div className="text-xs text-muted-foreground/70">
-                        {formatWholeDollars(config.cpp.exemption)} -{" "}
-                        {formatWholeDollars(config.cpp.maxEarnings)}
+                        {fmtWhole(config.cpp.exemption, lang)} –{" "}
+                        {fmtWhole(config.cpp.maxEarnings, lang)}
                       </div>
                     </td>
                     <td className="py-1 text-right align-top w-20">
-                      {formatPercent(config.cpp.rate)}
+                      {fmtPercent(config.cpp.rate, lang)}
                     </td>
-                    <td className="py-1 text-right font-medium align-top w-20">
-                      {formatWholeDollars(cppAmount)}
+                    <td className="py-1 text-right font-medium align-top w-24">
+                      {fmtWhole(cppAmount, lang)}
                     </td>
                   </tr>
                   <tr className={cpp2Amount === 0 ? "opacity-40" : ""}>
                     <td className="py-1 text-muted-foreground">
-                      <div>{config.cpp2.shortName}</div>
+                      <div>{localizeTaxName(config.cpp2.shortName, lang)}</div>
                       <div className="text-xs text-muted-foreground/70">
-                        {formatWholeDollars(config.cpp2.ympe)} -{" "}
-                        {formatWholeDollars(config.cpp2.yampe)}
+                        {fmtWhole(config.cpp2.ympe, lang)} –{" "}
+                        {fmtWhole(config.cpp2.yampe, lang)}
                       </div>
                     </td>
                     <td className="py-1 text-right align-top w-20">
-                      {formatPercent(config.cpp2.rate)}
+                      {fmtPercent(config.cpp2.rate, lang)}
                     </td>
-                    <td className="py-1 text-right font-medium align-top w-20">
-                      {formatWholeDollars(cpp2Amount)}
+                    <td className="py-1 text-right font-medium align-top w-24">
+                      {fmtWhole(cpp2Amount, lang)}
                     </td>
                   </tr>
                 </>
               )}
               <tr>
                 <td className="py-1 text-muted-foreground">
-                  <div>{eiConfig.shortName}</div>
+                  <div>{localizeTaxName(eiConfig.shortName, lang)}</div>
                   <div className="text-xs text-muted-foreground/70">
-                    <Trans>First</Trans>{" "}
-                    {formatWholeDollars(eiConfig.maxEarnings)}
+                    {isFr
+                      ? `Premiers ${fmtWhole(eiConfig.maxEarnings, lang)}`
+                      : `First ${fmtWhole(eiConfig.maxEarnings, lang)}`}
                   </div>
                 </td>
                 <td className="py-1 text-right align-top w-20">
-                  {formatPercent(eiConfig.rate)}
+                  {fmtPercent(eiConfig.rate, lang)}
                 </td>
-                <td className="py-1 text-right font-medium align-top w-20">
-                  {formatWholeDollars(eiAmount)}
+                <td className="py-1 text-right font-medium align-top w-24">
+                  {fmtWhole(eiAmount, lang)}
                 </td>
               </tr>
               <tr className="font-semibold border-t border-border">
                 <td className="py-1" colSpan={2}>
                   <Trans>Total</Trans>
                 </td>
-                <td className="py-1 text-right w-20">
-                  {formatWholeDollars(payrollTotal)}
+                <td className="py-1 text-right w-24">
+                  {fmtWhole(payrollTotal, lang)}
                 </td>
               </tr>
             </tbody>
@@ -546,37 +638,35 @@ function FederalTaxCard({
         </div>
       </div>
 
-      {/* Overall Total */}
       <div className="mt-6 pt-4 border-t-2 border-border">
         <div className="flex justify-between items-center text-lg font-bold">
-          <span>
-            <Trans>Total Federal Tax</Trans>
-          </span>
-          <span>{formatWholeDollars(totalFederalTax)}</span>
+          <span>{isFr ? "Total fédéral" : "Total Federal Tax & Payroll"}</span>
+          <span>{fmtWhole(totalFederalTax, lang)}</span>
         </div>
       </div>
     </div>
   );
 }
 
-// Provincial Tax Card - all provincial taxes in one card
 interface ProvincialTaxCardProps {
+  provinceSlug: string;
   provinceName: string;
   config: TaxYearProvinceConfig["provincial"];
-  income: number;
   taxableBreakdown: TaxableIncomeBreakdown;
   calculation: DetailedTaxCalculation;
+  lang: ScenarioLang;
 }
 
 function ProvincialTaxCard({
+  provinceSlug,
   provinceName,
   config,
-  income,
   taxableBreakdown,
   calculation,
+  lang,
 }: ProvincialTaxCardProps) {
-  const labels = useTaxLabels();
-  // Every amount comes from the calculator; the card only displays it.
+  const isFr = lang === "fr";
+  const labels = useTaxLabels(lang);
   const healthPremiumAmount = calculation.healthPremium;
   const parentalInsuranceAmount = calculation.parentalInsuranceContribution;
   const provincialPensionAmount = config.pensionPlanOverride
@@ -586,9 +676,6 @@ function ProvincialTaxCard({
     ? calculation.cpp2Contribution
     : 0;
 
-  // Provincial income tax comes from the calculator: brackets on provincial
-  // taxable income (after the line 22215 deduction and any provincial-only
-  // deduction), less non-refundable credits.
   const taxableIncome = calculation.provincialTaxableIncome;
   const employmentDeduction = calculation.provincialEmploymentDeduction;
   const provincialTax = calculation.provincialIncomeTax;
@@ -601,13 +688,11 @@ function ProvincialTaxCard({
     <div className="bg-card rounded-lg shadow-sm border p-6 flex flex-col">
       <div className="flex-grow">
         <h3 className="font-bold text-lg mb-4">
-          <Trans>{provinceName} Taxes</Trans>
+          {isFr ? `Impôts — ${provinceName}` : `${provinceName} Taxes`}
         </h3>
 
-        {/* Taxable Income (with line 22215 deduction details collapsed) */}
-        <TaxableIncomeSection breakdown={taxableBreakdown} />
+        <TaxableIncomeSection breakdown={taxableBreakdown} lang={lang} />
 
-        {/* Provincial-only deduction (e.g., Quebec deduction for workers) */}
         {employmentDeduction > 0 && config.employmentDeduction && (
           <div className="-mt-4 mb-6 text-sm">
             <div className="flex justify-between">
@@ -615,37 +700,38 @@ function ProvincialTaxCard({
                 {labels.workersDeduction}
               </span>
               <span className="font-medium text-red-600">
-                -{formatWholeDollars(employmentDeduction)}
+                -{fmtWhole(employmentDeduction, lang)}
               </span>
             </div>
             <div className="flex justify-between font-semibold">
               <span>
-                <Trans>{provinceName} taxable income</Trans>
+                {isFr
+                  ? `Revenu imposable (${provinceName})`
+                  : `${provinceName} taxable income`}
               </span>
-              <span>{formatWholeDollars(taxableIncome)}</span>
+              <span>{fmtWhole(taxableIncome, lang)}</span>
             </div>
           </div>
         )}
 
-        {/* Income Tax Brackets (applied to taxable income) */}
         <IncomeTaxBracketsSection
-          title={config.incomeTax.name}
+          title={localizeTaxName(config.incomeTax.name, lang, provinceSlug)}
           brackets={config.incomeTax.brackets}
           taxableIncome={taxableIncome}
           credits={calculation.provincialCredits}
           tax={provincialTax}
+          lang={lang}
         />
 
-        {/* Surtax (if applicable) */}
         {config.surtax && (
           <div className="mt-6 pt-4 border-t border-border">
             <h4 className="font-semibold text-base mb-2">
-              {config.surtax.name}
+              {localizeTaxName(config.surtax.name, lang)}
             </h4>
             <p className="text-xs text-muted-foreground mb-2">
-              <Trans>
-                Applied to provincial tax of {formatWholeDollars(provincialTax)}
-              </Trans>
+              {isFr
+                ? `Appliquée à l'impôt provincial de ${fmtWhole(provincialTax, lang)}`
+                : `Applied to provincial tax of ${fmtWhole(provincialTax, lang)}`}
             </p>
             <table className="w-full text-left text-sm">
               <tbody>
@@ -655,13 +741,15 @@ function ProvincialTaxCard({
                     className={tier.amount === 0 ? "opacity-40" : ""}
                   >
                     <td className="py-1 text-muted-foreground">
-                      <Trans>Above {formatWholeDollars(tier.threshold)}</Trans>
+                      {isFr
+                        ? `Au-delà de ${fmtWhole(tier.threshold, lang)}`
+                        : `Above ${fmtWhole(tier.threshold, lang)}`}
                     </td>
                     <td className="py-1 text-right w-20">
-                      {formatPercent(tier.rate)}
+                      {fmtPercent(tier.rate, lang)}
                     </td>
-                    <td className="py-1 text-right font-medium w-20">
-                      {formatWholeDollars(tier.amount)}
+                    <td className="py-1 text-right font-medium w-24">
+                      {fmtWhole(tier.amount, lang)}
                     </td>
                   </tr>
                 ))}
@@ -669,8 +757,8 @@ function ProvincialTaxCard({
                   <td className="py-1" colSpan={2}>
                     <Trans>Total</Trans>
                   </td>
-                  <td className="py-1 text-right w-20">
-                    {formatWholeDollars(surtaxAmount)}
+                  <td className="py-1 text-right w-24">
+                    {fmtWhole(surtaxAmount, lang)}
                   </td>
                 </tr>
               </tbody>
@@ -678,7 +766,6 @@ function ProvincialTaxCard({
           </div>
         )}
 
-        {/* Low-income tax reductions (e.g., BC tax reduction credit) */}
         {taxReductions.length > 0 && (
           <div className="mt-6 pt-4 border-t border-border">
             <h4 className="font-semibold text-base mb-2">
@@ -691,8 +778,8 @@ function ProvincialTaxCard({
                     <td className="py-1 text-muted-foreground">
                       {labels.reduction(reduction)}
                     </td>
-                    <td className="py-1 text-right font-medium text-red-600 w-20">
-                      -{formatWholeDollars(reduction.amount)}
+                    <td className="py-1 text-right font-medium text-red-600 w-24">
+                      -{fmtWhole(reduction.amount, lang)}
                     </td>
                   </tr>
                 ))}
@@ -701,47 +788,49 @@ function ProvincialTaxCard({
           </div>
         )}
 
-        {/* Health Premium (if applicable) */}
         {config.healthPremium && (
           <div className="mt-6 pt-4 border-t border-border">
             <h4 className="font-semibold text-base mb-2">
-              {config.healthPremium.name}
+              {localizeTaxName(config.healthPremium.name, lang)}
             </h4>
             <div className="flex justify-between text-sm">
               <span className="text-muted-foreground">
-                <Trans>Based on income of {formatWholeDollars(income)}</Trans>
+                {isFr
+                  ? `Selon un revenu imposable de ${fmtWhole(taxableIncome, lang)}`
+                  : `Based on taxable income of ${fmtWhole(taxableIncome, lang)}`}
               </span>
               <span className="font-medium">
-                {formatWholeDollars(healthPremiumAmount)}
+                {fmtWhole(healthPremiumAmount, lang)}
               </span>
             </div>
           </div>
         )}
 
-        {/* Province-administered pension plan (e.g., Quebec QPP / QPP2) */}
         {config.pensionPlanOverride && (
           <div className="mt-6 pt-4 border-t border-border">
             <h4 className="font-semibold text-base mb-3">
-              {config.pensionPlanOverride.name}
+              {localizeTaxName(config.pensionPlanOverride.name, lang)}
             </h4>
             <table className="w-full text-left text-sm">
               <tbody>
                 <tr>
                   <td className="py-1 text-muted-foreground">
-                    <div>{config.pensionPlanOverride.shortName}</div>
-                    <div className="text-xs text-muted-foreground/70">
-                      {formatWholeDollars(config.pensionPlanOverride.exemption)}{" "}
-                      -{" "}
-                      {formatWholeDollars(
-                        config.pensionPlanOverride.maxEarnings,
+                    <div>
+                      {localizeTaxName(
+                        config.pensionPlanOverride.shortName,
+                        lang,
                       )}
+                    </div>
+                    <div className="text-xs text-muted-foreground/70">
+                      {fmtWhole(config.pensionPlanOverride.exemption, lang)} –{" "}
+                      {fmtWhole(config.pensionPlanOverride.maxEarnings, lang)}
                     </div>
                   </td>
                   <td className="py-1 text-right align-top w-20">
-                    {formatPercent(config.pensionPlanOverride.rate)}
+                    {fmtPercent(config.pensionPlanOverride.rate, lang)}
                   </td>
-                  <td className="py-1 text-right font-medium align-top w-20">
-                    {formatWholeDollars(provincialPensionAmount)}
+                  <td className="py-1 text-right font-medium align-top w-24">
+                    {fmtWhole(provincialPensionAmount, lang)}
                   </td>
                 </tr>
                 {config.pensionPlanAdditionalOverride && (
@@ -754,23 +843,31 @@ function ProvincialTaxCard({
                   >
                     <td className="py-1 text-muted-foreground">
                       <div>
-                        {config.pensionPlanAdditionalOverride.shortName}
+                        {localizeTaxName(
+                          config.pensionPlanAdditionalOverride.shortName,
+                          lang,
+                        )}
                       </div>
                       <div className="text-xs text-muted-foreground/70">
-                        {formatWholeDollars(
+                        {fmtWhole(
                           config.pensionPlanAdditionalOverride.ympe,
+                          lang,
                         )}{" "}
-                        -{" "}
-                        {formatWholeDollars(
+                        –{" "}
+                        {fmtWhole(
                           config.pensionPlanAdditionalOverride.yampe,
+                          lang,
                         )}
                       </div>
                     </td>
                     <td className="py-1 text-right align-top w-20">
-                      {formatPercent(config.pensionPlanAdditionalOverride.rate)}
+                      {fmtPercent(
+                        config.pensionPlanAdditionalOverride.rate,
+                        lang,
+                      )}
                     </td>
-                    <td className="py-1 text-right font-medium align-top w-20">
-                      {formatWholeDollars(provincialPensionAdditionalAmount)}
+                    <td className="py-1 text-right font-medium align-top w-24">
+                      {fmtWhole(provincialPensionAdditionalAmount, lang)}
                     </td>
                   </tr>
                 )}
@@ -779,27 +876,32 @@ function ProvincialTaxCard({
           </div>
         )}
 
-        {/* Provincial parental insurance (e.g., Quebec QPIP) */}
         {config.parentalInsurance && (
           <div className="mt-6 pt-4 border-t border-border">
             <h4 className="font-semibold text-base mb-3">
-              {config.parentalInsurance.name}
+              {localizeTaxName(config.parentalInsurance.name, lang)}
             </h4>
             <table className="w-full text-left text-sm">
               <tbody>
                 <tr>
                   <td className="py-1 text-muted-foreground">
-                    <div>{config.parentalInsurance.shortName}</div>
+                    <div>
+                      {localizeTaxName(
+                        config.parentalInsurance.shortName,
+                        lang,
+                      )}
+                    </div>
                     <div className="text-xs text-muted-foreground/70">
-                      <Trans>First</Trans>{" "}
-                      {formatWholeDollars(config.parentalInsurance.maxEarnings)}
+                      {isFr
+                        ? `Premiers ${fmtWhole(config.parentalInsurance.maxEarnings, lang)}`
+                        : `First ${fmtWhole(config.parentalInsurance.maxEarnings, lang)}`}
                     </div>
                   </td>
                   <td className="py-1 text-right align-top w-20">
-                    {formatPercent(config.parentalInsurance.rate)}
+                    {fmtPercent(config.parentalInsurance.rate, lang)}
                   </td>
-                  <td className="py-1 text-right font-medium align-top w-20">
-                    {formatWholeDollars(parentalInsuranceAmount)}
+                  <td className="py-1 text-right font-medium align-top w-24">
+                    {fmtWhole(parentalInsuranceAmount, lang)}
                   </td>
                 </tr>
               </tbody>
@@ -808,13 +910,12 @@ function ProvincialTaxCard({
         )}
       </div>
 
-      {/* Overall Total */}
       <div className="mt-6 pt-4 border-t-2 border-border">
         <div className="flex justify-between items-center text-lg font-bold">
           <span>
-            <Trans>Total {provinceName} Tax</Trans>
+            {isFr ? `Total — ${provinceName}` : `Total ${provinceName} Tax`}
           </span>
-          <span>{formatWholeDollars(totalProvincialTax)}</span>
+          <span>{fmtWhole(totalProvincialTax, lang)}</span>
         </div>
       </div>
     </div>
@@ -823,52 +924,22 @@ function ProvincialTaxCard({
 
 interface TaxDetailsProps {
   config: TaxYearProvinceConfig;
-  income: number;
-  setIncome: (income: number) => void;
-  province: string;
-  setProvince: (province: string) => void;
-  year: SupportedYear;
-  setYear: (year: SupportedYear) => void;
+  calculation: DetailedTaxCalculation;
+  lang: ScenarioLang;
 }
 
-function TaxDetails({
-  config,
-  income,
-  setIncome,
-  province,
-  setProvince,
-  year,
-  setYear,
-}: TaxDetailsProps) {
-  const provinceName = PROVINCE_NAMES[config.province] || config.province;
-  const calculation = calculateDetailedTax(
-    income,
-    config.province,
-    config.year,
-  );
-  const taxableBreakdown = getTaxableIncomeBreakdown(calculation, config);
+function TaxDetails({ config, calculation, lang }: TaxDetailsProps) {
+  const isFr = lang === "fr";
+  const displayProvinceName = localProvinceName(config.province, lang);
+  const taxableBreakdown = getTaxableIncomeBreakdown(calculation, config, lang);
 
   return (
-    <div id="tax-details" className="mt-16 scroll-mt-8">
-      <h2 className="text-2xl font-bold text-center mb-2">
-        <Trans>
-          Tax Details for {provinceName} ({config.year})
-        </Trans>
+    <div id="tax-details" className="mt-12 scroll-mt-8">
+      <h2 className="text-2xl font-bold text-center mb-6">
+        {isFr
+          ? `Détail des impôts et cotisations — ${displayProvinceName} (${config.year})`
+          : `Tax & Payroll Breakdown for ${displayProvinceName} (${config.year})`}
       </h2>
-      <p className="text-center text-foreground/60 mb-6">
-        <Trans>All the taxes that apply to your income</Trans>
-      </p>
-
-      <div className="mb-8">
-        <TaxCalculatorForm
-          income={income}
-          setIncome={setIncome}
-          province={province}
-          setProvince={setProvince}
-          year={year}
-          setYear={setYear}
-        />
-      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <FederalTaxCard
@@ -876,13 +947,15 @@ function TaxDetails({
           provincialConfig={config.provincial}
           taxableBreakdown={taxableBreakdown}
           calculation={calculation}
+          lang={lang}
         />
         <ProvincialTaxCard
-          provinceName={provinceName}
+          provinceSlug={config.province}
+          provinceName={displayProvinceName}
           config={config.provincial}
-          income={income}
           taxableBreakdown={taxableBreakdown}
           calculation={calculation}
+          lang={lang}
         />
       </div>
     </div>
@@ -895,10 +968,11 @@ const DEFAULT_YEAR: SupportedYear = getDefaultYear();
 
 function TaxCalculatorContent() {
   const { t, i18n } = useLingui();
+  const lang = toScenarioLang(i18n.locale);
+  const isFr = lang === "fr";
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  // Initialize state from URL params or defaults
   const initialIncome = (() => {
     const incomeParam = searchParams.get("income");
     if (incomeParam) {
@@ -929,7 +1003,6 @@ function TaxCalculatorContent() {
   const [province, setProvince] = useState<string>(initialProvince);
   const [year, setYear] = useState<SupportedYear>(initialYear);
 
-  // Update URL when income, province, or year changes
   useEffect(() => {
     const params = new URLSearchParams();
     params.set("province", PROVINCE_TO_CODE[province] || "ON");
@@ -954,6 +1027,8 @@ function TaxCalculatorContent() {
     return calculatePersonalTaxBreakdown(detailedCalculation, province, year);
   }, [detailedCalculation, province, year]);
 
+  const displayProvinceName = localProvinceName(province, lang);
+
   return (
     <PageContent>
       <Section>
@@ -971,132 +1046,48 @@ function TaxCalculatorContent() {
           setProvince={setProvince}
           year={year}
           setYear={setYear}
+          lang={lang}
         />
 
         {detailedCalculation && (
           <>
             <div className="mt-8">
-              <TaxSummary taxCalculation={detailedCalculation} />
+              <TaxSummary
+                taxCalculation={detailedCalculation}
+                province={province}
+                lang={lang}
+              />
             </div>
 
-            <div className="mt-6 text-center">
-              <a
-                href="#tax-details"
-                className="inline-flex items-center gap-2 text-primary hover:underline"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document
-                    .getElementById("tax-details")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
-              >
-                <Trans>View detailed tax breakdown</Trans>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M12 5v14M19 12l-7 7-7-7" />
-                </svg>
-              </a>
-            </div>
-
-            <a
-              href={localizedPath(
-                `/tax/simulator?income=${income}&province=${PROVINCE_TO_CODE[province] || "ON"}&year=${year}`,
-                i18n.locale,
-              )}
-              className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-border bg-card p-5 hover:border-primary transition-colors group"
-            >
-              <div>
-                <div className="font-display font-bold text-lg">
-                  <Trans>What if the tax rules were different?</Trans>
-                </div>
-                <p className="text-sm text-foreground/60 mt-1">
-                  <Trans>
-                    Rewrite the brackets in the Tax Simulator, compare your plan
-                    with current law, and share it.
-                  </Trans>
+            {breakdown ? (
+              <div className="mt-10">
+                <CombinedSpendingChart
+                  data={breakdown.combinedChartData}
+                  title={t`Where Your Tax Dollars Go`}
+                  totalAmount={breakdown.taxCalculation.totalTax}
+                />
+                <p className="mt-3 text-xs text-foreground/60 leading-relaxed">
+                  {isFr
+                    ? `Basé sur un revenu d'emploi et les paliers fédéraux et provinciaux de ${year} (hors REER, CELIAPP, revenus de placement et gains en capital). La répartition des dépenses reflète les budgets de 2023-2024; les postes de moins de 20\u00a0$ sont regroupés sous «\u00a0Autres\u00a0».`
+                    : `Based on employment income using ${year} federal and provincial tax brackets (excluding RRSP/FHSA deductions, investment income, and capital gains). Program allocations reflect FY 2023-24 government spending; categories under $20 are grouped into "Other".`}
                 </p>
               </div>
-              <span className="text-primary font-medium whitespace-nowrap group-hover:underline">
-                <Trans>Try the Tax Simulator →</Trans>
-              </span>
-            </a>
-
-            {breakdown && (
-              <>
-                <div className="mt-12">
-                  <CombinedSpendingChart
-                    data={breakdown.combinedChartData}
-                    title={t`Where Your Tax Dollars Go`}
-                    totalAmount={breakdown.taxCalculation.totalTax}
-                  />
-                </div>
-
-                <div className="mt-12 bg-card p-6 rounded-lg">
-                  <H2>{t`Understanding Your Tax Contribution`}</H2>
-                  <div className="mt-4 space-y-3 text-sm text-foreground/60">
-                    <p>
-                      {t`This visualization shows how your income tax contributions are allocated across different government programs and services based on current government spending patterns. Amounts under $20 are grouped into "Other" for conciseness.`}
-                    </p>
-                    <p>
-                      {t`Your tax contributions are approximated based on employment income. Deductions such as basic personal amount are estimated and included. Other sources of income, such as self-employment, investment income, and capital gains, are not included in the calculations. Deductions such as RRSP and FHSA contributions are also not included.`}{" "}
-                      <Trans>
-                        Tax calculations are based on {year} federal and
-                        provincial tax brackets.
-                      </Trans>
-                    </p>
-                    <p>
-                      {t`Government spending is based on 2023-2024 fiscal spending. Attempts have been made to merge similar categories across federal and provincial spending.`}
-                    </p>
-                    <p>
-                      <Trans>
-                        For further breakdowns of spending, see{" "}
-                        <a
-                          href={localizedPath("/federal/spending", i18n.locale)}
-                          className="underline"
-                        >
-                          Federal
-                        </a>{" "}
-                        and{" "}
-                        <a
-                          href={localizedPath(
-                            province === "alberta"
-                              ? "/provincial/alberta"
-                              : "/provincial/ontario",
-                            i18n.locale,
-                          )}
-                          className="underline"
-                        >
-                          Provincial
-                        </a>{" "}
-                        spending pages.
-                      </Trans>
-                    </p>
-                  </div>
-                </div>
-              </>
+            ) : (
+              <p className="mt-6 text-sm text-foreground/70 bg-card border border-border rounded-lg px-4 py-3">
+                {isFr
+                  ? `La répartition des dépenses par programme est actuellement disponible pour l'Ontario et l'Alberta; le détail des impôts et la comparaison canadienne pour ${displayProvinceName} figurent ci-dessous.`
+                  : `Program-level spending breakdown is currently available for Ontario and Alberta; detailed tax breakdown and cross-Canada comparison for ${displayProvinceName} appear below.`}
+              </p>
             )}
           </>
         )}
       </Section>
 
-      {taxConfig && (
+      {taxConfig && detailedCalculation && (
         <TaxDetails
           config={taxConfig}
-          income={income}
-          setIncome={setIncome}
-          province={province}
-          setProvince={setProvince}
-          year={year}
-          setYear={setYear}
+          calculation={detailedCalculation}
+          lang={lang}
         />
       )}
 
@@ -1109,20 +1100,6 @@ function TaxCalculatorContent() {
           />
         </Section>
       )}
-
-      <Section>
-        <hr></hr>
-        <p className="mt-6 text-center text-sm text-foreground/60">
-          Built by{" "}
-          <a
-            href="https://www.linkedin.com/in/ruchishshah/"
-            target="_blank"
-            className="underline"
-          >
-            Ru
-          </a>
-        </p>
-      </Section>
     </PageContent>
   );
 }

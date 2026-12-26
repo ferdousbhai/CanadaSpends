@@ -31,7 +31,10 @@ export async function generateMetadata(
   return {
     title: t`Innovation, Science and Industry Canada | Canada Spends`,
     description: t`A look at how Innovation, Science and Industry Canada spends its budget`,
-    alternates: generateHreflangAlternates(lang),
+    alternates: generateHreflangAlternates(
+      lang,
+      "/federal/spending/innovation-science-and-industry",
+    ),
   };
 }
 
@@ -90,7 +93,7 @@ export default async function Department(props: PageLangParam) {
             <Trans>
               While not in the top 10 departments by spend, ISED accounted for
               2% of all federal spending in FY 2024. 10 government departments
-              accounted for 73.2% of federal spending in FY 2024
+              accounted for 81.0% of federal spending in FY 2024
             </Trans>
           </P>
           <ChartContainer>
@@ -159,34 +162,6 @@ export default async function Department(props: PageLangParam) {
           <ChartContainer>
             <FederalSpendingByEntity />
           </ChartContainer>
-        </Section>
-
-        <Section>
-          <H2>
-            <Trans>
-              Who Leads Innovation, Science and Industry Canada (ISED)?
-            </Trans>
-          </H2>
-          <P>
-            <Trans>
-              Innovation, Science and Industry Canada (ISED) is led by the
-              Minister of Innovation, Science and Industry, who is appointed by
-              the Governor General on the advice of the Prime Minister and
-              formally sworn into office at Rideau Hall. Upon appointment, the
-              Minister takes the Oath of Office and the Oath of Allegiance,
-              becoming a member of the King's Privy Council for Canada.
-            </Trans>
-          </P>
-          <P>
-            <Trans>
-              The Minister of Innovation, Science and Industry is one of the
-              cabinet members who serve at the Prime Minister's discretion.
-              Their tenure typically ends when they resign, are replaced, or
-              when a new Prime Minister appoints a new cabinet. Outgoing
-              ministers continue in their roles until their successors are sworn
-              in.
-            </Trans>
-          </P>
         </Section>
 
         <Section>

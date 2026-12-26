@@ -2,7 +2,8 @@ import { BarList } from "@/components/BarList";
 import { useLingui } from "@lingui/react/macro";
 
 export const TenureChart = () => {
-  const { t } = useLingui();
+  const { t, i18n } = useLingui();
+  const locale = i18n.locale === "fr" ? "fr-CA" : "en-CA";
 
   const tenureData = [
     { name: t`Indeterminate`, value: 359000 },
@@ -15,7 +16,7 @@ export const TenureChart = () => {
       className="h-40"
       data={tenureData}
       valueFormatter={(value) =>
-        Intl.NumberFormat("en-US", {
+        Intl.NumberFormat(locale, {
           notation: "compact",
         }).format(Number(value))
       }

@@ -3,11 +3,11 @@ import { loadOgAssets } from "@/lib/og/assets";
 
 import {
   formatDollarTick,
+  formatLocaleWholeDollars,
   niceRange,
   niceTicks,
 } from "@/components/tax-simulator/chartScale";
 import { planColor } from "@/components/tax-simulator/planColors";
-import { formatWholeDollars } from "@/lib/format";
 import {
   buildRateCurve,
   chartMaxIncome,
@@ -45,17 +45,17 @@ const PAD = { top: 40, side: 56, bottom: 30 };
 const CONTENT_W = WIDTH - PAD.side * 2;
 // Chart card: inner padding and the gutter for y-axis labels
 const CARD_PAD = 22;
-const Y_GUTTER = 72;
+const Y_GUTTER = 80;
 const X_AXIS_H = 30;
 
 function truncate(text: string, max: number) {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
 
-function signedDollars(amount: number) {
+function signedDollars(amount: number, lang: ScenarioLang) {
   const rounded = Math.round(amount);
-  if (rounded === 0) return "±$0";
-  return `${rounded < 0 ? "−" : "+"}${formatWholeDollars(Math.abs(rounded))}`;
+  if (rounded === 0) return lang === "fr" ? "±0\u00a0$" : "±$0";
+  return `${rounded < 0 ? "−" : "+"}${formatLocaleWholeDollars(Math.abs(rounded), lang)}`;
 }
 
 function deltaColors(amount: number) {
@@ -93,6 +93,7 @@ function Chart({
   mode,
   width,
   height,
+  lang,
 }: {
   points: RateCurvePoint[];
   maxIncome: number;
@@ -101,6 +102,7 @@ function Chart({
   mode: "difference" | "total";
   width: number;
   height: number;
+  lang: ScenarioLang;
 }) {
   const series = Array.from({ length: seriesCount }, (_, s) => s);
   const value = (p: RateCurvePoint, s: number) =>
@@ -150,7 +152,7 @@ function Chart({
             color: COLORS.subtle,
           }}
         >
-          {formatDollarTick(tick)}
+          {formatDollarTick(tick, lang)}
         </div>
       ))}
       {xTicks.map((tick, i) => (
@@ -169,7 +171,7 @@ function Chart({
             color: COLORS.subtle,
           }}
         >
-          {formatDollarTick(tick)}
+          {formatDollarTick(tick, lang)}
         </div>
       ))}
       <svg
@@ -234,11 +236,13 @@ function PlanStat({
   index,
   count,
   noChange,
+  lang,
 }: {
   plan: PlanResult;
   index: number;
   count: number;
   noChange: string;
+  lang: ScenarioLang;
 }) {
   const { fg, bg } = deltaColors(plan.difference);
   const diff = Math.round(plan.difference);
@@ -285,7 +289,7 @@ function PlanStat({
             lineHeight: 1,
           }}
         >
-          {formatWholeDollars(plan.result.totalTax)}
+          {formatLocaleWholeDollars(plan.result.totalTax, lang)}
         </div>
         {index > 0 && (
           <div
@@ -300,7 +304,7 @@ function PlanStat({
               flexShrink: 0,
             }}
           >
-            {diff === 0 ? noChange : signedDollars(diff)}
+            {diff === 0 ? noChange : signedDollars(diff, lang)}
           </div>
         )}
       </div>
@@ -352,7 +356,10 @@ export async function GET(
   const provinces = new Set(plans.map((p) => p.plan.province));
   const where =
     provinces.size === 1 ? inProvince(plans[0].plan.province, lang) : "";
-  const subtitle = text.wouldPay(formatWholeDollars(scenario.income), where);
+  const subtitle = text.wouldPay(
+    formatLocaleWholeDollars(scenario.income, lang),
+    where,
+  );
 
   // Fit the chart into the space left below the header, title and stats
   // Line height leaves room for descenders (the "g" in "Change")
@@ -436,6 +443,7 @@ export async function GET(
               index={i}
               count={plans.length}
               noChange={text.noChange}
+              lang={lang}
             />
           ))}
         </div>
@@ -476,6 +484,7 @@ export async function GET(
             mode={mode}
             width={plotW}
             height={plotH}
+            lang={lang}
           />
         </div>
 

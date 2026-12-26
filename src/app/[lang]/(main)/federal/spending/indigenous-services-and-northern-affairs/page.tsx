@@ -2,7 +2,6 @@ import { DepartmentList } from "@/components/DepartmentList";
 import { DepartmentSpendingChart } from "@/components/DepartmentSpendingChart";
 import {
   ChartContainer,
-  ExternalLink,
   H1,
   H2,
   H3,
@@ -34,7 +33,10 @@ export async function generateMetadata(
   return {
     title: t`Indigenous Services and Northern Affairs Canada | Canada Spends`,
     description: t`A look at how Indigenous Services and Northern Affairs Canada spends its budget`,
-    alternates: generateHreflangAlternates(lang),
+    alternates: generateHreflangAlternates(
+      lang,
+      "/federal/spending/indigenous-services-and-northern-affairs",
+    ),
   };
 }
 
@@ -183,43 +185,6 @@ export default async function Department(props: PageLangParam) {
             </H3>
             <FederalSpendingByEntity />
           </ChartContainer>
-        </Section>
-
-        <Section>
-          <H2>
-            <Trans>Who leads ISC and CIRNAC?</Trans>
-          </H2>
-          <P>
-            <Trans>
-              The leadership of ISC and CIRNAC are led by the{" "}
-              <ExternalLink href="https://www.canada.ca/en/government/ministers/patty-hajdu.html">
-                Minister of Indigenous Services Canada
-              </ExternalLink>{" "}
-              and the{" "}
-              <ExternalLink href="https://www.pm.gc.ca/en/cabinet/honourable-gary-anandasangaree">
-                Minister of Crown-Indigenous Relations and Northern Affairs
-                Canada
-              </ExternalLink>
-              , respectively. These Ministers are appointed by the Governor
-              General on the advice of the Prime Minister and then formally
-              sworn into office at Rideau Hall. They take the Oath of Office and
-              the Oath of Allegiance and become a member of the King's Privy
-              Council for Canada.
-            </Trans>
-          </P>
-          <P>
-            <Trans>
-              These Ministers are some of the{" "}
-              <ExternalLink href="https://www.pm.gc.ca/en/cabinet">
-                cabinet members
-              </ExternalLink>{" "}
-              who serve at the Prime Minister's discretion. Their tenure
-              typically ends when they resign, are replaced, or when a new Prime
-              Minister takes office and appoints a new cabinet. Outgoing
-              ministers remain in their roles until their successors are sworn
-              in.
-            </Trans>
-          </P>
         </Section>
 
         <Section>

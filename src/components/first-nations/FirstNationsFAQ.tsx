@@ -112,39 +112,14 @@ export function FirstNationsFAQ() {
       id: "interpret",
       question: t`Does this tool interpret spending data?`,
       answer: (
-        <P>
-          <Trans>
-            No. The tool tracks the financial position of First Nations, as
-            publicly reported under the FNFTA. It doesn't analyze or assess
-            community decisions on how funds are used. Canada Spends publishes
-            raw data without commentary or judgment so everyone is working from
-            the same factual baseline.
-          </Trans>
-        </P>
-      ),
-    },
-    {
-      id: "not",
-      question: t`What this tool is not`,
-      answer: (
         <>
           <P>
-            <Trans>This tool is not:</Trans>
-          </P>
-          <ul className="list-disc list-inside space-y-1 mt-2 text-gray-700">
-            <li>
-              <Trans>an audit of Indigenous governments</Trans>
-            </li>
-            <li>
-              <Trans>a performance ranking</Trans>
-            </li>
-            <li>
-              <Trans>a commentary on how funds are spent</Trans>
-            </li>
-          </ul>
-          <P className="mt-4">
             <Trans>
-              It is a transparency layer for existing federal disclosures.
+              No. The tool tracks the financial position of First Nations, as
+              publicly reported under the FNFTA. It doesn't analyze or assess
+              community decisions on how funds are used. Canada Spends publishes
+              raw data without commentary or judgment so everyone is working
+              from the same factual baseline.
             </Trans>
           </P>
           <P>

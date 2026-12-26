@@ -2,23 +2,21 @@
 
 import { Trans } from "@lingui/react/macro";
 import type { Remuneration, RemunerationEntry } from "@/lib/supabase/types";
+import { formatFirstNationsWholeDollars } from "./format";
 
 interface RemunerationTableProps {
   data: Remuneration;
+  lang?: string;
 }
 
-const CURRENCY_FORMATTER = new Intl.NumberFormat("en-CA", {
-  style: "currency",
-  currency: "CAD",
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 0,
-});
-
-function formatCurrency(value: number | undefined | null): string {
+function formatCurrency(
+  value: number | undefined | null,
+  lang: string,
+): string {
   if (value === undefined || value === null) {
     return "-";
   }
-  return CURRENCY_FORMATTER.format(value);
+  return formatFirstNationsWholeDollars(value, lang);
 }
 
 function calculateRowTotal(entry: RemunerationEntry): number {
@@ -55,7 +53,10 @@ function calculateColumnTotals(
   return totals;
 }
 
-export function RemunerationTable({ data }: RemunerationTableProps) {
+export function RemunerationTable({
+  data,
+  lang = "en",
+}: RemunerationTableProps) {
   if (!data.entries || data.entries.length === 0) {
     return (
       <p className="text-gray-500 italic">
@@ -169,12 +170,12 @@ export function RemunerationTable({ data }: RemunerationTableProps) {
       )}
       {columnKeys.map((key) => (
         <td key={key} className="px-4 py-3 text-sm text-gray-900 text-right">
-          {formatCurrency(entry.values[key])}
+          {formatCurrency(entry.values[key], lang)}
         </td>
       ))}
       {!hasTotalColumn && (
         <td className="px-4 py-3 text-sm font-medium text-gray-900 text-right">
-          {formatCurrency(calculateRowTotal(entry))}
+          {formatCurrency(calculateRowTotal(entry), lang)}
         </td>
       )}
     </tr>
@@ -199,7 +200,7 @@ export function RemunerationTable({ data }: RemunerationTableProps) {
           {label}
         </td>
         <td className="px-4 py-3 text-sm text-gray-900 text-right">
-          {formatCurrency(subtotal)}
+          {formatCurrency(subtotal, lang)}
         </td>
       </tr>
     );
@@ -218,12 +219,12 @@ export function RemunerationTable({ data }: RemunerationTableProps) {
         {hasMonths && <td className="px-4 py-3 text-sm text-gray-900"></td>}
         {columnKeys.map((key) => (
           <td key={key} className="px-4 py-3 text-sm text-gray-900 text-right">
-            {formatCurrency(columnTotals[key])}
+            {formatCurrency(columnTotals[key], lang)}
           </td>
         ))}
         {!hasTotalColumn && (
           <td className="px-4 py-3 text-sm text-gray-900 text-right">
-            {formatCurrency(grandTotal)}
+            {formatCurrency(grandTotal, lang)}
           </td>
         )}
       </tr>
@@ -292,7 +293,7 @@ export function RemunerationTable({ data }: RemunerationTableProps) {
               <Trans>Grand Total</Trans>
             </span>
             <span className="text-lg font-bold text-gray-900">
-              {formatCurrency(grandTotal)}
+              {formatCurrency(grandTotal, lang)}
             </span>
           </div>
         </div>

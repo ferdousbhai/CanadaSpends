@@ -115,6 +115,10 @@ export type SankeyChartProps = {
 export function SankeyChart(props: SankeyChartProps) {
   const { amountScalingFactor = DEFAULT_AMOUNT_SCALING_FACTOR } = props;
   const { i18n } = useLingui();
+  const locale = i18n.locale === "fr" ? "fr" : "en";
+  const isFr = locale === "fr";
+  const formatPct = (pct: number) =>
+    isFr ? `${pct.toFixed(1).replace(".", ",")}\u00a0%` : `${pct.toFixed(1)}%`;
   const [chartData, setChartData] = useState<SankeyData | null>(null);
   const [flatData, setFlatData] = useState<FlatDataNodes | null>(null);
 
@@ -217,7 +221,8 @@ export function SankeyChart(props: SankeyChartProps) {
                 ?.flatMap((d) => {
                   const base = {
                     value: d.id!,
-                    label: d.displayName || d.name || "Unknown",
+                    label:
+                      d.displayName || d.name || (isFr ? "Inconnu" : "Unknown"),
                   };
 
                   const deptSlug = nodeToDepartment[d.displayName];
@@ -235,7 +240,7 @@ export function SankeyChart(props: SankeyChartProps) {
                 .filter((d) => d.value && d.label) ?? []
             }
             onChange={handleSearch}
-            placeholder="Search..."
+            placeholder={isFr ? "Rechercher…" : "Search..."}
           />
         </div>
       </div>
@@ -268,14 +273,20 @@ export function SankeyChart(props: SankeyChartProps) {
             </p>
             <div className="node-tooltip-amount">
               <span>
-                {formatNumber(hoverNode.realValue ?? 0, amountScalingFactor)}
+                {formatNumber(
+                  hoverNode.realValue ?? 0,
+                  amountScalingFactor,
+                  locale,
+                )}
               </span>
               <span className="node-tooltip-amount-divider">&#8226;</span>
               <div className="node-tooltip-percentage">
-                <span>{hoverNode.percent.toFixed(1)}%</span>
+                <span>{formatPct(hoverNode.percent)}</span>
                 {hoverNode.overallPercent !== undefined && (
                   <div className="node-tooltip-overall">
-                    {hoverNode.overallPercent.toFixed(1)}% of total
+                    {isFr
+                      ? `${formatPct(hoverNode.overallPercent)} du total`
+                      : `${formatPct(hoverNode.overallPercent)} of total`}
                   </div>
                 )}
               </div>
@@ -283,10 +294,10 @@ export function SankeyChart(props: SankeyChartProps) {
             {hoverNode.departmentSlug && props.showDepartmentLinks && (
               <div className="node-tooltip-department">
                 <a
-                  href={`/${i18n.locale}/federal/spending/${hoverNode.departmentSlug}`}
+                  href={`/${locale}/federal/spending/${hoverNode.departmentSlug}`}
                   className="node-tooltip-link"
                 >
-                  Learn more
+                  {isFr ? "En savoir plus" : "Learn more"}
                 </a>
               </div>
             )}
@@ -297,6 +308,7 @@ export function SankeyChart(props: SankeyChartProps) {
           <div className="charts">
             <SankeyChartSingle
               {...chartConfig.revenue}
+              differenceLabel={isFr ? "Déficit" : "Deficit"}
               data={sortNodesByAmount(chartData.revenue_data)}
               totalAmount={totalAmount}
               difference={
@@ -306,11 +318,13 @@ export function SankeyChart(props: SankeyChartProps) {
               }
               height={chartHeight}
               amountScalingFactor={amountScalingFactor}
+              locale={locale}
               onMouseOver={handleMouseOver(chartData.revenue)}
               onMouseOut={handleMouseOut}
             />
             <SankeyChartSingle
               {...chartConfig.spending}
+              differenceLabel={isFr ? "Excédent" : "Surplus"}
               data={sortNodesByAmount(chartData.spending_data)}
               totalAmount={totalAmount}
               difference={
@@ -320,6 +334,7 @@ export function SankeyChart(props: SankeyChartProps) {
               }
               height={chartHeight}
               amountScalingFactor={amountScalingFactor}
+              locale={locale}
               onMouseOver={handleMouseOver(chartData.spending)}
               onMouseOut={handleMouseOut}
             />
@@ -338,6 +353,7 @@ export function SankeyChart(props: SankeyChartProps) {
               totalAmount={searchResult.value ?? 0}
               height={chartHeight}
               amountScalingFactor={amountScalingFactor}
+              locale={locale}
               difference={0}
               differenceLabel=""
               onMouseOver={handleMouseOver(

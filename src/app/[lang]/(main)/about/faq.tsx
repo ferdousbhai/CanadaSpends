@@ -5,132 +5,168 @@ import {
   AccordionTrigger,
 } from "@/components/Accordion";
 import { ExternalLink, P } from "@/components/Layout";
-import { Trans, useLingui } from "@lingui/react/macro";
 
-export default function FAQ() {
-  const { t } = useLingui();
+export default function FAQ({ lang = "en" }: { lang?: string }) {
+  const isFr = lang === "fr";
 
-  const faqs = [
-    {
-      question: t`What is your methodology?`,
-      answer: t`Canada Spends relies on audited Public Accounts from the Receiver General for Canada and official financial statements from provinces, territories, and cities. Federal Public Accounts for the prior fiscal year are typically tabled in the fall (for example, FY 2025-26 covering April 1, 2025 to March 31, 2026 was released in November 2026). Every snapshot is checked with an automated reconciliation audit before publishing.`,
-    },
-    {
-      question: t`What data sources were used?`,
-      answer: (
-        <span>
-          <Trans>
-            All data presented regarding government spending is sourced directly
-            from official government databases. Unless otherwise noted, we have
-            used{" "}
-            <ExternalLink href="https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts.html">
-              Public Accounts of Canada
-            </ExternalLink>{" "}
-            data as the primary data source. While we strive to provide
-            accurate, up-to-date information, we cannot guarantee the data's
-            completeness, reliability, or timeliness. We assume no
-            responsibility for any errors, omissions, or outcomes resulting from
-            the use of this information. Please consult the original government
-            sources for official and verified data.
-          </Trans>
-        </span>
-      ),
-    },
-    {
-      question: t`Why did you start this project?`,
-      answer: t`Government spending is published in separate reports and databases that are hard to read and harder to compare. We put it in one place.`,
-    },
-    {
-      question: t`What are the core ideas?`,
-      answer: t`Anyone should be able to look up what a government spends and on what. We publish the figures and take no position on them.`,
-    },
-    {
-      question: t`Where do you get the data on your website?`,
-      answer: t`From public accounts, annual financial reports and open databases published by the federal, provincial and city governments.`,
-    },
-    {
-      question: t`Is this a lobby group?`,
-      answer: t`No, we are not a lobby group. We are not paid, nor do we represent any special interest groups.`,
-    },
-    {
-      question: t`What is your affiliation with Build Canada?`,
-      answer: t`We are a project of Build Canada. While some team members overlap, involvement in Build Canada doesn't imply involvement in Canada Spends and vice versa.`,
-    },
-    {
-      question: t`How can I show my support?`,
-      answer: t`The best way to support us is to engage with our content. Like, share, and comment on our posts on social media. Even better, share our work with a friend and encourage them to do the same. Together, we can expand the conversation and reach more people with these important facts.`,
-    },
-    {
-      question: t`Can I donate?`,
-      answer: (
-        <P>
-          <Trans>
-            Canada Spends, as a project of Build Canada, is funded through
-            donations from our builder network. Donate
-          </Trans>{" "}
-          <ExternalLink href="https://buy.stripe.com/3cI5kCdi8a2K2xY2bgdZ600">
-            here
-          </ExternalLink>{" "}
-          <Trans>to help us support our mission.</Trans>
-        </P>
-      ),
-    },
-    {
-      question: t`How can I stay up to date on your work?`,
-      answer: (
-        <P>
-          <Trans>Stay connected by following us on</Trans>{" "}
-          <ExternalLink href="https://www.x.com/canada_spends">X</ExternalLink>{" "}
-          <Trans>or subscribe to</Trans>{" "}
-          <ExternalLink href="https://buildcanada.substack.com/subscribe">
-            Build Canada's newsletter
-          </ExternalLink>
-          .
-        </P>
-      ),
-    },
-    {
-      question: t`Can I get involved?`,
-      answer: (
-        <P>
-          <Trans>
-            We welcome passionate individuals who want to help make a
-            difference. Whether it's by contributing your skills, helping with
-            outreach, or amplifying our work, we'd love to hear from you
-          </Trans>{" "}
-          <ExternalLink href="https://buildcanada.com/get-involved">
-            here
-          </ExternalLink>
-          .
-        </P>
-      ),
-    },
-    {
-      question: t`Are you DOGE?`,
-      answer: (
-        <>
-          <P>
-            <Trans>No, we're not copying the DOGE playbook from the US.</Trans>
-          </P>
-          <P>
-            <Trans>
-              We care about Canada winning. We care about Canada being a
-              self-sustaining, independent and resilient country.
-            </Trans>
-          </P>
-          <P>
-            <Trans>
-              Our government is going to have to make hard choices about our
-              nation's spending to ensure we can invest in creating a
-              competitive, independent nation. We care about giving Canadians
-              the facts about spending so they can engage in this conversation
-              with elected officials.
-            </Trans>
-          </P>
-        </>
-      ),
-    },
-  ];
+  const faqs = isFr
+    ? [
+        {
+          question:
+            "D'où proviennent les données et quelle est votre méthodologie ?",
+          answer: (
+            <P>
+              Canada Spends s'appuie sur les{" "}
+              <ExternalLink href="https://www.canada.ca/fr/services-publics-approvisionnement/services/paiements-comptabilite/comptes-publics.html">
+                Comptes publics du Canada
+              </ExternalLink>{" "}
+              vérifiés du receveur général ainsi que sur les états financiers
+              officiels et bases ouvertes publiés par les gouvernements fédéral,
+              provinciaux, territoriaux et municipaux. Chaque jeu de données
+              passe par un contrôle automatisé de rapprochement avant
+              publication.
+            </P>
+          ),
+        },
+        {
+          question: "Pourquoi avoir lancé ce projet ?",
+          answer: (
+            <P>
+              Les données sur les dépenses publiques sont dispersées dans des
+              rapports et des bases de données difficiles à lire et à comparer.
+              Nous les rassemblons au même endroit pour que chacun puisse
+              consulter les chiffres, sans prendre position sur les choix
+              budgétaires.
+            </P>
+          ),
+        },
+        {
+          question:
+            "Êtes-vous un groupe de pression et quel est votre lien avec Build Canada ?",
+          answer: (
+            <P>
+              Non. Canada Spends est un projet non partisan de Build Canada :
+              nous ne sommes ni un groupe de pression ni mandatés par des
+              intérêts particuliers. La participation à Build Canada n'implique
+              pas de participation à Canada Spends, et inversement.
+            </P>
+          ),
+        },
+        {
+          question: "Êtes-vous un équivalent de DOGE ?",
+          answer: (
+            <P>
+              Non, nous ne reproduisons pas le modèle américain DOGE. Nous
+              rendons accessibles les faits sur les dépenses publiques afin que
+              les Canadiens puissent débattre de ces choix budgétaires avec
+              leurs élus sur une base factuelle.
+            </P>
+          ),
+        },
+        {
+          question: "Puis-je faire un don ?",
+          answer: (
+            <P>
+              Canada Spends est financé par des dons de notre réseau de
+              bâtisseurs. Vous pouvez{" "}
+              <ExternalLink href="https://buy.stripe.com/3cI5kCdi8a2K2xY2bgdZ600">
+                faire un don ici
+              </ExternalLink>{" "}
+              pour appuyer notre mission.
+            </P>
+          ),
+        },
+        {
+          question: "Comment puis-je m'impliquer ?",
+          answer: (
+            <P>
+              Si vous souhaitez contribuer par vos compétences ou aider à faire
+              connaître le projet,{" "}
+              <ExternalLink href="https://buildcanada.com/get-involved">
+                manifestez votre intérêt ici
+              </ExternalLink>
+              .
+            </P>
+          ),
+        },
+      ]
+    : [
+        {
+          question:
+            "Where does the data come from and what is your methodology?",
+          answer: (
+            <P>
+              Canada Spends uses audited{" "}
+              <ExternalLink href="https://www.canada.ca/en/public-services-procurement/services/payments-accounting/public-accounts.html">
+                Public Accounts of Canada
+              </ExternalLink>{" "}
+              from the Receiver General alongside official financial statements
+              and open disclosures from provincial, territorial, and municipal
+              governments. Every budget snapshot passes an automated
+              reconciliation audit before publishing.
+            </P>
+          ),
+        },
+        {
+          question: "Why did you start this project?",
+          answer: (
+            <P>
+              Government spending is published in separate reports and databases
+              that are hard to read and harder to compare. We put it in one
+              place so anyone can look up what governments spend and on what,
+              without taking a position on the figures.
+            </P>
+          ),
+        },
+        {
+          question:
+            "Are you a lobby group, and what is your affiliation with Build Canada?",
+          answer: (
+            <P>
+              No. We are not a lobby group and do not represent any special
+              interest groups. Canada Spends is a project of Build Canada;
+              involvement in Build Canada does not imply involvement in Canada
+              Spends and vice versa.
+            </P>
+          ),
+        },
+        {
+          question: "Are you DOGE?",
+          answer: (
+            <P>
+              No, we are not copying the US DOGE playbook. We publish verified
+              facts about Canadian government spending so citizens can engage in
+              informed budget conversations with elected officials.
+            </P>
+          ),
+        },
+        {
+          question: "Can I donate?",
+          answer: (
+            <P>
+              Canada Spends is funded through donations from our builder
+              network. You can{" "}
+              <ExternalLink href="https://buy.stripe.com/3cI5kCdi8a2K2xY2bgdZ600">
+                donate here
+              </ExternalLink>{" "}
+              to support our work.
+            </P>
+          ),
+        },
+        {
+          question: "Can I get involved?",
+          answer: (
+            <P>
+              Whether you want to contribute technical skills or help with
+              outreach, you can{" "}
+              <ExternalLink href="https://buildcanada.com/get-involved">
+                get involved here
+              </ExternalLink>
+              .
+            </P>
+          ),
+        },
+      ];
 
   return (
     <Accordion
@@ -147,7 +183,7 @@ export default function FAQ() {
           <AccordionTrigger>
             <strong>{faq.question}</strong>
           </AccordionTrigger>
-          <AccordionContent className="">{faq.answer}</AccordionContent>
+          <AccordionContent>{faq.answer}</AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>

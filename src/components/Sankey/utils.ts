@@ -1,18 +1,19 @@
 import { SankeyNode } from "./SankeyChartD3";
 
-export const formatNumber = (amount: number, scalingFactor = 1e9) => {
-  return Intl.NumberFormat("en-US", {
+export const formatNumber = (
+  amount: number,
+  scalingFactor = 1e9,
+  lang = "en",
+) => {
+  const scaled = Number(amount * scalingFactor);
+  const abs = Math.abs(scaled);
+  return Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", {
     style: "currency",
-    currency: "USD",
+    currency: "CAD",
     notation: "compact",
-    maximumFractionDigits:
-      Math.abs(amount * scalingFactor) >= 1e9
-        ? 2
-        : Math.abs(amount * scalingFactor) >= 1e6
-          ? 1
-          : 0,
+    maximumFractionDigits: abs >= 1e9 ? 2 : abs >= 1e6 ? 1 : 0,
     minimumFractionDigits: 0,
-  }).format(Number(amount * scalingFactor));
+  }).format(scaled);
 };
 
 // Generate a unique ID from a name string
