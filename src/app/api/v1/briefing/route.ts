@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   DEFAULT_WEEKLY_DIGEST_LIMIT,
   buildWeeklyDigest,
-  detectMacroAnomalies,
   formatXPost,
 } from "@/lib/anomalies";
 import { resolveOriginFromRequest } from "@/lib/siteUrl";
@@ -17,6 +16,7 @@ import {
   parseFormat,
   parseLevel,
   parsePositiveInt,
+  queryMacroAnomaliesForFilter,
 } from "../_shared";
 
 export async function OPTIONS() {
@@ -61,7 +61,7 @@ export async function GET(request: NextRequest) {
   const origin = resolveOriginFromRequest(request);
   const generatedAt = new Date().toISOString();
 
-  const anomalies = detectMacroAnomalies({
+  const anomalies = queryMacroAnomaliesForFilter({
     level: levelParsed.value,
     lang,
   });

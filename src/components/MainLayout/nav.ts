@@ -50,10 +50,7 @@ export function useNavigation({
   const budgets: NavGroup[] = [
     {
       label: t`Federal`,
-      links: [
-        link(t`Spending`, "/federal/spending"),
-        link(t`Budget 2025`, "/federal/budget"),
-      ],
+      links: [link(t`Government of Canada`, "/federal/spending")],
     },
     {
       label: t`Provinces`,
@@ -110,14 +107,7 @@ export function useNavigation({
         remuneration,
       ],
     },
-    about: {
-      label: t`About`,
-      links: [
-        link(t`About Us`, "/about"),
-        link(t`Contact`, "/contact"),
-        link(t`Whistleblowers`, "/whistleblowers"),
-      ],
-    },
+    about: link(t`About`, "/about"),
     language: {
       code: otherLocale,
       label: otherLocale === "fr" ? "Français" : "English",

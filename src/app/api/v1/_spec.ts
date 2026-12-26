@@ -1,10 +1,12 @@
 import { loadAllJurisdictions } from "@/lib/budgets/loader";
+import { getBudgetPeerGroup } from "@/lib/budgets/schema";
 import { BASE_URL } from "@/lib/constants";
 import {
   VALID_ANOMALY_CATEGORIES,
+  VALID_FILTER_LEVELS,
   VALID_LEVELS,
   VALID_SEVERITIES,
-} from "./_shared";
+} from "./_core";
 
 export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
   const cleanBase = baseUrl.replace(/\/+$/, "");
@@ -81,8 +83,9 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
             {
               name: "level",
               in: "query",
-              description: "Filter by government level.",
-              schema: { type: "string", enum: [...VALID_LEVELS] },
+              description:
+                "Filter by government tier (`federal`, `provincial` for the 10 provinces, `territorial` for the 3 territories, or `municipal`).",
+              schema: { type: "string", enum: [...VALID_FILTER_LEVELS] },
             },
             {
               name: "province",
@@ -153,8 +156,9 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
               name: "level",
               in: "path",
               required: true,
-              description: "Government level.",
-              schema: { type: "string", enum: [...VALID_LEVELS] },
+              description:
+                "Government level (`federal`, `provincial`, `territorial`, or `municipal`). Territorial lookups work under both `territorial/{slug}` and `provincial/{slug}`.",
+              schema: { type: "string", enum: [...VALID_FILTER_LEVELS] },
             },
             {
               name: "slug",
@@ -241,8 +245,8 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
               name: "level",
               in: "query",
               description:
-                "Peer group government level to compare when `ids` is omitted.",
-              schema: { type: "string", enum: [...VALID_LEVELS] },
+                "Peer group government tier to compare when `ids` is omitted (`provincial` compares the 10 provinces; `territorial` compares the 3 territories).",
+              schema: { type: "string", enum: [...VALID_FILTER_LEVELS] },
             },
             {
               name: "province",
@@ -291,6 +295,15 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
             },
             "400": {
               description: "Missing or invalid comparison parameters.",
+              content: {
+                "application/json": {
+                  schema: { $ref: "#/components/schemas/ErrorResponse" },
+                },
+              },
+            },
+            "404": {
+              description:
+                "No matching jurisdictions found for the requested comparison parameters.",
               content: {
                 "application/json": {
                   schema: { $ref: "#/components/schemas/ErrorResponse" },
@@ -450,8 +463,9 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
             {
               name: "level",
               in: "query",
-              description: "Filter anomalies by government level.",
-              schema: { type: "string", enum: [...VALID_LEVELS] },
+              description:
+                "Filter anomalies by government tier (`federal`, `provincial`, `territorial`, or `municipal`).",
+              schema: { type: "string", enum: [...VALID_FILTER_LEVELS] },
             },
             {
               name: "severity",
@@ -464,6 +478,17 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
               in: "query",
               description: "Filter anomalies by anomaly category.",
               schema: { type: "string", enum: [...VALID_ANOMALY_CATEGORIES] },
+            },
+            {
+              name: "lang",
+              in: "query",
+              description:
+                "Output language for anomaly headlines and summaries (`en` or `fr`).",
+              schema: {
+                type: "string",
+                enum: ["en", "fr"],
+                default: "en",
+              },
             },
             {
               name: "includeGranular",
@@ -518,6 +543,14 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
                 },
               },
             },
+            "502": {
+              description: "Upstream error while computing spending anomalies.",
+              content: {
+                "application/json": {
+                  schema: { $ref: "#/components/schemas/ErrorResponse" },
+                },
+              },
+            },
           },
         },
       },
@@ -553,8 +586,9 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
             {
               name: "level",
               in: "query",
-              description: "Optional government level filter.",
-              schema: { type: "string", enum: [...VALID_LEVELS] },
+              description:
+                "Optional government tier filter (`federal`, `provincial`, `territorial`, or `municipal`).",
+              schema: { type: "string", enum: [...VALID_FILTER_LEVELS] },
             },
             {
               name: "limit",
@@ -692,12 +726,52 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
           description:
             "Valid RSS 2.0 syndication feed of source-cited Canadian budget outliers, including primary source links and 1200x630 PNG card enclosures for newsrooms, Substack, and content pipelines. Supports `lang=en|fr`, `level`, `severity`, and `limit` query filters.",
           tags: ["Anomalies"],
+          parameters: [
+            {
+              name: "lang",
+              in: "query",
+              description: "Feed language (`en` or `fr`).",
+              schema: { type: "string", enum: ["en", "fr"], default: "en" },
+            },
+            {
+              name: "level",
+              in: "query",
+              description:
+                "Filter feed items by government tier (`federal`, `provincial`, `territorial`, or `municipal`).",
+              schema: { type: "string", enum: [...VALID_FILTER_LEVELS] },
+            },
+            {
+              name: "severity",
+              in: "query",
+              description: "Filter feed items by severity.",
+              schema: { type: "string", enum: [...VALID_SEVERITIES] },
+            },
+            {
+              name: "limit",
+              in: "query",
+              description: "Maximum number of feed items (1 to 100).",
+              schema: {
+                type: "integer",
+                minimum: 1,
+                maximum: 100,
+                default: 30,
+              },
+            },
+          ],
           responses: {
             "200": {
               description: "RSS 2.0 XML document.",
               content: {
                 "application/rss+xml": {
                   schema: { type: "string" },
+                },
+              },
+            },
+            "400": {
+              description: "Invalid query parameter.",
+              content: {
+                "application/json": {
+                  schema: { $ref: "#/components/schemas/ErrorResponse" },
                 },
               },
             },
@@ -769,6 +843,7 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
           properties: {
             id: { type: "string", example: "provincial/ontario/2025" },
             level: { type: "string", enum: [...VALID_LEVELS] },
+            peerGroup: { type: "string", enum: [...VALID_FILTER_LEVELS] },
             province: { type: "string" },
             slug: { type: "string" },
             name: { type: "string" },
@@ -880,6 +955,9 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
             count: { type: "integer" },
             comparedIds: { type: "array", items: { type: "string" } },
             unresolvedIds: { type: "array", items: { type: "string" } },
+            shareUrl: { type: "string", format: "uri" },
+            cardImageUrl: { type: "string", format: "uri" },
+            embedUrl: { type: "string", format: "uri" },
             peerStats: {
               type: "object",
               additionalProperties: {
@@ -1020,6 +1098,7 @@ export function buildOpenApiSpec(baseUrl = BASE_URL): Record<string, unknown> {
             macroLeadsCount: { type: "integer" },
             granularLeadsCount: { type: "integer" },
             jurisdictionsAnalyzed: { type: "integer" },
+            feedUrl: { type: "string", format: "uri" },
             filters: { type: "object" },
             leads: {
               type: "array",
@@ -1125,14 +1204,22 @@ export function buildLlmsTxt(baseUrl = BASE_URL): string {
 
   const federal = all.filter((j) => j.level === "federal");
   const latestFederalId = federal[0]?.id ?? "federal/canada/2026";
-  const uniqueProvinces = latest.filter((j) => j.level === "provincial");
-  const uniqueMunicipalities = latest.filter((j) => j.level === "municipal");
+  const uniqueProvinces = latest.filter(
+    (j) => getBudgetPeerGroup(j) === "provincial",
+  );
+  const uniqueTerritories = latest.filter(
+    (j) => getBudgetPeerGroup(j) === "territorial",
+  );
+  const uniqueMunicipalities = latest.filter(
+    (j) => getBudgetPeerGroup(j) === "municipal",
+  );
 
   const formatJurisdictionLine = (
     items: typeof all,
     slug: string,
     province: string,
     level: string,
+    apiLevel = level,
   ): string => {
     const group = items.filter(
       (j) => j.level === level && j.province === province && j.slug === slug,
@@ -1140,33 +1227,34 @@ export function buildLlmsTxt(baseUrl = BASE_URL): string {
     const primary = group[0];
     const years = group.map((g) => `${g.financialYear} (${g.year})`).join(", ");
     const apiSlug = level === "municipal" ? `${province}--${slug}` : slug;
-    return `- [${primary.name}](${cleanBase}/api/v1/jurisdictions/${level}/${apiSlug}): Years ${years}; latest spending $${primary.spendingBillions.toFixed(2)}B CAD; source: ${primary.sourceUrl}`;
+    return `- [${primary.name}](${cleanBase}/api/v1/jurisdictions/${apiLevel}/${apiSlug}): Years ${years}; latest spending $${primary.spendingBillions.toFixed(2)}B CAD; source: ${primary.sourceUrl}`;
   };
 
   const lines: string[] = [
     "# Canada Spends",
     "",
-    `> Public Canadian government spending data across Public Accounts (${all.length} normalized budget snapshots: ${federal.length} federal, ${uniqueProvinces.length} provinces/territories, ${uniqueMunicipalities.length} cities) plus a searchable database of 2.5M+ federal grant and contract records. Built for journalists, researchers, and AI agents with primary government source citations and CSV/JSON exports.`,
+    `> Public Canadian government spending data across Public Accounts (${all.length} normalized budget snapshots: ${federal.length} federal, ${uniqueProvinces.length} provinces, ${uniqueTerritories.length} territories, ${uniqueMunicipalities.length} cities) plus a searchable database of 2.5M+ federal grant and contract records. Built for journalists, researchers, and AI agents with primary government source citations and CSV/JSON exports.`,
     "",
     "All macro budget figures are reported in billions of Canadian dollars (`*Billions`) unless explicitly suffixed `Cad` (whole CAD dollars per capita) or `Pct` (percentages). Granular federal contract/grant search records are reported in whole CAD dollars.",
     "",
     "## Public Data API",
     "",
     `- [OpenAPI 3.1.0 Specification](${cleanBase}/api/v1/openapi.json): Complete machine-readable schema for all REST endpoints and the MCP endpoint.`,
-    `- [List Jurisdictions](${cleanBase}/api/v1/jurisdictions): Filter by \`level\` (\`federal|provincial|municipal\`), \`province\`, \`year\`, \`latest=true\`, and \`format=json|csv\`.`,
-    `- [Jurisdiction Budget Detail](${cleanBase}/api/v1/jurisdictions/provincial/ontario): Full spending departments, revenue streams, official citations, optional \`includeSankey=true\`, and \`format=csv\`. Municipal slugs support both \`toronto\` and \`ontario--toronto\`.`,
-    `- [Compare Jurisdictions](${cleanBase}/api/v1/compare?level=provincial): Side-by-side matrix by \`ids\` (e.g. \`provincial/ontario/2025,provincial/alberta/2025\`) or \`level\` + \`year\`, with per-capita figures, debt-interest share, property tax per capita, and peer averages/medians (\`format=json|csv\`).`,
+    `- [List Jurisdictions](${cleanBase}/api/v1/jurisdictions): Filter by \`level\` (\`federal|provincial|territorial|municipal\`), \`province\`, \`year\`, \`latest=true\`, and \`format=json|csv\`.`,
+    `- [Jurisdiction Budget Detail](${cleanBase}/api/v1/jurisdictions/provincial/ontario): Full spending departments, revenue streams, official citations, optional \`includeSankey=true\`, and \`format=csv\`. Territories work under both \`territorial/{slug}\` and \`provincial/{slug}\`; municipal slugs support both \`toronto\` and \`ontario--toronto\`.`,
+    `- [Compare Jurisdictions](${cleanBase}/api/v1/compare?level=provincial): Side-by-side matrix by \`ids\` (e.g. \`provincial/ontario/2025,provincial/alberta/2025\`) or \`level\` (\`provincial\` for the 10 provinces, \`territorial\` for the 3 territories, \`municipal\`, or \`federal\`) + optional \`year\`, with per-capita figures, debt-interest share, property tax per capita, peer averages/medians, and shareable card URLs (\`format=json|csv\`).`,
+    `- [Compare Territories](${cleanBase}/api/v1/compare?level=territorial): Side-by-side matrix for Yukon, Northwest Territories, and Nunavut on their own territorial scale.`,
     `- [Search Federal Spending (2.5M+ Records)](${cleanBase}/api/v1/search?q=*&sort=amount_desc): Search live federal grants and proactive disclosure contracts by \`q\`, \`payer\`, \`recipient\`, \`award_type\`, \`fiscal_year\`, \`min_amount\`, \`sort\`, \`page\`, \`per_page\`, and \`format=json|csv\`.`,
-    `- [Spending Anomalies & Story Leads](${cleanBase}/api/v1/anomalies): Deterministic, source-cited year-over-year surges, per-capita outliers, debt-service flags, and optional granular federal award leads (\`includeGranular=true\`, \`format=json|csv|markdown\`). Each lead includes \`shareUrl\`, \`cardImageUrl\` (1200x630 PNG), and \`embedUrl\`.`,
-    `- [Weekly Briefing Digest](${cleanBase}/api/v1/briefing): Deterministic bilingual weekly story-lead digest (\`format=json|newsletter|x\`, \`lang=en|fr\`, \`level\`, \`limit\`) returning Substack-ready Markdown with 1200x630 PNG cards, numbered X threads, or structured JSON.`,
-    `- [Outliers RSS Feed](${cleanBase}/feeds/outliers.xml): RSS 2.0 feed of spending outliers with 1200x630 PNG card enclosures (\`?lang=fr\` for French; filter by \`level\`, \`severity\`, \`limit\`).`,
+    `- [Spending Anomalies & Story Leads](${cleanBase}/api/v1/anomalies): Deterministic, source-cited year-over-year surges, per-capita outliers, debt-service flags, and optional granular federal award leads (\`level=federal|provincial|territorial|municipal\`, \`lang=en|fr\`, \`includeGranular=true\`, \`format=json|csv|markdown\`). Each lead includes \`shareUrl\`, \`cardImageUrl\` (1200x630 PNG), and \`embedUrl\`.`,
+    `- [Weekly Briefing Digest](${cleanBase}/api/v1/briefing): Deterministic bilingual weekly story-lead digest (\`format=json|newsletter|x\`, \`lang=en|fr\`, \`level=federal|provincial|territorial|municipal\`, \`limit\`) returning Substack-ready Markdown with 1200x630 PNG cards, numbered X threads, or structured JSON.`,
+    `- [Outliers RSS Feed](${cleanBase}/feeds/outliers.xml): RSS 2.0 feed of spending outliers with 1200x630 PNG card enclosures (\`?lang=fr\` for French; filter by \`level=federal|provincial|territorial|municipal\`, \`severity\`, \`limit\`).`,
     "",
     "## Embeddable Charts & Social Cards",
     "",
     `- [Budget PNG Card](${cleanBase}/en/og/budget?id=${latestFederalId}): Dynamic 1200x630 revenue-to-spending river card for any jurisdiction ID (\`/fr/og/budget\` for French; add \`&download=1\` to download).`,
     `- [Outlier PNG Card](${cleanBase}/en/og/outlier): Dynamic 1200x630 publication card for any outlier ID (\`?id=...\`).`,
-    `- [Comparison PNG Card](${cleanBase}/en/og/compare?scope=provincial&metric=perCapitaSpendingCad): Ranked bar or head-to-head comparison card (\`?a=...&b=...&view=head2head\`).`,
-    `- [Interactive Embeds](${cleanBase}/en/embed/budget?id=${latestFederalId}): Frameless \`iframe\` charts at \`/{lang}/embed/budget\`, \`/{lang}/embed/compare\`, and \`/{lang}/embed/outlier\` with \`frame-ancestors *\`.`,
+    `- [Comparison PNG Card](${cleanBase}/en/og/compare?scope=provincial&metric=perCapitaSpendingCad): Ranked bar or head-to-head comparison card supporting \`scope=provincial|territorial|municipal\` (\`?a=...&b=...&view=head2head\`).`,
+    `- [Interactive Embeds](${cleanBase}/en/embed/budget?id=${latestFederalId}): Frameless \`iframe\` charts at \`/{lang}/embed/budget\`, \`/{lang}/embed/compare\` (\`scope=provincial|territorial|municipal\`), and \`/{lang}/embed/outlier\` with \`frame-ancestors *\`.`,
     "",
     "## Model Context Protocol (MCP)",
     "",
@@ -1187,6 +1275,11 @@ export function buildLlmsTxt(baseUrl = BASE_URL): string {
       formatJurisdictionLine(all, j.slug, j.province, j.level),
     ),
     "",
+    "### Territorial",
+    ...uniqueTerritories.map((j) =>
+      formatJurisdictionLine(all, j.slug, j.province, j.level, "territorial"),
+    ),
+    "",
     "### Municipal",
     ...uniqueMunicipalities.map((j) =>
       formatJurisdictionLine(all, j.slug, j.province, j.level),
@@ -1197,7 +1290,7 @@ export function buildLlmsTxt(baseUrl = BASE_URL): string {
     "- Always cite the official primary government source URL (`sourceUrl` / `citations[].url`) returned with every budget or federal record alongside the Canada Spends page URL (`webUrl`).",
     "- Distinguish audited Public Accounts actuals (macro jurisdiction budgets) from proactive disclosure contract/grant entries (federal Typesense search, which reflect awarded ceiling values and may span multiple fiscal years or include amendments).",
     "- When quoting per-capita figures, note `populationSource` (`summary` from the jurisdiction's own report vs `statcan_2024` Statistics Canada demographic estimates).",
-    "- Verify multi-jurisdiction comparisons account for differing provincial/municipal service mandates (e.g. transit, housing, healthcare, and education responsibilities).",
+    "- Verify multi-jurisdiction comparisons account for differing service mandates across provinces, territories, and cities (e.g. transit, housing, healthcare, education, and northern service delivery).",
     "",
   ];
 

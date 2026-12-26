@@ -5,6 +5,8 @@ import {
   enrichAnomalyShareLinks,
   executeFederalSearch,
   getAvailableYearsForJurisdiction,
+  getJurisdictionForApiLevel,
+  loadJurisdictionsForFilter,
   normalizeSlugParam,
   parseAnomalyCategory,
   parseLevel,
@@ -14,15 +16,15 @@ import {
   serializeJurisdictionSummary,
   toFullWebUrl,
   VALID_ANOMALY_CATEGORIES,
-  VALID_LEVELS,
+  VALID_FILTER_LEVELS,
   VALID_SEVERITIES,
-} from "@/app/api/v1/_shared";
+} from "@/app/api/v1/_core";
 import { buildLlmsTxt, buildOpenApiSpec } from "@/app/api/v1/_spec";
 import {
-  getJurisdictionByKey,
   loadAllJurisdictions,
   validateAllJurisdictions,
 } from "@/lib/budgets/loader";
+import { isTerritorySlug } from "@/lib/budgets/schema";
 import { BASE_URL } from "@/lib/constants";
 
 export const SUPPORTED_PROTOCOL_VERSIONS = [
@@ -37,7 +39,7 @@ export const MCP_SERVER_INFO = {
 } as const;
 
 export const MCP_SERVER_INSTRUCTIONS =
-  "Query Canadian federal, provincial, and municipal public-accounts budgets, compare jurisdictions per capita, search 2.5M+ federal grants and proactive-disclosure contracts, detect source-cited spending anomalies, and run deterministic accounting audits. Always cite the official primary government source URL returned in every tool response alongside the Canada Spends link.";
+  "Query Canadian federal, provincial, territorial, and municipal public-accounts budgets, compare jurisdictions per capita, search 2.5M+ federal grants and proactive-disclosure contracts, detect source-cited spending anomalies, and run deterministic accounting audits. Always cite the official primary government source URL returned in every tool response alongside the Canada Spends link.";
 
 export type JsonRpcId = string | number | null;
 
@@ -95,14 +97,15 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: "list_jurisdictions",
     title: "List Canadian Government Budgets",
     description:
-      "List normalized Canadian federal, provincial, and municipal budgets with revenue, spending, surplus/deficit, per-capita spending, debt-interest share, population, primary government source URL, and Canada Spends web URL.",
+      "List normalized Canadian federal, provincial, territorial, and municipal budgets with revenue, spending, surplus/deficit, per-capita spending, debt-interest share, population, primary government source URL, and Canada Spends web URL.",
     inputSchema: {
       type: "object",
       properties: {
         level: {
           type: "string",
-          enum: [...VALID_LEVELS],
-          description: "Filter by government level.",
+          enum: [...VALID_FILTER_LEVELS],
+          description:
+            "Filter by government tier ('federal', 'provincial' for the 10 provinces, 'territorial' for the 3 territories, or 'municipal').",
         },
         province: {
           type: "string",
@@ -140,9 +143,9 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
       properties: {
         level: {
           type: "string",
-          enum: [...VALID_LEVELS],
+          enum: [...VALID_FILTER_LEVELS],
           description:
-            "Government level ('federal', 'provincial', or 'municipal').",
+            "Government level ('federal', 'provincial', 'territorial', or 'municipal').",
         },
         slug: {
           type: "string",
@@ -174,7 +177,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: "compare_jurisdictions",
     title: "Compare Jurisdictions Side-by-Side",
     description:
-      "Build a side-by-side fiscal comparison matrix across explicit jurisdiction IDs (e.g. ['provincial/ontario/2025', 'provincial/alberta/2025']) or a peer level ('provincial', 'municipal', 'federal'), including per-capita spending, revenue, surplus/deficit, debt-interest share, property tax per capita, peer averages/medians, and primary source URLs.",
+      "Build a side-by-side fiscal comparison matrix across explicit jurisdiction IDs (e.g. ['provincial/ontario/2025', 'provincial/alberta/2025']) or a peer level ('provincial' for the 10 provinces, 'territorial' for the 3 territories, 'municipal', 'federal'), including per-capita spending, revenue, surplus/deficit, debt-interest share, property tax per capita, peer averages/medians, and primary source URLs.",
     inputSchema: {
       type: "object",
       properties: {
@@ -186,7 +189,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
         },
         level: {
           type: "string",
-          enum: [...VALID_LEVELS],
+          enum: [...VALID_FILTER_LEVELS],
           description: "Peer group level to compare when 'ids' is omitted.",
         },
         province: {
@@ -273,14 +276,15 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: "find_spending_anomalies",
     title: "Find Source-Cited Spending Anomalies",
     description:
-      "Run deterministic spending anomaly detection across Canadian federal, provincial, and municipal budgets (and optionally live federal grant/contract records) to surface year-over-year surges, per-capita peer outliers, debt-service pressures, and journalist story angles with primary citations and caveats.",
+      "Run deterministic spending anomaly detection across Canadian federal, provincial, territorial, and municipal budgets (and optionally live federal grant/contract records) to surface year-over-year surges, per-capita peer outliers, debt-service pressures, and journalist story angles with primary citations and caveats.",
     inputSchema: {
       type: "object",
       properties: {
         level: {
           type: "string",
-          enum: [...VALID_LEVELS],
-          description: "Filter anomalies by government level.",
+          enum: [...VALID_FILTER_LEVELS],
+          description:
+            "Filter anomalies by government tier ('federal', 'provincial', 'territorial', or 'municipal').",
         },
         severity: {
           type: "string",
@@ -320,7 +324,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: "audit_budget_data",
     title: "Audit Budget Accounting Integrity",
     description:
-      "Run deterministic accounting and reconciliation checks across all provincial and municipal budget datasets (verifying leaf sums against headline totals, summary vs Sankey drift, source URL validity, and strict numeric typing).",
+      "Run deterministic accounting and reconciliation checks across federal, provincial, territorial, and municipal budget datasets (verifying leaf sums against headline totals, summary vs Sankey drift, source URL validity, and strict numeric typing).",
     inputSchema: {
       type: "object",
       properties: {
@@ -332,9 +336,9 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
         },
         level: {
           type: "string",
-          enum: ["provincial", "municipal"],
+          enum: [...VALID_FILTER_LEVELS],
           description:
-            "Optional filter to audit only provincial or municipal datasets.",
+            "Optional filter to audit only federal, provincial, territorial, or municipal datasets.",
         },
       },
       additionalProperties: false,
@@ -519,7 +523,7 @@ async function executeToolCall(
         };
       }
 
-      const items = loadAllJurisdictions({
+      const items = loadJurisdictionsForFilter({
         level: levelParsed.value,
         province: province.value,
         year: year.value,
@@ -589,14 +593,14 @@ async function executeToolCall(
       }
 
       const normalizedSlug = normalizeSlugParam(slugStr.value);
-      const jurisdiction = getJurisdictionByKey(
+      const jurisdiction = getJurisdictionForApiLevel(
         levelParsed.value,
         normalizedSlug,
         yearStr.value ?? null,
       );
 
       if (!jurisdiction) {
-        const availableSlugs = loadAllJurisdictions({
+        const availableSlugs = loadJurisdictionsForFilter({
           level: levelParsed.value,
           latestOnly: true,
         }).map((j) =>
@@ -1005,15 +1009,12 @@ async function executeToolCall(
           message: levelStr.error,
         };
       }
-      if (
-        levelStr.value &&
-        levelStr.value.toLowerCase() !== "provincial" &&
-        levelStr.value.toLowerCase() !== "municipal"
-      ) {
+      const levelParsed = parseLevel(levelStr.value);
+      if (levelParsed.error) {
         return {
           ok: false,
           code: JSON_RPC_ERROR.INVALID_PARAMS,
-          message: `Invalid level "${levelStr.value}" for audit_budget_data. Expected "provincial" or "municipal".`,
+          message: `Invalid level "${levelStr.value}" for audit_budget_data. Expected one of: ${VALID_FILTER_LEVELS.join(", ")}.`,
         };
       }
 
@@ -1023,9 +1024,22 @@ async function executeToolCall(
       );
 
       let reports = validateAllJurisdictions({ strict: strictMode });
-      if (levelStr.value) {
-        const prefix = `${levelStr.value.toLowerCase()}/`;
-        reports = reports.filter((r) => r.id.startsWith(prefix));
+      if (levelParsed.value === "federal") {
+        reports = reports.filter((r) => r.id.startsWith("federal/"));
+      } else if (levelParsed.value === "municipal") {
+        reports = reports.filter((r) => r.id.startsWith("municipal/"));
+      } else if (levelParsed.value === "provincial") {
+        reports = reports.filter(
+          (r) =>
+            r.id.startsWith("provincial/") &&
+            !isTerritorySlug(r.id.split("/")[1] ?? ""),
+        );
+      } else if (levelParsed.value === "territorial") {
+        reports = reports.filter(
+          (r) =>
+            r.id.startsWith("provincial/") &&
+            isTerritorySlug(r.id.split("/")[1] ?? ""),
+        );
       }
 
       const enrichedReports = reports.map((report) => {

@@ -47,7 +47,12 @@ export const routingConfig = {
         },
         {
           source: `/${locale}/budget`,
-          destination: `/${locale}/federal/budget`,
+          destination: `/${locale}/federal/spending`,
+          permanent: true,
+        },
+        {
+          source: `/${locale}/federal/budget`,
+          destination: `/${locale}/federal/spending`,
           permanent: true,
         },
         {
@@ -57,7 +62,32 @@ export const routingConfig = {
         },
         {
           source: `/${locale}/budget-full-screen`,
-          destination: `/${locale}/federal/budget-full-screen`,
+          destination: `/${locale}/federal/spending`,
+          permanent: true,
+        },
+        {
+          source: `/${locale}/federal/budget-full-screen`,
+          destination: `/${locale}/federal/spending`,
+          permanent: true,
+        },
+        {
+          source: `/${locale}/articles`,
+          destination: `/${locale}/federal/spending`,
+          permanent: true,
+        },
+        {
+          source: `/${locale}/articles/:path*`,
+          destination: `/${locale}/federal/spending`,
+          permanent: true,
+        },
+        {
+          source: `/${locale}/contact`,
+          destination: `/${locale}/about`,
+          permanent: true,
+        },
+        {
+          source: `/${locale}/whistleblowers`,
+          destination: `/${locale}/about#whistleblowers`,
           permanent: true,
         },
       );
@@ -70,8 +100,18 @@ export const routingConfig = {
             permanent: true,
           },
           {
-            source: `/${locale}/${province}/:department*`,
-            destination: `/${locale}/provincial/${province}/:department*`,
+            source: `/${locale}/${province}/:year(\\d{4})`,
+            destination: `/${locale}/provincial/${province}/:year`,
+            permanent: true,
+          },
+          {
+            source: `/${locale}/${province}/:year(\\d{4})/:path*`,
+            destination: `/${locale}/provincial/${province}/:year/:path*`,
+            permanent: true,
+          },
+          {
+            source: `/${locale}/${province}/:path*`,
+            destination: `/${locale}/provincial/${province}`,
             permanent: true,
           },
         );
@@ -86,8 +126,18 @@ export const routingConfig = {
               permanent: true,
             },
             {
+              source: `/${locale}/${slug}/:year(\\d{4})`,
+              destination: `/${locale}/municipal/${province}/${slug}/:year`,
+              permanent: true,
+            },
+            {
+              source: `/${locale}/${slug}/:year(\\d{4})/:path*`,
+              destination: `/${locale}/municipal/${province}/${slug}/:year/:path*`,
+              permanent: true,
+            },
+            {
               source: `/${locale}/${slug}/:path*`,
-              destination: `/${locale}/municipal/${province}/${slug}/:path*`,
+              destination: `/${locale}/municipal/${province}/${slug}`,
               permanent: true,
             },
           );
@@ -100,12 +150,29 @@ export const routingConfig = {
   async headers() {
     return [
       {
-        source: "/:lang(en|fr)/embed/:path*",
+        source: "/:path*",
         headers: [
           {
-            key: "Content-Security-Policy",
-            value: "frame-ancestors *",
+            key: "X-Content-Type-Options",
+            value: "nosniff",
           },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'self'",
+          },
+        ],
+      },
+      {
+        source: "/:lang(en|fr)",
+        headers: [
           {
             key: "Cache-Control",
             value: "public, s-maxage=3600, stale-while-revalidate=86400",
@@ -113,8 +180,22 @@ export const routingConfig = {
         ],
       },
       {
-        source: "/:lang(en|fr)/:path*",
+        source:
+          "/:lang(en|fr)/:path((?!og(?:/|$)|tax/simulator/og(?:/|$)|site\\.webmanifest$).*)",
         headers: [
+          {
+            key: "Cache-Control",
+            value: "public, s-maxage=3600, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
+        source: "/:lang(en|fr)/embed/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors *",
+          },
           {
             key: "Cache-Control",
             value: "public, s-maxage=3600, stale-while-revalidate=86400",
@@ -148,12 +229,12 @@ export const routingConfig = {
         destination: "https://us-assets.i.posthog.com/static/:path*",
       },
       {
-        source: "/ph/:path*",
-        destination: "https://us.i.posthog.com/:path*",
-      },
-      {
         source: "/ph/decide",
         destination: "https://us.i.posthog.com/decide",
+      },
+      {
+        source: "/ph/:path*",
+        destination: "https://us.i.posthog.com/:path*",
       },
     ];
   },

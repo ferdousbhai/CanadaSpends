@@ -3,12 +3,13 @@ import {
   CORS_HEADERS,
   PUBLIC_CACHE_CONTROL,
   errorResponse,
+  getAnomalyPeerGroup,
   optionsResponse,
   parseLevel,
   parsePositiveInt,
   parseSeverity,
+  queryMacroAnomaliesForFilter,
 } from "@/app/api/v1/_shared";
-import { detectMacroAnomalies } from "@/lib/anomalies/engine";
 import { cleanSourceLabel } from "@/lib/home/budgetView";
 import {
   normalizeLang,
@@ -50,7 +51,7 @@ export async function GET(request: NextRequest) {
   if (limitParsed.error) return errorResponse(limitParsed.error, 400);
 
   const origin = resolveOriginFromRequest(request);
-  const leads = detectMacroAnomalies({
+  const leads = queryMacroAnomaliesForFilter({
     level: levelParsed.value,
     severity: severityParsed.value,
     limit: limitParsed.value,
@@ -64,7 +65,14 @@ export async function GET(request: NextRequest) {
     ? "Déficits, intérêts sur la dette, variations annuelles et écarts par personne dans les comptes publics canadiens, avec sources officielles."
     : "Deficits, debt interest, one-year swings, and per-person gaps across Canadian Public Accounts, each linked to its primary source.";
   const channelLink = `${origin}/${lang}/leads`;
-  const selfUrl = `${origin}/feeds/outliers.xml${isFr ? "?lang=fr" : ""}`;
+
+  const selfParams = new URLSearchParams();
+  if (sp.get("lang")) selfParams.set("lang", lang);
+  if (levelParsed.value) selfParams.set("level", levelParsed.value);
+  if (severityParsed.value) selfParams.set("severity", severityParsed.value);
+  if (sp.get("limit")) selfParams.set("limit", String(limitParsed.value));
+  const selfQuery = selfParams.toString();
+  const selfUrl = `${origin}/feeds/outliers.xml${selfQuery ? `?${selfQuery}` : ""}`;
   const buildDate = new Date().toUTCString();
 
   const itemsXml = leads
@@ -79,7 +87,7 @@ export async function GET(request: NextRequest) {
         lead.summary,
         lead.contentAngle,
         lead.caveat,
-        sourceNote ? `${isFr ? "Source" : "Source"}: ${sourceNote}` : "",
+        sourceNote ? `Source: ${sourceNote}` : "",
       ]
         .filter(Boolean)
         .join("\n\n");
@@ -89,7 +97,7 @@ export async function GET(request: NextRequest) {
         `      <title>${escapeXml(lead.headline)}</title>`,
         `      <link>${escapeXml(link)}</link>`,
         `      <guid isPermaLink="true">${escapeXml(link)}</guid>`,
-        `      <category>${escapeXml(lead.level)}</category>`,
+        `      <category>${escapeXml(getAnomalyPeerGroup(lead))}</category>`,
         `      <category>${escapeXml(lead.category)}</category>`,
         `      <description>${escapeXml(description)}</description>`,
         `      <enclosure url="${escapeXml(cardUrl)}" type="image/png" length="0" />`,

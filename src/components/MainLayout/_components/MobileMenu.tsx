@@ -64,7 +64,7 @@ export function MobileMenu({
   return (
     <nav className="shell pb-8 min-[1100px]:hidden">
       <div className="grid grid-cols-2 gap-x-6 py-3">
-        {[nav.compare, nav.outliers, nav.search].map(renderLink)}
+        {[nav.compare, nav.outliers, nav.search, nav.about].map(renderLink)}
         <a
           href={nav.language.href}
           hrefLang={nav.language.code}
@@ -74,9 +74,7 @@ export function MobileMenu({
           {nav.language.label}
         </a>
       </div>
-      {[...nav.budgets, nav.taxes, nav.firstNations, nav.about].map(
-        renderGroup,
-      )}
+      {[...nav.budgets, nav.taxes, nav.firstNations].map(renderGroup)}
     </nav>
   );
 }

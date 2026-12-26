@@ -1,11 +1,11 @@
 import { NextRequest } from "next/server";
-import { loadAllJurisdictions } from "@/lib/budgets/loader";
 import { resolveOriginFromRequest } from "@/lib/siteUrl";
 import {
   csvResponse,
   errorResponse,
   jsonEnvelope,
   jurisdictionsToCsv,
+  loadJurisdictionsForFilter,
   optionsResponse,
   parseBooleanFlag,
   parseFormat,
@@ -48,7 +48,7 @@ export async function GET(request: NextRequest) {
     false,
   );
 
-  const items = loadAllJurisdictions({
+  const items = loadJurisdictionsForFilter({
     level: levelParsed.value,
     province,
     year,

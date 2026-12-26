@@ -86,6 +86,11 @@ export async function GET(request: NextRequest) {
     const leads = brief.leads.map((lead) =>
       enrichAnomalyShareLinks(lead, lang, origin),
     );
+    const feedParams = new URLSearchParams();
+    if (lang === "fr") feedParams.set("lang", "fr");
+    if (levelParsed.value) feedParams.set("level", levelParsed.value);
+    if (severityParsed.value) feedParams.set("severity", severityParsed.value);
+    const feedQuery = feedParams.toString();
 
     return jsonEnvelope(
       {
@@ -93,7 +98,7 @@ export async function GET(request: NextRequest) {
         macroLeadsCount: brief.macroLeadsCount,
         granularLeadsCount: brief.granularLeadsCount,
         jurisdictionsAnalyzed: brief.jurisdictionsAnalyzed,
-        feedUrl: `${origin}/feeds/outliers.xml${lang === "fr" ? "?lang=fr" : ""}`,
+        feedUrl: `${origin}/feeds/outliers.xml${feedQuery ? `?${feedQuery}` : ""}`,
         filters: {
           level: levelParsed.value ?? null,
           severity: severityParsed.value ?? null,

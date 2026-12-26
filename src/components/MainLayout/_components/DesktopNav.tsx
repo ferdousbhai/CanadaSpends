@@ -103,7 +103,7 @@ export default function DesktopNav(props: NavProps) {
       <TopLink link={nav.compare} />
       <TopLink link={nav.outliers} />
       <TopLink link={nav.search} />
-      {[nav.taxes, nav.firstNations, nav.about].map((group) => (
+      {[nav.taxes, nav.firstNations].map((group) => (
         <TopMenu
           key={group.label}
           label={group.label}
@@ -115,6 +115,7 @@ export default function DesktopNav(props: NavProps) {
           ))}
         </TopMenu>
       ))}
+      <TopLink link={nav.about} />
       <a
         href={nav.language.href}
         hrefLang={nav.language.code}

@@ -217,6 +217,59 @@ describe("statementOfOperationsToSankey", () => {
     expect(spendingChildNames).toContain("Wellness");
     expect(spendingChildNames).toContain("Development Corporation");
   });
+
+  it("should not stuff negative net deferred revenue into expenses or shrink audited expense lines", () => {
+    const result = statementOfOperationsToSankey(
+      sampleStatementOfOperations,
+      2025,
+    );
+    const spendingChildren = result.spending_data.children || [];
+    const byName = new Map(spendingChildren.map((c) => [c.name, c.amount]));
+
+    expect(byName.has("Deferred to Future Years")).toBe(false);
+    expect(byName.get("Administration")).toBe(1288442);
+    expect(byName.get("Wellness")).toBe(1873747);
+    expect(byName.get("Development Corporation")).toBe(3721224);
+  });
+
+  it("should honor the requested year when selecting the fiscal period", () => {
+    const result2024 = statementOfOperationsToSankey(
+      sampleStatementOfOperations,
+      2024,
+    );
+
+    expect(result2024.revenue).toBe(5063407);
+    expect(result2024.spending).toBe(6624788);
+    expect(result2024.spending_data.children?.map((c) => c.name)).not.toContain(
+      "Deferred to Future Years",
+    );
+  });
+
+  it("should not leak another year's positive value when the requested year is null", () => {
+    const dataWithNullCurrentYear: StatementOfOperations = {
+      ...sampleStatementOfOperations,
+      line_items: [
+        ...sampleStatementOfOperations.line_items,
+        {
+          name: "Prior Year Only Project",
+          major_category: "expenditures",
+          is_total: false,
+          is_subtotal: false,
+          is_calculated: false,
+          section: null,
+          values: { actual_2025: null, actual_2024: 500000 },
+        },
+      ],
+    };
+
+    const result2025 = statementOfOperationsToSankey(
+      dataWithNullCurrentYear,
+      2025,
+    );
+    const names2025 =
+      result2025.spending_data.children?.map((c) => c.name) || [];
+    expect(names2025).not.toContain("Prior Year Only Project");
+  });
 });
 
 // Sample data with parent_category hierarchy
