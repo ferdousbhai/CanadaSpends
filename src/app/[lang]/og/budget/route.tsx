@@ -30,6 +30,36 @@ const COLORS = {
 
 const MAX_CARD_FLOWS = 6;
 
+const FR_SHORT_FLOW_LABELS: Record<string, string> = {
+  "Individual Income Taxes": "Impôt des particuliers",
+  "Personal Income Tax": "Impôt des particuliers",
+  "Corporate Income Taxes": "Impôt des sociétés",
+  "Corporate Income Tax": "Impôt des sociétés",
+  "Non-resident Income Taxes": "Impôt des non-résidents",
+  "Goods and Services Tax (GST)": "TPS (produits et serv.)",
+  "Other Taxes, Excise & Customs Duties": "Accise, douanes et autres",
+  "Employment and Workforce Development": "Emploi et main-d'œuvre",
+  "Crown-Indigenous Relations and Northern Affairs": "Couronne-Autochtones",
+  "Impôts sur le revenu des particuliers": "Impôt des particuliers",
+  "Impôt sur le revenu des particuliers": "Impôt des particuliers",
+  "Impôts sur le revenu des sociétés": "Impôt des sociétés",
+  "Impôt sur le revenu des sociétés": "Impôt des sociétés",
+  "Impôts sur le revenu des non-résidents": "Impôt des non-résidents",
+};
+
+function localizeSourceLabel(raw: string, lang: "en" | "fr"): string {
+  if (lang !== "fr") return raw;
+  return raw
+    .replace(/^Public Accounts of Canada\b/i, "Comptes publics du Canada")
+    .replace(/^Public Accounts\b/i, "Comptes publics")
+    .replace(/^Statistics Canada Table\b/i, "Tableau de Statistique Canada")
+    .replace(
+      /\(Audited Consolidated Financial Statements\)/gi,
+      "(états financiers consolidés vérifiés)",
+    )
+    .replace(/\bVolume I\b/g, "Volume I");
+}
+
 function truncate(text: string, max: number): string {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
@@ -74,7 +104,14 @@ function flowLabel(flow: Flow, lang: "en" | "fr"): string {
       ? `${flow.foldedCount} autres, net`
       : `${flow.foldedCount} others, net`;
   }
-  return translateDataLabel(flow.name, lang);
+  if (lang === "fr" && FR_SHORT_FLOW_LABELS[flow.name]) {
+    return FR_SHORT_FLOW_LABELS[flow.name];
+  }
+  const translated = translateDataLabel(flow.name, lang);
+  if (lang === "fr" && FR_SHORT_FLOW_LABELS[translated]) {
+    return FR_SHORT_FLOW_LABELS[translated];
+  }
+  return translated;
 }
 
 function flowColors(kind: Flow["kind"]): { fill: string; stroke: string } {
@@ -194,17 +231,29 @@ export async function GET(
           balance: "Solde",
           perPerson: "Par personne",
           spendingLabel: `${displayName}, ${view.financialYear}`,
-          sourceFallback: "Comptes publics officiels",
+          sourceFallback:
+            jurisdiction.level === "municipal"
+              ? "États financiers vérifiés"
+              : "Comptes publics officiels",
         }
       : {
           revenue: "Revenue",
           balance: "Balance",
           perPerson: "Per person",
           spendingLabel: `${displayName}, FY ${view.financialYear}`,
-          sourceFallback: "Official Public Accounts",
+          sourceFallback:
+            jurisdiction.level === "municipal"
+              ? "Audited financial statements"
+              : "Official Public Accounts",
         };
 
-  const sourceText = truncate(view.source?.label ?? labels.sourceFallback, 78);
+  const rawSource = view.source?.label
+    ? localizeSourceLabel(view.source.label, lang)
+    : labels.sourceFallback;
+  const sourceText = truncate(
+    rawSource,
+    view.debtInterestPct !== null ? 60 : 78,
+  );
   const { fonts, logoLight } = loadOgAssets();
   const LOGO_W = 118;
   const LOGO_H = Math.round((LOGO_W * 133) / 433);
@@ -532,8 +581,8 @@ export async function GET(
             {view.debtInterestPct !== null && (
               <span style={{ fontFamily: "Mono", color: COLORS.subtle }}>
                 {lang === "fr"
-                  ? `Intérêts : ${formatShare(view.debtInterestPct, lang)}`
-                  : `Debt interest: ${formatShare(view.debtInterestPct, lang)}`}
+                  ? `Intérêts (% des rev.) : ${formatShare(view.debtInterestPct, lang)}`
+                  : `Debt interest (% of rev.): ${formatShare(view.debtInterestPct, lang)}`}
               </span>
             )}
           </div>

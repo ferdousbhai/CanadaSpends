@@ -7,7 +7,7 @@ import { initLingui } from "@/initLingui";
 import { detectMacroAnomalies } from "@/lib/anomalies";
 import type { AnomalyCategory, AnomalySeverity } from "@/lib/anomalies/types";
 import { loadAllJurisdictions } from "@/lib/budgets/loader";
-import type { JurisdictionLevel } from "@/lib/budgets/schema";
+import type { BudgetPeerGroup } from "@/lib/budgets/schema";
 import { outlierCardImagePath, outlierSharePath } from "@/lib/share";
 import { resolveOriginFromHeaders } from "@/lib/siteUrl";
 import { generateHreflangAlternates } from "@/lib/utils";
@@ -91,9 +91,10 @@ export default async function LeadsPage({
 
   const initialSelectedId = firstParam(sp.id)?.trim() || undefined;
   const rawLevel = firstParam(sp.level);
-  const initialLevel: "all" | JurisdictionLevel =
+  const initialLevel: "all" | BudgetPeerGroup =
     rawLevel === "federal" ||
     rawLevel === "provincial" ||
+    rawLevel === "territorial" ||
     rawLevel === "municipal"
       ? rawLevel
       : "all";

@@ -78,6 +78,18 @@ function formatDeltaPct(
   return formatShare(((b - a) / Math.abs(a)) * 100, lang, { signed: true });
 }
 
+function pickDefaultPair(
+  scope: CompareScope,
+  list: NormalizedJurisdiction[],
+): [NormalizedJurisdiction, NormalizedJurisdiction] {
+  if (scope === "municipal") {
+    const toronto = list.find((j) => j.slug === "toronto");
+    const montreal = list.find((j) => j.slug === "montreal");
+    if (toronto && montreal) return [toronto, montreal];
+  }
+  return [list[0], list[1] ?? list[0]];
+}
+
 function renderHeadToHead(
   a: NormalizedJurisdiction,
   b: NormalizedJurisdiction,
@@ -90,6 +102,11 @@ function renderHeadToHead(
   const nameB = translateDataLabel(b.name, lang);
   const LOGO_W = 122;
   const LOGO_H = Math.round((LOGO_W * 133) / 433);
+  const titleText = `${nameA} ${isFr ? "c." : "vs"} ${nameB}`;
+  const titleFontSize =
+    titleText.length > 42 ? 32 : titleText.length > 32 ? 38 : 44;
+  const longestColName = Math.max(nameA.length, nameB.length);
+  const colHeaderFontSize = longestColName > 20 ? 18 : 22;
 
   const rows: Array<{
     label: string;
@@ -196,9 +213,10 @@ function renderHeadToHead(
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
+        gap: 18,
         background: COLORS.bg,
         color: COLORS.ink,
-        padding: "38px 54px 30px",
+        padding: "32px 54px 26px",
         fontFamily: "Serif",
       }}
     >
@@ -208,26 +226,31 @@ function renderHeadToHead(
           display: "flex",
           justifyContent: "space-between",
           alignItems: "flex-end",
+          gap: 24,
           borderBottom: `2px solid ${COLORS.rule}`,
-          paddingBottom: 18,
+          paddingBottom: 14,
         }}
       >
         <div
           style={{
             display: "flex",
+            flex: 1,
+            minWidth: 0,
             fontFamily: "Display",
-            fontSize: 44,
-            lineHeight: 1.05,
-            letterSpacing: -1.2,
+            fontSize: titleFontSize,
+            lineHeight: 1.08,
+            letterSpacing: -1,
           }}
         >
-          {nameA} {isFr ? "c." : "vs"} {nameB}
+          {titleText}
         </div>
         <div
           style={{
             display: "flex",
+            flexShrink: 0,
+            whiteSpace: "nowrap",
             fontFamily: "Mono",
-            fontSize: 18,
+            fontSize: 17,
             color: COLORS.muted,
           }}
         >
@@ -244,7 +267,7 @@ function renderHeadToHead(
           flexDirection: "column",
           background: COLORS.card,
           border: `1.5px solid ${COLORS.border}`,
-          padding: "14px 28px",
+          padding: "12px 28px",
         }}
       >
         {/* Column headers */}
@@ -253,14 +276,14 @@ function renderHeadToHead(
             display: "flex",
             alignItems: "center",
             borderBottom: `1.5px solid ${COLORS.border}`,
-            paddingBottom: 12,
-            marginBottom: 4,
+            paddingBottom: 10,
+            marginBottom: 2,
           }}
         >
           <div
             style={{
               display: "flex",
-              width: 370,
+              width: 330,
               fontSize: 18,
               color: COLORS.muted,
             }}
@@ -270,10 +293,12 @@ function renderHeadToHead(
           <div
             style={{
               display: "flex",
-              width: 230,
+              width: 260,
               justifyContent: "flex-end",
+              textAlign: "right",
               fontFamily: "Display",
-              fontSize: 22,
+              fontSize: colHeaderFontSize,
+              lineHeight: 1.15,
             }}
           >
             {nameA}
@@ -281,10 +306,12 @@ function renderHeadToHead(
           <div
             style={{
               display: "flex",
-              width: 230,
+              width: 260,
               justifyContent: "flex-end",
+              textAlign: "right",
               fontFamily: "Display",
-              fontSize: 22,
+              fontSize: colHeaderFontSize,
+              lineHeight: 1.15,
             }}
           >
             {nameB}
@@ -294,6 +321,7 @@ function renderHeadToHead(
               display: "flex",
               flex: 1,
               justifyContent: "flex-end",
+              textAlign: "right",
               fontSize: 18,
               color: COLORS.muted,
             }}
@@ -308,21 +336,22 @@ function renderHeadToHead(
             style={{
               display: "flex",
               alignItems: "center",
-              padding: "16px 0",
+              padding: "14px 0",
               borderBottom:
                 idx === rows.length - 1 ? "none" : `1px solid ${COLORS.border}`,
             }}
           >
-            <div style={{ display: "flex", width: 370, fontSize: 22 }}>
+            <div style={{ display: "flex", width: 330, fontSize: 21 }}>
               {row.label}
             </div>
             <div
               style={{
                 display: "flex",
-                width: 230,
+                width: 260,
                 justifyContent: "flex-end",
                 fontFamily: "Mono",
-                fontSize: 24,
+                fontSize: 23,
+                whiteSpace: "nowrap",
               }}
             >
               {row.valA}
@@ -330,10 +359,11 @@ function renderHeadToHead(
             <div
               style={{
                 display: "flex",
-                width: 230,
+                width: 260,
                 justifyContent: "flex-end",
                 fontFamily: "Mono",
-                fontSize: 24,
+                fontSize: 23,
+                whiteSpace: "nowrap",
               }}
             >
               {row.valB}
@@ -344,7 +374,8 @@ function renderHeadToHead(
                 flex: 1,
                 justifyContent: "flex-end",
                 fontFamily: "Mono",
-                fontSize: 22,
+                fontSize: 21,
+                whiteSpace: "nowrap",
                 color: COLORS.primary,
               }}
             >
@@ -363,9 +394,13 @@ function renderHeadToHead(
         }}
       >
         <div style={{ display: "flex", fontSize: 17, color: COLORS.muted }}>
-          {isFr
-            ? "Comptes publics officiels, comparés par personne"
-            : "Audited Public Accounts, normalized per person"}
+          {scope === "municipal"
+            ? isFr
+              ? "États financiers vérifiés, comparés par personne"
+              : "Audited financial statements, normalized per person"
+            : isFr
+              ? "Comptes publics officiels, comparés par personne"
+              : "Audited Public Accounts, normalized per person"}
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={logoDark} width={LOGO_W} height={LOGO_H} alt="" />
@@ -397,8 +432,14 @@ export async function GET(
     list.length >= 2;
 
   if (useHeadToHead) {
-    const first = matchA ?? list[0];
-    const second = matchB ?? list[1];
+    const [defaultA, defaultB] = pickDefaultPair(state.scope, list);
+    const first = matchA ?? defaultA;
+    const second =
+      matchB ??
+      (defaultB.id !== first.id
+        ? defaultB
+        : list.find((j) => j.id !== first.id)) ??
+      list[1];
     const filename = wantsDownload
       ? `canada-spends-${first.slug}-vs-${second.slug}.png`
       : null;
@@ -413,6 +454,7 @@ export async function GET(
     );
   }
 
+  const locale = isFr ? "fr-CA" : "en-CA";
   const items = list
     .map((j) => {
       const v = j[state.metric];
@@ -422,8 +464,12 @@ export async function GET(
       };
     })
     .sort((a, b) => {
-      if (a.value === null && b.value === null)
-        return a.j.name.localeCompare(b.j.name);
+      if (a.value === null && b.value === null) {
+        return translateDataLabel(a.j.name, lang).localeCompare(
+          translateDataLabel(b.j.name, lang),
+          locale,
+        );
+      }
       if (a.value === null) return 1;
       if (b.value === null) return -1;
       return b.value - a.value;
@@ -432,7 +478,7 @@ export async function GET(
   const numericValues = items
     .map((i) => i.value)
     .filter((v): v is number => v !== null);
-  const maxAbs = Math.max(...numericValues.map((v) => Math.abs(v)), 1);
+  const maxAbs = Math.max(...numericValues.map((v) => Math.abs(v)), 1e-9);
   const peerMedian = median(numericValues);
   const isDiverging = state.metric === "surplusDeficitBillions";
   const medianPosPct =
@@ -455,6 +501,7 @@ export async function GET(
   const LOGO_H = Math.round((LOGO_W * 133) / 433);
   const LABEL_W = 355;
   const BAR_AREA_W = 565;
+  const HALF_BAR_W = Math.floor(BAR_AREA_W / 2);
   const VALUE_W = 140;
   const isDense = items.length > 10;
   const isMedium = items.length > 5 && items.length <= 10;
@@ -464,7 +511,7 @@ export async function GET(
   const nameFontSize = isDense ? 17 : isMedium ? 19 : 22;
   const yearFontSize = isDense ? 13 : isMedium ? 14 : 15;
   const valueFontSize = isDense ? 17 : isMedium ? 19 : 21;
-  const medianOverhang = isDense ? -4 : isMedium ? -6 : -8;
+  const medianOverhang = -Math.ceil(rowGap / 2);
 
   const filename = wantsDownload
     ? `canada-spends-compare-${state.scope}-${state.metric}.png`
@@ -538,16 +585,20 @@ export async function GET(
         >
           {items.map(({ j, value }) => {
             const widthPx =
-              value !== null
+              value !== null && value !== 0
                 ? Math.max(
-                    10,
-                    Math.round((Math.abs(value) / maxAbs) * BAR_AREA_W),
+                    isDiverging ? 4 : 10,
+                    Math.round(
+                      (Math.abs(value) / maxAbs) *
+                        (isDiverging ? HALF_BAR_W : BAR_AREA_W),
+                    ),
                   )
                 : 0;
             const barColor =
               isDiverging && value !== null && value > 0
                 ? COLORS.positive
                 : COLORS.primary;
+            const barTop = Math.round((rowHeight - barHeight) / 2);
             return (
               <div
                 key={j.id}
@@ -596,15 +647,41 @@ export async function GET(
                     alignItems: "center",
                   }}
                 >
-                  {value !== null ? (
+                  {isDiverging && (
                     <div
                       style={{
-                        display: "flex",
-                        width: widthPx,
-                        height: barHeight,
-                        background: barColor,
+                        position: "absolute",
+                        left: HALF_BAR_W,
+                        top: medianOverhang,
+                        bottom: medianOverhang,
+                        width: 1,
+                        background: COLORS.subtle,
                       }}
                     />
+                  )}
+                  {value !== null ? (
+                    widthPx > 0 &&
+                    (isDiverging ? (
+                      <div
+                        style={{
+                          position: "absolute",
+                          left: value < 0 ? HALF_BAR_W - widthPx : HALF_BAR_W,
+                          top: barTop,
+                          width: widthPx,
+                          height: barHeight,
+                          background: barColor,
+                        }}
+                      />
+                    ) : (
+                      <div
+                        style={{
+                          display: "flex",
+                          width: widthPx,
+                          height: barHeight,
+                          background: barColor,
+                        }}
+                      />
+                    ))
                   ) : (
                     <div
                       style={{
@@ -664,9 +741,13 @@ export async function GET(
           }}
         >
           <div style={{ display: "flex", fontSize: 17, color: COLORS.muted }}>
-            {isFr
-              ? `${items.length} budgets normalisés, issus des comptes publics officiels`
-              : `${items.length} normalized budgets from official Public Accounts`}
+            {state.scope === "municipal"
+              ? isFr
+                ? `${items.length} budgets normalisés, issus des états financiers vérifiés`
+                : `${items.length} normalized budgets from audited financial statements`
+              : isFr
+                ? `${items.length} budgets normalisés, issus des comptes publics officiels`
+                : `${items.length} normalized budgets from official Public Accounts`}
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logoDark} width={LOGO_W} height={LOGO_H} alt="" />

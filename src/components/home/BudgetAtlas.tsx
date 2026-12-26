@@ -73,7 +73,7 @@ export function BudgetAtlas({
     { key: "spendingBillions", label: t`Spending` },
     { key: "perPersonCad", label: t`Per person` },
     { key: "balanceBillions", label: t`Balance` },
-    { key: "debtInterestPct", label: t`Debt interest` },
+    { key: "debtInterestPct", label: t`Debt interest (% rev.)` },
   ];
 
   const activeItems = byGroup[group];
@@ -136,30 +136,23 @@ export function BudgetAtlas({
             )}
           </span>
         </h2>
-        <p className="max-w-[56ch] text-[15px] leading-6 text-charcoal-700">
-          {group === "provincial" && (
-            <Trans>Debt interest is a share of revenue.</Trans>
-          )}
-          {group === "territorial" && (
-            <Trans>
-              Federal formula transfers fund 73% to 85% of territorial revenue.
-              Debt interest is a share of revenue.
-            </Trans>
-          )}
-          {group === "municipal" && (
-            <Trans>
-              Vancouver, Edmonton and Halifax include taxes collected for other
-              authorities. Mississauga and Brampton exclude Region of Peel
-              services. Debt interest is a share of revenue.
-            </Trans>
-          )}
-          {group === "federal" && (
-            <Trans>
-              Federal figures exclude net actuarial losses. Debt interest is a
-              share of revenue.
-            </Trans>
-          )}
-        </p>
+        {(group === "territorial" || group === "municipal") && (
+          <p className="max-w-[56ch] text-[15px] leading-6 text-charcoal-700">
+            {group === "territorial" && (
+              <Trans>
+                Federal formula transfers fund 73% to 85% of territorial
+                revenue.
+              </Trans>
+            )}
+            {group === "municipal" && (
+              <Trans>
+                Vancouver, Edmonton and Halifax include taxes collected for
+                other authorities. Mississauga and Brampton exclude Region of
+                Peel services.
+              </Trans>
+            )}
+          </p>
+        )}
       </div>
 
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b border-foreground">
@@ -258,15 +251,15 @@ export function BudgetAtlas({
               >
                 <th
                   scope="row"
-                  className="flex items-baseline gap-3 text-left font-normal md:justify-between md:py-3 md:pr-8"
+                  className="flex min-w-0 items-baseline gap-x-3 gap-y-0.5 text-left font-normal max-md:flex-wrap md:justify-between md:py-3 md:pr-8"
                 >
                   <Link
                     href={localizedPath(b.href, lang)}
-                    className="display text-[19px] whitespace-nowrap group-hover:text-primary after:absolute after:inset-0"
+                    className="display text-[19px] leading-snug group-hover:text-primary after:absolute after:inset-0 md:whitespace-nowrap"
                   >
                     {isFederalRow ? b.financialYear : label(b.name)}
                   </Link>
-                  <span className="figures text-[13px] whitespace-nowrap text-charcoal-700">
+                  <span className="figures shrink-0 text-[13px] whitespace-nowrap text-charcoal-700">
                     {isFederalRow ? label(b.name) : b.financialYear}
                   </span>
                 </th>

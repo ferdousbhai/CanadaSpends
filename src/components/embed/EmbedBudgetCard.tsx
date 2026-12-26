@@ -12,6 +12,35 @@ import { cn, localizedPath } from "@/lib/utils";
 const WIDE = { stack: 184, minSlot: 28, height: 292 };
 const NARROW = { stack: 200, minSlot: 48, height: 0 };
 
+const FR_SHORT_FLOW_LABELS: Record<string, string> = {
+  "Individual Income Taxes": "Impôt des particuliers",
+  "Personal Income Tax": "Impôt des particuliers",
+  "Corporate Income Taxes": "Impôt des sociétés",
+  "Corporate Income Tax": "Impôt des sociétés",
+  "Non-resident Income Taxes": "Impôt des non-résidents",
+  "Goods and Services Tax (GST)": "TPS (produits et serv.)",
+  "Other Taxes, Excise & Customs Duties": "Accise, douanes et autres",
+  "Employment and Workforce Development": "Emploi et main-d'œuvre",
+  "Crown-Indigenous Relations and Northern Affairs": "Couronne-Autochtones",
+  "Impôts sur le revenu des particuliers": "Impôt des particuliers",
+  "Impôt sur le revenu des particuliers": "Impôt des particuliers",
+  "Impôts sur le revenu des sociétés": "Impôt des sociétés",
+  "Impôt sur le revenu des sociétés": "Impôt des sociétés",
+  "Impôts sur le revenu des non-résidents": "Impôt des non-résidents",
+};
+
+function localizeSourceLabel(raw: string, lang: string): string {
+  if (lang !== "fr") return raw;
+  return raw
+    .replace(/^Public Accounts of Canada\b/i, "Comptes publics du Canada")
+    .replace(/^Public Accounts\b/i, "Comptes publics")
+    .replace(/^Statistics Canada Table\b/i, "Tableau de Statistique Canada")
+    .replace(
+      /\(Audited Consolidated Financial Statements\)/gi,
+      "(états financiers consolidés vérifiés)",
+    );
+}
+
 export function EmbedBudgetCard({
   budget,
   lang,
@@ -37,7 +66,14 @@ export function EmbedBudgetCard({
     if (flow.kind === "deficit") return t`Deficit`;
     if (flow.kind === "surplus") return t`Surplus`;
     if (flow.foldedCount) return t`${flow.foldedCount} others, net`;
-    return label(flow.name);
+    if (lang === "fr" && FR_SHORT_FLOW_LABELS[flow.name]) {
+      return FR_SHORT_FLOW_LABELS[flow.name];
+    }
+    const translated = label(flow.name);
+    if (lang === "fr" && FR_SHORT_FLOW_LABELS[translated]) {
+      return FR_SHORT_FLOW_LABELS[translated];
+    }
+    return translated;
   };
 
   const ofRevenue = active?.kind === "revenue" || active?.kind === "surplus";
@@ -105,7 +141,7 @@ export function EmbedBudgetCard({
 
         {/* Desktop proportional river */}
         <div
-          className="hidden grid-cols-[200px_minmax(0,1fr)_minmax(0,1fr)_240px] md:grid"
+          className="hidden grid-cols-[248px_minmax(0,1fr)_minmax(0,1fr)_272px] md:grid"
           style={{ height: wideHeight }}
         >
           <ul className="relative">
@@ -243,7 +279,7 @@ export function EmbedBudgetCard({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 underline decoration-linen-100/30 underline-offset-4 hover:text-white"
               >
-                {budget.source.label}
+                {localizeSourceLabel(budget.source.label, lang)}
                 <ArrowUpRight className="size-3" aria-hidden="true" />
               </a>
             )}

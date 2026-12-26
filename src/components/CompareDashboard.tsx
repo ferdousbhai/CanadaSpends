@@ -3,15 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import Link from "next/link";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUp,
-  ArrowUpDown,
-  Check,
-  Copy,
-  Download,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, Download } from "lucide-react";
 import { ShareToolkit } from "@/components/ShareToolkit";
 import { NormalizedJurisdiction } from "@/lib/budgets/schema";
 import { useDataLabels } from "@/lib/dataLabels";
@@ -31,28 +23,44 @@ import {
   type CompareMetricKey,
   type CompareScope,
   type CompareUrlState,
+  type CompareViewMode,
 } from "@/lib/share";
 import { cn, localizedPath } from "@/lib/utils";
 import { Button } from "@/components/button";
 
 type MetricKey = CompareMetricKey;
 
-type SortColumn =
-  | "name"
+type NumericColumn =
+  | "perCapitaSpendingCad"
   | "spendingBillions"
   | "revenueBillions"
   | "surplusDeficitBillions"
-  | "perCapitaSpendingCad"
   | "debtInterestShareOfRevenuePct"
   | "netDebtPerCapitaCad"
   | "propertyTaxPerCapitaCad"
   | "totalEmployees";
+
+type SortColumn = "name" | NumericColumn;
 
 interface CompareDashboardProps {
   jurisdictions: NormalizedJurisdiction[];
   lang: string;
   initialState?: CompareUrlState;
 }
+
+const NON_MUNICIPAL_SHARE_METRICS: readonly MetricKey[] = [
+  "perCapitaSpendingCad",
+  "spendingBillions",
+  "surplusDeficitBillions",
+  "debtInterestShareOfRevenuePct",
+];
+
+const MUNICIPAL_SHARE_METRICS: readonly MetricKey[] = [
+  "perCapitaSpendingCad",
+  "spendingBillions",
+  "surplusDeficitBillions",
+  "propertyTaxPerCapitaCad",
+];
 
 function median(values: number[]): number | null {
   if (values.length === 0) return null;
@@ -72,6 +80,18 @@ function escapeCsvCell(value: unknown): string {
   return str;
 }
 
+function pickDefaultPair(
+  scope: CompareScope,
+  list: NormalizedJurisdiction[],
+): [string, string] {
+  if (scope === "municipal") {
+    const toronto = list.find((j) => j.slug === "toronto");
+    const montreal = list.find((j) => j.slug === "montreal");
+    if (toronto && montreal) return [toronto.id, montreal.id];
+  }
+  return [list[0]?.id ?? "", list[1]?.id ?? list[0]?.id ?? ""];
+}
+
 export function CompareDashboard({
   jurisdictions,
   lang,
@@ -79,10 +99,18 @@ export function CompareDashboard({
 }: CompareDashboardProps) {
   const { t } = useLingui();
   const label = useDataLabels();
+  const locale = lang === "fr" ? "fr-CA" : "en-CA";
 
   const formatCad = (value: number | null): string => {
     if (value === null || !Number.isFinite(value)) return "—";
     return formatPerPerson(value, lang);
+  };
+
+  const formatSignedCad = (value: number): string => {
+    const rounded = Math.round(value);
+    if (rounded === 0) return formatPerPerson(0, lang);
+    const absStr = formatPerPerson(Math.abs(rounded), lang);
+    return rounded > 0 ? `+${absStr}` : `-${absStr}`;
   };
 
   const formatMoney = (value: number): string =>
@@ -103,7 +131,7 @@ export function CompareDashboard({
   };
 
   const formatPoints = (value: number): string => {
-    const number = new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", {
+    const number = new Intl.NumberFormat(locale, {
       minimumFractionDigits: 1,
       maximumFractionDigits: 1,
     }).format(Math.abs(Number(value.toFixed(1))));
@@ -125,15 +153,23 @@ export function CompareDashboard({
     [jurisdictions],
   );
 
-  const [scope, setScope] = useState<CompareScope>(
-    initialState?.scope ?? "provincial",
-  );
-  const [chartMetric, setChartMetric] = useState<MetricKey>(
-    initialState?.metric ?? "perCapitaSpendingCad",
-  );
-  const [sortCol, setSortCol] = useState<SortColumn>("perCapitaSpendingCad");
+  const initialScope: CompareScope = initialState?.scope ?? "provincial";
+  const initialMetric: MetricKey =
+    initialState?.metric ?? "perCapitaSpendingCad";
+  const initialView: CompareViewMode =
+    initialState?.view === "head2head" ||
+    (Boolean(initialState?.a) &&
+      Boolean(initialState?.b) &&
+      initialState?.view !== "rank")
+      ? "head2head"
+      : "rank";
+
+  const [scope, setScope] = useState<CompareScope>(initialScope);
+  const [view, setView] = useState<CompareViewMode>(initialView);
+  const [chartMetric, setChartMetric] = useState<MetricKey>(initialMetric);
+  const [barMetric, setBarMetric] = useState<NumericColumn>(initialMetric);
+  const [sortCol, setSortCol] = useState<SortColumn>(initialMetric);
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
-  const [copiedApi, setCopiedApi] = useState(false);
 
   const activeList =
     scope === "provincial"
@@ -147,18 +183,23 @@ export function CompareDashboard({
     targetScope: CompareScope,
     list: NormalizedJurisdiction[],
   ): [string, string] => {
+    const [defaultA, defaultB] = pickDefaultPair(targetScope, list);
     const a =
       initialState?.scope === targetScope &&
       initialState.a &&
       list.some((j) => j.id === initialState.a)
         ? initialState.a
-        : (list[0]?.id ?? "");
-    const b =
+        : defaultA;
+    const rawB =
       initialState?.scope === targetScope &&
       initialState.b &&
       list.some((j) => j.id === initialState.b)
         ? initialState.b
-        : (list[1]?.id ?? list[0]?.id ?? "");
+        : defaultB;
+    const b =
+      rawB && rawB !== a
+        ? rawB
+        : (list.find((j) => j.id !== a)?.id ?? rawB ?? a);
     return [a, b];
   };
 
@@ -175,25 +216,31 @@ export function CompareDashboard({
     activeList.find((j) => j.id === selectedAId) ?? activeList[0] ?? null;
   const jurisdictionB =
     activeList.find((j) => j.id === selectedBId) ??
-    activeList[1] ??
+    activeList.find((j) => j.id !== jurisdictionA?.id) ??
     activeList[0] ??
     null;
 
   useEffect(() => {
     const nextPath = comparePagePath(
-      {
-        scope,
-        metric: chartMetric,
-        a: jurisdictionA?.id,
-        b: jurisdictionB?.id,
-      },
+      view === "head2head"
+        ? {
+            scope,
+            metric: chartMetric,
+            a: jurisdictionA?.id,
+            b: jurisdictionB?.id,
+            view: "head2head",
+          }
+        : {
+            scope,
+            metric: chartMetric,
+          },
       lang,
     );
     const current = `${window.location.pathname}${window.location.search}`;
     if (nextPath !== current) {
       window.history.replaceState(null, "", nextPath);
     }
-  }, [scope, chartMetric, jurisdictionA?.id, jurisdictionB?.id, lang]);
+  }, [view, scope, chartMetric, jurisdictionA?.id, jurisdictionB?.id, lang]);
 
   const handleScopeChange = (next: CompareScope) => {
     setScope(next);
@@ -207,16 +254,38 @@ export function CompareDashboard({
     }
     if (
       next !== "municipal" &&
+      (barMetric === "propertyTaxPerCapitaCad" ||
+        barMetric === "totalEmployees")
+    ) {
+      setBarMetric("perCapitaSpendingCad");
+    } else if (
+      next === "municipal" &&
+      (barMetric === "debtInterestShareOfRevenuePct" ||
+        barMetric === "netDebtPerCapitaCad")
+    ) {
+      setBarMetric("perCapitaSpendingCad");
+    }
+    if (
+      next !== "municipal" &&
       (sortCol === "propertyTaxPerCapitaCad" || sortCol === "totalEmployees")
     ) {
       setSortCol("perCapitaSpendingCad");
+      setSortDir("desc");
     } else if (
       next === "municipal" &&
       (sortCol === "debtInterestShareOfRevenuePct" ||
         sortCol === "netDebtPerCapitaCad")
     ) {
       setSortCol("perCapitaSpendingCad");
+      setSortDir("desc");
     }
+  };
+
+  const selectMetricPill = (key: MetricKey) => {
+    setChartMetric(key);
+    setBarMetric(key);
+    setSortCol(key);
+    setSortDir("desc");
   };
 
   const handleSort = (col: SortColumn) => {
@@ -226,23 +295,44 @@ export function CompareDashboard({
       setSortCol(col);
       setSortDir(col === "name" ? "asc" : "desc");
     }
+    if (col !== "name") {
+      setBarMetric(col);
+      const validShareMetrics = isMunicipalScope
+        ? MUNICIPAL_SHARE_METRICS
+        : NON_MUNICIPAL_SHARE_METRICS;
+      if ((validShareMetrics as readonly string[]).includes(col)) {
+        setChartMetric(col as MetricKey);
+      }
+    }
   };
 
+  const localizedList = useMemo(
+    () =>
+      [...activeList].sort((a, b) =>
+        label(a.name).localeCompare(label(b.name), locale),
+      ),
+    [activeList, label, locale],
+  );
+
   const sortedRows = useMemo(() => {
+    const compareNames = (
+      a: NormalizedJurisdiction,
+      b: NormalizedJurisdiction,
+    ) => label(a.name).localeCompare(label(b.name), locale);
+
     return [...activeList].sort((a, b) => {
       if (sortCol === "name") {
-        return sortDir === "asc"
-          ? a.name.localeCompare(b.name)
-          : b.name.localeCompare(a.name);
+        return sortDir === "asc" ? compareNames(a, b) : compareNames(b, a);
       }
       const av = a[sortCol];
       const bv = b[sortCol];
-      if (av === null && bv === null) return a.name.localeCompare(b.name);
+      if (av === null && bv === null) return compareNames(a, b);
       if (av === null) return 1;
       if (bv === null) return -1;
+      if (av === bv) return compareNames(a, b);
       return sortDir === "asc" ? av - bv : bv - av;
     });
-  }, [activeList, sortCol, sortDir]);
+  }, [activeList, sortCol, sortDir, label, locale]);
 
   const metricTabs: Array<{ key: MetricKey; label: string }> = !isMunicipalScope
     ? [
@@ -251,7 +341,7 @@ export function CompareDashboard({
         { key: "surplusDeficitBillions", label: t`Balance` },
         {
           key: "debtInterestShareOfRevenuePct",
-          label: t`Debt interest, % of revenue`,
+          label: t`Debt interest (% rev.)`,
         },
       ]
     : [
@@ -261,43 +351,95 @@ export function CompareDashboard({
         { key: "propertyTaxPerCapitaCad", label: t`Property tax per person` },
       ];
 
-  const barData = useMemo(() => {
-    const items = activeList.map((j) => {
-      const value = j[chartMetric];
-      return {
-        jurisdiction: j,
-        value:
-          typeof value === "number" && Number.isFinite(value) ? value : null,
-      };
-    });
+  const columns: Array<{ key: NumericColumn; label: string }> =
+    !isMunicipalScope
+      ? [
+          { key: "perCapitaSpendingCad", label: t`Per person` },
+          { key: "spendingBillions", label: t`Spending` },
+          { key: "revenueBillions", label: t`Revenue` },
+          { key: "surplusDeficitBillions", label: t`Balance` },
+          {
+            key: "debtInterestShareOfRevenuePct",
+            label: t`Debt interest (% rev.)`,
+          },
+          { key: "netDebtPerCapitaCad", label: t`Net debt per person` },
+        ]
+      : [
+          { key: "perCapitaSpendingCad", label: t`Per person` },
+          { key: "spendingBillions", label: t`Spending` },
+          { key: "revenueBillions", label: t`Revenue` },
+          { key: "surplusDeficitBillions", label: t`Balance` },
+          {
+            key: "propertyTaxPerCapitaCad",
+            label: t`Property tax per person`,
+          },
+          { key: "totalEmployees", label: t`Staff` },
+        ];
 
-    items.sort((a, b) => {
-      if (a.value === null && b.value === null) {
-        return a.jurisdiction.name.localeCompare(b.jurisdiction.name);
-      }
-      if (a.value === null) return 1;
-      if (b.value === null) return -1;
-      return b.value - a.value;
-    });
+  const formatColumnValue = (
+    key: NumericColumn,
+    value: number | null,
+  ): string => {
+    if (value === null || !Number.isFinite(value)) return "—";
+    if (
+      key === "perCapitaSpendingCad" ||
+      key === "netDebtPerCapitaCad" ||
+      key === "propertyTaxPerCapitaCad"
+    ) {
+      return formatCad(value);
+    }
+    if (key === "spendingBillions" || key === "revenueBillions") {
+      return formatMoney(value);
+    }
+    if (key === "surplusDeficitBillions") return formatBalance(value);
+    if (key === "debtInterestShareOfRevenuePct") return formatPct(value);
+    return formatCount(Math.round(value), lang);
+  };
 
+  const barStats = useMemo(() => {
+    const numericValues = activeList
+      .map((j) => j[barMetric])
+      .filter((v): v is number => typeof v === "number" && Number.isFinite(v));
+    const maxAbs = Math.max(...numericValues.map((v) => Math.abs(v)), 1e-9);
+    const peerMedian = median(numericValues);
+    const hasNegative = numericValues.some((v) => v < 0);
+    const isDiverging = barMetric === "surplusDeficitBillions" || hasNegative;
+    const medianPosPct =
+      !isDiverging && peerMedian !== null && peerMedian > 0
+        ? Math.min(100, (peerMedian / maxAbs) * 100)
+        : null;
+    return { maxAbs, peerMedian, isDiverging, medianPosPct };
+  }, [activeList, barMetric]);
+
+  const shareRankStats = useMemo(() => {
+    const items = activeList
+      .map((j) => {
+        const value = j[chartMetric];
+        return {
+          jurisdiction: j,
+          value:
+            typeof value === "number" && Number.isFinite(value) ? value : null,
+        };
+      })
+      .sort((a, b) => {
+        if (a.value === null && b.value === null) {
+          return label(a.jurisdiction.name).localeCompare(
+            label(b.jurisdiction.name),
+            locale,
+          );
+        }
+        if (a.value === null) return 1;
+        if (b.value === null) return -1;
+        return b.value - a.value;
+      });
     const numericValues = items
       .map((i) => i.value)
       .filter((v): v is number => v !== null);
-    const maxAbs = Math.max(...numericValues.map((v) => Math.abs(v)), 1);
-    const peerMedian = median(numericValues);
-
-    return { items, maxAbs, peerMedian };
-  }, [activeList, chartMetric]);
-
-  const formatMetricValue = (key: MetricKey, value: number | null): string => {
-    if (value === null) return t`N/A`;
-    if (key === "perCapitaSpendingCad" || key === "propertyTaxPerCapitaCad") {
-      return formatCad(value);
-    }
-    if (key === "spendingBillions") return formatMoney(value);
-    if (key === "surplusDeficitBillions") return formatBalance(value);
-    return formatPct(value);
-  };
+    return {
+      leader: items.find((i) => i.value !== null) ?? null,
+      peerMedian: median(numericValues),
+    };
+  }, [activeList, chartMetric, label, locale]);
 
   const rankState: CompareUrlState = {
     scope,
@@ -319,14 +461,14 @@ export function CompareDashboard({
       : scope === "territorial"
         ? t`Territories`
         : t`Cities`;
-  const rankLeader = barData.items.find((i) => i.value !== null);
-  const rankCitationBody = rankLeader
-    ? `${activeMetricLabel} (${scopeLabel}): ${label(rankLeader.jurisdiction.name)} ${formatMetricValue(chartMetric, rankLeader.value)}${barData.peerMedian !== null ? ` (${t`Median`} ${formatMetricValue(chartMetric, barData.peerMedian)})` : ""}.`
+  const rankCitationBody = shareRankStats.leader
+    ? `${activeMetricLabel} (${scopeLabel}): ${label(shareRankStats.leader.jurisdiction.name)} ${formatColumnValue(chartMetric, shareRankStats.leader.value)}${shareRankStats.peerMedian !== null ? ` (${t`Median`} ${formatColumnValue(chartMetric, shareRankStats.peerMedian)})` : ""}.`
     : `${activeMetricLabel} (${scopeLabel}).`;
   const pairCitationBody =
     jurisdictionA && jurisdictionB
       ? formatCompareCitation(jurisdictionA, jurisdictionB, "", lang)
       : "";
+  const vsLabel = lang === "fr" ? "c." : "vs";
 
   const handleDownloadCsv = () => {
     const headers = !isMunicipalScope
@@ -403,36 +545,15 @@ export function CompareDashboard({
     URL.revokeObjectURL(url);
   };
 
-  const handleCopyApiUrl = async () => {
-    const apiUrl = isMunicipalScope
-      ? `${window.location.origin}/api/v1/jurisdictions?level=municipal&latest=true`
-      : `${window.location.origin}/api/v1/compare?ids=${activeList.map((j) => j.id).join(",")}`;
-    try {
-      await navigator.clipboard.writeText(apiUrl);
-      setCopiedApi(true);
-      setTimeout(() => setCopiedApi(false), 2000);
-    } catch {
-      // Fallback ignored if clipboard blocked
-    }
-  };
-
-  const SortIcon = ({ col }: { col: SortColumn }) => {
-    if (sortCol !== col) {
-      return <ArrowUpDown className="h-3.5 w-3.5 opacity-45" />;
-    }
-    return sortDir === "desc" ? (
-      <ArrowDown className="h-3.5 w-3.5 text-primary" />
-    ) : (
-      <ArrowUp className="h-3.5 w-3.5 text-primary" />
-    );
-  };
+  const SortArrow = sortDir === "desc" ? ArrowDown : ArrowUp;
+  const medianLabel = formatColumnValue(barMetric, barStats.peerMedian);
 
   return (
-    <div className="space-y-14">
-      {/* Scope toggle & export actions */}
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+    <div className="space-y-8">
+      {/* Scope tabs & CSV download */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-foreground">
         <div
-          className="flex flex-wrap gap-x-6 gap-y-2"
+          className="-mb-px flex flex-wrap gap-x-6 gap-y-1"
           role="tablist"
           aria-label={t`Jurisdiction level`}
         >
@@ -442,7 +563,7 @@ export function CompareDashboard({
             aria-selected={scope === "provincial"}
             onClick={() => handleScopeChange("provincial")}
             className={cn(
-              "cursor-pointer border-b-2 py-1.5 text-xl transition-colors",
+              "cursor-pointer border-b-2 pt-1 pb-2.5 text-xl transition-colors",
               scope === "provincial"
                 ? "border-primary text-foreground"
                 : "border-transparent text-charcoal-700 hover:text-foreground",
@@ -456,7 +577,7 @@ export function CompareDashboard({
             aria-selected={scope === "territorial"}
             onClick={() => handleScopeChange("territorial")}
             className={cn(
-              "cursor-pointer border-b-2 py-1.5 text-xl transition-colors",
+              "cursor-pointer border-b-2 pt-1 pb-2.5 text-xl transition-colors",
               scope === "territorial"
                 ? "border-primary text-foreground"
                 : "border-transparent text-charcoal-700 hover:text-foreground",
@@ -470,7 +591,7 @@ export function CompareDashboard({
             aria-selected={scope === "municipal"}
             onClick={() => handleScopeChange("municipal")}
             className={cn(
-              "cursor-pointer border-b-2 py-1.5 text-xl transition-colors",
+              "cursor-pointer border-b-2 pt-1 pb-2.5 text-xl transition-colors",
               scope === "municipal"
                 ? "border-primary text-foreground"
                 : "border-transparent text-charcoal-700 hover:text-foreground",
@@ -480,7 +601,42 @@ export function CompareDashboard({
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3 pb-2">
+          <div
+            className="inline-flex border border-border"
+            role="tablist"
+            aria-label={t`Comparison view`}
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={view === "rank"}
+              onClick={() => setView("rank")}
+              className={cn(
+                "cursor-pointer px-3 py-1 text-sm transition-colors",
+                view === "rank"
+                  ? "bg-foreground text-linen-50"
+                  : "text-charcoal-800 hover:bg-linen-50",
+              )}
+            >
+              <Trans>Rank</Trans>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={view === "head2head"}
+              onClick={() => setView("head2head")}
+              className={cn(
+                "cursor-pointer border-l border-border px-3 py-1 text-sm transition-colors",
+                view === "head2head"
+                  ? "bg-foreground text-linen-50"
+                  : "text-charcoal-800 hover:bg-linen-50",
+              )}
+            >
+              <Trans>Head to head</Trans>
+            </button>
+          </div>
+
           <Button
             variant="outline"
             size="sm"
@@ -490,167 +646,63 @@ export function CompareDashboard({
             <Download className="h-4 w-4" />
             <Trans>Download CSV</Trans>
           </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleCopyApiUrl}
-            className="cursor-pointer border-border bg-transparent shadow-none hover:bg-linen-50"
-          >
-            {copiedApi ? (
-              <>
-                <Check className="h-4 w-4 text-pine-700" />
-                <Trans>Copied</Trans>
-              </>
-            ) : (
-              <>
-                <Copy className="h-4 w-4" />
-                <Trans>Copy API URL</Trans>
-              </>
-            )}
-          </Button>
         </div>
       </div>
 
-      {/* Horizontal comparison bars */}
-      <div className="border-t border-foreground pt-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div className="flex flex-wrap gap-1.5">
-            {metricTabs.map((tab) => (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => setChartMetric(tab.key)}
-                className={cn(
-                  "cursor-pointer border px-3 py-1.5 text-[15px] transition-colors",
-                  chartMetric === tab.key
-                    ? "border-foreground bg-foreground text-linen-50"
-                    : "border-border text-charcoal-800 hover:bg-linen-50",
-                )}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+      {/* Rank view: unified sortable table with inline proportional bars */}
+      {view === "rank" && (
+        <div>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              {metricTabs.map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  aria-pressed={barMetric === tab.key}
+                  onClick={() => selectMetricPill(tab.key)}
+                  className={cn(
+                    "cursor-pointer border px-3 py-1.5 text-[15px] transition-colors",
+                    barMetric === tab.key
+                      ? "border-foreground bg-foreground text-linen-50"
+                      : "border-border text-charcoal-800 hover:bg-linen-50",
+                  )}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
 
-          <div className="flex flex-wrap items-center gap-6 text-sm font-mono text-charcoal-700">
-            {barData.peerMedian !== null && (
-              <span>
+            {barStats.peerMedian !== null && (
+              <span className="font-mono text-sm text-charcoal-700">
                 <Trans>Median</Trans>{" "}
                 <strong className="font-normal text-foreground">
-                  {formatMetricValue(chartMetric, barData.peerMedian)}
+                  {medianLabel}
                 </strong>
               </span>
             )}
           </div>
-        </div>
 
-        <div>
-          {barData.items.map(({ jurisdiction: j, value }) => {
-            const isDiverging = chartMetric === "surplusDeficitBillions";
-            const pctWidth =
-              value !== null
-                ? Math.max(2, (Math.abs(value) / barData.maxAbs) * 100)
-                : 0;
-            const medianPosPct =
-              !isDiverging &&
-              barData.peerMedian !== null &&
-              barData.peerMedian > 0
-                ? Math.min(100, (barData.peerMedian / barData.maxAbs) * 100)
-                : null;
-
-            const barColor = isDiverging
-              ? value !== null && value < 0
-                ? "bg-primary"
-                : "bg-pine-600"
-              : "bg-primary";
-
-            const medianLabel = formatMetricValue(
-              chartMetric,
-              barData.peerMedian,
-            );
-
-            return (
-              <div
-                key={j.id}
-                className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-3 sm:grid-cols-[260px_1fr_110px] sm:py-2"
-              >
-                <div className="flex items-baseline gap-2">
-                  <Link
-                    href={localizedPath(j.webPath, lang)}
-                    className="display text-lg hover:text-primary hover:underline"
-                  >
-                    {label(j.name)}
-                  </Link>
-                  <span className="shrink-0 font-mono text-[13px] text-charcoal-700">
-                    {j.financialYear}
-                  </span>
-                </div>
-
-                <div className="relative h-3.5 max-sm:order-last max-sm:col-span-2">
-                  {value !== null ? (
-                    <div
-                      className={cn(
-                        "h-full transition-[width] duration-300",
-                        barColor,
-                      )}
-                      style={{ width: `${pctWidth}%` }}
-                    />
-                  ) : (
-                    <div className="h-full flex items-center text-sm text-charcoal-700">
-                      <Trans>Not reported</Trans>
-                    </div>
-                  )}
-                  {medianPosPct !== null && (
-                    <div
-                      className="pointer-events-none absolute -inset-y-1 border-l-[1.5px] sm:-inset-y-[15px] border-dashed border-foreground"
-                      style={{ left: `${medianPosPct}%` }}
-                      title={t`Median ${medianLabel}`}
-                    />
-                  )}
-                </div>
-
-                <div
-                  className={cn(
-                    "text-right font-mono text-sm tabular-nums",
-                    isDiverging && value !== null && value < 0
-                      ? "text-primary"
-                      : isDiverging && value !== null && value > 0
-                        ? "text-pine-700"
-                        : "text-foreground",
-                  )}
+          <table className="w-full max-md:block">
+            <thead className="max-md:sr-only">
+              <tr className="border-b border-border text-[14px] text-charcoal-700">
+                <th
+                  scope="col"
+                  aria-sort={
+                    sortCol !== "name"
+                      ? undefined
+                      : sortDir === "desc"
+                        ? "descending"
+                        : "ascending"
+                  }
+                  className="p-0 text-left font-normal"
                 >
-                  {formatMetricValue(chartMetric, value)}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <ShareToolkit
-          className="mt-6"
-          compact
-          sharePath={comparePagePath(rankState, lang)}
-          pngPath={compareCardImagePath(rankState, lang, { download: true })}
-          embedPath={compareEmbedPath(rankState, lang)}
-          embedTitle={`${activeMetricLabel} | Canada Spends`}
-          embedHeight={
-            scope === "municipal" ? 560 : scope === "territorial" ? 260 : 440
-          }
-          citationBody={rankCitationBody}
-        />
-      </div>
-
-      {/* Sortable comparison table */}
-      <div className="border-t border-foreground">
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr className="border-b border-border text-left text-[15px] whitespace-nowrap text-charcoal-700">
-                <th className="py-3 pr-3 font-normal">
                   <button
                     type="button"
                     onClick={() => handleSort("name")}
-                    className="inline-flex items-center gap-1.5 hover:text-foreground cursor-pointer"
+                    className={cn(
+                      "inline-flex cursor-pointer items-center gap-1 py-3 pr-4 text-left whitespace-nowrap hover:text-foreground",
+                      sortCol === "name" && "text-primary hover:text-primary",
+                    )}
                   >
                     {scope === "provincial" ? (
                       <Trans>Province</Trans>
@@ -659,172 +711,186 @@ export function CompareDashboard({
                     ) : (
                       <Trans>City</Trans>
                     )}
-                    <SortIcon col="name" />
+                    {sortCol === "name" && (
+                      <SortArrow className="size-3.5" aria-hidden="true" />
+                    )}
                   </button>
                 </th>
-                <th className="py-3 px-3 font-normal">
-                  <Trans>Year</Trans>
-                </th>
-                <th className="py-3 px-3 font-normal text-right">
-                  <button
-                    type="button"
-                    onClick={() => handleSort("spendingBillions")}
-                    className="inline-flex items-center justify-end gap-1.5 hover:text-foreground cursor-pointer ml-auto"
-                  >
-                    <Trans>Spending</Trans>
-                    <SortIcon col="spendingBillions" />
-                  </button>
-                </th>
-                <th className="py-3 px-3 font-normal text-right">
-                  <button
-                    type="button"
-                    onClick={() => handleSort("revenueBillions")}
-                    className="inline-flex items-center justify-end gap-1.5 hover:text-foreground cursor-pointer ml-auto"
-                  >
-                    <Trans>Revenue</Trans>
-                    <SortIcon col="revenueBillions" />
-                  </button>
-                </th>
-                <th className="py-3 px-3 font-normal text-right">
-                  <button
-                    type="button"
-                    onClick={() => handleSort("surplusDeficitBillions")}
-                    className="inline-flex items-center justify-end gap-1.5 hover:text-foreground cursor-pointer ml-auto"
-                  >
-                    <Trans>Balance</Trans>
-                    <SortIcon col="surplusDeficitBillions" />
-                  </button>
-                </th>
-                <th className="py-3 px-3 font-normal text-right">
-                  <button
-                    type="button"
-                    onClick={() => handleSort("perCapitaSpendingCad")}
-                    className="inline-flex items-center justify-end gap-1.5 hover:text-foreground cursor-pointer ml-auto"
-                  >
-                    <Trans>Per person</Trans>
-                    <SortIcon col="perCapitaSpendingCad" />
-                  </button>
-                </th>
-                {!isMunicipalScope ? (
-                  <>
-                    <th className="py-3 px-3 font-normal text-right">
+                <th aria-hidden="true" className="w-full min-w-[140px]" />
+                {columns.map(({ key, label: text }) => {
+                  const allowWrap =
+                    key === "debtInterestShareOfRevenuePct" ||
+                    key === "netDebtPerCapitaCad" ||
+                    key === "propertyTaxPerCapitaCad";
+                  return (
+                    <th
+                      key={key}
+                      scope="col"
+                      aria-sort={
+                        sortCol !== key
+                          ? undefined
+                          : sortDir === "desc"
+                            ? "descending"
+                            : "ascending"
+                      }
+                      className="p-0 text-right font-normal"
+                    >
                       <button
                         type="button"
-                        onClick={() =>
-                          handleSort("debtInterestShareOfRevenuePct")
-                        }
-                        className="inline-flex items-center justify-end gap-1.5 hover:text-foreground cursor-pointer ml-auto"
+                        onClick={() => handleSort(key)}
+                        className={cn(
+                          "inline-flex cursor-pointer items-center justify-end gap-1 py-3 pl-4 text-right leading-tight hover:text-foreground xl:pl-5",
+                          !allowWrap && "whitespace-nowrap",
+                          barMetric === key &&
+                            "text-primary hover:text-primary",
+                        )}
                       >
-                        <Trans>Debt interest</Trans>
-                        <SortIcon col="debtInterestShareOfRevenuePct" />
+                        {sortCol === key && (
+                          <SortArrow
+                            className="size-3.5 shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span>{text}</span>
                       </button>
                     </th>
-                    <th className="py-3 pl-3 font-normal text-right">
-                      <button
-                        type="button"
-                        onClick={() => handleSort("netDebtPerCapitaCad")}
-                        className="inline-flex items-center justify-end gap-1.5 hover:text-foreground cursor-pointer ml-auto"
-                      >
-                        <Trans>Net debt per person</Trans>
-                        <SortIcon col="netDebtPerCapitaCad" />
-                      </button>
-                    </th>
-                  </>
-                ) : (
-                  <>
-                    <th className="py-3 px-3 font-normal text-right">
-                      <button
-                        type="button"
-                        onClick={() => handleSort("propertyTaxPerCapitaCad")}
-                        className="inline-flex items-center justify-end gap-1.5 hover:text-foreground cursor-pointer ml-auto"
-                      >
-                        <Trans>Property tax per person</Trans>
-                        <SortIcon col="propertyTaxPerCapitaCad" />
-                      </button>
-                    </th>
-                    <th className="py-3 pl-3 font-normal text-right">
-                      <button
-                        type="button"
-                        onClick={() => handleSort("totalEmployees")}
-                        className="inline-flex items-center justify-end gap-1.5 hover:text-foreground cursor-pointer ml-auto"
-                      >
-                        <Trans>Staff</Trans>
-                        <SortIcon col="totalEmployees" />
-                      </button>
-                    </th>
-                  </>
-                )}
+                  );
+                })}
               </tr>
             </thead>
-            <tbody className="divide-y divide-border/70">
-              {sortedRows.map((j) => (
-                <tr key={j.id} className="hover:bg-linen-50">
-                  <td className="display py-3 pr-3 text-lg whitespace-nowrap">
-                    <Link
-                      href={localizedPath(j.webPath, lang)}
-                      className="text-foreground hover:text-primary hover:underline inline-flex items-center gap-1"
-                    >
-                      {label(j.name)}
-                    </Link>
-                  </td>
-                  <td className="py-3 px-3 font-mono text-[13px] whitespace-nowrap text-charcoal-700">
-                    {j.financialYear}
-                  </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums">
-                    {formatMoney(j.spendingBillions)}
-                  </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums text-charcoal-800">
-                    {formatMoney(j.revenueBillions)}
-                  </td>
-                  <td
-                    className={cn(
-                      "py-3 px-3 text-right font-mono tabular-nums",
-                      j.surplusDeficitBillions < 0
-                        ? "text-primary"
-                        : "text-pine-700",
-                    )}
+            <tbody className="max-md:block">
+              {sortedRows.map((j) => {
+                const rawValue = j[barMetric];
+                const barValue =
+                  typeof rawValue === "number" && Number.isFinite(rawValue)
+                    ? rawValue
+                    : null;
+                const widthPct =
+                  barValue !== null
+                    ? (Math.abs(barValue) / barStats.maxAbs) *
+                      (barStats.isDiverging ? 50 : 100)
+                    : 0;
+                const isBalanceBar = barMetric === "surplusDeficitBillions";
+                const barColor = !barStats.isDiverging
+                  ? "bg-primary"
+                  : isBalanceBar
+                    ? (barValue ?? 0) < 0
+                      ? "bg-primary"
+                      : "bg-pine-600"
+                    : (barValue ?? 0) < 0
+                      ? "bg-pine-600"
+                      : "bg-primary";
+
+                return (
+                  <tr
+                    key={j.id}
+                    className="group relative border-b border-border hover:bg-linen-50 max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:items-baseline max-md:gap-x-4 max-md:py-3.5"
                   >
-                    {formatBalance(j.surplusDeficitBillions)}
-                  </td>
-                  <td className="py-3 px-3 text-right font-mono tabular-nums">
-                    {formatCad(j.perCapitaSpendingCad)}
-                  </td>
-                  {!isMunicipalScope ? (
-                    <>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums">
-                        {formatPct(j.debtInterestShareOfRevenuePct)}
-                      </td>
-                      <td className="py-3 pl-3 text-right font-mono tabular-nums text-charcoal-800">
-                        {formatCad(j.netDebtPerCapitaCad)}
-                      </td>
-                    </>
-                  ) : (
-                    <>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums">
-                        {formatCad(j.propertyTaxPerCapitaCad)}
-                      </td>
-                      <td className="py-3 pl-3 text-right font-mono tabular-nums text-charcoal-800">
-                        {j.totalEmployees !== null
-                          ? formatCount(Math.round(j.totalEmployees), lang)
-                          : "—"}
-                      </td>
-                    </>
-                  )}
-                </tr>
-              ))}
+                    <th
+                      scope="row"
+                      className="flex min-w-0 items-baseline gap-x-2.5 gap-y-0.5 text-left font-normal max-md:flex-wrap md:justify-between md:py-3 md:pr-6"
+                    >
+                      <Link
+                        href={localizedPath(j.webPath, lang)}
+                        className="display text-[18px] leading-snug group-hover:text-primary after:absolute after:inset-0 md:whitespace-nowrap"
+                      >
+                        {label(j.name)}
+                      </Link>
+                      <span className="figures shrink-0 text-[13px] whitespace-nowrap text-charcoal-700">
+                        {j.financialYear}
+                      </span>
+                    </th>
+
+                    <td
+                      aria-hidden="true"
+                      className="max-md:order-last max-md:col-span-2 max-md:pt-2 md:h-px md:w-full md:min-w-[140px] md:py-0"
+                    >
+                      <div className="relative flex items-center max-md:h-3 md:h-full">
+                        <div className="relative h-2.5 w-full">
+                          {barStats.isDiverging && (
+                            <span className="absolute inset-y-[-3px] left-1/2 w-px bg-charcoal-700" />
+                          )}
+                          {barValue !== null ? (
+                            barValue !== 0 && (
+                              <span
+                                className={cn(
+                                  "absolute inset-y-0 min-w-[2px] transition-[width] duration-300",
+                                  !barStats.isDiverging
+                                    ? "left-0"
+                                    : barValue < 0
+                                      ? "right-1/2"
+                                      : "left-1/2",
+                                  barColor,
+                                )}
+                                style={{ width: `${widthPct}%` }}
+                              />
+                            )
+                          ) : (
+                            <span className="flex h-full items-center text-xs text-charcoal-700">
+                              <Trans>Not reported</Trans>
+                            </span>
+                          )}
+                        </div>
+                        {barStats.medianPosPct !== null && (
+                          <span
+                            className="pointer-events-none absolute -inset-y-1 border-l-[1.5px] border-dashed border-foreground/80 md:inset-y-0"
+                            style={{ left: `${barStats.medianPosPct}%` }}
+                            title={t`Median ${medianLabel}`}
+                          />
+                        )}
+                      </div>
+                    </td>
+
+                    {columns.map(({ key, label: text }) => {
+                      const colVal = j[key];
+                      const isActive = barMetric === key;
+                      return (
+                        <td
+                          key={key}
+                          className={cn(
+                            "figures text-right text-[14px] whitespace-nowrap md:pl-4 xl:pl-5",
+                            isActive
+                              ? "text-foreground"
+                              : "text-charcoal-700 max-md:hidden",
+                            key === "surplusDeficitBillions" &&
+                              (j.surplusDeficitBillions < 0
+                                ? "text-primary"
+                                : "text-pine-700"),
+                          )}
+                        >
+                          <span className="sr-only md:hidden">{text} </span>
+                          {formatColumnValue(key, colVal)}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
-        </div>
-      </div>
 
-      {/* Side-by-side two-jurisdiction diff card */}
-      {jurisdictionA && jurisdictionB && activeList.length >= 2 && (
-        <div className="border-t border-foreground pt-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-5">
-            <h2 className="text-3xl font-medium tracking-[-0.025em]">
-              <Trans>Head to head</Trans>
-            </h2>
-            <div className="flex flex-wrap items-center gap-2 max-sm:w-full">
+          <ShareToolkit
+            className="mt-6"
+            compact
+            sharePath={comparePagePath(rankState, lang)}
+            pngPath={compareCardImagePath(rankState, lang, { download: true })}
+            embedPath={compareEmbedPath(rankState, lang)}
+            embedTitle={`${activeMetricLabel} | Canada Spends`}
+            embedHeight={
+              scope === "municipal" ? 560 : scope === "territorial" ? 260 : 440
+            }
+            citationBody={rankCitationBody}
+          />
+        </div>
+      )}
+
+      {/* Head to head view */}
+      {view === "head2head" &&
+        jurisdictionA &&
+        jurisdictionB &&
+        activeList.length >= 2 && (
+          <div>
+            <div className="mb-5 flex flex-wrap items-center gap-2 max-sm:w-full">
               <select
                 aria-label={t`First jurisdiction`}
                 value={jurisdictionA.id}
@@ -836,7 +902,7 @@ export function CompareDashboard({
                 }
                 className="h-10 border border-border bg-transparent pr-9 pl-3 text-[15px] max-sm:w-full"
               >
-                {activeList.map((j) => (
+                {localizedList.map((j) => (
                   <option key={j.id} value={j.id}>
                     {label(j.name)} ({j.financialYear})
                   </option>
@@ -856,229 +922,239 @@ export function CompareDashboard({
                 }
                 className="h-10 border border-border bg-transparent pr-9 pl-3 text-[15px] max-sm:w-full"
               >
-                {activeList.map((j) => (
+                {localizedList.map((j) => (
                   <option key={j.id} value={j.id}>
                     {label(j.name)} ({j.financialYear})
                   </option>
                 ))}
               </select>
             </div>
-          </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm border-collapse">
-              <thead>
-                <tr className="border-b border-border text-[15px] text-charcoal-700">
-                  <th className="py-2 pr-3 text-left font-normal">
-                    <span className="sr-only">
-                      <Trans>Metric</Trans>
-                    </span>
-                  </th>
-                  <th className="display py-2 px-3 text-right text-lg text-foreground">
-                    {label(jurisdictionA.name)}
-                  </th>
-                  <th className="display py-2 px-3 text-right text-lg text-foreground">
-                    {label(jurisdictionB.name)}
-                  </th>
-                  <th className="py-2 pl-3 text-right font-normal">
-                    <Trans>Difference</Trans>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border/60 font-mono tabular-nums">
-                <tr>
-                  <td className="py-2.5 pr-3 font-sans text-base">
-                    <Trans>Total spending</Trans>
-                  </td>
-                  <td className="py-2.5 px-3 text-right">
-                    {formatMoney(jurisdictionA.spendingBillions)}
-                  </td>
-                  <td className="py-2.5 px-3 text-right">
-                    {formatMoney(jurisdictionB.spendingBillions)}
-                  </td>
-                  <td className="py-2.5 pl-3 text-right text-charcoal-700">
-                    {formatDeltaPct(
-                      jurisdictionA.spendingBillions,
-                      jurisdictionB.spendingBillions,
-                    )}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-2.5 pr-3 font-sans text-base">
-                    <Trans>Total revenue</Trans>
-                  </td>
-                  <td className="py-2.5 px-3 text-right">
-                    {formatMoney(jurisdictionA.revenueBillions)}
-                  </td>
-                  <td className="py-2.5 px-3 text-right">
-                    {formatMoney(jurisdictionB.revenueBillions)}
-                  </td>
-                  <td className="py-2.5 pl-3 text-right text-charcoal-700">
-                    {formatDeltaPct(
-                      jurisdictionA.revenueBillions,
-                      jurisdictionB.revenueBillions,
-                    )}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-2.5 pr-3 font-sans text-base">
-                    <Trans>Balance</Trans>
-                  </td>
-                  <td
-                    className={cn(
-                      "py-2.5 px-3 text-right",
-                      jurisdictionA.surplusDeficitBillions < 0
-                        ? "text-primary"
-                        : "text-pine-700",
-                    )}
-                  >
-                    {formatBalance(jurisdictionA.surplusDeficitBillions)}
-                  </td>
-                  <td
-                    className={cn(
-                      "py-2.5 px-3 text-right",
-                      jurisdictionB.surplusDeficitBillions < 0
-                        ? "text-primary"
-                        : "text-pine-700",
-                    )}
-                  >
-                    {formatBalance(jurisdictionB.surplusDeficitBillions)}
-                  </td>
-                  <td className="py-2.5 pl-3 text-right text-charcoal-700">
-                    {formatBalance(
-                      jurisdictionB.surplusDeficitBillions -
-                        jurisdictionA.surplusDeficitBillions,
-                    )}
-                  </td>
-                </tr>
-                <tr>
-                  <td className="py-2.5 pr-3 font-sans text-base">
-                    <Trans>Spending per person</Trans>
-                  </td>
-                  <td className="py-2.5 px-3 text-right">
-                    {formatCad(jurisdictionA.perCapitaSpendingCad)}
-                  </td>
-                  <td className="py-2.5 px-3 text-right">
-                    {formatCad(jurisdictionB.perCapitaSpendingCad)}
-                  </td>
-                  <td className="py-2.5 pl-3 text-right text-charcoal-700">
-                    {jurisdictionA.perCapitaSpendingCad !== null &&
-                    jurisdictionB.perCapitaSpendingCad !== null
-                      ? `${formatCad(
-                          jurisdictionB.perCapitaSpendingCad -
-                            jurisdictionA.perCapitaSpendingCad,
-                        )} (${formatDeltaPct(
-                          jurisdictionA.perCapitaSpendingCad,
-                          jurisdictionB.perCapitaSpendingCad,
-                        )})`
-                      : "—"}
-                  </td>
-                </tr>
-                {!isMunicipalScope ? (
-                  <tr>
-                    <td className="py-2.5 pr-3 font-sans text-base">
-                      <Trans>Debt interest, % of revenue</Trans>
-                    </td>
-                    <td className="py-2.5 px-3 text-right">
-                      {formatPct(jurisdictionA.debtInterestShareOfRevenuePct)}
-                    </td>
-                    <td className="py-2.5 px-3 text-right">
-                      {formatPct(jurisdictionB.debtInterestShareOfRevenuePct)}
-                    </td>
-                    <td className="py-2.5 pl-3 text-right text-charcoal-700">
-                      {jurisdictionA.debtInterestShareOfRevenuePct !== null &&
-                      jurisdictionB.debtInterestShareOfRevenuePct !== null
-                        ? formatPoints(
-                            jurisdictionB.debtInterestShareOfRevenuePct -
-                              jurisdictionA.debtInterestShareOfRevenuePct,
-                          )
-                        : "—"}
-                    </td>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-border text-xs text-charcoal-700 sm:text-[15px]">
+                    <th className="py-2 pr-2 text-left font-normal sm:pr-3">
+                      <span className="sr-only">
+                        <Trans>Metric</Trans>
+                      </span>
+                    </th>
+                    <th className="display py-2 px-1.5 text-right text-sm leading-snug text-foreground sm:px-3 sm:text-lg">
+                      {label(jurisdictionA.name)}
+                    </th>
+                    <th className="display py-2 px-1.5 text-right text-sm leading-snug text-foreground sm:px-3 sm:text-lg">
+                      {label(jurisdictionB.name)}
+                    </th>
+                    <th className="py-2 pl-1.5 text-right font-normal whitespace-nowrap sm:pl-3">
+                      <Trans>Difference</Trans>
+                    </th>
                   </tr>
-                ) : (
+                </thead>
+                <tbody className="divide-y divide-border/60 font-mono tabular-nums">
                   <tr>
-                    <td className="py-2.5 pr-3 font-sans text-base">
-                      <Trans>Property tax per person</Trans>
+                    <td className="py-2.5 pr-2 font-sans text-[13px] leading-snug sm:pr-3 sm:text-base">
+                      <Trans>Total spending</Trans>
                     </td>
-                    <td className="py-2.5 px-3 text-right">
-                      {formatCad(jurisdictionA.propertyTaxPerCapitaCad)}
+                    <td className="py-2.5 px-1.5 text-right whitespace-nowrap sm:px-3">
+                      {formatMoney(jurisdictionA.spendingBillions)}
                     </td>
-                    <td className="py-2.5 px-3 text-right">
-                      {formatCad(jurisdictionB.propertyTaxPerCapitaCad)}
+                    <td className="py-2.5 px-1.5 text-right whitespace-nowrap sm:px-3">
+                      {formatMoney(jurisdictionB.spendingBillions)}
                     </td>
-                    <td className="py-2.5 pl-3 text-right text-charcoal-700">
+                    <td className="py-2.5 pl-1.5 text-right whitespace-nowrap text-charcoal-700 sm:pl-3">
                       {formatDeltaPct(
-                        jurisdictionA.propertyTaxPerCapitaCad,
-                        jurisdictionB.propertyTaxPerCapitaCad,
+                        jurisdictionA.spendingBillions,
+                        jurisdictionB.spendingBillions,
                       )}
                     </td>
                   </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+                  <tr>
+                    <td className="py-2.5 pr-2 font-sans text-[13px] leading-snug sm:pr-3 sm:text-base">
+                      <Trans>Total revenue</Trans>
+                    </td>
+                    <td className="py-2.5 px-1.5 text-right whitespace-nowrap sm:px-3">
+                      {formatMoney(jurisdictionA.revenueBillions)}
+                    </td>
+                    <td className="py-2.5 px-1.5 text-right whitespace-nowrap sm:px-3">
+                      {formatMoney(jurisdictionB.revenueBillions)}
+                    </td>
+                    <td className="py-2.5 pl-1.5 text-right whitespace-nowrap text-charcoal-700 sm:pl-3">
+                      {formatDeltaPct(
+                        jurisdictionA.revenueBillions,
+                        jurisdictionB.revenueBillions,
+                      )}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 pr-2 font-sans text-[13px] leading-snug sm:pr-3 sm:text-base">
+                      <Trans>Balance</Trans>
+                    </td>
+                    <td
+                      className={cn(
+                        "py-2.5 px-1.5 text-right whitespace-nowrap sm:px-3",
+                        jurisdictionA.surplusDeficitBillions < 0
+                          ? "text-primary"
+                          : "text-pine-700",
+                      )}
+                    >
+                      {formatBalance(jurisdictionA.surplusDeficitBillions)}
+                    </td>
+                    <td
+                      className={cn(
+                        "py-2.5 px-1.5 text-right whitespace-nowrap sm:px-3",
+                        jurisdictionB.surplusDeficitBillions < 0
+                          ? "text-primary"
+                          : "text-pine-700",
+                      )}
+                    >
+                      {formatBalance(jurisdictionB.surplusDeficitBillions)}
+                    </td>
+                    <td className="py-2.5 pl-1.5 text-right whitespace-nowrap text-charcoal-700 sm:pl-3">
+                      {formatBalance(
+                        jurisdictionB.surplusDeficitBillions -
+                          jurisdictionA.surplusDeficitBillions,
+                      )}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-2.5 pr-2 font-sans text-[13px] leading-snug sm:pr-3 sm:text-base">
+                      <Trans>Spending per person</Trans>
+                    </td>
+                    <td className="py-2.5 px-1.5 text-right whitespace-nowrap sm:px-3">
+                      {formatCad(jurisdictionA.perCapitaSpendingCad)}
+                    </td>
+                    <td className="py-2.5 px-1.5 text-right whitespace-nowrap sm:px-3">
+                      {formatCad(jurisdictionB.perCapitaSpendingCad)}
+                    </td>
+                    <td className="py-2.5 pl-1.5 text-right whitespace-nowrap text-charcoal-700 sm:pl-3">
+                      {jurisdictionA.perCapitaSpendingCad !== null &&
+                      jurisdictionB.perCapitaSpendingCad !== null ? (
+                        <>
+                          <span className="block sm:inline">
+                            {formatSignedCad(
+                              jurisdictionB.perCapitaSpendingCad -
+                                jurisdictionA.perCapitaSpendingCad,
+                            )}
+                          </span>{" "}
+                          <span className="block sm:inline">
+                            (
+                            {formatDeltaPct(
+                              jurisdictionA.perCapitaSpendingCad,
+                              jurisdictionB.perCapitaSpendingCad,
+                            )}
+                            )
+                          </span>
+                        </>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
+                  </tr>
+                  {!isMunicipalScope ? (
+                    <tr>
+                      <td className="py-2.5 pr-2 font-sans text-[13px] leading-snug sm:pr-3 sm:text-base">
+                        <Trans>Debt interest (% rev.)</Trans>
+                      </td>
+                      <td className="py-2.5 px-1.5 text-right whitespace-nowrap sm:px-3">
+                        {formatPct(jurisdictionA.debtInterestShareOfRevenuePct)}
+                      </td>
+                      <td className="py-2.5 px-1.5 text-right whitespace-nowrap sm:px-3">
+                        {formatPct(jurisdictionB.debtInterestShareOfRevenuePct)}
+                      </td>
+                      <td className="py-2.5 pl-1.5 text-right whitespace-nowrap text-charcoal-700 sm:pl-3">
+                        {jurisdictionA.debtInterestShareOfRevenuePct !== null &&
+                        jurisdictionB.debtInterestShareOfRevenuePct !== null
+                          ? formatPoints(
+                              jurisdictionB.debtInterestShareOfRevenuePct -
+                                jurisdictionA.debtInterestShareOfRevenuePct,
+                            )
+                          : "—"}
+                      </td>
+                    </tr>
+                  ) : (
+                    <tr>
+                      <td className="py-2.5 pr-2 font-sans text-[13px] leading-snug sm:pr-3 sm:text-base">
+                        <Trans>Property tax per person</Trans>
+                      </td>
+                      <td className="py-2.5 px-1.5 text-right whitespace-nowrap sm:px-3">
+                        {formatCad(jurisdictionA.propertyTaxPerCapitaCad)}
+                      </td>
+                      <td className="py-2.5 px-1.5 text-right whitespace-nowrap sm:px-3">
+                        {formatCad(jurisdictionB.propertyTaxPerCapitaCad)}
+                      </td>
+                      <td className="py-2.5 pl-1.5 text-right whitespace-nowrap text-charcoal-700 sm:pl-3">
+                        {formatDeltaPct(
+                          jurisdictionA.propertyTaxPerCapitaCad,
+                          jurisdictionB.propertyTaxPerCapitaCad,
+                        )}
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
-            {[jurisdictionA, jurisdictionB].map((j, idx) => (
-              <div key={`${j.id}-${idx}`}>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="display text-lg">{label(j.name)}</span>
-                  <Link
-                    href={localizedPath(j.webPath, lang)}
-                    className="inline-flex items-center gap-1 text-[15px] text-primary hover:underline"
-                  >
-                    <Trans>Full budget</Trans>{" "}
-                    <ArrowRight className="size-3.5" />
-                  </Link>
+            <div className="mt-8 grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
+              {[jurisdictionA, jurisdictionB].map((j, idx) => (
+                <div key={`${j.id}-${idx}`}>
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="display text-lg">{label(j.name)}</span>
+                    <Link
+                      href={localizedPath(j.webPath, lang)}
+                      className="inline-flex items-center gap-1 text-[15px] text-primary hover:underline"
+                    >
+                      <Trans>Full budget</Trans>{" "}
+                      <ArrowRight className="size-3.5" />
+                    </Link>
+                  </div>
+                  <ul className="divide-y divide-border border-t border-border text-base">
+                    {j.departments
+                      .filter((d) => d.amountBillions > 0)
+                      .slice(0, 3)
+                      .map((dept) => (
+                        <li
+                          key={dept.slug}
+                          className="flex items-baseline justify-between gap-4 py-2"
+                        >
+                          <span className="text-charcoal-800">
+                            {label(cleanFlowName(dept.name))}
+                          </span>
+                          <span className="shrink-0 font-mono text-sm tabular-nums text-charcoal-700">
+                            {formatMoney(dept.amountBillions)} (
+                            {formatShare(dept.shareOfTotalPct, lang)})
+                          </span>
+                        </li>
+                      ))}
+                  </ul>
                 </div>
-                <ul className="divide-y divide-border border-t border-border text-base">
-                  {j.departments
-                    .filter((d) => d.amountBillions > 0)
-                    .slice(0, 3)
-                    .map((dept) => (
-                      <li
-                        key={dept.slug}
-                        className="flex items-baseline justify-between gap-4 py-2"
-                      >
-                        <span className="text-charcoal-800">
-                          {label(cleanFlowName(dept.name))}
-                        </span>
-                        <span className="shrink-0 font-mono text-sm tabular-nums text-charcoal-700">
-                          {formatMoney(dept.amountBillions)} (
-                          {formatShare(dept.shareOfTotalPct, lang)})
-                        </span>
-                      </li>
-                    ))}
-                </ul>
-              </div>
-            ))}
+              ))}
+            </div>
+
+            <ShareToolkit
+              className="mt-6"
+              compact
+              sharePath={comparePagePath(head2HeadState, lang)}
+              pngPath={compareCardImagePath(head2HeadState, lang, {
+                download: true,
+              })}
+              embedPath={compareEmbedPath(head2HeadState, lang)}
+              embedTitle={`${label(jurisdictionA.name)} ${vsLabel} ${label(jurisdictionB.name)} | Canada Spends`}
+              embedHeight={390}
+              citationBody={pairCitationBody}
+            />
           </div>
-          <ShareToolkit
-            className="mt-6"
-            compact
-            sharePath={comparePagePath(head2HeadState, lang)}
-            pngPath={compareCardImagePath(head2HeadState, lang, {
-              download: true,
-            })}
-            embedPath={compareEmbedPath(head2HeadState, lang)}
-            embedTitle={`${label(jurisdictionA.name)} vs ${label(jurisdictionB.name)} | Canada Spends`}
-            embedHeight={390}
-            citationBody={pairCitationBody}
-          />
-        </div>
-      )}
+        )}
 
       <p className="max-w-[80ch] text-[15px] leading-6 text-charcoal-700">
         {scope === "provincial" ? (
           <Trans>
-            Debt interest is a share of revenue. Population comes from each
-            report, or Statistics Canada 2024 estimates where a report has none.
+            Population comes from each report, or Statistics Canada 2024
+            estimates where a report has none.
           </Trans>
         ) : scope === "territorial" ? (
           <Trans>
             Federal formula transfers fund 73% to 85% of territorial revenue,
-            and Arctic delivery lifts per-person spending. Debt interest is a
-            share of revenue.
+            and Arctic delivery lifts per-person spending.
           </Trans>
         ) : (
           <Trans>

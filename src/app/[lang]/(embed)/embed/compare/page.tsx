@@ -3,6 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { ArrowUpRight } from "lucide-react";
 import { initLingui } from "@/initLingui";
 import { loadAllJurisdictions } from "@/lib/budgets/loader";
+import type { NormalizedJurisdiction } from "@/lib/budgets/schema";
 import { translateDataLabel } from "@/lib/dataLabels";
 import { formatBudgetAmount, formatPerPerson, formatShare } from "@/lib/format";
 import {
@@ -10,6 +11,7 @@ import {
   filterByCompareScope,
   parseCompareUrlState,
   type CompareMetricKey,
+  type CompareScope,
 } from "@/lib/share";
 import { cn, localizedPath } from "@/lib/utils";
 
@@ -24,6 +26,28 @@ function median(values: number[]): number | null {
   return sorted.length % 2 === 1
     ? sorted[mid]
     : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+function formatPoints(value: number, lang: string): string {
+  const number = new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(Math.abs(Number(value.toFixed(1))));
+  const sign = value > 0 ? "+" : value < 0 ? "-" : "";
+  const unit = lang === "fr" ? "pt" : "pts";
+  return `${sign}${number} ${unit}`;
+}
+
+function pickDefaultPair(
+  scope: CompareScope,
+  list: NormalizedJurisdiction[],
+): [NormalizedJurisdiction, NormalizedJurisdiction] {
+  if (scope === "municipal") {
+    const toronto = list.find((j) => j.slug === "toronto");
+    const montreal = list.find((j) => j.slug === "montreal");
+    if (toronto && montreal) return [toronto, montreal];
+  }
+  return [list[0], list[1] ?? list[0]];
 }
 
 function formatMetric(
@@ -68,8 +92,12 @@ export default async function EmbedComparePage({
     list.length >= 2;
 
   if (useHeadToHead) {
-    const a = matchA ?? list[0];
-    const b = matchB ?? list[1];
+    const [defaultA, defaultB] = pickDefaultPair(state.scope, list);
+    const a = matchA ?? defaultA;
+    const b =
+      matchB ??
+      (defaultB.id !== a.id ? defaultB : list.find((j) => j.id !== a.id)) ??
+      list[1];
     const nameA = translateDataLabel(a.name, lang);
     const nameB = translateDataLabel(b.name, lang);
     const diffPct = (x: number | null, y: number | null) =>
@@ -108,7 +136,7 @@ export default async function EmbedComparePage({
       },
       state.scope !== "municipal"
         ? {
-            label: t`Debt interest`,
+            label: t`Debt interest (% rev.)`,
             a:
               a.debtInterestShareOfRevenuePct !== null
                 ? formatShare(a.debtInterestShareOfRevenuePct, lang)
@@ -120,11 +148,10 @@ export default async function EmbedComparePage({
             diff:
               a.debtInterestShareOfRevenuePct !== null &&
               b.debtInterestShareOfRevenuePct !== null
-                ? formatShare(
+                ? formatPoints(
                     b.debtInterestShareOfRevenuePct -
                       a.debtInterestShareOfRevenuePct,
                     lang,
-                    { signed: true },
                   )
                 : "—",
           }
@@ -233,6 +260,7 @@ export default async function EmbedComparePage({
     propertyTaxPerCapitaCad: t`Property tax per person`,
   };
 
+  const locale = lang === "fr" ? "fr-CA" : "en-CA";
   const items = list
     .map((j) => {
       const value = j[state.metric];
@@ -244,7 +272,10 @@ export default async function EmbedComparePage({
     })
     .sort((a, b) => {
       if (a.value === null && b.value === null) {
-        return a.j.name.localeCompare(b.j.name);
+        return translateDataLabel(a.j.name, lang).localeCompare(
+          translateDataLabel(b.j.name, lang),
+          locale,
+        );
       }
       if (a.value === null) return 1;
       if (b.value === null) return -1;
@@ -254,7 +285,7 @@ export default async function EmbedComparePage({
   const numericValues = items
     .map((i) => i.value)
     .filter((v): v is number => v !== null);
-  const maxAbs = Math.max(...numericValues.map((v) => Math.abs(v)), 1);
+  const maxAbs = Math.max(...numericValues.map((v) => Math.abs(v)), 1e-9);
   const peerMedian = median(numericValues);
   const isDiverging = state.metric === "surplusDeficitBillions";
   const medianPosPct =
@@ -283,7 +314,7 @@ export default async function EmbedComparePage({
           {items.map(({ j, value }) => {
             const pctWidth =
               value !== null
-                ? Math.max(2, (Math.abs(value) / maxAbs) * 100)
+                ? (Math.abs(value) / maxAbs) * (isDiverging ? 50 : 100)
                 : 0;
             const barColor =
               isDiverging && value !== null && value > 0
@@ -292,42 +323,57 @@ export default async function EmbedComparePage({
             return (
               <div
                 key={j.id}
-                className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1.5 py-2.5 sm:grid-cols-[210px_1fr_96px]"
+                className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1.5 max-sm:py-2.5 sm:grid-cols-[265px_1fr_104px]"
               >
-                <div className="flex items-baseline gap-2">
+                <div className="flex min-w-0 items-baseline gap-2 sm:py-2.5">
                   <a
                     href={localizedPath(j.webPath, lang)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="display text-base hover:text-primary hover:underline"
+                    className="display text-base leading-snug hover:text-primary hover:underline"
                   >
                     {translateDataLabel(j.name, lang)}
                   </a>
-                  <span className="font-mono text-xs text-charcoal-700">
+                  <span className="shrink-0 font-mono text-xs whitespace-nowrap text-charcoal-700">
                     {j.financialYear}
                   </span>
                 </div>
-                <div className="relative h-3 max-sm:order-last max-sm:col-span-2">
-                  {value !== null ? (
-                    <div
-                      className={cn("h-full", barColor)}
-                      style={{ width: `${pctWidth}%` }}
-                    />
-                  ) : (
-                    <span className="text-xs text-charcoal-700">
-                      <Trans>Not reported</Trans>
-                    </span>
-                  )}
+                <div className="relative flex items-center max-sm:order-last max-sm:col-span-2 max-sm:h-3 sm:h-full">
+                  <div className="relative h-3 w-full">
+                    {isDiverging && (
+                      <span className="absolute inset-y-[-3px] left-1/2 w-px bg-charcoal-700" />
+                    )}
+                    {value !== null ? (
+                      value !== 0 && (
+                        <span
+                          className={cn(
+                            "absolute inset-y-0 min-w-[2px]",
+                            !isDiverging
+                              ? "left-0"
+                              : value < 0
+                                ? "right-1/2"
+                                : "left-1/2",
+                            barColor,
+                          )}
+                          style={{ width: `${pctWidth}%` }}
+                        />
+                      )
+                    ) : (
+                      <span className="flex h-full items-center text-xs text-charcoal-700">
+                        <Trans>Not reported</Trans>
+                      </span>
+                    )}
+                  </div>
                   {medianPosPct !== null && (
                     <div
-                      className="pointer-events-none absolute -inset-y-1 border-l-[1.5px] border-dashed border-foreground sm:-inset-y-2.5"
+                      className="pointer-events-none absolute -inset-y-1 border-l-[1.5px] border-dashed border-foreground sm:inset-y-0"
                       style={{ left: `${medianPosPct}%` }}
                     />
                   )}
                 </div>
                 <div
                   className={cn(
-                    "text-right font-mono text-sm tabular-nums",
+                    "text-right font-mono text-sm whitespace-nowrap tabular-nums sm:py-2.5",
                     isDiverging && value !== null && value < 0
                       ? "text-primary"
                       : isDiverging && value !== null && value > 0
@@ -344,7 +390,11 @@ export default async function EmbedComparePage({
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-3 text-xs text-charcoal-700">
           <span>
-            <Trans>{items.length} audited Public Accounts</Trans>
+            {state.scope === "municipal" ? (
+              <Trans>{items.length} audited financial statements</Trans>
+            ) : (
+              <Trans>{items.length} audited Public Accounts</Trans>
+            )}
           </span>
           <a
             href={fullCompareUrl}

@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { ArrowDown, ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
 import {
   formatBudgetAmount,
@@ -276,32 +276,20 @@ export function SpendingInstrument({
               </div>
             )}
           </div>
-          <div className="flex shrink-0 flex-col justify-between gap-6 lg:items-end lg:self-stretch lg:pt-2 lg:pb-1">
-            <a
-              href="#budgets"
-              className="group w-fit text-lg text-linen-100/75 hover:text-white max-lg:hidden"
-            >
-              <Trans>{budgets.length} budgets by level</Trans>
-              <ArrowDown
-                aria-hidden="true"
-                className="ml-2 inline size-4 transition-transform group-hover:translate-y-0.5"
-              />
-            </a>
-            <dl className="grid grid-cols-3 gap-x-4 sm:flex sm:gap-x-10">
-              {stats.map((stat) =>
-                stat.value === null ? null : (
-                  <div key={stat.label}>
-                    <dt className="text-[15px] whitespace-nowrap text-linen-100/70">
-                      {stat.label}
-                    </dt>
-                    <dd className="figures text-[17px] text-white sm:text-2xl">
-                      {stat.value}
-                    </dd>
-                  </div>
-                ),
-              )}
-            </dl>
-          </div>
+          <dl className="grid shrink-0 grid-cols-3 gap-x-4 sm:flex sm:gap-x-10 lg:pb-1">
+            {stats.map((stat) =>
+              stat.value === null ? null : (
+                <div key={stat.label}>
+                  <dt className="text-[15px] whitespace-nowrap text-linen-100/70">
+                    {stat.label}
+                  </dt>
+                  <dd className="figures text-[17px] text-white sm:text-2xl">
+                    {stat.value}
+                  </dd>
+                </div>
+              ),
+            )}
+          </dl>
         </div>
 
         <div
@@ -446,17 +434,17 @@ export function SpendingInstrument({
                 placeholder=" "
                 className="peer w-full border-0 bg-transparent px-0 py-2 text-[length:inherit] text-white focus:ring-0 focus:outline-none"
               />
-              <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-linen-100/70 opacity-0 peer-placeholder-shown:opacity-100">
+              <span className="pointer-events-none absolute inset-y-0 right-2 left-0 flex items-center overflow-hidden text-linen-100/70 opacity-0 peer-placeholder-shown:opacity-100">
                 {records === null ? (
                   <Trans>
-                    <span>
+                    <span className="min-w-0 truncate">
                       Search <span className="max-sm:hidden">federal </span>
                       contracts and grants
                     </span>
                   </Trans>
                 ) : (
                   <Trans>
-                    <span>
+                    <span className="min-w-0 truncate">
                       Search {records}{" "}
                       <span className="max-sm:hidden">federal </span>
                       contracts and grants
@@ -468,7 +456,7 @@ export function SpendingInstrument({
             <button
               type="submit"
               aria-label={t`Search`}
-              className="-mr-2 cursor-pointer p-2 text-linen-100 hover:text-white"
+              className="-mr-2 shrink-0 cursor-pointer p-2 text-linen-100 hover:text-white"
             >
               <ArrowRight className="size-6" aria-hidden="true" />
             </button>

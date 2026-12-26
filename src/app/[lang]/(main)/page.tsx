@@ -1,5 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import { ArrowRight } from "lucide-react";
+import { Trans } from "@lingui/react/macro";
 import { Metadata } from "next";
 import Link from "next/link";
 import { BudgetAtlas, type AtlasBudget } from "@/components/home/BudgetAtlas";
@@ -18,7 +17,7 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const lang = (await props.params).lang;
   return {
-    alternates: generateHreflangAlternates(lang),
+    alternates: generateHreflangAlternates(lang, ""),
   };
 }
 
@@ -38,8 +37,6 @@ export default async function Page(props: PageLangParam) {
   const lang = (await props.params).lang;
   const recordCount = await getRecordCount();
   initLingui(lang);
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const { t } = useLingui();
 
   const jurisdictions = loadAllJurisdictions({ latestOnly: true });
   const budgets = toBudgetViews(jurisdictions);
@@ -61,24 +58,6 @@ export default async function Page(props: PageLangParam) {
     balanceBillions: b.balanceBillions,
     debtInterestPct: b.debtInterestPct,
   });
-
-  const tools = [
-    {
-      path: "/tax-visualizer",
-      name: t`Tax visualizer`,
-      detail: t`Your income tax, split by what it pays for`,
-    },
-    {
-      path: "/tax/simulator",
-      name: t`Tax simulator`,
-      detail: t`Change a province's rates and see who pays`,
-    },
-    {
-      path: "/first-nations",
-      name: t`First Nations`,
-      detail: t`Financial statements, chief and council pay`,
-    },
-  ];
 
   return (
     <>
@@ -105,25 +84,17 @@ export default async function Page(props: PageLangParam) {
         />
       </section>
 
-      <section className="shell pb-20">
+      <section className="shell pb-24">
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pb-6">
           <h2 className="text-[2.5rem] leading-none font-medium tracking-[-0.035em]">
             <Trans>Outliers</Trans>
           </h2>
-          <div className="flex gap-6 text-lg">
-            <Link
-              href={localizedPath("/leads", lang)}
-              className="text-primary underline underline-offset-4 hover:text-auburn-900"
-            >
-              <Trans>All {anomalies.length}</Trans>
-            </Link>
-            <Link
-              href={localizedPath("/compare", lang)}
-              className="text-primary underline underline-offset-4 hover:text-auburn-900"
-            >
-              <Trans>Compare budgets</Trans>
-            </Link>
-          </div>
+          <Link
+            href={localizedPath("/leads", lang)}
+            className="text-lg text-primary underline underline-offset-4 hover:text-auburn-900"
+          >
+            <Trans>All {anomalies.length}</Trans>
+          </Link>
         </div>
         <HomeFindings
           findings={selectHomeFindings(anomalies)}
@@ -131,28 +102,6 @@ export default async function Page(props: PageLangParam) {
           lang={lang}
         />
       </section>
-
-      <nav aria-label={t`Tools`} className="shell pb-24">
-        <ul className="border-t border-foreground">
-          {tools.map(({ path, name, detail }) => (
-            <li key={path} className="border-b border-border">
-              <Link
-                href={localizedPath(path, lang)}
-                className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-8 py-6 hover:text-primary md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto]"
-              >
-                <span className="display text-3xl">{name}</span>
-                <span className="text-lg text-charcoal-900 max-md:order-last max-md:col-span-2">
-                  {detail}
-                </span>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-6 transition-transform group-hover:translate-x-1"
-                />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </>
   );
 }
