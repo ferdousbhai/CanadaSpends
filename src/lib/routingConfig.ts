@@ -7,7 +7,7 @@ function contentSecurityPolicy(frameAncestors: string): string {
     "script-src 'self' 'unsafe-inline'",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
-    "connect-src 'self' https://search.canadasbuilding.com https://api.buildcanada.com",
+    "connect-src 'self' https://search.canadasbuilding.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -40,16 +40,12 @@ export const routingConfig = {
           destination: `/${locale}/tax-visualizer`,
           permanent: true,
         },
-        {
-          source: `/${locale}/first_nations`,
-          destination: `/${locale}/first-nations`,
-          permanent: true,
-        },
-        {
-          source: `/${locale}/first_nations/:path*`,
-          destination: `/${locale}/first-nations/:path*`,
-          permanent: true,
-        },
+        // Removed section: send old links to the official filings.
+        ...["first-nations", "first_nations"].map((section) => ({
+          source: `/${locale}/${section}/:path*`,
+          destination: `https://fnp-ppn.aadnc-aandc.gc.ca/fnp/Main/Search/SearchFF.aspx?lang=${locale === "fr" ? "fra" : "eng"}`,
+          permanent: false,
+        })),
         {
           source: `/${locale}/spending`,
           destination: `/${locale}/federal/spending`,
@@ -205,8 +201,8 @@ export const routingConfig = {
         ],
       },
       {
-        // These read live databases, so an outage page must not linger.
-        source: "/:lang(en|fr)/:section(first-nations|search)/:path*",
+        // Search reads a live database, so an outage page must not linger.
+        source: "/:lang(en|fr)/search/:path*",
         headers: [
           {
             key: "Cache-Control",

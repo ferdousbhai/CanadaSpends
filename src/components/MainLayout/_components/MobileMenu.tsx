@@ -74,7 +74,7 @@ export function MobileMenu({
           {nav.language.label}
         </a>
       </div>
-      {[...nav.budgets, nav.taxes, nav.firstNations].map(renderGroup)}
+      {[...nav.budgets, nav.taxes].map(renderGroup)}
     </nav>
   );
 }

@@ -103,18 +103,15 @@ export default function DesktopNav(props: NavProps) {
       <TopLink link={nav.compare} />
       <TopLink link={nav.outliers} />
       <TopLink link={nav.search} />
-      {[nav.taxes, nav.firstNations].map((group) => (
-        <TopMenu
-          key={group.label}
-          label={group.label}
-          active={isActive(group)}
-          className="min-w-44"
-        >
-          {group.links.map((link) => (
-            <MenuLink key={link.href} link={link} />
-          ))}
-        </TopMenu>
-      ))}
+      <TopMenu
+        label={nav.taxes.label}
+        active={isActive(nav.taxes)}
+        className="min-w-44"
+      >
+        {nav.taxes.links.map((link) => (
+          <MenuLink key={link.href} link={link} />
+        ))}
+      </TopMenu>
       <TopLink link={nav.about} />
       <a
         href={nav.language.href}

@@ -12,7 +12,7 @@ Live Cloudflare Workers build: **https://canadaspends.ferdousbhai.com**
   - **Federal:** Government of Canada (`2025-26`, `2024-25`, `2023-24` Public Accounts)
   - **Provinces & Territories (13/13 with multi-year YoY):** ON, QC, BC, AB, MB, SK, NS, NB, NL, PE, YT, NT, NU
   - **Cities (14 major cities, 10 with multi-year YoY):** Toronto, Montreal, Calgary, Ottawa, Edmonton, Vancouver, Hamilton, Quebec City, Winnipeg, Halifax, Mississauga, Surrey, Brampton, Gatineau
-- **Searchable disclosures:** 2.5M+ federal grants, contributions, and proactive disclosure contracts (`/search`) plus First Nations financial transparency records (`/first-nations`).
+- **Searchable disclosures:** 2.5M+ federal grants, contributions, and proactive disclosure contracts (`/search`).
 - **Content & distribution tools:**
   - Spending outliers radar (`/en/leads`, `/fr/leads`) and side-by-side comparison (`/compare`)
   - Bilingual weekly X thread and Substack Markdown exporter (`pnpm brief:weekly` and `GET /api/v1/briefing`)

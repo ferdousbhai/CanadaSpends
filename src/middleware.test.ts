@@ -34,7 +34,9 @@ describe("routingConfig.redirects", () => {
     expect(redirects.length).toBeGreaterThan(0);
     for (const rule of redirects) {
       expect(rule.source).toMatch(/^\/(?:en|fr)\//);
-      expect(rule.destination).toMatch(/^\/(?:en|fr)\//);
+      expect(rule.destination).toMatch(
+        /^(?:\/(?:en|fr)\/|https:\/\/fnp-ppn\.aadnc-aandc\.gc\.ca\/)/,
+      );
     }
   });
 
@@ -83,7 +85,7 @@ describe("routingConfig.redirects", () => {
 
     // Live-database pages get a short lifetime, after the general rule so it wins
     const liveIdx = headers.findIndex((h) =>
-      h.source.includes("(first-nations|search)"),
+      h.source.endsWith("/search/:path*"),
     );
     expect(liveIdx).toBeGreaterThan(headers.indexOf(cacheRule!));
     expect(headers[liveIdx].headers[0].value).toContain("s-maxage=300");

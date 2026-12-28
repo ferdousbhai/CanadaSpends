@@ -51,8 +51,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
     addUrl(`/${lang}/compare`, "weekly");
     addUrl(`/${lang}/leads`, "weekly");
-    addUrl(`/${lang}/first-nations`, "monthly");
-    addUrl(`/${lang}/first-nations/remuneration`, "monthly");
     addUrl(`/${lang}/tax-visualizer`);
     addUrl(`/${lang}/tax/simulator`);
     addUrl(`/${lang}/search`);

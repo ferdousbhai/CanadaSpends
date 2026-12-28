@@ -80,9 +80,6 @@ export function useNavigation({
     },
   ];
 
-  const firstNations = link(t`Overview`, "/first-nations");
-  const remuneration = link(t`Remuneration`, "/first-nations/remuneration");
-
   const otherLocale = i18n.locale === "fr" ? "en" : "fr";
 
   return {
@@ -95,16 +92,6 @@ export function useNavigation({
       links: [
         link(t`Tax visualizer`, "/tax-visualizer"),
         link(t`Tax simulator`, "/tax/simulator"),
-      ],
-    },
-    firstNations: {
-      label: t`First Nations`,
-      links: [
-        {
-          ...firstNations,
-          active: firstNations.active && !remuneration.active,
-        },
-        remuneration,
       ],
     },
     about: link(t`About`, "/about"),
