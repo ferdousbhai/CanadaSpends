@@ -108,12 +108,14 @@ export function JurisdictionComparisonChart({
     return data.sort((a, b) => a.totalTax - b.totalTax);
   }, [income, year, lang, isFr]);
 
+  const maxTax = jurisdictionData.at(-1)?.totalTax || 1;
+
   // Find the position of the selected jurisdiction's total tax for the reference line
   const selectedProvinceData = jurisdictionData.find(
     (d) => d.province === selectedProvince,
   );
   const selectedTaxPosition = selectedProvinceData
-    ? (selectedProvinceData.totalTax / income) * 100
+    ? (selectedProvinceData.totalTax / maxTax) * 100
     : 0;
 
   if (income <= 0 || jurisdictionData.length === 0) {
@@ -126,35 +128,28 @@ export function JurisdictionComparisonChart({
     jurisdictionData.findIndex((d) => d.province === selectedProvince) + 1;
 
   return (
-    <div className="bg-card p-6 rounded-lg shadow-sm border">
-      <h3 className="text-lg font-semibold text-foreground mb-2">
+    <div>
+      <h2 className="mb-6 text-3xl font-medium tracking-[-0.025em]">
         {isFr
           ? `Comparaison des impôts et cotisations au Canada pour un revenu de ${formattedIncome}`
           : `Tax & Payroll Comparison Across Canada at ${formattedIncome} Income`}
-      </h3>
-      <p className="text-sm text-foreground/60 mb-6">
-        <Trans>
-          Compare your total tax burden across all Canadian provinces and
-          territories
-        </Trans>
-      </p>
-
+      </h2>
       {/* Legend */}
       <div className="flex flex-wrap items-center gap-6 mb-6">
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded-sm bg-chart-1" />
+          <div className="w-4 h-4 rounded-sm bg-primary" />
           <span className="text-sm font-medium text-foreground/70">
             <Trans>Federal</Trans>
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded-sm bg-chart-3" />
+          <div className="w-4 h-4 rounded-sm bg-lake-500" />
           <span className="text-sm font-medium text-foreground/70">
             {isFr ? "Provincial / territorial" : "Provincial / Territorial"}
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-4 h-0.5 border-t-2 border-dashed border-primary" />
+          <div className="w-4 h-0.5 border-t-2 border-dashed border-foreground" />
           <span className="text-sm font-medium text-foreground/70">
             {selectedProvinceName}
           </span>
@@ -184,7 +179,7 @@ export function JurisdictionComparisonChart({
         <div className="flex-1 relative pt-6">
           {/* Reference line label */}
           <div
-            className="absolute -top-0 text-xs font-medium text-primary whitespace-nowrap z-10"
+            className="absolute -top-0 text-xs font-medium text-foreground whitespace-nowrap z-10"
             style={{
               left: `${selectedTaxPosition}%`,
               transform: "translateX(-50%)",
@@ -198,7 +193,7 @@ export function JurisdictionComparisonChart({
 
           {/* Reference line */}
           <div
-            className="absolute border-l-2 border-dashed border-primary z-10 pointer-events-none"
+            className="absolute border-l-2 border-dashed border-foreground z-10 pointer-events-none"
             style={{
               left: `${selectedTaxPosition}%`,
               top: "1.25rem",
@@ -209,7 +204,7 @@ export function JurisdictionComparisonChart({
           {/* Bars */}
           <div className="flex flex-col justify-between h-full">
             {jurisdictionData.map((item) => {
-              const totalBarWidth = (item.totalTax / income) * 100;
+              const totalBarWidth = (item.totalTax / maxTax) * 100;
               const federalWidth =
                 item.totalTax > 0
                   ? (item.federalTax / item.totalTax) * totalBarWidth
@@ -234,11 +229,11 @@ export function JurisdictionComparisonChart({
                   onMouseEnter={() => setHoveredProvince(item.province)}
                   onMouseLeave={() => setHoveredProvince(null)}
                 >
-                  <div className="w-full bg-foreground/10 rounded-sm h-5 relative cursor-pointer">
+                  <div className="w-full h-5 relative cursor-pointer">
                     {/* Federal portion */}
                     {item.federalTax > 0 && (
                       <div
-                        className="h-5 absolute left-0 top-0 bg-chart-1"
+                        className="h-5 absolute left-0 top-0 bg-primary"
                         style={{
                           width: `${federalWidth}%`,
                           borderRadius:
@@ -250,7 +245,7 @@ export function JurisdictionComparisonChart({
                     {/* Provincial/Territorial portion */}
                     {item.provincialTax > 0 && (
                       <div
-                        className="h-5 absolute top-0 bg-chart-3"
+                        className="h-5 absolute top-0 bg-lake-500"
                         style={{
                           left: `${federalWidth}%`,
                           width: `${provincialWidth}%`,
@@ -268,14 +263,14 @@ export function JurisdictionComparisonChart({
                         </div>
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
-                            <div className="w-3 h-3 rounded-sm bg-chart-1" />
+                            <div className="w-3 h-3 rounded-sm bg-primary" />
                             <span>
                               {isFr ? "Fédéral :" : "Federal:"}{" "}
                               {formatCurrencyNoDecimals(item.federalTax, lang)}
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <div className="w-3 h-3 rounded-sm bg-chart-3" />
+                            <div className="w-3 h-3 rounded-sm bg-lake-500" />
                             <span>
                               {item.isTerritory
                                 ? isFr

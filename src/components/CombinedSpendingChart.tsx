@@ -1,6 +1,5 @@
 "use client";
 
-import React, { useState } from "react";
 import { useLingui } from "@lingui/react/macro";
 import { translateDataLabel } from "@/lib/dataLabels";
 import { formatShare } from "@/lib/format";
@@ -15,7 +14,6 @@ export interface CombinedSpendingItem {
 
 interface CombinedSpendingChartProps {
   data: CombinedSpendingItem[];
-  title?: string;
   totalAmount: number;
 }
 
@@ -71,7 +69,6 @@ function formatLocalizedCurrency(
 
 export function CombinedSpendingChart({
   data,
-  title,
   totalAmount,
 }: CombinedSpendingChartProps) {
   const { i18n } = useLingui();
@@ -79,7 +76,8 @@ export function CombinedSpendingChart({
   const isFr = lang === "fr";
   const intlLocale = isFr ? "fr-CA" : "en-CA";
   const maxAmount = Math.max(...data.map((item) => item.totalAmount), 1);
-  const [hoveredItem, setHoveredItem] = useState<string | null>(null);
+  const dollars = (amount: number) =>
+    formatLocalizedCurrency(Math.round(amount), intlLocale, 0);
 
   const labelFor = (name: string) => {
     if (!isFr) return name;
@@ -87,143 +85,67 @@ export function CombinedSpendingChart({
   };
 
   return (
-    <div className="bg-card p-6 rounded-lg shadow-sm border">
-      {title && (
-        <h3 className="text-lg font-semibold text-foreground mb-6">{title}</h3>
-      )}
-
-      {/* Legend */}
-      <div className="flex items-center gap-6 mb-6">
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded-sm bg-chart-1" />
-          <span className="text-sm font-medium text-foreground/70">
-            {isFr ? "Fédéral" : "Federal"}
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded-sm bg-chart-3" />
-          <span className="text-sm font-medium text-foreground/70">
-            {isFr ? "Provincial" : "Provincial"}
-          </span>
-        </div>
+    <div>
+      <div className="flex items-center gap-6 border-b border-foreground pb-3 text-[15px]">
+        <span className="flex items-center gap-2">
+          <span aria-hidden="true" className="size-3 bg-primary" />
+          {isFr ? "Fédéral" : "Federal"}
+        </span>
+        <span className="flex items-center gap-2">
+          <span aria-hidden="true" className="size-3 bg-lake-500" />
+          Provincial
+        </span>
       </div>
 
-      <div className="space-y-4">
+      <ul>
         {data.map((item) => {
-          const totalBarWidth = (item.totalAmount / maxAmount) * 100;
-          const federalWidth =
-            item.totalAmount > 0
-              ? (item.federalAmount / item.totalAmount) * totalBarWidth
-              : 0;
-          const provincialWidth =
-            item.totalAmount > 0
-              ? (item.provincialAmount / item.totalAmount) * totalBarWidth
-              : 0;
-          const percentageOfTotalTax =
-            totalAmount > 0 ? (item.totalAmount / totalAmount) * 100 : 0;
+          const parts = [
+            {
+              label: isFr ? "Fédéral" : "Federal",
+              amount: item.federalAmount,
+              className: "bg-primary",
+            },
+            {
+              label: "Provincial",
+              amount: item.provincialAmount,
+              className: "bg-lake-500",
+            },
+          ].filter((part) => part.amount > 0);
           return (
-            <div key={item.name} className="space-y-2">
-              {/* Category name and amount row */}
-              <div className="flex justify-between items-center">
-                <div className="text-sm font-medium text-gray-900 flex-1 pr-4">
-                  {labelFor(item.name)}
-                </div>
-                <div className="text-sm font-semibold text-gray-900 whitespace-nowrap">
-                  {formatLocalizedCurrency(
-                    Math.round(item.totalAmount),
-                    intlLocale,
-                    0,
-                  )}{" "}
-                  ({formatShare(percentageOfTotalTax, lang)})
-                </div>
-              </div>
-
-              {/* Stacked Bar */}
-              <div
-                className="w-full bg-foreground/20 rounded-sm h-4 relative group cursor-pointer"
-                onMouseEnter={() => setHoveredItem(item.name)}
-                onMouseLeave={() => setHoveredItem(null)}
-              >
-                {/* Federal portion (blue) */}
-                {item.federalAmount > 0 && (
-                  <div
-                    className="h-4 absolute left-0 top-0 bg-chart-1"
-                    style={{
-                      width: `${federalWidth}%`,
-                      borderRadius:
-                        item.provincialAmount > 0 ? "2px 0 0 2px" : "2px",
-                    }}
+            <li
+              key={item.name}
+              className="group relative grid grid-cols-[minmax(0,1fr)_auto_3.75rem] items-center gap-x-4 gap-y-1.5 border-b border-border py-2.5 hover:bg-linen-50 md:grid-cols-[minmax(0,19rem)_minmax(0,1fr)_5rem_3.75rem]"
+            >
+              <span className="leading-snug">{labelFor(item.name)}</span>
+              <span className="flex h-2.5 gap-0.5 max-md:order-last max-md:col-span-3">
+                {parts.map((part) => (
+                  <span
+                    key={part.label}
+                    className={part.className}
+                    style={{ width: `${(part.amount / maxAmount) * 100}%` }}
                   />
+                ))}
+              </span>
+              <span className="figures text-right">
+                {dollars(item.totalAmount)}
+              </span>
+              <span className="figures text-right text-charcoal-700">
+                {formatShare(
+                  totalAmount > 0 ? (item.totalAmount / totalAmount) * 100 : 0,
+                  lang,
                 )}
-
-                {/* Provincial portion (orange) */}
-                {item.provincialAmount > 0 && (
-                  <div
-                    className="h-4 absolute top-0 bg-chart-3"
-                    style={{
-                      left: `${federalWidth}%`,
-                      width: `${provincialWidth}%`,
-                      borderRadius:
-                        item.federalAmount > 0 ? "0 2px 2px 0" : "2px",
-                    }}
-                  />
-                )}
-
-                {/* Tooltip */}
-                {hoveredItem === item.name && (
-                  <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 bg-foreground text-card text-xs rounded py-2 px-3 whitespace-nowrap z-10 shadow-lg">
-                    <div className="space-y-1">
-                      {item.federalAmount > 0 && (
-                        <div className="flex items-center gap-2">
-                          <div className="w-3 h-3 rounded-sm bg-chart-1" />
-                          <span>
-                            {isFr ? "Fédéral :" : "Federal:"}{" "}
-                            {formatLocalizedCurrency(
-                              item.federalAmount,
-                              intlLocale,
-                              2,
-                            )}
-                          </span>
-                        </div>
-                      )}
-                      {item.provincialAmount > 0 && (
-                        <div className="flex items-center gap-2">
-                          <div className="w-3 h-3 rounded-sm bg-chart-3" />
-                          <span>
-                            {isFr ? "Provincial :" : "Provincial:"}{" "}
-                            {formatLocalizedCurrency(
-                              item.provincialAmount,
-                              intlLocale,
-                              2,
-                            )}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                    {/* Arrow */}
-                    <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-foreground" />
-                  </div>
-                )}
-              </div>
-            </div>
+              </span>
+              {parts.length > 1 && (
+                <span className="pointer-events-none absolute bottom-full left-1/2 z-10 -translate-x-1/2 bg-foreground px-3 py-1.5 text-sm whitespace-nowrap text-card opacity-0 group-hover:opacity-100">
+                  {parts
+                    .map((part) => `${part.label} ${dollars(part.amount)}`)
+                    .join(" · ")}
+                </span>
+              )}
+            </li>
           );
         })}
-      </div>
-
-      {totalAmount > 0 && (
-        <div className="mt-6 pt-4 border-t border-border">
-          <div className="flex justify-between items-center">
-            <div className="text-base font-semibold text-foreground">
-              {isFr
-                ? "Total des impôts et cotisations salariales :"
-                : "Total tax & payroll contributions:"}
-            </div>
-            <div className="text-base font-bold text-foreground">
-              {formatLocalizedCurrency(totalAmount, intlLocale, 2)}
-            </div>
-          </div>
-        </div>
-      )}
+      </ul>
     </div>
   );
 }

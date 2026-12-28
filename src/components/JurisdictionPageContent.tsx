@@ -1,3 +1,4 @@
+import { BudgetBreakdown } from "@/components/BudgetBreakdown";
 import { JurisdictionDepartmentList } from "@/components/DepartmentList";
 import {
   ExternalLink,
@@ -216,18 +217,16 @@ export function JurisdictionPageContent({
     key: string;
     title: React.ReactNode;
     value: React.ReactNode;
-    description?: React.ReactNode;
   }[] = [
     {
-      key: "budget-balance",
+      key: "total-spending",
       title: (
         <div className="flex items-center">
-          <Trans>Surplus/Deficit</Trans>
+          <Trans>Total Spending</Trans>
           <Tooltip
             text={
               <Trans>
-                The difference between revenue and spending. A surplus indicates
-                revenue exceeded spending.
+                All program and operating spending recorded for the fiscal year.
               </Trans>
             }
           >
@@ -235,7 +234,7 @@ export function JurisdictionPageContent({
           </Tooltip>
         </div>
       ),
-      value: budgetValue,
+      value: formatBillions(totalSpending),
     },
     {
       key: "total-revenue",
@@ -257,14 +256,15 @@ export function JurisdictionPageContent({
       value: formatBillions(totalRevenue),
     },
     {
-      key: "total-spending",
+      key: "budget-balance",
       title: (
         <div className="flex items-center">
-          <Trans>Total Spending</Trans>
+          <Trans>Surplus/Deficit</Trans>
           <Tooltip
             text={
               <Trans>
-                All program and operating spending recorded for the fiscal year.
+                The difference between revenue and spending. A surplus indicates
+                revenue exceeded spending.
               </Trans>
             }
           >
@@ -272,7 +272,7 @@ export function JurisdictionPageContent({
           </Tooltip>
         </div>
       ),
-      value: formatBillions(totalSpending),
+      value: budgetValue,
     },
   ];
 
@@ -362,11 +362,7 @@ export function JurisdictionPageContent({
           </Tooltip>
         </div>
       ),
-      value: (
-        <>
-          {formatPerPerson(perCapitaSpending, lang)} <Trans>per resident</Trans>
-        </>
-      ),
+      value: formatPerPerson(perCapitaSpending, lang),
     });
   }
 
@@ -388,12 +384,7 @@ export function JurisdictionPageContent({
           </Tooltip>
         </div>
       ),
-      value: (
-        <>
-          {formatPerPerson(propertyTaxPerCapita, lang)}{" "}
-          <Trans>per resident</Trans>
-        </>
-      ),
+      value: formatPerPerson(propertyTaxPerCapita, lang),
     });
   }
 
@@ -492,7 +483,31 @@ export function JurisdictionPageContent({
             </Trans>
           </H2>
         </Section>
-        <div className="sankey-chart-container relative overflow-hidden sm:mx-0 md:min-h-[776px] md:min-w-[1280px] md:w-screen md:-ml-[50vw] md:-mr-[50vw] md:left-1/2 md:right-1/2">
+        <div className="space-y-10 md:hidden">
+          <BudgetBreakdown
+            title={<Trans>Spending</Trans>}
+            root={localizedSankey.spending_data}
+            totalBillions={localizedSankey.spending}
+            population={population}
+            lang={lang}
+            tone="spending"
+          />
+          <BudgetBreakdown
+            title={<Trans>Revenue</Trans>}
+            root={localizedSankey.revenue_data}
+            totalBillions={localizedSankey.revenue}
+            population={population}
+            lang={lang}
+            tone="revenue"
+          />
+          <a
+            className="inline-block underline"
+            href={localizedPath(fullScreenPath, lang)}
+          >
+            <Trans>Open the full flow chart</Trans>
+          </a>
+        </div>
+        <div className="sankey-chart-container relative overflow-hidden max-md:hidden! md:min-h-[776px] md:min-w-[1280px] md:w-screen md:-ml-[50vw] md:-mr-[50vw] md:left-1/2 md:right-1/2">
           <JurisdictionSankey
             data={localizedSankey}
             jurisdictionSlug={jurisdiction.slug}
@@ -507,47 +522,38 @@ export function JurisdictionPageContent({
               <Trans>Source</Trans>
             </a>
           </div>
-          <div className="absolute top-0 left-0 w-[100vw] h-full backdrop-blur-sm z-10 text-white md:hidden flex items-center justify-center">
-            <a
-              className="rounded-md bg-primary px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-auburn-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              href={localizedPath(fullScreenPath, lang)}
-            >
-              <Trans>View this chart in full screen</Trans>
-            </a>
-          </div>
         </div>
         <Section>
           <H2>
             <Trans>Financial Position {jurisdiction.financialYear}</Trans>
           </H2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-3">
             {financialStats.map((stat) => (
-              <StatBox
-                key={stat.key}
-                title={stat.title}
-                value={stat.value}
-                description={stat.description}
-              />
+              <StatBox key={stat.key} title={stat.title} value={stat.value} />
             ))}
           </div>
         </Section>
         <Section>
-          <H2>
-            <Trans>{displayName} Government Workforce</Trans>
-          </H2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {jurisdiction.totalEmployees != null && (
-              <StatBox
-                title={<Trans>Public Service Employees</Trans>}
-                value={formatCount(jurisdiction.totalEmployees, lang)}
-              />
-            )}
-
-            <StatBox
-              title={<Trans>Ministries + Agencies</Trans>}
-              value={formatCount(departments.length || ministriesCount, lang)}
-            />
-          </div>
+          {jurisdiction.totalEmployees != null && (
+            <>
+              <H2>
+                <Trans>{displayName} Government Workforce</Trans>
+              </H2>
+              <div className="grid grid-cols-2 gap-x-6">
+                <StatBox
+                  title={<Trans>Public Service Employees</Trans>}
+                  value={formatCount(jurisdiction.totalEmployees, lang)}
+                />
+                <StatBox
+                  title={<Trans>Ministries + Agencies</Trans>}
+                  value={formatCount(
+                    departments.length || ministriesCount,
+                    lang,
+                  )}
+                />
+              </div>
+            </>
+          )}
           {jurisdiction.sources && jurisdiction.sources.length > 0 ? (
             <div className="text-sm mt-4">
               <span className="font-medium">
@@ -604,7 +610,7 @@ export function JurisdictionPageContent({
                         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
                         .replace(
                           /\[([^\]]+)\]\(([^)]+)\)/g,
-                          '<a href="$2" class="text-blue-500 underline hover:text-blue-600" target="_blank" rel="noopener noreferrer">$1</a>',
+                          '<a href="$2" class="underline hover:text-primary" target="_blank" rel="noopener noreferrer">$1</a>',
                         ),
                     }}
                   />
@@ -616,8 +622,7 @@ export function JurisdictionPageContent({
           </Section>
         )}
         {jurisdiction.credits && (
-          <Section className="text-center text-sm">
-            <hr className="my-8"></hr>
+          <Section className="border-t pt-6 text-sm">
             {jurisdiction.credits.split("\n\n").map((paragraph, index) => (
               <P key={index}>
                 {paragraph.match(/\*\*([^*]+)\*\*/) ||
@@ -628,7 +633,7 @@ export function JurisdictionPageContent({
                         .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
                         .replace(
                           /\[([^\]]+)\]\(([^)]+)\)/g,
-                          '<a href="$2" class="text-blue-500 underline hover:text-blue-600" target="_blank" rel="noopener noreferrer">$1</a>',
+                          '<a href="$2" class="underline hover:text-primary" target="_blank" rel="noopener noreferrer">$1</a>',
                         ),
                     }}
                   />
@@ -647,15 +652,12 @@ export function JurisdictionPageContent({
 const StatBox = ({
   title,
   value,
-  description,
 }: {
   title: React.ReactNode;
   value: React.ReactNode;
-  description?: React.ReactNode;
 }) => (
-  <div className="flex flex-col mr-8 mb-8">
+  <div className="flex flex-col">
     <div className="text-sm text-gray-600 mb-1">{title}</div>
-    <div className="text-3xl font-bold mb-1">{value}</div>
-    {description && <div className="text-sm text-gray-600">{description}</div>}
+    <div className="text-2xl font-bold sm:text-3xl">{value}</div>
   </div>
 );

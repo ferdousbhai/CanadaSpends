@@ -6,8 +6,7 @@ import { useLingui, Trans } from "@lingui/react/macro";
 
 import { CombinedSpendingChart } from "@/components/CombinedSpendingChart";
 import { JurisdictionComparisonChart } from "@/components/JurisdictionComparisonChart";
-import { H1, H2, PageContent, Section } from "@/components/Layout";
-import { StatCard } from "@/components/StatCard";
+import { H1, PageContent, Section } from "@/components/Layout";
 import { isTerritorySlug } from "@/lib/budgets/schema";
 import { formatShare } from "@/lib/format";
 import { calculatePersonalTaxBreakdown } from "@/lib/personalTaxBreakdown";
@@ -30,15 +29,6 @@ import {
   TaxYearProvinceConfig,
   toScenarioLang,
 } from "@/lib/tax";
-
-function fmtCurrency(amount: number, lang: ScenarioLang): string {
-  return new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", {
-    style: "currency",
-    currency: "CAD",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(amount);
-}
 
 function fmtWhole(amount: number, lang: ScenarioLang): string {
   return new Intl.NumberFormat(lang === "fr" ? "fr-CA" : "en-CA", {
@@ -123,76 +113,71 @@ function TaxCalculatorForm({
   );
 
   return (
-    <div className="bg-card p-6 rounded-lg shadow-sm border">
-      <H2>{t`Calculate Your Tax Contribution`}</H2>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-        <div>
-          <label
-            htmlFor="income"
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
-            {t`Annual Income (CAD)`}
-          </label>
-          <input
-            type="text"
-            id="income"
-            value={
-              income ? income.toLocaleString(isFr ? "fr-CA" : "en-CA") : ""
+    <div className="grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-3">
+      <div className="max-md:col-span-2">
+        <label
+          htmlFor="income"
+          className="block text-sm font-medium text-muted-foreground mb-2"
+        >
+          {t`Annual Income (CAD)`}
+        </label>
+        <input
+          type="text"
+          inputMode="numeric"
+          id="income"
+          value={income ? income.toLocaleString(isFr ? "fr-CA" : "en-CA") : ""}
+          onChange={(e) => {
+            const value = e.target.value.replace(/[\s,\u00a0\u202f]/g, "");
+            const numericValue = Number(value);
+            if (!isNaN(numericValue) || value === "") {
+              setIncome(numericValue);
             }
-            onChange={(e) => {
-              const value = e.target.value.replace(/[\s,\u00a0\u202f]/g, "");
-              const numericValue = Number(value);
-              if (!isNaN(numericValue) || value === "") {
-                setIncome(numericValue);
-              }
-            }}
-            placeholder={isFr ? "100\u00a0000" : "100,000"}
-            className="w-full bg-transparent px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
-          />
-        </div>
+          }}
+          placeholder={isFr ? "100\u00a0000" : "100,000"}
+          className="w-full bg-transparent px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
+        />
+      </div>
 
-        <div>
-          <label
-            htmlFor="province"
-            className="block text-sm font-medium text-muted-foreground mb-2"
-          >
-            {t`Province/Territory`}
-          </label>
-          <select
-            id="province"
-            value={province}
-            onChange={(e) => setProvince(e.target.value)}
-            className="w-full px-3 py-2 border border-border bg-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
-          >
-            {provinceOptions.map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </div>
+      <div>
+        <label
+          htmlFor="province"
+          className="block text-sm font-medium text-muted-foreground mb-2"
+        >
+          {t`Province/Territory`}
+        </label>
+        <select
+          id="province"
+          value={province}
+          onChange={(e) => setProvince(e.target.value)}
+          className="w-full px-3 py-2 border border-border bg-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
+        >
+          {provinceOptions.map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </div>
 
-        <div>
-          <label
-            htmlFor="year"
-            className="block text-sm font-medium text-muted-foreground mb-2"
-          >
-            {t`Tax Year`}
-          </label>
-          <select
-            id="year"
-            value={year}
-            onChange={(e) => setYear(e.target.value as SupportedYear)}
-            className="w-full px-3 py-2 border border-border bg-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
-          >
-            {supportedYears.map((y) => (
-              <option key={y} value={y}>
-                {y}
-              </option>
-            ))}
-          </select>
-        </div>
+      <div>
+        <label
+          htmlFor="year"
+          className="block text-sm font-medium text-muted-foreground mb-2"
+        >
+          {t`Tax Year`}
+        </label>
+        <select
+          id="year"
+          value={year}
+          onChange={(e) => setYear(e.target.value as SupportedYear)}
+          className="w-full px-3 py-2 border border-border bg-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
+        >
+          {supportedYears.map((y) => (
+            <option key={y} value={y}>
+              {y}
+            </option>
+          ))}
+        </select>
       </div>
     </div>
   );
@@ -224,32 +209,46 @@ function TaxSummary({ taxCalculation, province, lang }: TaxSummaryProps) {
           ? "Impôt provincial"
           : "Provincial Tax";
 
+  const parts = [
+    {
+      label: isFr ? "Impôt et cotisations fédéraux" : "Federal Tax & Payroll",
+      value: fmtWhole(taxCalculation.federalTax, lang),
+    },
+    {
+      label: regionalTitle,
+      value: fmtWhole(taxCalculation.provincialTax, lang),
+    },
+    {
+      label: isFr ? "Taux effectif" : "Effective Rate",
+      value: formatShare(taxCalculation.effectiveTaxRate, lang),
+    },
+  ];
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-      <StatCard
-        title={isFr ? "Impôt et cotisations fédéraux" : "Federal Tax & Payroll"}
-        value={fmtCurrency(taxCalculation.federalTax, lang)}
-        subtitle={null}
-      />
-      <StatCard
-        title={regionalTitle}
-        value={fmtCurrency(taxCalculation.provincialTax, lang)}
-        subtitle={null}
-      />
-      <StatCard
-        title={
-          isFr
+    <div className="flex flex-col gap-x-12 gap-y-7 bg-plate p-6 text-linen-100 sm:p-8 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p className="display text-[clamp(3.5rem,16vw,6rem)] leading-[0.95] text-white">
+          {fmtWhole(taxCalculation.totalTax, lang)}
+        </p>
+        <p className="mt-3 text-lg sm:text-xl">
+          {isFr
             ? "Total des impôts et cotisations"
-            : "Total Tax & Payroll Contributions"
-        }
-        value={fmtCurrency(taxCalculation.totalTax, lang)}
-        subtitle={null}
-      />
-      <StatCard
-        title={isFr ? "Taux effectif" : "Effective Rate"}
-        value={formatShare(taxCalculation.effectiveTaxRate, lang)}
-        subtitle={null}
-      />
+            : "Total Tax & Payroll Contributions"}
+        </p>
+      </div>
+      <dl className="grid gap-x-10 gap-y-2 sm:grid-cols-3">
+        {parts.map((part) => (
+          <div
+            key={part.label}
+            className="flex items-baseline justify-between gap-4 sm:flex-col sm:justify-end sm:gap-1"
+          >
+            <dt className="text-[15px] text-linen-100/70">{part.label}</dt>
+            <dd className="figures text-xl text-white sm:text-2xl">
+              {part.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }
@@ -534,7 +533,7 @@ function FederalTaxCard({
   const totalFederalTax = calculation.federalTax;
 
   return (
-    <div className="bg-card rounded-lg shadow-sm border p-6 flex flex-col">
+    <div className="bg-card border p-5 sm:p-6 flex flex-col">
       <div className="flex-grow">
         <h3 className="font-bold text-lg mb-4">
           {isFr ? "Impôt et cotisations fédéraux" : "Federal Tax & Payroll"}
@@ -685,7 +684,7 @@ function ProvincialTaxCard({
   const totalProvincialTax = calculation.provincialTax;
 
   return (
-    <div className="bg-card rounded-lg shadow-sm border p-6 flex flex-col">
+    <div className="bg-card border p-5 sm:p-6 flex flex-col">
       <div className="flex-grow">
         <h3 className="font-bold text-lg mb-4">
           {isFr ? `Impôts — ${provinceName}` : `${provinceName} Taxes`}
@@ -935,7 +934,7 @@ function TaxDetails({ config, calculation, lang }: TaxDetailsProps) {
 
   return (
     <div id="tax-details" className="mt-12 scroll-mt-8">
-      <h2 className="text-2xl font-bold text-center mb-6">
+      <h2 className="text-3xl font-medium tracking-[-0.025em] mb-6">
         {isFr
           ? `Détail des impôts et cotisations — ${displayProvinceName} (${config.year})`
           : `Tax & Payroll Breakdown for ${displayProvinceName} (${config.year})`}
@@ -1032,12 +1031,7 @@ function TaxCalculatorContent() {
   return (
     <PageContent>
       <Section>
-        <div className="text-center mb-8">
-          <H1>{t`Where Your Tax Dollars Go`}</H1>
-          <p className="text-lg text-foreground/60 mt-4 max-w-3xl mx-auto">
-            {t`Enter your income to see what your taxes pay for.`}
-          </p>
-        </div>
+        <H1 className="mb-8">{t`Where Your Tax Dollars Go`}</H1>
 
         <TaxCalculatorForm
           income={income}
@@ -1063,7 +1057,6 @@ function TaxCalculatorContent() {
               <div className="mt-10">
                 <CombinedSpendingChart
                   data={breakdown.combinedChartData}
-                  title={t`Where Your Tax Dollars Go`}
                   totalAmount={breakdown.taxCalculation.totalTax}
                 />
                 <p className="mt-3 text-xs text-foreground/60 leading-relaxed">

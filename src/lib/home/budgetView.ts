@@ -103,7 +103,7 @@ export function localizeSourceLabel(raw: string, lang: string): string {
  * (negative lines) land in the remainder.
  */
 export function foldCategories(
-  categories: NormalizedCategory[],
+  categories: Pick<NormalizedCategory, "name" | "amountBillions">[],
   totalBillions: number,
 ): Array<{ name: string; amountBillions: number; foldedCount?: number }> {
   const sorted = [...categories].sort(

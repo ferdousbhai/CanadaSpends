@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { TenureChart } from "@/app/[lang]/(main)/federal/spending/TenureChart";
 import { SalaryDistributionChart } from "@/app/[lang]/(main)/federal/spending/SalaryDistributionChart";
 import { BarChart } from "@/components/BarChart";
+import { BudgetBreakdown } from "@/components/BudgetBreakdown";
 import { DepartmentList } from "@/components/DepartmentList";
 import {
   ExternalLink,
@@ -20,7 +21,10 @@ import type { SankeyData, SankeyNode } from "@/components/Sankey/SankeyChartD3";
 import { ShareToolkit } from "@/components/ShareToolkit";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { getRawJurisdictionSankey } from "@/lib/budgets/loader";
-import type { BudgetSankeyNode } from "@/lib/budgets/schema";
+import {
+  STATCAN_POPULATION_FALLBACK,
+  type BudgetSankeyNode,
+} from "@/lib/budgets/schema";
 import { useDataLabels } from "@/lib/dataLabels";
 import {
   formatBudgetAmount,
@@ -44,9 +48,9 @@ const StatBox = ({
   growthPercentage?: number;
   lang: string;
 }) => (
-  <div className="flex flex-col mr-8 mb-8">
+  <div className="flex flex-col">
     <div className="text-sm text-gray-600 mb-1">{title}</div>
-    <div className="text-3xl font-bold mb-1">{value}</div>
+    <div className="text-2xl font-bold sm:text-3xl">{value}</div>
     <div className="text-sm text-gray-600">{description}</div>
     {growthPercentage !== undefined && (
       <div className="text-xs font-medium text-charcoal-600">
@@ -281,8 +285,41 @@ export function SpendingPageContent({
             )}
           </H2>
         </Section>
+        {selectedSankey && (
+          <div className="space-y-10 md:hidden">
+            <BudgetBreakdown
+              title={<Trans>Spending</Trans>}
+              root={selectedSankey.spending_data}
+              totalBillions={selectedSankey.spending}
+              population={STATCAN_POPULATION_FALLBACK["federal:canada"]}
+              lang={activeLang}
+              tone="spending"
+            />
+            <BudgetBreakdown
+              title={<Trans>Revenue</Trans>}
+              root={selectedSankey.revenue_data}
+              totalBillions={selectedSankey.revenue}
+              population={STATCAN_POPULATION_FALLBACK["federal:canada"]}
+              lang={activeLang}
+              tone="revenue"
+            />
+            <div className="flex gap-6">
+              <a className="underline" href={fullScreenHref}>
+                <Trans>Open the full flow chart</Trans>
+              </a>
+              <a
+                className="underline"
+                href={sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Trans>Source</Trans>
+              </a>
+            </div>
+          </div>
+        )}
       </PageContent>
-      <div className="sankey-chart-container relative overflow-hidden sm:mx-0 md:min-h-[776px] md:min-w-[1280px] md:w-screen md:-ml-[50vw] md:-mr-[50vw] md:left-1/2 md:right-1/2">
+      <div className="sankey-chart-container relative overflow-hidden max-md:hidden! md:min-h-[776px] md:min-w-[1280px] md:w-screen md:-ml-[50vw] md:-mr-[50vw] md:left-1/2 md:right-1/2">
         <NoSSR>
           {selectedSankey && (
             <JurisdictionSankey data={selectedSankey} showDepartmentLinks />
@@ -298,21 +335,13 @@ export function SpendingPageContent({
             Source
           </a>
         </div>
-        <div className="absolute top-0 left-0 w-[100vw] h-full backdrop-blur-sm z-10 text-white md:hidden flex items-center justify-center">
-          <a
-            className="rounded-md bg-primary px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-auburn-900 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-primary"
-            href={fullScreenHref}
-          >
-            <Trans>View this chart in full screen</Trans>
-          </a>
-        </div>
       </div>
       <PageContent>
         <Section>
           <H2>
             <Trans>Government Workforce</Trans>
           </H2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-8 md:grid-cols-3">
             <StatBox
               title={t`Headcount`}
               value={formatCount(441000, activeLang)}
