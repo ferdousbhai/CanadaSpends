@@ -1,5 +1,20 @@
 import contentBundle from "./generated/content-bundle.json" with { type: "json" };
 
+/** Inline scripts stay allowed: a nonce cannot be reused across cached pages. */
+function contentSecurityPolicy(frameAncestors: string): string {
+  return [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "connect-src 'self' https://search.canadasbuilding.com https://api.buildcanada.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    `frame-ancestors ${frameAncestors}`,
+  ].join("; ");
+}
+
 export const routingConfig = {
   async redirects() {
     const redirects: Array<{
@@ -166,7 +181,7 @@ export const routingConfig = {
           },
           {
             key: "Content-Security-Policy",
-            value: "frame-ancestors 'self'",
+            value: contentSecurityPolicy("'self'"),
           },
         ],
       },
@@ -190,11 +205,21 @@ export const routingConfig = {
         ],
       },
       {
+        // These read live databases, so an outage page must not linger.
+        source: "/:lang(en|fr)/:section(first-nations|search)/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, s-maxage=300, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
         source: "/:lang(en|fr)/embed/:path*",
         headers: [
           {
             key: "Content-Security-Policy",
-            value: "frame-ancestors *",
+            value: contentSecurityPolicy("*"),
           },
           {
             key: "Cache-Control",
@@ -216,25 +241,9 @@ export const routingConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=86400",
           },
         ],
-      },
-    ];
-  },
-  async rewrites() {
-    return [
-      {
-        source: "/ph/static/:path*",
-        destination: "https://us-assets.i.posthog.com/static/:path*",
-      },
-      {
-        source: "/ph/decide",
-        destination: "https://us.i.posthog.com/decide",
-      },
-      {
-        source: "/ph/:path*",
-        destination: "https://us.i.posthog.com/:path*",
       },
     ];
   },

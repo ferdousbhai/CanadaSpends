@@ -63,9 +63,9 @@ describe("routingConfig.redirects", () => {
     expect(globalMap.get("Permissions-Policy")).toBe(
       "camera=(), microphone=(), geolocation=()",
     );
-    expect(globalMap.get("Content-Security-Policy")).toBe(
-      "frame-ancestors 'self'",
-    );
+    const csp = globalMap.get("Content-Security-Policy");
+    expect(csp).toContain("script-src 'self' 'unsafe-inline';");
+    expect(csp).toContain("frame-ancestors 'self'");
 
     // Embed override must come AFTER the global rule so last-match-wins keeps embeds embeddable
     const globalIdx = headers.findIndex((h) => h.source === "/:path*");
@@ -80,9 +80,16 @@ describe("routingConfig.redirects", () => {
     expect(cacheRule!.source).toContain("og");
     expect(cacheRule!.source).toContain("tax/simulator/og");
     expect(cacheRule!.source).toContain("site\\.webmanifest");
+
+    // Live-database pages get a short lifetime, after the general rule so it wins
+    const liveIdx = headers.findIndex((h) =>
+      h.source.includes("(first-nations|search)"),
+    );
+    expect(liveIdx).toBeGreaterThan(headers.indexOf(cacheRule!));
+    expect(headers[liveIdx].headers[0].value).toContain("s-maxage=300");
   });
 
-  it("redirects cut routes cleanly and puts /ph/decide before /ph/:path*", async () => {
+  it("redirects cut routes cleanly", async () => {
     const redirects = await routingConfig.redirects();
     const bySource = new Map(redirects.map((r) => [r.source, r.destination]));
     expect(bySource.get("/en/articles")).toBe("/en/federal/spending");
@@ -98,12 +105,6 @@ describe("routingConfig.redirects", () => {
       "/en/provincial/ontario/:year",
     );
     expect(bySource.get("/en/ontario/:path*")).toBe("/en/provincial/ontario");
-
-    const rewrites = await routingConfig.rewrites();
-    const decideIdx = rewrites.findIndex((r) => r.source === "/ph/decide");
-    const catchAllIdx = rewrites.findIndex((r) => r.source === "/ph/:path*");
-    expect(decideIdx).toBeGreaterThanOrEqual(0);
-    expect(catchAllIdx).toBeGreaterThan(decideIdx);
   });
 });
 

@@ -11,10 +11,7 @@ import type { BudgetView } from "@/lib/home/budgetView";
 import { cn, localizedPath } from "@/lib/utils";
 
 type Metric =
-  | "spendingBillions"
-  | "perPersonCad"
-  | "balanceBillions"
-  | "debtInterestPct";
+  "spendingBillions" | "perPersonCad" | "balanceBillions" | "debtInterestPct";
 
 export type AtlasBudget = Pick<
   BudgetView,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import spending from "../../../data/spending-by-function.json";
-import { FUNCTION_TEXT } from "./HundredDollars";
+import { FUNCTION_TEXT } from "./spendingFunctions";
 
 describe("spending by function", () => {
   it("covers all ten functions plus debt interest, each once and described", () => {

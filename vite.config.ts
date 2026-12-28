@@ -37,16 +37,7 @@ function linguiMacroPlugin(): Plugin {
       if (!result?.code) return null;
       return {
         code: result.code,
-        map: result.map
-          ? {
-              ...result.map,
-              names: [...result.map.names],
-              sources: [...result.map.sources],
-              sourcesContent: result.map.sourcesContent
-                ? [...result.map.sourcesContent]
-                : undefined,
-            }
-          : null,
+        map: result.map ? JSON.stringify(result.map) : null,
       };
     },
   };

@@ -8,7 +8,6 @@ import { headers } from "next/headers";
 import { PropsWithChildren } from "react";
 import { Toaster } from "sonner";
 import "./globals.css";
-import { PostHogProvider } from "./providers";
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -124,29 +123,14 @@ export default async function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <PostHogProvider>
-          <LinguiClientProvider
-            key={lang}
-            initialLocale={lang}
-            initialMessages={allMessages[lang] ?? allMessages["en"]!}
-          >
-            {children}
-            <Toaster position="top-right" richColors />
-          </LinguiClientProvider>
-        </PostHogProvider>
-        {/* Simple Analytics Script */}
-        <script
-          async
-          defer
-          src="https://scripts.simpleanalyticscdn.com/latest.js"
-        ></script>
-        <noscript>
-          <img
-            src="https://queue.simpleanalyticscdn.com/noscript.gif"
-            alt=""
-            referrerPolicy="no-referrer-when-downgrade"
-          />
-        </noscript>
+        <LinguiClientProvider
+          key={lang}
+          initialLocale={lang}
+          initialMessages={allMessages[lang] ?? allMessages["en"]!}
+        >
+          {children}
+          <Toaster position="top-right" richColors />
+        </LinguiClientProvider>
       </body>
     </html>
   );

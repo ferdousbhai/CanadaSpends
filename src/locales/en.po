@@ -104,7 +104,7 @@ msgid "{0} to {1}"
 msgstr "{0} to {1}"
 
 #. placeholder {0}: byGroup.federal.length
-#: src/components/home/BudgetAtlas.tsx:68
+#: src/components/home/BudgetAtlas.tsx:65
 msgid "{0} yrs"
 msgstr "{0} yrs"
 
@@ -115,7 +115,7 @@ msgstr "{0}–{endIndex} of {totalItems}"
 
 #. placeholder {0}: label(latestFederal.name)
 #. placeholder {1}: latestFederal.financialYear
-#: src/components/home/BudgetAtlas.tsx:133
+#: src/components/home/BudgetAtlas.tsx:130
 msgid "{0}, {1}"
 msgstr "{0}, {1}"
 
@@ -527,7 +527,7 @@ msgstr "Back to Results"
 #: src/components/CompareDashboard.tsx:371
 #: src/components/CompareDashboard.tsx:990
 #: src/components/embed/EmbedBudgetCard.tsx:63
-#: src/components/home/BudgetAtlas.tsx:75
+#: src/components/home/BudgetAtlas.tsx:72
 #: src/components/home/SpendingInstrument.tsx:84
 msgid "Balance"
 msgstr "Balance"
@@ -642,7 +642,7 @@ msgstr "Canada Spends turns public accounts, audited city statements and federal
 msgid "Canada Spends turns public accounts, audited city statements and federal contract disclosures into budgets you can search and compare. It takes no position on whether spending is good or bad."
 msgstr "Canada Spends turns public accounts, audited city statements and federal contract disclosures into budgets you can search and compare. It takes no position on whether spending is good or bad."
 
-#: src/app/[lang]/layout.tsx:27
+#: src/app/[lang]/layout.tsx:26
 msgid "Canada Spends: federal, provincial and city budgets"
 msgstr "Canada Spends: federal, provincial and city budgets"
 
@@ -708,7 +708,7 @@ msgstr "Cite"
 
 #: src/components/CompareDashboard.tsx:463
 #: src/components/CompareDashboard.tsx:600
-#: src/components/home/BudgetAtlas.tsx:62
+#: src/components/home/BudgetAtlas.tsx:59
 #: src/components/home/SpendingInstrument.tsx:178
 #: src/components/home/SpendingInstrument.tsx:259
 #: src/components/MainLayout/nav.ts:72
@@ -991,7 +991,7 @@ msgstr "Debt interest"
 #: src/components/CompareDashboard.tsx:344
 #: src/components/CompareDashboard.tsx:363
 #: src/components/CompareDashboard.tsx:1056
-#: src/components/home/BudgetAtlas.tsx:76
+#: src/components/home/BudgetAtlas.tsx:73
 msgid "Debt interest (% rev.)"
 msgstr "Debt interest (% rev.)"
 
@@ -1352,7 +1352,7 @@ msgstr "External ID"
 msgid "External Revenues"
 msgstr "External Revenues"
 
-#: src/components/home/BudgetAtlas.tsx:67
+#: src/components/home/BudgetAtlas.tsx:64
 #: src/components/home/SpendingInstrument.tsx:217
 #: src/components/JurisdictionComparisonChart.tsx:142
 #: src/components/LeadsDashboard.tsx:256
@@ -1416,7 +1416,7 @@ msgstr "Federal departments often include multiple agencies and service delivery
 msgid "Federal formula transfers fund 73% to 85% of territorial revenue, and Arctic delivery lifts per-person spending."
 msgstr "Federal formula transfers fund 73% to 85% of territorial revenue, and Arctic delivery lifts per-person spending."
 
-#: src/components/home/BudgetAtlas.tsx:142
+#: src/components/home/BudgetAtlas.tsx:139
 msgid "Federal formula transfers fund 73% to 85% of territorial revenue."
 msgstr "Federal formula transfers fund 73% to 85% of territorial revenue."
 
@@ -1517,11 +1517,11 @@ msgstr "Federal Transfer"
 msgid "Federal vendor concentration"
 msgstr "Federal vendor concentration"
 
-#: src/app/[lang]/layout.tsx:28
+#: src/app/[lang]/layout.tsx:27
 msgid "Federal, provincial and city budgets by department and per person, and a search of federal contracts and grants."
 msgstr "Federal, provincial and city budgets by department and per person, and a search of federal contracts and grants."
 
-#: src/components/home/HundredDollars.tsx:109
+#: src/components/home/HundredDollars.tsx:27
 msgid "Federal, provincial, territorial and local governments together spent {totalText} in {year}, not counting Canada and Quebec Pension Plan benefits."
 msgstr "Federal, provincial, territorial and local governments together spent {totalText} in {year}, not counting Canada and Quebec Pension Plan benefits."
 
@@ -1748,7 +1748,7 @@ msgstr "Goods and Services Tax (GST)"
 msgid "Gottfriedson Band Class Settlement"
 msgstr "Gottfriedson Band Class Settlement"
 
-#: src/components/home/BudgetAtlas.tsx:208
+#: src/components/home/BudgetAtlas.tsx:205
 #: src/components/home/SpendingInstrument.tsx:146
 #: src/components/home/SpendingInstrument.tsx:211
 msgid "Government"
@@ -2262,7 +2262,7 @@ msgstr "Last Update"
 msgid "Level"
 msgstr "Level"
 
-#: src/components/home/BudgetAtlas.tsx:161
+#: src/components/home/BudgetAtlas.tsx:158
 msgid "Level of government"
 msgstr "Level of government"
 
@@ -2954,7 +2954,7 @@ msgstr "Per Capita Spending"
 #: src/components/CompareDashboard.tsx:368
 #: src/components/embed/EmbedBudgetCard.tsx:58
 #: src/components/embed/EmbedBudgetCard.tsx:68
-#: src/components/home/BudgetAtlas.tsx:74
+#: src/components/home/BudgetAtlas.tsx:71
 #: src/components/home/SpendingInstrument.tsx:79
 #: src/components/home/SpendingInstrument.tsx:89
 msgid "Per person"
@@ -3131,7 +3131,7 @@ msgstr "Province/Territory"
 
 #: src/components/CompareDashboard.tsx:460
 #: src/components/CompareDashboard.tsx:572
-#: src/components/home/BudgetAtlas.tsx:52
+#: src/components/home/BudgetAtlas.tsx:49
 #: src/components/home/SpendingInstrument.tsx:230
 #: src/components/MainLayout/nav.ts:56
 msgid "Provinces"
@@ -3644,7 +3644,7 @@ msgstr "Social Security"
 msgid "Social Transfer to Provinces"
 msgstr "Social Transfer to Provinces"
 
-#: src/components/home/BudgetAtlas.tsx:185
+#: src/components/home/BudgetAtlas.tsx:182
 #: src/components/Search.tsx:283
 msgid "Sort by"
 msgstr "Sort by"
@@ -3666,7 +3666,7 @@ msgstr "Sort: Population"
 #: src/app/[lang]/(main)/federal/spending/page.tsx:316
 #: src/components/first-nations/RemunerationOverview.tsx:594
 #: src/components/home/HomeFindings.tsx:117
-#: src/components/home/HundredDollars.tsx:124
+#: src/components/home/HundredDollars.tsx:42
 #: src/components/JurisdictionPageContent.tsx:522
 msgid "Source"
 msgstr "Source"
@@ -3698,7 +3698,7 @@ msgstr "Space"
 #: src/app/[lang]/(mobile)/federal/spending-full-screen/page.tsx:87
 #: src/components/CompareDashboard.tsx:358
 #: src/components/CompareDashboard.tsx:369
-#: src/components/home/BudgetAtlas.tsx:73
+#: src/components/home/BudgetAtlas.tsx:70
 #: src/components/JurisdictionPageContent.tsx:488
 #: src/components/Sankey/index.tsx:18
 msgid "Spending"
@@ -3718,17 +3718,17 @@ msgid "Spending per person against the median"
 msgstr "Spending per person against the median"
 
 #. placeholder {0}: activeItems.length
-#: src/components/home/BudgetAtlas.tsx:130
+#: src/components/home/BudgetAtlas.tsx:127
 msgid "Spent across {0} cities"
 msgstr "Spent across {0} cities"
 
 #. placeholder {0}: activeItems.length
-#: src/components/home/BudgetAtlas.tsx:124
+#: src/components/home/BudgetAtlas.tsx:121
 msgid "Spent across {0} provinces"
 msgstr "Spent across {0} provinces"
 
 #. placeholder {0}: activeItems.length
-#: src/components/home/BudgetAtlas.tsx:127
+#: src/components/home/BudgetAtlas.tsx:124
 msgid "Spent across {0} territories"
 msgstr "Spent across {0} territories"
 
@@ -3881,7 +3881,7 @@ msgstr "Territorial"
 
 #: src/components/CompareDashboard.tsx:462
 #: src/components/CompareDashboard.tsx:586
-#: src/components/home/BudgetAtlas.tsx:57
+#: src/components/home/BudgetAtlas.tsx:54
 #: src/components/home/SpendingInstrument.tsx:163
 #: src/components/home/SpendingInstrument.tsx:244
 #: src/components/MainLayout/nav.ts:64
@@ -4257,7 +4257,7 @@ msgstr "VAC spent $6.1 billion in fiscal year (FY) 2024. This was 1.2% of the $5
 msgid "VAC's expenditures also grew slightly during this period, increasing from approximately $5.5B in 2019 (adjusted for inflation) to $6.1B in 2024."
 msgstr "VAC's expenditures also grew slightly during this period, increasing from approximately $5.5B in 2019 (adjusted for inflation) to $6.1B in 2024."
 
-#: src/components/home/BudgetAtlas.tsx:148
+#: src/components/home/BudgetAtlas.tsx:145
 msgid "Vancouver, Edmonton and Halifax include taxes collected for other authorities. Mississauga and Brampton exclude Region of Peel services."
 msgstr "Vancouver, Edmonton and Halifax include taxes collected for other authorities. Mississauga and Brampton exclude Region of Peel services."
 
@@ -4390,7 +4390,7 @@ msgstr "Weekly digest"
 msgid "Western + Northern Economic Development"
 msgstr "Western + Northern Economic Development"
 
-#: src/components/home/HundredDollars.tsx:106
+#: src/components/home/HundredDollars.tsx:24
 msgid "What $100 of public spending pays for"
 msgstr "What $100 of public spending pays for"
 
