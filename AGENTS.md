@@ -8,7 +8,7 @@ Bilingual (EN/FR) Canadian public-spending explorer built with Vite 8, React 19,
 - `pnpm test` - run the Vitest suite.
 - `pnpm lint` - run `oxlint --deny-warnings`.
 - `pnpm lint:prose` - run `slop-detector --max-warnings=0`.
-- `pnpm typecheck` - type-check TypeScript.
+- `pnpm typecheck` - type-check TypeScript (needs a `pnpm build` first in a fresh clone).
 - `pnpm extract` - extract Lingui EN/FR `.po` catalogs.
 - `pnpm fetch:functions` - refresh Statistics Canada spending by function.
 - `pnpm build` - bundle statics and build production output.

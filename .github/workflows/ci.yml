@@ -18,8 +18,8 @@ jobs:
         check:
           - { name: Test, run: pnpm test }
           - { name: Lint, run: pnpm lint && pnpm lint:prose }
-          - { name: Typecheck, run: pnpm typecheck }
-          - { name: Build, run: pnpm build }
+          # The build generates the types that the type check needs.
+          - { name: Build and typecheck, run: pnpm build && pnpm typecheck }
     steps:
       - uses: actions/checkout@v7
 
