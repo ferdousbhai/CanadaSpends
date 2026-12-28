@@ -2,7 +2,6 @@ import { transformAsync } from "@babel/core";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { lingui } from "@lingui/vite-plugin";
 import mdx from "@mdx-js/rollup";
-import { workersCacheCdnAdapter } from "@vinext/cloudflare/cache/workers-cache-cdn-adapter";
 import rehypeSlug from "rehype-slug";
 import { defineConfig, type Plugin } from "vite";
 import vinext from "vinext";
@@ -61,10 +60,7 @@ export default defineConfig({
       enforce: "pre",
       ...mdx({ rehypePlugins: [rehypeSlug] }),
     },
-    vinext({
-      nextConfig: routingConfig,
-      cache: { cdn: workersCacheCdnAdapter() },
-    }),
+    vinext({ nextConfig: routingConfig }),
     cloudflare({
       viteEnvironment: {
         name: "rsc",
