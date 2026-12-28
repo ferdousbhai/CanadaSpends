@@ -21,7 +21,7 @@ Live Cloudflare Workers build: **https://canadaspends.ferdousbhai.com**
 
 ## Stack
 
-Built with **Vite 8**, **React 19**, **Tailwind CSS 4**, **Lingui** (complete EN/FR parity), and **vinext** deployed directly to **Cloudflare Workers** (`@cloudflare/vite-plugin` + `@vinext/cloudflare`). Static budget JSONs, MDX articles, and OG assets are bundled at build time via `scripts/generate-statics.ts`.
+Built with **Vite 8**, **React 19**, **Tailwind CSS 4**, **Lingui** (complete EN/FR parity), and **vinext** deployed directly to **Cloudflare Workers** (`@cloudflare/vite-plugin`). Static budget JSONs, MDX articles, and OG assets are bundled at build time via `scripts/generate-statics.ts`.
 
 ## Getting Started
 
