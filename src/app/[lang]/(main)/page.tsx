@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { BudgetAtlas, type AtlasBudget } from "@/components/home/BudgetAtlas";
 import { HomeFindings } from "@/components/home/HomeFindings";
+import { HundredDollars } from "@/components/home/HundredDollars";
 import { SpendingInstrument } from "@/components/home/SpendingInstrument";
 import { initLingui, PageLangParam } from "@/initLingui";
 import { detectMacroAnomalies } from "@/lib/anomalies/engine";
@@ -66,6 +67,8 @@ export default async function Page(props: PageLangParam) {
         recordCount={recordCount}
         lang={lang}
       />
+
+      <HundredDollars lang={lang} />
 
       <section id="budgets" className="shell pt-16 pb-20">
         <BudgetAtlas

@@ -1,0 +1,50 @@
+{
+  "year": "2025",
+  "sourceUrl": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1010000501",
+  "items": [
+    {
+      "id": "social-protection",
+      "millions": 289414
+    },
+    {
+      "id": "health",
+      "millions": 289398
+    },
+    {
+      "id": "education",
+      "millions": 144748
+    },
+    {
+      "id": "economic-affairs",
+      "millions": 113771
+    },
+    {
+      "id": "debt-interest",
+      "millions": 105690
+    },
+    {
+      "id": "general-public-services",
+      "millions": 72520
+    },
+    {
+      "id": "public-order-and-safety",
+      "millions": 57765
+    },
+    {
+      "id": "defence",
+      "millions": 31212
+    },
+    {
+      "id": "environmental-protection",
+      "millions": 28096
+    },
+    {
+      "id": "recreation-culture-religion",
+      "millions": 26209
+    },
+    {
+      "id": "housing-and-community",
+      "millions": 17777
+    }
+  ]
+}

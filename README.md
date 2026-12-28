@@ -42,6 +42,7 @@ pnpm lint:prose                         # slop-detector (--max-warnings=0)
 pnpm format                             # Prettier formatting
 pnpm extract                            # Extract Lingui EN/FR .po catalogs
 pnpm audit:budgets --strict --fail-on-warn  # Reconcile all 53 budget snapshots
+pnpm fetch:functions                    # Refresh spending by purpose (StatCan 10-10-0005)
 pnpm brief:weekly --format newsletter   # Generate weekly newsletter Markdown (or --format x|json)
 pnpm mcp                                # Run local stdio MCP server
 ```

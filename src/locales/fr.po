@@ -415,7 +415,7 @@ msgid "All"
 msgstr "Tous"
 
 #. placeholder {0}: anomalies.length
-#: src/app/[lang]/(main)/page.tsx:96
+#: src/app/[lang]/(main)/page.tsx:99
 msgid "All {0}"
 msgstr "Les {0}"
 
@@ -1520,6 +1520,10 @@ msgstr "Concentration des fournisseurs fédéraux"
 #: src/app/[lang]/layout.tsx:28
 msgid "Federal, provincial and city budgets by department and per person, and a search of federal contracts and grants."
 msgstr "Budgets fédéral, provinciaux et municipaux par ministère et par personne, et recherche dans les contrats et subventions fédéraux."
+
+#: src/components/home/HundredDollars.tsx:109
+msgid "Federal, provincial, territorial and local governments together spent {totalText} in {year}, not counting Canada and Quebec Pension Plan benefits."
+msgstr "Les administrations fédérale, provinciales, territoriales et locales ont dépensé ensemble {totalText} en {year}, sans compter les prestations du Régime de pensions du Canada et du Régime de rentes du Québec."
 
 #: src/components/first-nations/FirstNationsSearch.tsx:285
 #: src/components/first-nations/RemunerationOverview.tsx:399
@@ -2904,7 +2908,7 @@ msgid "Out of Court Settlement"
 msgstr "Règlement hors cour"
 
 #: src/app/[lang]/(main)/leads/page.tsx:113
-#: src/app/[lang]/(main)/page.tsx:90
+#: src/app/[lang]/(main)/page.tsx:93
 #: src/components/MainLayout/nav.ts:91
 msgid "Outliers"
 msgstr "Écarts"
@@ -3662,6 +3666,7 @@ msgstr "Tri : Population"
 #: src/app/[lang]/(main)/federal/spending/page.tsx:316
 #: src/components/first-nations/RemunerationOverview.tsx:594
 #: src/components/home/HomeFindings.tsx:117
+#: src/components/home/HundredDollars.tsx:124
 #: src/components/JurisdictionPageContent.tsx:522
 msgid "Source"
 msgstr "Source"
@@ -4384,6 +4389,10 @@ msgstr "Bulletin hebdo"
 #: src/components/Sankey/index.tsx:122
 msgid "Western + Northern Economic Development"
 msgstr "Développement économique de l'Ouest + du Nord"
+
+#: src/components/home/HundredDollars.tsx:106
+msgid "What $100 of public spending pays for"
+msgstr "À quoi servent 100 $ de dépenses publiques"
 
 #: src/components/tax-simulator/TaxPlanView.tsx:137
 msgid "What each plan changes"

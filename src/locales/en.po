@@ -415,7 +415,7 @@ msgid "All"
 msgstr "All"
 
 #. placeholder {0}: anomalies.length
-#: src/app/[lang]/(main)/page.tsx:96
+#: src/app/[lang]/(main)/page.tsx:99
 msgid "All {0}"
 msgstr "All {0}"
 
@@ -1520,6 +1520,10 @@ msgstr "Federal vendor concentration"
 #: src/app/[lang]/layout.tsx:28
 msgid "Federal, provincial and city budgets by department and per person, and a search of federal contracts and grants."
 msgstr "Federal, provincial and city budgets by department and per person, and a search of federal contracts and grants."
+
+#: src/components/home/HundredDollars.tsx:109
+msgid "Federal, provincial, territorial and local governments together spent {totalText} in {year}, not counting Canada and Quebec Pension Plan benefits."
+msgstr "Federal, provincial, territorial and local governments together spent {totalText} in {year}, not counting Canada and Quebec Pension Plan benefits."
 
 #: src/components/first-nations/FirstNationsSearch.tsx:285
 #: src/components/first-nations/RemunerationOverview.tsx:399
@@ -2904,7 +2908,7 @@ msgid "Out of Court Settlement"
 msgstr "Out of Court Settlement"
 
 #: src/app/[lang]/(main)/leads/page.tsx:113
-#: src/app/[lang]/(main)/page.tsx:90
+#: src/app/[lang]/(main)/page.tsx:93
 #: src/components/MainLayout/nav.ts:91
 msgid "Outliers"
 msgstr "Outliers"
@@ -3662,6 +3666,7 @@ msgstr "Sort: Population"
 #: src/app/[lang]/(main)/federal/spending/page.tsx:316
 #: src/components/first-nations/RemunerationOverview.tsx:594
 #: src/components/home/HomeFindings.tsx:117
+#: src/components/home/HundredDollars.tsx:124
 #: src/components/JurisdictionPageContent.tsx:522
 msgid "Source"
 msgstr "Source"
@@ -4384,6 +4389,10 @@ msgstr "Weekly digest"
 #: src/components/Sankey/index.tsx:122
 msgid "Western + Northern Economic Development"
 msgstr "Western + Northern Economic Development"
+
+#: src/components/home/HundredDollars.tsx:106
+msgid "What $100 of public spending pays for"
+msgstr "What $100 of public spending pays for"
 
 #: src/components/tax-simulator/TaxPlanView.tsx:137
 msgid "What each plan changes"
