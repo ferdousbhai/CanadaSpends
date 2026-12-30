@@ -5,3 +5,5 @@ allowBuilds:
   simple-git-hooks: false
   typesense-instantsearch-adapter: false
   workerd: true
+minimumReleaseAgeExclude:
+  - tsx@4.23.18

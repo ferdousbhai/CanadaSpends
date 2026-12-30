@@ -411,7 +411,7 @@ const ChartLegend = (
   });
 
   const filteredPayload = [
-    ...payload.filter((item: any) => item.type !== "none"),
+    ...(payload ?? []).filter((item: any) => item.type !== "none"),
     ...(referenceLines?.map((line) => ({
       value: line.label,
       color: line.color as AvailableChartColorsKeys,
@@ -828,6 +828,7 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                 x: layout === "horizontal" ? undefined : yAxisWidth + 20,
               }}
               content={({ active, payload, label }) => {
+                const labelText = label == null ? "" : String(label);
                 const cleanPayload: TooltipProps["payload"] = payload
                   ? payload.map((item: any) => ({
                       category: item.dataKey,
@@ -844,11 +845,15 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                 if (
                   tooltipCallback &&
                   (active !== prevActiveRef.current ||
-                    label !== prevLabelRef.current)
+                    labelText !== prevLabelRef.current)
                 ) {
-                  tooltipCallback({ active, payload: cleanPayload, label });
+                  tooltipCallback({
+                    active,
+                    payload: cleanPayload,
+                    label: labelText,
+                  });
                   prevActiveRef.current = active;
-                  prevLabelRef.current = label;
+                  prevLabelRef.current = labelText;
                 }
 
                 return showTooltip && active ? (
@@ -856,13 +861,13 @@ const BarChart = React.forwardRef<HTMLDivElement, BarChartProps>(
                     <CustomTooltip
                       active={active}
                       payload={cleanPayload}
-                      label={label}
+                      label={labelText}
                     />
                   ) : (
                     <ChartTooltip
                       active={active}
                       payload={cleanPayload}
-                      label={label}
+                      label={labelText}
                       valueFormatter={valueFormatter}
                     />
                   )

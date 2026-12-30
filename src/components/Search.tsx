@@ -427,9 +427,6 @@ export default function Search() {
       searchClient={searchClient}
       indexName={mainIndexName}
       routing={routing}
-      future={{
-        preserveSharedStateOnUnmount: true,
-      }}
     >
       <SearchControls />
     </InstantSearch>

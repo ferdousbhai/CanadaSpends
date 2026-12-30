@@ -19,7 +19,7 @@ import { Button } from "@/components/button";
 
 // --- ResultsTable Component ---
 export function ResultsTable() {
-  const { hits } = useHits<SearchResult>();
+  const { items: hits } = useHits<SearchResult>();
   const { i18n } = useLingui();
   const lang = i18n.locale;
 

@@ -332,7 +332,9 @@ const ChartLegend = (
     setLegendHeight(calculateHeight(legendRef.current?.clientHeight));
   });
 
-  const legendPayload = payload.filter((item: any) => item.type !== "none");
+  const legendPayload = (payload ?? []).filter(
+    (item: any) => item.type !== "none",
+  );
 
   const paddingLeft =
     legendPosition === "left" && yAxisWidth ? yAxisWidth - 8 : 0;
@@ -702,6 +704,7 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
               offset={20}
               position={{ y: 0 }}
               content={({ active, payload, label }) => {
+                const labelText = label == null ? "" : String(label);
                 const cleanPayload: TooltipProps["payload"] = payload
                   ? payload.map((item: any) => ({
                       category: item.dataKey,
@@ -718,11 +721,15 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
                 if (
                   tooltipCallback &&
                   (active !== prevActiveRef.current ||
-                    label !== prevLabelRef.current)
+                    labelText !== prevLabelRef.current)
                 ) {
-                  tooltipCallback({ active, payload: cleanPayload, label });
+                  tooltipCallback({
+                    active,
+                    payload: cleanPayload,
+                    label: labelText,
+                  });
                   prevActiveRef.current = active;
-                  prevLabelRef.current = label;
+                  prevLabelRef.current = labelText;
                 }
 
                 return showTooltip && active ? (
@@ -730,13 +737,13 @@ const LineChart = React.forwardRef<HTMLDivElement, LineChartProps>(
                     <CustomTooltip
                       active={active}
                       payload={cleanPayload}
-                      label={label}
+                      label={labelText}
                     />
                   ) : (
                     <ChartTooltip
                       active={active}
                       payload={cleanPayload}
-                      label={label}
+                      label={labelText}
                       valueFormatter={valueFormatter}
                     />
                   )
