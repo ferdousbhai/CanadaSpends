@@ -223,24 +223,6 @@ export const routingConfig = {
           },
         ],
       },
-      {
-        source: "/:path*.woff2",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
-      {
-        source: "/:path*.(svg|png|webp|avif|jpg|jpeg|ico)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=86400",
-          },
-        ],
-      },
     ];
   },
   skipTrailingSlashRedirect: true,
